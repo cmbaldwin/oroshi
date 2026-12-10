@@ -10,6 +10,7 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "dummy/config/environment"
 require "rails/test_help"
 require_relative "support/route_helpers"
+require_relative "support/pdf_assertions"
 require "mocha/minitest"
 
 # Suppress Turbo broadcasts in tests (they fail with routing errors)

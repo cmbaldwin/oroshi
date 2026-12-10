@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Oroshi::MaterialsController < Oroshi::ApplicationController
-  before_action :set_material, only: %i[edit update]
+  before_action :set_material, only: %i[image edit update]
   before_action :set_materials, only: %i[images]
   before_action :set_material_category_or_all_materials, only: %i[index]
 
@@ -64,7 +64,7 @@ class Oroshi::MaterialsController < Oroshi::ApplicationController
   end
 
   def material_params
-    params.require(:oroshi_material)
+    oroshi_params(:material)
           .permit(:name, :cost, :per, :material_category_id, :active, :image)
   end
 end

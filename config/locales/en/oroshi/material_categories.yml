@@ -1,0 +1,6 @@
+en:
+  oroshi:
+    material_categories:
+      index:
+        page_title: Production material categories
+        no_records_warning: No production material categories yet. Please add one first.

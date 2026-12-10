@@ -1,0 +1,6 @@
+en:
+  oroshi:
+    supplies:
+      modal:
+        panel_title: Supply tool panel
+        close: Close

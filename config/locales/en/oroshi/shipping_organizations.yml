@@ -1,0 +1,7 @@
+en:
+  oroshi:
+    shipping_organizations:
+      dashboard:
+        settings:
+          shipping_organization_tab: Shipping organizations
+          shipping_methods_tab: Shipping methods

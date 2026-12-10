@@ -1,0 +1,26 @@
+ja:
+  oroshi:
+    supplies:
+      index:
+        calendar:
+          more_link: "%{count}供給件を表示"
+          reload_hint: "カレンダーを更新します。"
+          invoice_list: "仕切り表"
+          invoice_list_hint: "すべての仕切りを表示します。"
+          invoice_new: "仕切り作成"
+          invoice_new_hint: "現在選択してある日付範囲で新しい仕切りを作成します。"
+          price_entry: "単価入力"
+          price_entry_hint: "現在選択してある日付範囲で各産地の生産者の単価を入力します。"
+        invoice_event_title: "%{start_date}から%{end_date}の仕切り書（%{organizations}）"
+      modals:
+        price_actions:
+          reflect_range_confirmation: "%{start_date} ~ %{end_date}の単価データを反映する？"
+          supplier_option: "%{number}番（%{name}）"
+    dashboard:
+      information_tippys:
+        payment_receipt_adjustment_types: "入金記載調整の種類（手数料、値引きなど）を管理します。入金記載で調整額を入力する際に使用されます。"
+      home:
+        placeholders:
+          postal_code: "〇〇〇-〇〇〇〇"
+          address: "〇〇県〇〇市〇〇町〇〇-〇〇-〇〇"
+          phone: "〇〇〇-〇〇〇-〇〇〇〇"

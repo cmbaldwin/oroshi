@@ -3,7 +3,7 @@
     <!-- Header Spacer -->
     <%= link_to checklist_oroshi_supply_date_path(@supply_date.date, [@supplier_organization.subregion_id], [@supply_reception_time]), 
               class: 'd-flex flex-column justify-content-center align-items-center align-middle text-center pe-1', 
-              data: { turbo_prefetch: false } do %>
+              target: '_blank', data: { turbo: false, turbo_prefetch: false } do %>
     <span class="badge bg-info fs-6 text-nowrap">
         <%= @supplier_organization.subregion %>・<%= @supply_reception_time.time_qualifier %>
     </span>
@@ -11,6 +11,12 @@
         <%= t('oroshi.supply_dates.show.reception_list') %>
     </span>
     <% end %>
+    <%# Same checklist on JIS B4 paper (default is A4) %>
+    <%= link_to t('oroshi.orders.documents.paper_b4'),
+                checklist_oroshi_supply_date_path(@supply_date.date, [@supplier_organization.subregion_id], [@supply_reception_time], paper: 'b4'),
+                class: 'badge text-bg-light text-decoration-none mb-1',
+                aria: { label: "#{t('oroshi.supply_dates.show.reception_list')} (#{t('oroshi.orders.documents.paper_b4')})" },
+                target: '_blank', data: { turbo: false, turbo_prefetch: false } %>
     <!-- Supply Type Subtotals -->
     <% supply_type_variations_by_supply_type.each do |supply_type, supply_type_variations| %>
     <% supply_type_variations.each do |supply_type_variation| %>

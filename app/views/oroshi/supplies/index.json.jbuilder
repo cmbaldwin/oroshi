@@ -4,7 +4,10 @@ json.array!(@holidays)
 
 json.array!(@invoices) do |invoice|
   json.extract! invoice, :id, :start_date, :end_date
-  json.title "#{to_nengapi(invoice.start_date)}から#{to_nengapi(invoice.end_date - 1.day)}の仕切り書（#{invoice.supplier_organizations.map(&:entity_name).join(' ')}）"
+  json.title t("oroshi.supplies.index.invoice_event_title",
+               start_date: to_nengapi(invoice.start_date),
+               end_date: to_nengapi(invoice.end_date - 1.day),
+               organizations: invoice.supplier_organizations.map(&:entity_name).join(" "))
   json.className "invoice_event"
   json.type "invoice"
   json.start invoice.start_date
@@ -13,7 +16,7 @@ json.array!(@invoices) do |invoice|
   json.backgroundColor "rgba(0, 84, 0, 1)"
   json.textColor "white"
   json.borderColor "rgba(255, 255, 255, 0)"
-  json.url oroshi_invoice_url(invoice)
+  json.url oroshi_invoice_path(invoice)
   json.order(-999_999)
 end
 

@@ -95,6 +95,11 @@ module Oroshi::SuppliesHelper
   end
 
   def find_variants(supply_dates, suppliers)
+    # Preload once: variant labels (to_s) hit supply_type for every basket × variant otherwise.
+    supply_dates = supply_dates.to_a
+    suppliers = suppliers.to_a
+    ActiveRecord::Associations::Preloader.new(records: supply_dates + suppliers,
+                                              associations: { supply_type_variations: :supply_type }).call
     get_variants = ->(models) { models.map(&:supply_type_variations).flatten.uniq }
     supply_date_variants = get_variants.call(supply_dates)
     supplier_variants = get_variants.call(suppliers)
@@ -126,7 +131,7 @@ module Oroshi::SuppliesHelper
                     {}
     end
     content_tag(:span,
-                type_to_japanese(variant),
+                variant.to_s,
                 class: "input-group-text p-1 no-select #{'cursor-pointer' if index.positive?}",
                 style: "font-size: 0.75rem;",
                 data: {
@@ -138,18 +143,21 @@ module Oroshi::SuppliesHelper
 
   def oroshi_invoice_preview_link(icon, supplier_organization, invoice_format, layout)
     link_to icon(icon),
-            oroshi_invoice_preview_path(
+            oroshi_w_path( # route is named :w (invoices/preview)
               start_date: @dates.first,
               end_date: @dates.last,
               supplier_organization:,
               invoice_format:,
               layout:
             ),
+            target: "_blank", rel: "noopener",
             class: "btn ms-2 tippy #{layout == 'standard' ? 'btn-light' : 'btn-secondary'}",
             data: {
               controller: "tippy",
+              action: "click->oroshi--supplies--invoice#withPaper",
               tippy_content: oroshi_invoice_preview_tippy_content(invoice_format, layout, supplier_organization),
-              turbo_prefetch: false
+              turbo_prefetch: false,
+              turbo: false
             }
   end
 

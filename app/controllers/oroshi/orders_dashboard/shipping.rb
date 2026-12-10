@@ -9,6 +9,7 @@ module Oroshi
     # Callbacks
     before_action :set_shipping_orders, only: %i[shipping]
     before_action :filter_order_document_params, only: %i[shipping_chart shipping_list shipping_slips]
+    before_action :set_shipping_document_vars, only: %i[shipping_chart shipping_list shipping_slips]
   end
 
   # GET /oroshi/orders/:date/shipping
@@ -18,22 +19,25 @@ module Oroshi
 
   # GET /oroshi/orders/:date/shipping_chart(.:format)
   def shipping_chart
-    @shipping_organization = shipping_document_params[:shipping_organization_id]
-    @print_empty_buyers = shipping_document_params[:print_empty_buyers]
-    generate_shipping_document("shipping_chart")
+    send_shipping_document("shipping_chart")
   end
 
   # GET /oroshi/orders/:date/shipping_list(.:format)
   def shipping_list
-    head :ok
+    send_shipping_document("shipping_list")
   end
 
   # GET /oroshi/orders/:date/shipping_slips(.:format)
   def shipping_slips
-    head :ok
+    send_shipping_document("shipping_slips")
   end
 
   private
+
+  def set_shipping_document_vars
+    @shipping_organization = shipping_document_params[:shipping_organization_id]
+    @print_empty_buyers = shipping_document_params[:print_empty_buyers]
+  end
 
   def set_shipping_orders
     @orders = Oroshi::Order.non_template.where(shipping_date: @date)
@@ -55,34 +59,20 @@ module Oroshi
   end
 
   def shipping_document_params
-    params.permit(:print_empty_buyers, :shipping_organization_id, :button, :action, :date, :format,
+    params.permit(:print_empty_buyers, :shipping_organization_id, :paper, :button, :action, :date, :format,
                   order_category_ids: [], buyer_category_ids: [], buyer_ids: [], shipping_method_ids: [])
   end
 
-  def generate_shipping_document(document_type)
-    message = shipping_document_messsage(document_type)
-    Oroshi::OrderDocumentJob.perform_later(@date, document_type, message.id, @shipping_organization,
-                                           @print_empty_buyers, @order_document_options)
-  end
-
-  def shipping_document_messsage(document_type)
-    data = {
-      date: @date,
-      document_type:
-    }
-    create_message("oroshi_order_document", false, "\u51FA\u8377\u66F8\u985E\u3092\u4F5C\u6210\u51E6\u7406\u4E2D\u2026", data)
-  end
-
-  def create_message(model, state, message_text, data)
-    message = Message.new(
-      user: current_user.id,
-      model: model,
-      state: state,
-      message: message_text,
-      data: data.merge({ expiration: (DateTime.now + 1.day) })
-    )
-    message.save
-    message
+  # Renders the PDF in-request and opens it in the browser (forms target a new tab).
+  # These documents are small; the old Message/job hand-off had no UI to deliver the file.
+  def send_shipping_document(document_type)
+    pdf = Oroshi::Documents::OrderDocument.new(@date.to_s, document_type, @shipping_organization,
+                                               @print_empty_buyers, @order_document_options.stringify_keys,
+                                               paper: shipping_document_params[:paper])
+    send_data pdf.render,
+              filename: "#{@date}_#{document_type}.pdf",
+              type: "application/pdf",
+              disposition: "inline"
   end
     end
   end

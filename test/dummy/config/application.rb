@@ -19,6 +19,7 @@ module Dummy
     #
     config.time_zone = "Asia/Tokyo"
     config.i18n.default_locale = :ja
+    config.i18n.available_locales = %i[ja en]
     config.eager_load = false
 
     # Configure Oroshi

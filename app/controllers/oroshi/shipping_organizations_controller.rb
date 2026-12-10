@@ -60,7 +60,7 @@ class Oroshi::ShippingOrganizationsController < Oroshi::ApplicationController
     if params[:oroshi_shipping_organization] && params[:oroshi_shipping_organization][:active]
       params[:oroshi_shipping_organization][:active] = false if params[:oroshi_shipping_organization][:active].to_i.zero?
     end
-    params.require(:oroshi_shipping_organization)
+    oroshi_params(:shipping_organization)
           .permit(:name, :handle, :active,
                   addresses_attributes: %i[id default active name company country_id phone
                                            subregion_id postal_code city address1 address2])

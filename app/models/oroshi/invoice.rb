@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Oroshi::Invoice < ApplicationRecord
+  prepend Oroshi::EngineBroadcastRendering
+
   # Callbacks
   before_destroy :ensure_not_sent
 

@@ -1,0 +1,151 @@
+en:
+  oroshi:
+    onboarding:
+      template_missing: 'The template for this step is not available yet: %{step}'
+      select_prompt: Please select
+      confirmations:
+        delete_time: Delete this reception time?
+        delete_organization: Delete this supplier organization?
+        delete_supplier: Delete this supplier?
+        delete_type: Delete this supply type?
+        delete_variation: Delete this variation?
+        delete_buyer: Delete this buyer?
+        delete_product: Delete this product?
+        delete_product_variation: Delete this product variation?
+        delete_shipping_org: Delete this shipping organization?
+        delete_shipping_method: Delete this shipping method?
+        delete_receptacle: Delete this shipping container?
+        delete_category: Delete this order category?
+      messages:
+        configured_times: Registered reception times
+        add_new_time: Add a reception time
+        configured_organizations: Registered supplier organizations
+        add_new_organization: Add a supplier organization
+        configured_suppliers: Registered suppliers
+        add_new_supplier: Add a supplier
+        configured_types: Registered supply types
+        add_new_type: Add a supply type
+        configured_variations: Registered variations
+        add_new_variation: Add a variation
+        configured_buyers: Registered buyers
+        add_new_buyer: Add a buyer
+        configured_products: Registered products
+        add_new_product: Add a product
+        configured_product_variations: Registered product variations
+        add_new_product_variation: Add a product variation
+        configured_shipping_orgs: Registered shipping organizations
+        add_new_shipping_org: Add a shipping organization
+        configured_shipping_methods: Registered shipping methods
+        add_new_shipping_method: Add a shipping method
+        configured_receptacles: Registered shipping containers
+        add_new_receptacle: Add a shipping container
+        configured_categories: Registered order categories
+        add_new_category: Add an order category
+        final_step_success: Last step! Onboarding finishes once this is done.
+      labels:
+        company_name: Company name
+        postal_code: Postal code
+        address: Address
+        phone: Phone
+        fax: Fax
+        mail: Email
+        web: Website
+        invoice_number: Qualified invoice issuer number
+        invoice_number_help: Registration number for the Japanese invoice system
+        time_qualifier: Time slot name
+        time_qualifier_help: What you call this slot (e.g. first thing, morning, early afternoon)
+        hour: Hour
+        hour_help: 24-hour clock (0–23)
+        hour_unit: ":00"
+      placeholders:
+        company_name: Example Co., Ltd.
+        shipping_method: e.g. Standard, Express, Reserved
+        product_units: e.g. box, bag, pack
+        product_name: e.g. Tokyo Produce Market
+        micro_region: e.g. Hamamatsu
+        height: Height
+        width: Width
+        depth: Depth
+      buttons:
+        skip: Skip
+        back: Back
+        next: Next
+        complete: Finish
+        delete: Delete
+        close: Close
+        save_and_close: Save and close
+      steps:
+        order_category:
+          title: Order categories
+          description: Register categories for classifying orders, e.g. Standard, Rush, Reserved.
+          validation_error: At least one order category is required to continue.
+          no_records_warning: No order categories yet. Please add at least one.
+        shipping_receptacle:
+          title: Shipping containers
+          description: Register the containers (boxes, cases, etc.) you ship products in.
+          validation_error: At least one shipping container is required to continue.
+          no_records_warning: No shipping containers yet. Please add at least one.
+        shipping_method:
+          title: Shipping methods
+          description: Register shipping methods and their rates, e.g. parcel delivery, refrigerated delivery.
+          validation_error: At least one shipping method is required to continue.
+          no_records_warning: No shipping methods yet. Please add at least one.
+        shipping_organization:
+          title: Shipping organizations
+          description: Register the carriers or logistics centers that ship your products.
+          validation_error: At least one shipping organization is required to continue.
+          no_records_warning: No shipping organizations yet. Please add at least one.
+        product_variation:
+          title: Product variations
+          description: Register product variations (size, origin, etc.).
+          dependency_warning: Before adding product variations, set up shipping containers and production zones.<br>
+          skip_if_dependencies_missing: You can skip this step and set it up later.
+          validation_error: At least one product variation is required to continue.
+          no_records_warning: No product variations yet. Please add at least one.
+        product:
+          title: Products
+          description: Register the products you sell. Each product is linked to a supply type.
+          validation_error: At least one product is required to continue.
+          no_records_warning: No products yet. Please add at least one.
+        buyer:
+          title: Buyers
+          description: Register the buyers you sell to (markets, retailers, companies, etc.).
+          validation_error: At least one buyer is required to continue.
+          no_records_warning: No buyers yet. Please add at least one.
+        supply_type_variation:
+          title: Supply type variations
+          description: Register variations of each supply type, e.g. shucked vs. shell-on oysters.
+          validation_error: At least one variation is required to continue.
+          no_records_warning: No variations yet. Please add at least one.
+          configured_later: Variations are set up in a later step
+        supply_type:
+          title: Supply types
+          description: Register the types of supply you handle, e.g. oysters, scallops, seaweed.
+          validation_error: At least one supply type is required to continue.
+          no_records_warning: No supply types yet. Please add at least one.
+        supplier:
+          title: Suppliers
+          description: Register the suppliers (producers/shippers) in each supplier organization.
+          configured_previously: Suppliers were set up in a previous step.
+          validation_error: At least one supplier is required to continue.
+          no_records_warning: No suppliers yet. Please add at least one.
+        supplier_organization:
+          title: Supplier organizations
+          description: Register supplier organizations. Choose a cooperative, company, individual, or other.
+          validation_error: At least one supplier organization is required to continue.
+          no_records_warning: No supplier organizations yet. Please add at least one.
+        supply_reception_time:
+          title: Reception times
+          description: Set the times when supply is received. You can add multiple time slots.
+          validation_error: At least one reception time is required to continue.
+          no_records_warning: No reception times yet. Please add at least one.
+        company_info:
+          title: Company information
+          description: Enter your basic company information. It appears on invoices and other documents.
+          validations:
+            company_name_required: Company name is required
+            postal_code_required: Postal code is required
+            address_required: Address is required
+            required_fields_missing: Required fields are missing
+      progress:
+        step: Step %{current} / %{total}

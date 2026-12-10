@@ -3,11 +3,20 @@
 
 <%= render 'oroshi/orders/dashboard/shared/filter_buttons/filter_card', view: 'revenue' %>
 
+<%= render layout: "oroshi/orders/dashboard/shared/document_exports",
+           locals: {
+             documents: [ [oroshi_orders_order_dashboard_document_path(@date, "revenue", format: :pdf), "revenue", "calculator"] ],
+             csv_path: oroshi_orders_order_dashboard_document_path(@date, "revenue", format: :csv),
+             filters: true,
+             form_class: "mb-2"
+           } do |f| %>
+<% end %>
+
 <div class="tab-content" id="pills-tabContent">
     <div class="tab-pane fade show active" id="pills-<%= @order_category_id %>" role="tabpanel" aria-labelledby="pills-<%= @order_category_id %>-tab" tabindex="0">
         <div class="d-flex flex-column flex-lg-row justify-content-center justify-content-lg-start align-items-stretch align-middle gap-2 mb-2 relative" data-controller="oroshi--orders--revenue">
             <%= render 'oroshi/orders/dashboard/revenue/revenue_section_nav' %>
-            <div id="revenue_top" class="d-flex flex-column justify-content-around align-items-stretch align-middle gap-2 ms-2">
+            <div id="revenue_top" class="d-flex flex-column justify-content-around align-items-stretch align-middle gap-2 ms-lg-2 flex-grow-1 overflow-x-auto" style="min-width: 0;">
                 <%= render 'oroshi/orders/dashboard/revenue/revenue_totals' %>
                 <% @grouped_orders.each do |product, product_orders| %>
                 <%= render partial: 'oroshi/orders/dashboard/revenue/revenue_product', 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Oroshi::OrderTemplate < ApplicationRecord
+  prepend Oroshi::EngineBroadcastRendering
   # Associations
   belongs_to :order, class_name: "Oroshi::Order", inverse_of: :order_template, dependent: :destroy
   has_many :order_categories, through: :order
@@ -25,7 +26,7 @@ class Oroshi::OrderTemplate < ApplicationRecord
   after_update_commit lambda {
     broadcast_replace_to :oroshi_order_templates_list,
                          partial: "oroshi/orders/dashboard/orders/template",
-                         locals: { template: self }
+                         locals: { order_template: self }
   }
 
   def item_quantity

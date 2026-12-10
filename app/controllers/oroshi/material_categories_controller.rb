@@ -45,6 +45,6 @@ class Oroshi::MaterialCategoriesController < Oroshi::ApplicationController
   end
 
   def material_category_params
-    params.require(:oroshi_material_category).permit(:name, :active)
+    oroshi_params(:material_category).permit(:name, :active)
   end
 end

@@ -3,12 +3,15 @@
 class Oroshi::InvoiceJob < ApplicationJob
   queue_as :default
 
-  def perform(invoice_id, message_id)
-    message = Message.find(message_id)
+  def perform(invoice_id, message_id, paper = nil)
+    message = Oroshi::JobMessage.find(message_id)
     invoice = Oroshi::Invoice.find(invoice_id)
 
+    @paper = paper
     create_or_refresh_invoices(invoice)
-    message.update(state: true, message: "\u4F9B\u7D66\u6599\u4ED5\u5207\u308A\u66F8\u4F5C\u6210\u5B8C\u4E86")
+    # Replace the invoice frame so pages showing spinners pick up the finished PDFs.
+    invoice.broadcast_replace if invoice.respond_to?(:broadcast_replace)
+    message&.update(state: true, message: "\u4F9B\u7D66\u6599\u4ED5\u5207\u308A\u66F8\u4F5C\u6210\u5B8C\u4E86")
   end
 
   private
@@ -42,14 +45,15 @@ class Oroshi::InvoiceJob < ApplicationJob
   end
 
   def generate_pdf(invoice, join, invoice_format, password)
-    pdf = OroshiInvoice.new(
+    pdf = Oroshi::Documents::Invoice.new(
       invoice.start_date,
       invoice.end_date,
       supplier_organization: join.supplier_organization.id,
       invoice_format: invoice_format,
       layout: invoice.invoice_layout,
       invoice_date: invoice.invoice_date,
-      password: password
+      password: password,
+      paper: @paper
     )
     StringIO.new pdf.render
   end

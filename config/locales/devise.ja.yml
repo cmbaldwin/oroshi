@@ -26,6 +26,8 @@ ja:
         subject: 'パスワードの再設定について'
       unlock_instructions:
         subject: 'アカウントの凍結解除について'
+      email_changed:
+        subject: 'メールアドレスの変更について'
       password_change:
         subject: 'パスワードの変更について'
     omniauth_callbacks:

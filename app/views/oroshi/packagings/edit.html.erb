@@ -3,7 +3,7 @@
   <div class="d-flex gap-2">
     <% if @packaging.image.attached? %>
       <% begin %>
-        <%= image_tag url_for(@packaging.image), 
+        <%= image_tag main_app.url_for(@packaging.image), 
                       class: 'img-thumbnail rounded',
                       style: 'height: 150px;' %>
       <% rescue %>

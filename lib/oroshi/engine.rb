@@ -22,6 +22,11 @@ require "ultimate_turbo_modal"
 # Localization & Data
 require "carmen"
 
+# Email delivery (registers the :resend delivery method the engine configures).
+# Required here because host apps shadow the engine's ApplicationMailer.
+require "action_mailer"
+require "resend"
+
 module Oroshi
   class Engine < ::Rails::Engine
     isolate_namespace Oroshi
@@ -42,9 +47,7 @@ module Oroshi
     # Configure autoload paths (exclude generators — they use Rails naming, not Zeitwerk)
     initializer "oroshi.autoload", before: :set_autoload_paths do |app|
       config.autoload_paths << root.join("lib")
-      config.autoload_paths << root.join("lib/printables")
       config.eager_load_paths << root.join("lib")
-      config.eager_load_paths << root.join("lib/printables")
 
       # Exclude generators and tasks from Zeitwerk autoloading
       Rails.autoloaders.main.ignore(root.join("lib/generators"))

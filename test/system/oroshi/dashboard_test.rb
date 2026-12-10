@@ -99,14 +99,14 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     visit oroshi_root_path
 
     # look for each input within #oroshi_dashboard_company , fill in with dummy data FFaker
-    fill_in "_company_settings_name", with: FFaker::Company.name
-    fill_in "_company_settings_postal_code", with: FFaker::AddressJA.postal_code
-    fill_in "_company_settings_address", with: FFaker::AddressJA.address
-    fill_in "_company_settings_phone", with: FFaker::PhoneNumberJA.phone_number
-    fill_in "_company_settings_fax", with: FFaker::PhoneNumberJA.phone_number
-    fill_in "_company_settings_mail", with: FFaker::Internet.email
-    fill_in "_company_settings_web", with: FFaker::Internet.http_url
-    fill_in "_company_settings_invoice_number",
+    fill_in "company_settings_name", with: FFaker::Company.name
+    fill_in "company_settings_postal_code", with: FFaker::AddressJA.postal_code
+    fill_in "company_settings_address", with: FFaker::AddressJA.address
+    fill_in "company_settings_phone", with: FFaker::PhoneNumberJA.phone_number
+    fill_in "company_settings_fax", with: FFaker::PhoneNumberJA.phone_number
+    fill_in "company_settings_mail", with: FFaker::Internet.email
+    fill_in "company_settings_web", with: FFaker::Internet.http_url
+    fill_in "company_settings_invoice_number",
             with: "T#{FFaker::Random.rand(1_000_000_000_000..9_999_999_999_999)}"
 
     # click elswhere to trigger save
@@ -114,12 +114,12 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     find("#dashboard-nav").all("a.nav-link").first.click
 
     # check if the data is saved
-    field_ids = %w[ _company_settings_name _company_settings_postal_code _company_settings_address
-                    _company_settings_phone _company_settings_fax _company_settings_mail
-                    _company_settings_web _company_settings_invoice_number]
+    field_ids = %w[ company_settings_name company_settings_postal_code company_settings_address
+                    company_settings_phone company_settings_fax company_settings_mail
+                    company_settings_web company_settings_invoice_number]
 
     field_ids.each do |id|
-      assert_not find("##{id}").value.empty?
+      assert_field id, with: /\S/, wait: 5
     end
   end
 
@@ -165,11 +165,11 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     end
 
     # Check modal is visible (Bootstrap adds 'show' class when open)
-    assert_selector "#oroshiModal.show", wait: 10
+    assert_selector "dialog.oroshi-modal[open]", wait: 10
 
     # Verify modal content loaded
-    within("#oroshiModal") do
-      assert_text "\u65B0\u3057\u3044\u4F9B\u7D66\u53D7\u4ED8\u6642\u9593\u3092\u4F5C\u6210\u3059\u308B"
+    within("dialog.oroshi-modal[open]") do
+      assert_text "#{I18n.t("common.buttons.new")}#{Oroshi::SupplyReceptionTime.model_name.human}"
     end
 
     # Modal opened successfully - this is the main test assertion
@@ -197,10 +197,10 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     end
 
     # Wait for modal to be visible (Bootstrap adds 'show' class)
-    assert_selector "#oroshiModal.show", wait: 10
+    assert_selector "dialog.oroshi-modal[open]", wait: 10
 
     # Wait for modal body content (turbo frame) to load
-    assert_selector "#oroshiModal .modal-body", wait: 10
+    assert_selector "dialog.oroshi-modal[open] .modal-body", wait: 10
 
     # Wait for form to appear - look for the form with data-refresh-target attribute
     # The form might not have the expected class due to Rails version differences
@@ -208,8 +208,8 @@ class OroshiDashboardTest < ApplicationSystemTestCase
 
     # Fill in the form
     form = find('form[data-refresh-target="supply_reception_times"]')
-    form.find('input[name="oroshi_supply_reception_time[time_qualifier]"]').set("TEST")
-    form.find('input[name="oroshi_supply_reception_time[hour]"]').set("11")
+    form.find('input[name="supply_reception_time[time_qualifier]"]').set("TEST")
+    form.find('input[name="supply_reception_time[hour]"]').set("11")
 
     # Get refresh target before submitting
     refresh_target = find("##{form['data-refresh-target']}")

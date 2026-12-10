@@ -1,6 +1,6 @@
 <% @invoice ||= invoice %>
 <% @supply_dates = Oroshi::SupplyDate.find(@invoice.supply_date_ids) %>
-<% @dates = [*@invoice.start_date..@invoice.end_date].map(&:to_s) %>
+<% @dates = @invoice.start_date && @invoice.end_date ? (@invoice.start_date..@invoice.end_date).map(&:to_s) : [] %>
 <% @supplier_organizations = Oroshi::SupplierOrganization.active.by_supplier_count %>
 
 <%= turbo_frame_tag (@invoice.persisted? ? dom_id(@invoice) : 'new_invoice') do %>

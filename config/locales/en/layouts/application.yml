@@ -1,0 +1,35 @@
+en:
+  layouts:
+    application:
+      title: "Oroshi"
+      description: "Oroshi Management System"
+      meta:
+        title: "Funabiki Shoten"
+      navbar:
+        toggle: "Toggle navigation"
+        brand: "OROSHI"
+        quick_look: "Overview"
+        supplies: "Supplies"
+        orders: "Orders"
+        order_search: "Order search"
+        payments: "Payments"
+        supply_settings: "Supply settings"
+        product_settings: "Product settings"
+        material_settings: "Material settings"
+        setup_resume: "Resume setup"
+        logout: "Log out"
+        profile: "Profile"
+        email: "Email"
+        username: "Username"
+        signup: "Sign up"
+        login: "Log in"
+      footer:
+        copyright: "© %{year} MOAB Co., Ltd. All rights reserved."
+        privacy_policy: "Privacy policy"
+        terms_of_service: "Terms of service"
+      flash:
+        notice: "Notice"
+        alert: "Alert"
+        error: "Error"
+      approval:
+        pending: "Please wait until this account has been approved."

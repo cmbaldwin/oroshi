@@ -1,0 +1,7 @@
+en:
+  components:
+    accessibility:
+      incomplete_tasks: Incomplete tasks
+      section_help: Help for this section
+      navigation_menu: Navigation menu
+      close_dialog: Close dialog

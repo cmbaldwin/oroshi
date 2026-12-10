@@ -16,6 +16,13 @@ class Oroshi::ApplicationController < ApplicationController
     authentication_notice
   end
 
+  # Engine forms post `supply[...]` (isolate_namespace param_key), while older
+  # callers and tests post `oroshi_supply[...]`. Accept either.
+  def oroshi_params(key)
+    key = key.to_s.delete_prefix("oroshi_")
+    params.require(params.key?(key) ? key : "oroshi_#{key}")
+  end
+
   def authentication_notice
     flash[:notice] = t("common.messages.access_denied")
     redirect_to root_path, error: t("common.messages.access_denied")

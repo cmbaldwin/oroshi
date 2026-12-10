@@ -11,6 +11,9 @@
         <% end %>
         <% if user_signed_in? %>
         <ul class="navbar-nav h5 ms-3 me-auto mt-2 mt-lg-0 mobile-center">
+            <% if Oroshi::OrderPolicy.new(current_user, Oroshi::Order).index? %>
+            <li class="nav-item"><%= link_to t('layouts.application.navbar.quick_look'), oroshi.quick_look_path, class: "nav-link light_link" %></li>
+            <% end %>
             <li><%= link_to t('layouts.application.navbar.supply_settings'), oroshi.root_path, class: "nav-link light_link" %></li>
             <li><%= link_to t('layouts.application.navbar.supplies'), oroshi.supplies_path, class: "nav-link light_link" %></li>
             <li class="nav-item"><%= link_to t('layouts.application.navbar.orders'), oroshi.orders_path, class: "nav-link light_link" %></li>

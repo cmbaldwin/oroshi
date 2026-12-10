@@ -56,7 +56,7 @@ class Oroshi::PackagingsController < Oroshi::ApplicationController
   end
 
   def packaging_params
-    params.require(:oroshi_packaging)
+    oroshi_params(:packaging)
           .permit(:name, :cost, :active, :image, :product_id)
   end
 end

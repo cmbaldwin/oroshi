@@ -1,0 +1,5 @@
+en:
+  oroshi:
+    order_categories:
+      index:
+        no_categories_warning: No order categories yet. Please add one first.

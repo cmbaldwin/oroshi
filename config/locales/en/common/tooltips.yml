@@ -1,0 +1,7 @@
+en:
+  common:
+    tooltips:
+      close_button: Close this dialog
+      required_field: This field is required
+      optional_field: This field is optional
+      help_text: Help

@@ -1,5 +1,7 @@
 <%= turbo_frame_tag 'material_image' do %>
-  <%= image_tag url_for(@material.image), 
-                class: 'img-thumbnail rounded',
-                style: 'height: 150px;' %>
+  <% if @material&.image&.attached? %>
+    <%= image_tag main_app.url_for(@material.image),
+                  class: 'img-thumbnail rounded',
+                  style: 'height: 150px;' %>
+  <% end %>
 <% end %>

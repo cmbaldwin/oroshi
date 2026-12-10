@@ -17,6 +17,13 @@ export default class extends Controller {
   static targets = ['calendar', 'dateChangeForm',
     'startDate', 'endDate', 'supplyDates', 'modalBody',
     'selectedSupplyDates', 'modalChangeDateSubmitButton'];
+  static values = { i18n: Object, locale: { type: String, default: 'ja' } };
+
+  // UI strings come from the view (oroshi.supplies.index.calendar.*); Japanese fallbacks
+  // keep the calendar usable if the value is missing.
+  t(key, fallback) {
+    return (this.hasI18nValue && this.i18nValue[key]) || fallback;
+  }
 
   // Get the engine mount path from the body data attribute
   get mountPath() {
@@ -79,7 +86,7 @@ export default class extends Controller {
 
   settings(controllerInstance) {
     return {
-      locale: 'ja',
+      locale: this.localeValue,
       aspectRatio: 1.78, // 16:9
       themeSystem: 'bootstrap5',
       headerToolbar: {
@@ -93,7 +100,7 @@ export default class extends Controller {
       moreLinkClassNames: 'text-center w-100',
       eventOrder: ['order', 'title'],
       moreLinkContent: function (args) {
-        return `${args.num}供給件を表示`;
+        return controllerInstance.t('more_link', '%{count}供給件を表示').replace('%{count}', args.num);
       }
     }
   }
@@ -112,28 +119,28 @@ export default class extends Controller {
         click: function () {
           controllerInstance.refreshCalendarPage();
         },
-        hint: 'カレンダーを更新します。'
+        hint: controllerInstance.t('reload_hint', 'カレンダーを更新します。')
       },
       shikiriList: {
-        text: '仕切り表',
+        text: controllerInstance.t('invoice_list', '仕切り表'),
         click: function () {
           Turbo.visit(controllerInstance.enginePath('/invoices'), { frame: 'app ', action: 'advance' })
         },
-        hint: 'すべとの仕切りを表示します。'
+        hint: controllerInstance.t('invoice_list_hint', 'すべとの仕切りを表示します。')
       },
       shikiriNew: {
-        text: '仕切り作成',
+        text: controllerInstance.t('invoice_new', '仕切り作成'),
         click: function () {
           controllerInstance.requestAction(controllerInstance, 'supply_invoice_actions');
         },
-        hint: '現在選択してある日付範囲で新しい仕切りを作成します。'
+        hint: controllerInstance.t('invoice_new_hint', '現在選択してある日付範囲で新しい仕切りを作成します。')
       },
       tankaEntry: {
-        text: '単価入力',
+        text: controllerInstance.t('price_entry', '単価入力'),
         click: function () {
           controllerInstance.requestAction(controllerInstance, 'supply_price_actions');
         },
-        hint: '現在選択してある日付範囲で各産地の生産者の単価を入力します。'
+        hint: controllerInstance.t('price_entry_hint', '現在選択してある日付範囲で各産地の生産者の単価を入力します。')
       },
       // analysis: {
       //   text: 'データ分析',
@@ -161,6 +168,11 @@ export default class extends Controller {
     // Use Turbo to load content into the supply_modal_content frame
     // The dialog will open automatically via the onFrameLoad listener
     const url = `supply_dates/${path}?${queryString}`;
+    // Open the dialog immediately with a spinner instead of waiting for the frame to load.
+    const frame = document.getElementById('supply_modal_content');
+    if (frame) frame.innerHTML = '<div class="w-100 text-center py-4"><div class="spinner-border" role="status"></div></div>';
+    const dialog = document.querySelector('dialog[data-oroshi--supplies--dialog-target="dialog"]');
+    if (dialog && !dialog.open) dialog.showModal();
     Turbo.visit(url, { frame: "supply_modal_content" });
   }
 
@@ -226,8 +238,9 @@ export default class extends Controller {
   }
 
   dateChangeFormTargetDisconnected() {
-    this.startDateTarget.removeEventListener("change", this.updateSupplyDates.bind(this));
-    this.endDateTarget.removeEventListener("change", this.updateSupplyDates.bind(this));
+    // The date inputs may already be gone (modal content swapped for a spinner).
+    if (this.hasStartDateTarget) this.startDateTarget.removeEventListener("change", this.updateSupplyDates.bind(this));
+    if (this.hasEndDateTarget) this.endDateTarget.removeEventListener("change", this.updateSupplyDates.bind(this));
   }
 
   updateSupplyDates() {
@@ -261,15 +274,19 @@ export default class extends Controller {
   }
 
   modalChangeDates(submitEvent) {
-    this.modalBodyTarget.innerHTML = `
+    // Read the date inputs before showing the spinner: they live inside the frame
+    // being replaced. The spinner goes *inside* #supply_modal_content so the
+    // turbo-stream replace below still has its target.
+    const startDate = new Date(this.startDateTarget.value);
+    const endDate = new Date(this.endDateTarget.value);
+    const url = submitEvent.target.action;
+    const frame = this.modalBodyTarget.querySelector('#supply_modal_content') || this.modalBodyTarget;
+    frame.innerHTML = `
       <div class="w-100 text-center">
         <div class="spinner-border spinner-border-sm" role="status">
           <span class="visually-hidden">読み込み中...</span>
         </div>
       </div>`;
-
-    const startDate = new Date(this.startDateTarget.value);
-    const endDate = new Date(this.endDateTarget.value);
 
     // Create an array of dates
     const supplyDates = [];
@@ -280,15 +297,13 @@ export default class extends Controller {
     // Convert the array of dates to a query string
     const queryString = supplyDates.map(date => `supply_dates[]=${date}`).join('&');
 
-    //find url from the form
-    const url = submitEvent.target.action;
-
     fetch(`${url}?${queryString}`,
       {
         method: "GET",
         headers: {
-          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
-          'Content-Type': 'application/json',
+          // Ask for the turbo-stream variant: the HTML fallback is ignored by renderStreamMessage,
+          // which left the tool panel blank after changing dates.
+          'Accept': 'text/vnd.turbo-stream.html',
           "X-Requested-With": "XMLHttpRequest"
         },
         credentials: "same-origin",
@@ -296,9 +311,9 @@ export default class extends Controller {
       .then(response => response.text())
       .then(body => Turbo.renderStreamMessage(body))
       .then(() => {
-        // update the initDate dataset on this.startDateTarget and this.endDateTarget
-        this.startDateTarget.dataset.initDate = this.startDateTarget.value;
-        this.endDateTarget.dataset.initDate = this.endDateTarget.value;
+        // update the initDate dataset on the (re-rendered) date inputs
+        if (this.hasStartDateTarget) this.startDateTarget.dataset.initDate = this.startDateTarget.value;
+        if (this.hasEndDateTarget) this.endDateTarget.dataset.initDate = this.endDateTarget.value;
       })
   }
 

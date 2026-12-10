@@ -134,8 +134,11 @@ export default class extends Controller {
       if (response.ok) {
         // add the bg-success class to the form with a 1 second timeout
         submitButton.classList.add('btn-success');
-        // reload the closest turbo frame if reload is true
-        if (frame) {
+        // A turbo-stream response already re-renders what changed (e.g. 単価記載);
+        // reloading the frame there would snap back to its original src (the first buyer tab).
+        const isStream = (response.headers.get('Content-Type') || '').includes('turbo-stream');
+        // otherwise reload the closest turbo frame
+        if (frame && !isStream) {
           setTimeout(() => {
             submitButton.classList.remove('btn-success');
             submitButton.classList.add('btn-light');

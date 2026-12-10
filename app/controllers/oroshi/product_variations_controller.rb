@@ -105,7 +105,7 @@ class Oroshi::ProductVariationsController < Oroshi::ApplicationController
 
   # Params
   def product_variation_params
-    params.require(:oroshi_product_variation)
+    oroshi_params(:product_variation)
           .permit(:name, :handle, :primary_content_volume, :primary_content_country_id,
                   :primary_content_subregion_id, :shelf_life, :active, :product_id, :image,
                   :default_shipping_receptacle_id, :spacing_volume_adjustment, :default_per_box,

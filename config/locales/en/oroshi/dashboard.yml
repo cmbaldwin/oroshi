@@ -1,0 +1,36 @@
+en:
+  oroshi:
+    dashboard:
+      materials:
+        shipping_receptacles: Shipping containers
+        packagings: Packaging
+        material_categories: Production materials
+      home:
+        stats: Statistics
+        company_settings: Company settings
+        company_name: Company name
+        postal_code: Postal code
+        address: Address
+        phone: Phone
+        fax: Fax
+        mail: Email
+        website: Website
+        invoice_number: Invoice registration no.
+        stats_labels:
+          organizations: Organizations
+          suppliers: Suppliers
+          supply_types: Supply types
+          supply_type_variations: Supply type variations
+          shipping_organizations: Shipping organizations
+          shipping_methods: Shipping methods
+          buyers: Buyers
+          shipping_receptacles: Shipping containers
+          packagings: Packaging
+          materials: Production materials
+          products: Products
+          product_variations: Product variations
+          supplies: Supply records
+          supply_dates: Supply days
+          order_templates: Order templates
+      index:
+        no_record_warning: Please select a %{model_name}

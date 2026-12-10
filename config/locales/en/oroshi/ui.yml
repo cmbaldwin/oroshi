@@ -1,0 +1,26 @@
+en:
+  oroshi:
+    supplies:
+      index:
+        calendar:
+          more_link: "Show %{count} more"
+          reload_hint: "Reload the calendar."
+          invoice_list: "Supplier invoices"
+          invoice_list_hint: "Show all supplier invoices."
+          invoice_new: "New supplier invoice"
+          invoice_new_hint: "Create a new supplier invoice for the selected date range."
+          price_entry: "Unit prices"
+          price_entry_hint: "Enter supplier unit prices by region for the selected date range."
+        invoice_event_title: "Supplier invoice %{start_date} – %{end_date} (%{organizations})"
+      modals:
+        price_actions:
+          reflect_range_confirmation: "Apply unit price data for %{start_date} – %{end_date}?"
+          supplier_option: "No. %{number} (%{name})"
+    dashboard:
+      information_tippys:
+        payment_receipt_adjustment_types: "Manage payment adjustment types (fees, discounts, etc.) used when recording adjustments on payment receipts."
+      home:
+        placeholders:
+          postal_code: "123-4567"
+          address: "1-2-3 Example-cho, Example City, Prefecture"
+          phone: "000-000-0000"

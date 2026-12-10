@@ -1,0 +1,11 @@
+en:
+  mailers:
+    invoices:
+      greeting: Thank you for your continued business.
+      description: Please find your payment statement attached.
+      closing: Best regards,
+      attachments_label: 'Attachments:'
+      location_label: Location
+      file_label: File
+      password_label: Password
+      browser_notice: 'Note: The display may vary slightly depending on the recipient''s browser or email client.'

@@ -1,6 +1,12 @@
 <%= turbo_frame_tag 'orders_dashboard' do %>
   <div class="d-flex flex-column justify-content-around align-items-stretch align-middle gap-2 mb-2"
        data-controller="oroshi--orders--sales-form">
+    <%= render layout: "oroshi/orders/dashboard/shared/document_exports",
+               locals: {
+                 documents: [ [oroshi_orders_order_dashboard_document_path(@date, "sales", format: :pdf), "sales", "tags"] ],
+                 csv_path: oroshi_orders_order_dashboard_document_path(@date, "sales", format: :csv)
+               } do |f| %>
+    <% end %>
     <% if @buyers.empty? %>
       <div class="container-xl">
         <div class="alert alert-warning text-center mb-0" role="alert">

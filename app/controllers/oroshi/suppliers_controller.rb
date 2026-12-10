@@ -68,7 +68,7 @@ class Oroshi::SuppliersController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def supplier_params
-    params.require(:oroshi_supplier)
+    oroshi_params(:supplier)
           .permit(:company_name, :supplier_number, :user_id, :location,
                   :invoice_number, :invoice_name, :honorific_title,
                   :active, :short_name, :supplier_organization_id,

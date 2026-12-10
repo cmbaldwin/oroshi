@@ -3,7 +3,7 @@
   <div class="d-flex flex-column">
     <div class="d-flex justify-content-end flex-wrap gap-2">
       <% if @product_variation.image.attached? %>
-        <%= image_tag url_for(@product_variation.image), 
+        <%= image_tag main_app.url_for(@product_variation.image), 
                       class: 'img-thumbnail rounded product-variation-image',
                       style: 'height: 150px;' %>
       <% end %>

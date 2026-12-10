@@ -3,6 +3,7 @@
 class Oroshi::ShippingOrganization < ApplicationRecord
   # Callbacks
   include Oroshi::Activatable
+  include Oroshi::Ransackable
 
   # Associations
   has_many :addresses, as: :addressable, class_name: "Oroshi::Address"

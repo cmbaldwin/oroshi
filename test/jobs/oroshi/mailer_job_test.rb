@@ -19,7 +19,7 @@ class Oroshi::MailerJobTest < ActiveJob::TestCase
     invoice.stubs(:save).returns(true)
 
     Oroshi::Invoice.expects(:find).with(1).returns(invoice)
-    Message.expects(:find).with(@message.id).returns(@message)
+    Oroshi::JobMessage.expects(:find).with(@message.id).returns(@message)
 
     Oroshi::MailerJob.perform_now(1, @message.id)
   end

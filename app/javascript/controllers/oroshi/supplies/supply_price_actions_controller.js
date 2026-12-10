@@ -1,3 +1,4 @@
+import "controllers/oroshi/globals"
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
@@ -90,7 +91,7 @@ export default class extends Controller {
     const priceType = currentLabel.dataset.priceType;
     const supplierOrganizationId = currentLabel.dataset.supplierOrganizationId;
     // find the first price input and get the price to copy
-    const firstPriceInput = this.element.querySelector(`[name="[prices][${supplierOrganizationId}][0][basket_prices][${priceType}]"`); // like: [name="[prices][supplier_organization_id][basket_id][basket_prices][${priceType}]
+    const firstPriceInput = this.element.querySelector(`[name="prices[${supplierOrganizationId}][0][basket_prices][${priceType}]"`); // like: [name="[prices][supplier_organization_id][basket_id][basket_prices][${priceType}]
     const price = firstPriceInput.value;
     // return if the price is empty
     if (price === '') return;

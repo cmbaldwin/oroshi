@@ -1,0 +1,34 @@
+en:
+  oroshi:
+    quick_look:
+      index:
+        title: Overview
+        aria: Today's order count, orders by buyer, supply intake and revenue trend
+        prev_day: Previous day
+        next_day: Next day
+        today: Today
+        stat_orders: Orders today
+        stat_shipped: Shipped
+        stat_shipped_detail: "%{percent}% of %{count}"
+        stat_revenue: Revenue today
+        stat_supply: Supply received today
+        no_supply: No intake recorded
+        shipping_status: Shipping status
+        statuses:
+          estimate: Estimate
+          confirmed: Confirmed
+          shipped: Shipped
+        buyers_title: Orders by buyer
+        col_buyer: Buyer
+        col_orders: Orders
+        col_items: Qty
+        other_buyers: Other buyers
+        no_orders: No orders for this day yet
+        revenue_chart: Revenue (±1 week, including scheduled shipments)
+        supply_chart: "Supply intake (last 14 days, %{name})"
+        no_revenue: No revenue in this period
+        no_supply_chart: No supply recorded in the last 14 days
+        open_orders: Open orders
+        open_supplies: Open supplies
+        empty_title: No data yet
+        empty_body: Once you record orders or supply intake, today's overview will appear here.

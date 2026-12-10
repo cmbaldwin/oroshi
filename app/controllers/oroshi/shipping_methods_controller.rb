@@ -60,7 +60,7 @@ class Oroshi::ShippingMethodsController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def shipping_method_params
-    params.require(:oroshi_shipping_method)
+    oroshi_params(:shipping_method)
           .permit(:name, :handle, :shipping_organization_id, :daily_cost,
                   :per_shipping_receptacle_cost, :per_freight_unit_cost,
                   :active, departure_times: [])

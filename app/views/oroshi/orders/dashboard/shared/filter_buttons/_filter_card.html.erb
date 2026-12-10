@@ -14,7 +14,7 @@
   <div class="p-1 d-flex flex-wrap align-items-center gap-2">
     <%= filter_orders_templates_button(view) %>
 
-    <%= button_tag 'リセット',
+    <%= button_tag t('oroshi.orders.dashboard.shared.filter_buttons.reset_label'),
                    type: 'button',
                    class: 'btn btn-sm btn-outline-secondary',
                    data: {
@@ -24,7 +24,7 @@
                    } %>
 
     <% if active_filter_count.positive? %>
-      <span class="badge text-bg-primary">フィルター適用中 <%= active_filter_count %>件</span>
+      <span class="badge text-bg-primary"><%= t('oroshi.orders.dashboard.shared.filter_buttons.active_filters', count: active_filter_count) %></span>
     <% end %>
 
     <% %w[order_category_ids buyer_category_ids buyer_ids shipping_method_ids].each do |filter_category| %>

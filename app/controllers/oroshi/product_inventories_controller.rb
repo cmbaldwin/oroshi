@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class Oroshi::ProductInventoriesController < Oroshi::ApplicationController
-  before_action :set_product_inventory, only: %i[show edit update destroy]
+  before_action :set_product_inventory, only: %i[show edit update]
 
   def new
-    @product_variation = ProductVariation.find(new_product_inventory_params[:product_variation])
+    @product_variation = Oroshi::ProductVariation.find(new_product_inventory_params[:product_variation])
     @product_inventory = @product_variation.product_inventories
                                            .find_or_initialize_by(
                                              manufacture_date: new_product_inventory_params[:manufacture_date],
@@ -14,7 +14,7 @@ class Oroshi::ProductInventoriesController < Oroshi::ApplicationController
   end
 
   def create
-    @product_inventory = ProductInventory.new(product_inventory_params)
+    @product_inventory = Oroshi::ProductInventory.new(product_inventory_params)
     if @product_inventory.save
       render turbo_stream: [
         turbo_stream.replace("new_product_inventory", template: "oroshi/product_inventories/edit")
@@ -41,11 +41,11 @@ class Oroshi::ProductInventoriesController < Oroshi::ApplicationController
   private
 
   def set_product_inventory
-    @product_inventory = ProductInventory.find(params[:id])
+    @product_inventory = Oroshi::ProductInventory.find(params[:id])
   end
 
   def product_inventory_params
-    params.require(:oroshi_product_inventory).permit(:quantity, :manufacture_date, :expiration_date,
+    oroshi_params(:product_inventory).permit(:quantity, :manufacture_date, :expiration_date,
                                                      :product_variation_id)
   end
 

@@ -1,3 +1,4 @@
+import "controllers/oroshi/globals"
 import { Controller } from "@hotwired/stimulus";
 import { useIdle, useVisibility } from "stimulus-use";
 

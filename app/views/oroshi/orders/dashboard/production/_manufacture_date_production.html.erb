@@ -1,4 +1,11 @@
 <%= turbo_frame_tag 'manufacture_date_production' do %> 
+  <%= render layout: "oroshi/orders/dashboard/shared/document_exports",
+             locals: {
+               documents: [ [oroshi_orders_order_dashboard_document_path(@date, "production_manufacture", format: :pdf), "production_manufacture", "calendar-week"] ],
+               csv_path: oroshi_orders_order_dashboard_document_path(@date, "production_manufacture", format: :csv),
+               form_class: "mb-2"
+             } do |f| %>
+  <% end %>
   <% @grouped_orders = @orders.group_by { |order| [order.product_variation, order.manufacture_date] } %>
   <%= render 'oroshi/orders/dashboard/production/sort_by_zone/sort_by_zone', sort_by: 'manufacture_date', output_format: 'production_by_product' %>
 <% end %>

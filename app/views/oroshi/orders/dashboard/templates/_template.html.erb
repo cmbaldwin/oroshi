@@ -19,22 +19,22 @@
                               :item_quantity, 
                               value: @order.item_quantity, 
                               readonly: 'readonly') %>
-    <span class="input-group-text p-1" alt="数" data-controller="tippy" data-tippy-content="商品数 入力・表示"><%= icon('tag') %></span>
+    <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.item_quantity_input_tooltip') %>"><%= icon('tag') %></span>
     <%= order_number_field(form, 
                               :receptacle_quantity, 
                               value: @order.receptacle_quantity,
                               readonly: 'readonly') %>
-    <span class="input-group-text p-1" alt="箱" data-controller="tippy" data-tippy-content="箱数 入力・表示"><%= icon('box-seam') %></span>
+    <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.box_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.box_quantity_input_tooltip') %>"><%= icon('box-seam') %></span>
     <%= order_number_field(form, 
                               :freight_quantity, 
                               value: @order.freight_quantity, 
                               readonly: 'readonly') %>
-    <span class="input-group-text p-1" alt="荷" data-controller="tippy" data-tippy-content="荷物数 入力・表示"><%= icon('truck-front') %></span>
+    <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.freight_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.freight_quantity_input_tooltip') %>"><%= icon('truck-front') %></span>
     <%= button_tag type: 'submit', 
                       class: 'btn btn-sm btn-danger border',
                       data: {
                         controller: 'tippy',
-                        tippy_content: '注文テンプレートを削除する',
+                        tippy_content: t('oroshi.orders.dashboard.actions.delete_template_tooltip'),
                       } do %>
     <%= icon('dash-circle') %>
     <% end %>

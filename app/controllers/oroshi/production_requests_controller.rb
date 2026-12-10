@@ -4,6 +4,7 @@ class Oroshi::ProductionRequestsController < Oroshi::ApplicationController
   before_action :set_conversion_vars, only: %i[convert]
   before_action :set_product_inventory_product_variation, only: %i[new create]
   before_action :set_production_request, only: %i[show edit update destroy]
+  before_action :set_product_inventory_product_variation_with_production_request, only: %i[show edit update]
   before_action :set_production_requests, only: %i[index]
 
   # GET /oroshi/production_requests/convert/:date(/:product_id)
@@ -70,7 +71,7 @@ class Oroshi::ProductionRequestsController < Oroshi::ApplicationController
 
   # Params
   def production_request_params
-    params.require(:oroshi_production_request).permit(:product_variation_id, :product_inventory_id,
+    oroshi_params(:production_request).permit(:product_variation_id, :product_inventory_id,
                                                       :production_zone_id, :shipping_receptacle_id,
                                                       :request_quantity, :fulfilled_quantity, :status,
                                                       product_inventory_attributes:
@@ -139,8 +140,8 @@ class Oroshi::ProductionRequestsController < Oroshi::ApplicationController
   end
 
   def set_production_requests
-    @product_inventory = Oroshi::ProductInventory.find(production_request_params[:product_inventory_id])
-    @product_inventory.production_requests
+    @product_inventory = Oroshi::ProductInventory.find(params[:product_inventory_id])
+    @production_requests = @product_inventory.production_requests
   end
 
   def set_product_inventory_product_variation_with_production_request

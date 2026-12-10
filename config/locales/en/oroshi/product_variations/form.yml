@@ -1,0 +1,8 @@
+en:
+  oroshi:
+    product_variations:
+      form:
+        select_container: Select a shipping container
+        calculate_button: Calculate
+        show_cost_details: Show cost breakdown
+        cost_currency: JPY

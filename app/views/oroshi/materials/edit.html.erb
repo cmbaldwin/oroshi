@@ -7,7 +7,7 @@
   <div class="d-flex gap-2">
     <% if @material.image.attached? %>
       <% begin %>
-        <%= image_tag url_for(@material.image), 
+        <%= image_tag main_app.url_for(@material.image), 
                       class: 'img-thumbnail rounded',
                       style: 'height: 150px;' %>
       <% rescue %>

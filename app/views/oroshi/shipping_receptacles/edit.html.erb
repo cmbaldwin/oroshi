@@ -2,7 +2,7 @@
                     class: 'card p-2' do %>
   <div class="d-flex gap-2">
     <% if @shipping_receptacle.image.attached? %>
-      <%= image_tag url_for(@shipping_receptacle.image), 
+      <%= image_tag main_app.url_for(@shipping_receptacle.image), 
                     class: 'img-thumbnail rounded',
                     style: 'height: 150px;' %>
     <% end %>

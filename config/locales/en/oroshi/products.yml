@@ -1,0 +1,22 @@
+en:
+  oroshi:
+    products:
+      messages:
+        positions_updated: Display order updated
+      modal:
+        edit_title: Edit product %{name}
+      dashboard:
+        settings:
+          product_tab: Products
+          product_variations_tab: Product variations
+          no_products_warning: No products yet. Please add one first.
+      form:
+        position_tooltip: Display order is set automatically on the order processing page
+        select_all_tooltip: Click to toggle select all / none
+        loading: Loading...
+      edit:
+        title: Edit product %{name}
+        no_products_warning: No products yet. Please add one first.
+      index:
+        title: Products & variations
+        no_products_warning: No products yet. Please add one first.

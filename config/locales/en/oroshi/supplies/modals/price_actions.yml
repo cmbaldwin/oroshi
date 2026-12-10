@@ -1,0 +1,11 @@
+en:
+  oroshi:
+    supplies:
+      modals:
+        price_actions:
+          update_button: Update
+          reflect_confirmation: Apply unit price data?
+          cannot_reflect_no_supply: 'Nothing to apply: there is no supply.'
+          multi_select_help: Click and drag, or hold Shift (Command on Mac) and click, to select multiple suppliers
+          remove_section_help: Remove the last unit price group and its data
+          add_section_help: Add another unit price group

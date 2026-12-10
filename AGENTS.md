@@ -234,7 +234,7 @@ gitleaks detect --source . --log-level info
 - **Frontend**: Turbo + Stimulus
 - **Testing**: Test::Unit + FactoryBot + Capybara
 - **Authentication**: Devise (included in gem)
-- **PDF Generation**: Prawn (Japanese font support)
+- **PDF Generation**: Typst via the `typst` gem (precompiled native, no system binary)
 
 ## Architecture
 
@@ -360,35 +360,25 @@ Add JS dependencies:
 bin/importmap pin package-name  # NOT npm install
 ```
 
-### 4. PDF Generation with Japanese Fonts
+### 4. PDF Generation (Typst)
+
+Documents are Typst templates in `app/views/oroshi/typst/` (`theme.typ` is the shared design
+system: page frame, type scale, tables, yen formatting). Ruby classes in `lib/oroshi/documents/`
+gather data and render it:
 
 ```ruby
-# lib/oroshi/fonts.rb provides font path helpers
-module Oroshi
-  module Fonts
-    def self.font_path(font_name)
-      Oroshi::Engine.root.join("app/assets/fonts/#{font_name}").to_s
-    end
+Oroshi::Documents::OrderDocument.new(date, "shipping_chart", shipping_organization_id, nil, {}, paper: :b4).render
+Oroshi::Documents::Invoice.new(start_date, end_date, supplier_organization: id, invoice_format: "supplier",
+                               layout: "standard", password: "secret", paper: :a4).render
+Oroshi::Documents::SupplyCheck.new(date, subregion_ids, reception_time_ids, paper: :a4).render
 
-    def self.configure_prawn_fonts(pdf)
-      pdf.font_families.update(
-        "NotoSans" => {
-          normal: font_path("NotoSansJP-Regular.ttf"),
-          bold: font_path("NotoSansJP-Bold.ttf")
-        }
-      )
-    end
-  end
-end
-
-# Usage in printables
-class MyPrintable < Printable
-  def initialize
-    super
-    Oroshi::Fonts.configure_prawn_fonts(@pdf)
-  end
-end
+# Low level: data goes in as JSON via sys.inputs, never interpolated into Typst source
+Oroshi::TypstRenderer.render("shipping_slips", data: { ... }, paper: :b4, orientation: :portrait) # => PDF bytes
 ```
+
+- Paper: `:a4` or `:b4` (JIS B4). Defaults: shipping chart/list B4 landscape, slips/invoices/supply check A4 portrait.
+- Fonts come from `app/assets/fonts` (`Oroshi::Fonts.font_path`); system fonts are ignored.
+- Password-protected invoices are encrypted with the `qpdf` CLI (`Oroshi::PdfEncryptor`), which must be installed on the host.
 
 ### 5. Configuration DSL
 

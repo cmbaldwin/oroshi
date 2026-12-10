@@ -28,10 +28,22 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
     end
   end
 
-  # POST /oroshi/preview
+  # GET /oroshi/invoices/preview
+  # Renders the preview PDF in-request and opens it inline (the link targets a new tab).
+  # funabiki-online handed this to InvoicePreviewJob + a Message record; the engine has
+  # no Message model to deliver the file through, so the job result was unreachable.
   def preview
-    process_preview
-    head :ok
+    start_date, end_date, supplier_organization, invoice_format, layout =
+      preview_params.values_at(:start_date, :end_date, :supplier_organization, :invoice_format, :layout)
+    return head :bad_request if [ start_date, end_date, supplier_organization ].any?(&:blank?)
+
+    pdf = Oroshi::Documents::Invoice.new(Date.parse(start_date), Date.parse(end_date),
+                                         supplier_organization: supplier_organization,
+                                         invoice_format: invoice_format, layout: layout,
+                                         paper: document_paper)
+    entity_name = Oroshi::SupplierOrganization.find(supplier_organization).entity_name
+    send_data pdf.render, filename: "#{entity_name} (#{start_date} ~ #{end_date}) - #{invoice_format}.pdf".squish,
+                          type: "application/pdf", disposition: "inline"
   end
 
   # PATCH/PUT /oroshi/invoice/1
@@ -54,8 +66,10 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
     # create_message(model, state, message_text, data)
     message = create_message("send_oroshi_invoice_mail", false,
                              "\u4ECA\u3059\u3050\u4ED5\u5207\u308A\u66F8\u306E\u30E1\u30FC\u30EB\u3092\u9001\u4FE1\u4E2D\u2026", { oroshi_invoice_id: @invoice.id })
-    Oroshi::MailerJob.perform_later(@invoice.id, message.id)
-    head :ok
+    Oroshi::MailerJob.perform_later(@invoice.id, message&.id)
+    # The link lives inside the invoice turbo-frame: answer with that frame so it
+    # doesn't show "Content missing". The job re-broadcasts the frame once sent.
+    render partial: "oroshi/invoices/invoice", locals: { invoice: @invoice }
   end
 
   # GET /oroshi/invoices/:id/mail_notification_preview
@@ -99,7 +113,8 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
                locals: { path: "oroshi/supplies/modal/supply_invoice_actions" }
       end
       format.html do
-        render "oroshi/supplies/modal/supply_invoice_actions", layout: false
+        render partial: "oroshi/supplies/modal/frame_wrapper",
+               locals: { path: "oroshi/supplies/modal/supply_invoice_actions" }
       end
     end
   end
@@ -112,7 +127,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
   end
 
   def invoice_params
-    params.require(:oroshi_invoice)
+    oroshi_params(:invoice)
           .permit(:start_date, :end_date, :send_email, :send_at, :invoice_layout,
                   supplier_organization_ids: [], supply_date_ids: [])
   end
@@ -120,8 +135,15 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
   def parsed_invoice_params
     parsed_params = invoice_params.dup
     invoice_params[:send_at].present? &&
-      parsed_params[:send_at] = Time.zone.strptime(invoice_params[:send_at], "%Y\u5E74%m\u6708%d\u65E5 %H:%M")
+      parsed_params[:send_at] = parse_send_at(invoice_params[:send_at])
     parsed_params
+  end
+
+  # Japanese datetime from the picker, or ISO from datetime-local / API callers.
+  def parse_send_at(value)
+    Time.zone.strptime(value, "%Y\u5E74%m\u6708%d\u65E5 %H:%M")
+  rescue ArgumentError
+    Time.zone.parse(value)
   end
 
   def set_invoice_with_params
@@ -137,7 +159,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
   def process_invoice
     message = invoice_message
     Oroshi::InvoiceJob
-      .perform_later(@invoice.id, message.id)
+      .perform_later(@invoice.id, message&.id, document_paper)
   end
 
   def invoice_message
@@ -147,41 +169,17 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
     create_message("oroshi_invoice", false, "\u4F9B\u7D66\u4ED5\u5207\u308A\u4F5C\u6210\u51E6\u7406\u4E2D\u2026", data)
   end
 
-  def process_preview
-    start_date, end_date, supplier_organization, invoice_format, layout =
-      preview_params.values_at(:start_date, :end_date, :supplier_organization, :invoice_format, :layout)
-    message = preview_message(start_date, end_date, supplier_organization, invoice_format, layout)
-    Oroshi::InvoicePreviewJob
-      .perform_later(start_date, end_date, supplier_organization, invoice_format, layout, message.id)
+  # Optional paper size ("a4" or "b4") for the generated PDFs; blank means the default (A4).
+  def document_paper
+    Oroshi::TypstRenderer::PAPERS.key?(params[:paper].to_s.to_sym) ? params[:paper].to_s : nil
   end
 
   def preview_params
     params.permit(:start_date, :end_date, :supplier_organization, :invoice_format, :layout)
   end
 
-  def preview_message(start_date, end_date, supplier_organization, invoice_format, layout)
-    data = {
-      invoice_id: 0,
-      invoice_preview: {
-        start_date: start_date,
-        end_date: end_date,
-        supplier_organization: supplier_organization,
-        invoice_format: invoice_format,
-        layout: layout
-      }
-    }
-    create_message("oroshi_invoice", false, "\u4F9B\u7D66\u4ED5\u5207\u308A\u66F8\u30D7\u30EC\u30D3\u30E5\u30FC\u4F5C\u6210\u4E2D\u2026", data)
-  end
-
-  def create_message(model, state, message_text, data)
-    message = Message.new(
-      user: current_user.id,
-      model: model,
-      state: state,
-      message: message_text,
-      data: data.merge({ expiration: (DateTime.now + 1.day) })
-    )
-    message.save
-    message
+  # Progress record for hosts that define a Message model (funabiki-online); nil otherwise.
+  def create_message(model, _state, message_text, data)
+    Oroshi::JobMessage.create(user_id: current_user&.id, model: model, message: message_text, data: data)
   end
 end

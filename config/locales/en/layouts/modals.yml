@@ -1,0 +1,6 @@
+en:
+  layouts:
+    modals:
+      title: Title
+      content: Content
+      close: Close

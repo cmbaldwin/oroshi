@@ -8,7 +8,7 @@ FactoryBot.define do
         existing_buyers.exists? ? existing_buyers : create_list(:oroshi_buyer, rand(1..3))
       end
     end
-    name { FFaker::CompanyJA.name }
+    sequence(:name) { |n| "#{FFaker::CompanyJA.name}#{n}" }
     sequence(:handle) { |n| "#{FFaker::Lorem.word}_#{n}" }
     departure_times { [ 9, 12, 15 ].sample(rand(1..3)) }
     daily_cost { rand(1.0..100.0).round(2) }

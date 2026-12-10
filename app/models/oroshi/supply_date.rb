@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Oroshi::SupplyDate < ApplicationRecord
+  prepend Oroshi::EngineBroadcastRendering
   # Supplies
   has_many :supplies, class_name: "Oroshi::Supply"
   # Suppliers

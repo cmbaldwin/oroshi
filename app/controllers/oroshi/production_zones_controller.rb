@@ -46,7 +46,7 @@ class Oroshi::ProductionZonesController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def production_zone_params
-    params.require(:oroshi_production_zone)
+    oroshi_params(:production_zone)
           .permit(:name, :active)
   end
 end

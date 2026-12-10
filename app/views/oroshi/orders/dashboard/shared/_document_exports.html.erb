@@ -1,0 +1,36 @@
+<%# Export toolbar for a dashboard tab: [extra options] 用紙 select | PDF documents … CSV.
+    Rendered as a layout so callers can add fields:
+      render layout: "oroshi/orders/dashboard/shared/document_exports",
+             locals: { documents: [[path, "supply_volumes", "droplet"]], csv_path: path, filters: true } do |f| ... end
+    One GET form; each button posts to its own formaction. PDFs open in a new tab, CSV downloads in place. %>
+<%= form_with url: documents.first.first,
+              method: :get,
+              class: "d-flex flex-wrap align-items-center justify-content-end gap-2 d-print-none #{local_assigns[:form_class]}",
+              data: { turbo: false, turbo_prefetch: false }, html: { target: "_blank" } do |f| %>
+  <%= hidden_fields_for_params(%w[order_category_ids buyer_category_ids buyer_ids shipping_method_ids]) if local_assigns[:filters] %>
+  <div class="d-flex align-items-center gap-1">
+    <%= yield f %>
+    <%= f.select :paper,
+        [[t("oroshi.orders.documents.paper_a4"), "a4"], [t("oroshi.orders.documents.paper_b4"), "b4"]],
+        { include_blank: t("oroshi.orders.documents.paper_auto") },
+        { class: "form-select form-select-sm w-auto",
+          aria: { label: t("oroshi.orders.documents.paper") } } %>
+  </div>
+  <div class="btn-group btn-group-sm" role="group" aria-label="<%= t("oroshi.orders.documents.export_group") %>">
+    <% documents.each do |path, key, icon_name| %>
+      <%= button_tag type: "submit",
+          class: "btn btn-outline-primary text-nowrap",
+          formaction: path,
+          data: { controller: "tippy", tippy_content: t("oroshi.orders.documents.#{key}") } do %>
+        <%= icon(icon_name) %> <%= t("oroshi.orders.documents.#{key}_short") %>
+      <% end %>
+    <% end %>
+    <%= button_tag type: "submit",
+        class: "btn btn-outline-secondary text-nowrap",
+        formaction: csv_path,
+        formtarget: "_self",
+        data: { controller: "tippy", tippy_content: t("oroshi.orders.documents.csv_document_tooltip") } do %>
+      <%= icon("filetype-csv") %> <%= t("oroshi.orders.documents.csv") %>
+    <% end %>
+  </div>
+<% end %>

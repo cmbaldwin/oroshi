@@ -1,0 +1,5 @@
+en:
+  oroshi:
+    payment_receipts:
+      dashboard:
+        no_outstanding_buyers: No payment receipt records

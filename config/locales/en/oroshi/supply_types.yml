@@ -1,0 +1,7 @@
+en:
+  oroshi:
+    supply_types:
+      dashboard:
+        settings:
+          supply_type_tab: Supply types
+          supply_type_variations_tab: Supply type variations

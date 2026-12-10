@@ -16,7 +16,7 @@
 <ul class="nav nav-pills flex-wrap gap-1">
     <li class="nav-item">
         <% model_name = "Oroshi::#{filter_category_name.camelize}".constantize.model_name.human %>
-        <%= link_to "全ての#{model_name}", 
+        <%= link_to t('oroshi.orders.dashboard.shared.filter_buttons.show_all_models_link', model: model_name), 
                 form_path, 
                 class: "nav-link #{'active' unless filter_params&.any?} text-nowrap" %>
     </li>

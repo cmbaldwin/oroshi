@@ -29,6 +29,8 @@ module Oroshi
     return redirect_to orders_path(date: Time.zone.today.to_s) if params[:date].blank?
 
     @date = Date.parse(params[:date])
+  rescue Date::Error
+    head :not_found
   end
 
   def order_params
@@ -54,13 +56,30 @@ module Oroshi
   end
 
   def parse_japanese_date(date_str)
-    Date.strptime(date_str, "%Y\u5E74%m\u6708%d\u65E5") if date_str.present?
+    return if date_str.blank?
+
+    Date.strptime(date_str, "%Y\u5E74%m\u6708%d\u65E5")
+  rescue Date::Error
+    Date.parse(date_str) # ISO dates from <input type="date"> / API callers
+  
   end
 
   # All dashboard views use this method to render the view
   def handle_dashboard_response(view)
     yield if block_given?
+    if request.format.csv? && Oroshi::OrderDashboardCsv.respond_to?(view)
+      return send_dashboard_csv(view)
+    end
+
     render partial: "oroshi/orders/dashboard/#{view}"
+  end
+
+  # Downloads the dashboard's orders as an Excel friendly (BOM prefixed) CSV
+  def send_dashboard_csv(view)
+    csv = Oroshi::OrderDashboardCsv.public_send(view, @orders)
+    send_data("\uFEFF#{csv}",
+              filename: Oroshi::OrderDashboardCsv.filename(view, @date),
+              type: "text/csv; charset=utf-8")
   end
 
   # Setup for filters on orders and templates pages

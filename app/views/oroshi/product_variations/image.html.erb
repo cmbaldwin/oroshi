@@ -1,5 +1,7 @@
 <%= turbo_frame_tag 'product_variation_image' do %>
-  <%= image_tag url_for(@product_variation.image), 
-                class: 'img-thumbnail rounded',
-                style: 'height: 150px;' %>
+  <% if @product_variation&.image&.attached? %>
+    <%= image_tag main_app.url_for(@product_variation.image),
+                  class: 'img-thumbnail rounded',
+                  style: 'height: 150px;' %>
+  <% end %>
 <% end %>

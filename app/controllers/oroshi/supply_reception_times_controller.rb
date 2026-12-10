@@ -51,7 +51,7 @@ class Oroshi::SupplyReceptionTimesController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def supply_reception_time_params
-    params.require(:oroshi_supply_reception_time)
+    oroshi_params(:supply_reception_time)
           .permit(:time_qualifier, :hour, supplier_organization_ids: [])
   end
 end

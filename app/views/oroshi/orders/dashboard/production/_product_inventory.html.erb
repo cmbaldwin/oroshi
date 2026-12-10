@@ -1,7 +1,14 @@
 <%= turbo_frame_tag 'product_inventory' do %>
+  <%= render layout: "oroshi/orders/dashboard/shared/document_exports",
+             locals: {
+               documents: [ [oroshi_orders_order_dashboard_document_path(@date, "production_inventory", format: :pdf), "production_inventory", "box-seam"] ],
+               csv_path: oroshi_orders_order_dashboard_document_path(@date, "production_inventory", format: :csv),
+               form_class: "mb-2"
+             } do |f| %>
+  <% end %>
   <% if @grouped_product_inventories.any? %>
     <%= render 'oroshi/orders/dashboard/production/sort_by_zone/sort_by_zone', sort_by: 'shipping_date', output_format: 'product_inventories' %>
   <% else %>
-    <p><%= l(@date, format: :long) %>の生産依頼はありません。</p>
+    <p><%= t('oroshi.orders.dashboard.production.no_production_requests', date: l(@date, format: :long)) %></p>
   <% end %>
 <% end %>

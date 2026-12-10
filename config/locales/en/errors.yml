@@ -1,0 +1,17 @@
+en:
+  errors:
+    pages:
+      unprocessable_entity:
+        title: Request could not be processed (422)
+        heading: We couldn't process your submission
+        description: Please check your input and try again.
+        owner_message: If you are the application owner, check the logs for details.
+      internal_server_error:
+        title: Sorry, something went wrong (500)
+        heading: Sorry, something went wrong
+        owner_message: If you are the application owner, check the logs for details.
+      not_found:
+        title: Page not found (404)
+        heading: The page you were looking for doesn't exist
+        description: The URL may be wrong or the page may have moved.
+        owner_message: If you are the application owner, check the logs for details.

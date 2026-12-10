@@ -1,0 +1,15 @@
+en:
+  oroshi:
+    product_variations:
+      modal:
+        edit_title: Edit product variation of %{name}
+      cost:
+        per_box: Per box
+        subtotal: Subtotal
+      form:
+        select_prompt: Please select
+      edit:
+        title: Edit product variation of %{name}
+        no_variations_warning: No product variations yet. Please add one first.
+      index:
+        no_variations_warning: No product variations yet. Please add one first.

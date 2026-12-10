@@ -9,22 +9,22 @@
                   action: 'submit->oroshi--orders--order#orderFormSubmit:prevent'
                 } do |order_form| %>
     <%= order_sales_title_modal_link %>
-    <div class="input-group input-group-sm justify-content-center align-items-center align-middle">
-      <span class="input-group-text p-1" alt="荷"
+    <div class="input-group input-group-sm justify-content-start align-items-center align-middle oroshi-ticker">
+      <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.freight_short') %>"
             data-controller="tippy"
-            data-tippy-content="荷物数">
+            data-tippy-content="<%= t('oroshi.orders.dashboard.labels.freight_quantity_tooltip') %>">
             <%= @order.freight_quantity %>
             <%= icon('truck-front', class: 'ms-2') %>
       </span>
-      <span class="input-group-text p-1" alt="箱"
+      <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.box_short') %>"
             data-controller="tippy"
-            data-tippy-content="箱数">
+            data-tippy-content="<%= t('oroshi.orders.dashboard.labels.box_quantity_tooltip') %>">
             <%= @order.receptacle_quantity %>
             <%= icon('box-seam', class: 'ms-2') %>
       </span>
-      <span class="input-group-text p-1" alt="数"
+      <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>"
             data-controller="tippy"
-            data-tippy-content="商品数">
+            data-tippy-content="<%= t('oroshi.orders.dashboard.labels.item_quantity_tooltip') %>">
             <%= @order.item_quantity %>
             <%= icon('tag', class: 'mx-2') %>@
       </span>
@@ -36,7 +36,7 @@
                                   action: 'change->oroshi--orders--order#orderFormSubmit',
                                   oroshi__orders__sales_form_target: 'salePriceInput',
                                   controller: 'tippy',
-                                  tippy_content: '商品単価を入力してください',
+                                  tippy_content: t('oroshi.orders.dashboard.sales.enter_unit_price_tooltip'),
                                   tippy_placement: 'bottom'
                                 } %>
       <%= button_tag type: 'submit',
@@ -44,7 +44,7 @@
                     data: {
                       oroshi__orders__order_target: 'orderFormSubmit',
                       controller: 'tippy',
-                      tippy_content: '注文の値段を更新する'
+                      tippy_content: t('oroshi.orders.dashboard.sales.update_order_price_tooltip')
                     } do %>
         <%= icon('currency-yen') %>
       <% end %>

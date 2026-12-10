@@ -67,7 +67,7 @@ class Oroshi::ShippingReceptaclesController < Oroshi::ApplicationController
   end
 
   def shipping_receptacle_params
-    params.require(:oroshi_shipping_receptacle)
+    oroshi_params(:shipping_receptacle)
           .permit(:name, :handle, :cost, :default_freight_bundle_quantity,
                   :interior_height, :interior_width, :interior_depth,
                   :exterior_height, :exterior_width, :exterior_depth,

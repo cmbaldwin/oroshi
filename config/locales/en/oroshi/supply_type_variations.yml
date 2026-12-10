@@ -1,0 +1,5 @@
+en:
+  oroshi:
+    supply_type_variations:
+      messages:
+        positions_updated: Display order updated

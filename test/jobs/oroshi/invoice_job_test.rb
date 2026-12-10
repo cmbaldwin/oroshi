@@ -35,7 +35,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     Oroshi::Invoice.stubs(:find).with(1).returns(invoice)
-    OroshiInvoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
 
@@ -72,7 +72,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     Oroshi::Invoice.stubs(:find).returns(invoice)
-    OroshiInvoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -105,7 +105,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     Oroshi::Invoice.stubs(:find).returns(invoice)
-    OroshiInvoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -138,7 +138,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     Oroshi::Invoice.stubs(:find).returns(invoice)
-    OroshiInvoice.expects(:new).twice.returns(oroshi_invoice)
+    Oroshi::Documents::Invoice.expects(:new).twice.returns(oroshi_invoice)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -171,7 +171,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.expects(:attach).twice.returns([ invoice_record ])
 
     Oroshi::Invoice.stubs(:find).returns(invoice)
-    OroshiInvoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -205,8 +205,23 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     Oroshi::Invoice.stubs(:find).returns(invoice)
-    OroshiInvoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
+  end
+
+  test "completes and broadcasts without a host Message model (engine-only hosts)" do
+    Oroshi::JobMessage.stubs(:available?).returns(false)
+    supply_date = create(:oroshi_supply_date)
+    invoice = create(:oroshi_invoice, supply_dates: [ supply_date ])
+    Oroshi::Documents::Invoice.any_instance.stubs(:render).returns("%PDF-1.4 stub")
+    Oroshi::Invoice.any_instance.expects(:broadcast_replace).once
+
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+
+    invoice.invoice_supplier_organizations.each do |join|
+      assert join.reload.completed?
+      assert_equal 2, join.invoices.count
+    end
   end
 end

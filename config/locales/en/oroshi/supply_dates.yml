@@ -1,0 +1,17 @@
+en:
+  oroshi:
+    supply_dates:
+      pdf:
+        filename: Supply check sheet
+        processing_message: Generating supply reception check sheet…
+      entry:
+        supplier_name: Supplier
+        supplier_number: Supplier no.
+        total_label: "%{name} total [%{units}]"
+        supplier_disabled_tooltip: This supplier is set not to produce this variation
+      show:
+        page_title_suffix: Raw material supply entry
+        header_title: Supply entry sheet
+        reception_date_label: Reception date
+        price_display_toggle: Show prices
+        reception_list: Reception list

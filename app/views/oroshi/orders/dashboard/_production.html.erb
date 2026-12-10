@@ -4,20 +4,20 @@
    
     <div class="card-header">
       <ul class="nav nav-tabs card-header-tabs">
-        <%= production_tab_link('製造日表', 'manufacture_date_production', active: true) %>
-        <%= production_tab_link('出荷日表', 'shipping_date_production') %>
-        <%= production_tab_link('製造依頼', 'production_request') %>
-        <%= production_tab_link('在庫表', 'product_inventory') %>
-        <%= link_to "依頼反映 #{icon('fast-forward-circle-fill')}".html_safe, 
+        <%= production_tab_link(t('oroshi.orders.dashboard.production_tabs.manufacture_date'), 'manufacture_date_production', active: true) %>
+        <%= production_tab_link(t('oroshi.orders.dashboard.production_tabs.shipping_date'), 'shipping_date_production') %>
+        <%= production_tab_link(t('oroshi.orders.dashboard.production_tabs.production_request'), 'production_request') %>
+        <%= production_tab_link(t('oroshi.orders.dashboard.production_tabs.product_inventory'), 'product_inventory') %>
+        <%= link_to "#{t('oroshi.orders.dashboard.production.submit_production_request')} #{icon('fast-forward-circle-fill')}".html_safe, 
                     convert_oroshi_production_requests_path(@date),
                     class: "nav-link ms-auto",
                     data: {
                       controller: 'tippy',
-                      tippy_content: '不足している在庫を生産リクエストに変換する',
+                      tippy_content: t('oroshi.orders.dashboard.production.convert_to_production_request_tooltip'),
                       turbo_method: :get,
                       turbo_prefetch: false,
                       turbo_frame: 'orders_dashboard',
-                      turbo_confirm: 'この日の生産依頼を作成しますか？'
+                      turbo_confirm: t('oroshi.orders.dashboard.production.create_production_request_confirm')
                     } %>
       </ul>
     </div>

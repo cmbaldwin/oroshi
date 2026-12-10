@@ -1,0 +1,30 @@
+// Print styles for the printable dashboard tables (出荷表 / 単価記載 / 収入・計算)
+@media print {
+  nav,
+  .navbar,
+  #top_nav,
+  #dashboardNav,
+  #dashboard-nav,
+  .btn,
+  .modal,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background-color: #fff !important;
+  }
+
+  .card,
+  .card-body,
+  .table-responsive,
+  .tab-content {
+    overflow: visible !important;
+  }
+
+  .table {
+    width: 100% !important;
+    font-size: 0.75rem;
+  }
+}

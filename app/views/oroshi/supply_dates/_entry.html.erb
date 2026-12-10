@@ -10,7 +10,7 @@
                   } do %>
     <div class="form-check form-switch d-flex flex-nowrap gap-1">
         <input class="form-check-input" type="checkbox" id="toggle-button">
-        <label class="form-check-label text-nowrap" for="toggle-button">値段表示</label>
+        <label class="form-check-label text-nowrap" for="toggle-button"><%= t("oroshi.supply_dates.show.price_display_toggle") %></label>
     </div>
     <% end %>
 </div>
@@ -22,9 +22,6 @@
 <% end %>
 <% if @supplies.empty? %>
 <script>
-    const loadingOverlay = document.querySelector('.loading_overlay');
-    if (loadingOverlay) {
-        loadingOverlay.remove();
-    }
+    document.querySelector('.loading_overlay')?.remove();
 </script>
 <% end %>

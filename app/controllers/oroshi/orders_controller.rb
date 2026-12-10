@@ -11,6 +11,7 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   include Oroshi::OrdersDashboard::Shipping
   include Oroshi::OrdersDashboard::Sales
   include Oroshi::OrdersDashboard::Revenue
+  include Oroshi::OrdersDashboard::Documents
 
   # Authorization callbacks
   before_action :authorize_order, only: %i[show edit update destroy]
@@ -53,10 +54,10 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
                                    .group(:shipping_date)
                                    .count
 
-    @range = Date.parse(params[:start])..Date.parse(params[:end])
+    @range = start_date.to_date..end_date.to_date
     @holidays = japanese_holiday_background_events(@range)
 
-    render "oroshi/orders/modal/calendar/orders"
+    render "oroshi/orders/modal/calendar/orders", formats: :json
   end
 
   # GET /oroshi/orders/new

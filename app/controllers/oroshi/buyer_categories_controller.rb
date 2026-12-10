@@ -60,6 +60,6 @@ class Oroshi::BuyerCategoriesController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def buyer_category_params
-    params.require(:oroshi_buyer_category).permit(:name, :symbol, :color)
+    oroshi_params(:buyer_category).permit(:name, :symbol, :color)
   end
 end

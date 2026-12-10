@@ -463,25 +463,32 @@ input[type="number"]::-webkit-outer-spin-button {
   height: 100%;
 }
 
+// Shared tooltip sizing: shrink to content, cap at 350px (or the viewport on phones).
+.tippy-box {
+  width: max-content;
+  max-width: min(350px, calc(100vw - 16px)) !important;
+  overflow-wrap: anywhere;
+}
+
 .tippy-box[data-theme~="light-border"] {
-  width: 350px;
   text-align: left;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   border-radius: 4px;
 
   .tippy-content {
-    padding: 0.75rem 1rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 }
 
 .tippy-box[data-theme~="exp_card"] {
-  width: 280px;
+  max-width: 280px !important;
   opacity: 0.9;
   text-align: left;
 }
 
 .tippy-box[data-theme~="supply_cal"] {
-  width: 350px;
   opacity: 0.9;
   text-align: left;
 }

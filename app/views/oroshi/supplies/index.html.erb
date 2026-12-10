@@ -1,6 +1,8 @@
 <%= turbo_frame_tag 'app' do %>
 <% title "Oroshi - #{t('oroshi.supplies.index.page_title')}" %>
-<div data-controller="oroshi--supplies--calendar">
+<div data-controller="oroshi--supplies--calendar"
+     data-oroshi--supplies--calendar-locale-value="<%= I18n.locale %>"
+     data-oroshi--supplies--calendar-i18n-value="<%= t('oroshi.supplies.index.calendar').to_json %>">
 
     <%= render partial: 'oroshi/supplies/modal/init_supply_modal' %>
 

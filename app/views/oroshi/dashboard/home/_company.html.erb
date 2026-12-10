@@ -10,12 +10,12 @@
         data: {
           action: 'change->oroshi--dashboard#onCompanySettingChange'
         } do |f| %>
-    <% f.fields_for :company_settings do |osf| %>
+    <% fields_for :company_settings do |osf| %>
 
     <div class="mb-2">
         <%= osf.label 'name', t('.company_name'), class: 'form-label' %>
         <%= osf.text_field 'name', 
-                    placeholder: '株式会社〇〇', 
+                    placeholder: t('oroshi.onboarding.placeholders.company_name'), 
                     value: get_setting(settings, 'name'),
                     class: 'form-control form-control-sm' %>
     </div>
@@ -25,7 +25,7 @@
         <div class="input-group">
             <span class="input-group-text" id="basic-addon1">〒</span>
             <%= osf.text_field 'postal_code', 
-                                placeholder: '〇〇〇-〇〇〇〇', 
+                                placeholder: t('oroshi.dashboard.home.placeholders.postal_code'), 
                                 value: get_setting(settings, 'postal_code'),
                                 class: 'form-control form-control-sm' %>
         </div>
@@ -34,7 +34,7 @@
     <div class="mb-2">
         <%= osf.label 'address', t('.address'), class: 'form-label' %>
         <%= osf.text_field 'address', 
-                    placeholder: '〇〇県〇〇市〇〇町〇〇-〇〇-〇〇', 
+                    placeholder: t('oroshi.dashboard.home.placeholders.address'), 
                     value: get_setting(settings, 'address'),
                     class: 'form-control form-control-sm' %>
     </div>
@@ -42,7 +42,7 @@
     <div class="mb-2">
         <%= osf.label 'phone', t('.phone'), class: 'form-label' %>
         <%= osf.text_field 'phone', 
-                    placeholder: '〇〇〇-〇〇〇-〇〇〇〇', 
+                    placeholder: t('oroshi.dashboard.home.placeholders.phone'), 
                     value: get_setting(settings, 'phone'),
                     class: 'form-control form-control-sm' %>
     </div>
@@ -50,7 +50,7 @@
     <div class="mb-2">
         <%= osf.label 'fax', t('.fax'), class: 'form-label' %>
         <%= osf.text_field 'fax', 
-                    placeholder: '〇〇〇-〇〇〇-〇〇〇〇', 
+                    placeholder: t('oroshi.dashboard.home.placeholders.phone'), 
                     value: get_setting(settings, 'fax'),
                     class: 'form-control form-control-sm' %>
     </div>

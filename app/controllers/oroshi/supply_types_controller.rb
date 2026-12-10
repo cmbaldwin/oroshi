@@ -56,7 +56,7 @@ class Oroshi::SupplyTypesController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def supply_type_params
-    params.require(:oroshi_supply_type)
+    oroshi_params(:supply_type)
           .permit(:name, :units, :active, :liquid, :handle, :position)
   end
 end

@@ -66,8 +66,9 @@ class Oroshi::SuppliesController < Oroshi::ApplicationController
   end
 
   # Only allow a list of trusted parameters through.
+  # Forms post `supply` (engine param_key); older callers post `oroshi_supply`.
   def supply_params
-    params.require(:oroshi_supply)
+    oroshi_params(:supply)
           .permit(:supply_date_id, :supply_type_variation_id, :supply_reception_time_id,
                   :supplier_id, :quantity, :price, :entry_index)
   end

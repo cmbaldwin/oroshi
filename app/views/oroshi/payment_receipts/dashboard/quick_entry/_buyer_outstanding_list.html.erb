@@ -32,7 +32,7 @@
         </div>
         <% else %>
         <div class="alert alert-warning" role="alert">
-            <%= t('.no_record_warning', model_name: Oroshi::Buyer.model_name.human) %>
+            <%= t('oroshi.payment_receipts.dashboard.quick_entry.no_record_warning', model_name: Oroshi::Buyer.model_name.human) %>
         </div>
         <% end %>
     </div>

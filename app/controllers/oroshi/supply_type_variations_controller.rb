@@ -79,7 +79,7 @@ class Oroshi::SupplyTypeVariationsController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def supply_type_variation_params
-    params.require(:oroshi_supply_type_variation)
+    oroshi_params(:supply_type_variation)
           .permit(:name, :handle, :default_container_count, :active, :supply_type_id, :position)
   end
 end

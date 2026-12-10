@@ -67,7 +67,7 @@ class Oroshi::SupplierOrganizationsController < Oroshi::ApplicationController
   # Only allow a list of trusted parameters through.
   def supplier_organization_params
     boolean_param_set
-    params.require(:oroshi_supplier_organization)
+    oroshi_params(:supplier_organization)
           .permit(:entity_name, :entity_type, :invoice_name, :honorific_title, :country_id,
                   :subregion_id, :micro_region, :invoice_number, :fax, :email, :active, :free_entry,
                   addresses_attributes: %i[id default active name company country_id subregion_id

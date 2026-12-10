@@ -1,0 +1,7 @@
+en:
+  oroshi:
+    supplier_organizations:
+      dashboard:
+        settings:
+          supplier_organization_tab: Supplier organizations
+          supply_reception_times_tab: Reception times

@@ -2,7 +2,7 @@
     <dialog data-dialog-target="dialog" class="oroshi-modal">
         <div class="modal-header border-bottom">
             <h5 class="modal-title"></h5>
-            <button type="button" class="btn-close" data-action="dialog#close" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-action="dialog#close" aria-label="<%= t('common.buttons.close') %>"></button>
         </div>
         <%= turbo_frame_tag 'oroshi_modal_content' do  %>
         <div class="modal-body">

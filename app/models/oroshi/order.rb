@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Oroshi::Order < ApplicationRecord
+  prepend Oroshi::EngineBroadcastRendering
   include ActionView::RecordIdentifier # for broadcasts
   include Oroshi::Ransackable
 

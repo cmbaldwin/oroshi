@@ -1,0 +1,9 @@
+en:
+  oroshi:
+    supplies:
+      modals:
+        action_scaffold:
+          date_change: Change date
+          no_supply: No supply
+          supply_days_count: 'Days with supply in the selected range: %{count}'
+          cannot_reflect_no_supply: 'Nothing to apply: there is no supply.'

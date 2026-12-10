@@ -1,3 +1,4 @@
+import "controllers/oroshi/globals"
 import { Controller } from "@hotwired/stimulus";
 
 import moment from 'moment';

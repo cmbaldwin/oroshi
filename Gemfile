@@ -103,10 +103,7 @@ gem "will_paginate" # Pagination library
 
 # PDF generation
 gem "combine_pdf"  # Merge and manipulate PDF files
-gem "matrix"       # Matrix operations (required for prawn)
-gem "prawn", "2.4.0"      # PDF generation
-gem "prawn-table"  # Table support for prawn
-gem "ttfunk", "1.7.0"     # TrueType font parsing (prawn dependency)
+gem "typst"        # PDF generation (Typst, precompiled native gem)
 
 # API and integrations
 gem "httparty" # HTTP client for API calls

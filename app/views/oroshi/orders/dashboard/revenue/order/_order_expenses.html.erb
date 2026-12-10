@@ -1,53 +1,53 @@
-<div class="d-flex flex-column flex-lg-row justify-content-center align-middle place-items-center gap-1">
+<div class="d-flex flex-row justify-content-center align-middle place-items-center gap-1">
   <div class="input-group input-group-sm justify-content-center align-middle place-items-center flex-nowrap">
-  <span class="input-group-text px-2 py-1" alt="荷"
+  <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.labels.freight_short') %>"
         data-controller="tippy"
-        data-tippy-content="（注文更新した時で計算された）送料まとめ">
+        data-tippy-content="<%= t('oroshi.orders.dashboard.financials.calculated_shipping_cost_tooltip') %>">
         <%= icon('truck-front', class: 'ms-2') %>
   </span>
-  <span class="input-group-text px-2 py-1 fw-bold" alt="単価"
+  <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.labels.unit_price') %>"
         data-controller="tippy"
-        data-tippy-content="（注文更新した時で計算された）送料まとめ">
-        - <%= yenify(order.shipping_cost) %> 円
+        data-tippy-content="<%= t('oroshi.orders.dashboard.financials.calculated_shipping_cost_tooltip') %>">
+        - <%= yenify(order.shipping_cost) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
   </span>
 </div>
 <div class="input-group input-group-sm justify-content-center align-middle place-items-center flex-nowrap">
-  <span class="input-group-text px-2 py-1" alt="数"
+  <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>"
         data-controller="tippy"
-        data-tippy-content="商品数">
+        data-tippy-content="<%= t('oroshi.orders.dashboard.labels.item_quantity_tooltip') %>">
         <%= icon('tag', class: 'mx-2') %>
   </span>
-  <span class="input-group-text px-2 py-1 fw-bold" alt="経費引く前の合計"
+  <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
         data-controller="tippy"
-        data-tippy-content="この注文の経費引く前の合計">
-        - <%= yenify(order.materials_cost) %> 円
+        data-tippy-content="<%= t('oroshi.orders.dashboard.financials.total_before_expenses_tooltip') %>">
+        - <%= yenify(order.materials_cost) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
   </span>
   </div>
 </div>
 <% unless order.adjustment.zero? %>
 <div class="input-group input-group-sm justify-content-center align-middle place-items-center flex-nowrap">
-  <span class="input-group-text px-2 py-1" alt="数"
+  <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>"
         data-controller="tippy"
-        data-tippy-content="調整">
-        調整
+        data-tippy-content="<%= t('oroshi.orders.dashboard.financials.adjustment') %>">
+        <%= t('oroshi.orders.dashboard.financials.adjustment') %>
   </span>
-  <span class="input-group-text px-2 py-1 fw-bold" alt="経費引く前の合計"
+  <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
         data-controller="tippy"
         data-tippy-content="<%= order.note %>">
-        <%= yenify(order.adjustment) %> 円
+        <%= yenify(order.adjustment) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
   </span>
   </div>
 </div>
 <% end %>
 <div class="input-group input-group-sm justify-content-center align-middle place-items-center flex-nowrap">
-  <span class="input-group-text px-2 py-1" alt="数"
+  <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>"
         data-controller="tippy"
-        data-tippy-content="注文総合計">
-        合計
+        data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
+        <%= t('oroshi.orders.dashboard.financials.total') %>
   </span>
-  <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="経費引く前の合計"
+  <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
         data-controller="tippy"
-        data-tippy-content="注文総合計">
-        <%= yenify(order.total) %> 円
+        data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
+        <%= yenify(order.total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
   </span>
 </div>

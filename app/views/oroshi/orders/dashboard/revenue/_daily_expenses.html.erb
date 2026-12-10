@@ -1,13 +1,13 @@
 <div id='daily_expenses' class="card">
   <div class="card-header h4 text-start">
-    卸先・出荷方法の別経費合計
+    <%= t('oroshi.orders.dashboard.financials.buyer_shipping_method_extra_expenses') %>
   </div>
 
   <div class="card-body d-flex flex-column gap-2">
   
     <div class="card flex-row">
       <div class="bg-light rounded-start vertical border-end p-3 fw-bold">
-        卸先一日経費
+        <%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_header') %>
       </div>
       <div class="card m-1 flex-fill d-flex flex-column justify-content-between">
 
@@ -25,15 +25,15 @@
                 <% end %>
                 <div class="d-flex flex-column flex-xxl-row gap-1">
                   <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
-                    <span class="input-group-text px-2 py-1" alt="卸先一日経費小計"
+                    <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>"
                           data-controller="tippy"
-                          data-tippy-content="卸先一日経費小計">
-                          一日経費小計
+                          data-tippy-content="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>">
+                          <%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>
                     </span>
-                    <span class="input-group-text px-2 py-1 fw-bold" alt="卸先一日経費小計"
+                    <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>"
                           data-controller="tippy"
-                          data-tippy-content="卸先一日経費小計">
-                          - <%= yenify(buyer.daily_cost) %> 円
+                          data-tippy-content="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>">
+                          - <%= yenify(buyer.daily_cost) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
                     </span>
                   </div>
                 </div>
@@ -44,15 +44,15 @@
 
         <div class="card-footer p-1 d-flex flex-column flex-md-row gap-1">
           <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
-            <span class="input-group-text px-2 py-1" alt="卸先一日経費小計"
+            <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>"
                   data-controller="tippy"
-                  data-tippy-content="卸先一日経費小計">
-                  卸先一日経費小計
+                  data-tippy-content="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>">
+                  <%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>
             </span>
-            <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="卸先一日経費小計"
+            <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>"
                   data-controller="tippy"
-                  data-tippy-content="卸先一日経費小計">
-                  - <%= yenify(@buyer_daily_cost_total) %> 円
+                  data-tippy-content="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>">
+                  - <%= yenify(@buyer_daily_cost_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
             </span>
           </div>
         </div>
@@ -63,7 +63,7 @@
     <% unless @shipping_methods.count.zero? || @shipping_method_costs_total.zero? %>
       <div class="card flex-row">
         <div class="bg-light rounded-start vertical border-end p-3 fw-bold">
-          発送方法一日経費
+          <%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_header') %>
         </div>
         <div class="card m-1 flex-fill d-flex flex-column justify-content-between">
           <ul class="list-group list-group-flush">
@@ -80,15 +80,15 @@
                   </div>
                   <div class="d-flex flex-column flex-xxl-row gap-1">
                     <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
-                      <span class="input-group-text px-2 py-1" alt="一日経費小計"
+                      <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>"
                             data-controller="tippy"
-                            data-tippy-content="一日経費小計">
-                            一日経費小計
+                            data-tippy-content="<%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>">
+                            <%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>
                       </span>
-                      <span class="input-group-text px-2 py-1 fw-bold" alt="一日経費小計"
+                      <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>"
                             data-controller="tippy"
-                            data-tippy-content="一日経費小計">
-                            - <%= yenify(shipping_method.daily_cost) %> 円
+                            data-tippy-content="<%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>">
+                            - <%= yenify(shipping_method.daily_cost) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
                       </span>
                     </div>
                   </div>
@@ -99,15 +99,15 @@
 
           <div class="card-footer p-1 d-flex flex-column flex-md-row gap-1">
             <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
-              <span class="input-group-text px-2 py-1" alt="発送方法一日経費小計"
+              <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>"
                     data-controller="tippy"
-                    data-tippy-content="発送方法一日経費小計">
-                    発送方法一日経費小計
+                    data-tippy-content="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>">
+                    <%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>
               </span>
-              <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="発送方法一日経費小計"
+              <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>"
                     data-controller="tippy"
-                    data-tippy-content="発送方法一日経費小計">
-                    - <%= yenify(@shipping_method_costs_total) %> 円
+                    data-tippy-content="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>">
+                    - <%= yenify(@shipping_method_costs_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
               </span>
             </div>
           </div>
@@ -121,16 +121,16 @@
   <% if @buyer_daily_cost_total.positive? and @shipping_method_costs_total.positive? %>
     <div class="card-footer p-1 d-flex flex-column flex-md-row gap-1">
       <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
-        <span class="input-group-text px-2 py-1" alt="発送方法一日経費小計"
+        <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>"
               data-controller="tippy"
-              data-tippy-content="発送方法一日経費小計">
-              別経費合計
+              data-tippy-content="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>">
+              <%= t('oroshi.orders.dashboard.financials.extra_expenses_total') %>
         </span>
-        <span class="input-group-text px-2 py-1 fw-bold fs-5 bg-secondary" alt="発送方法一日経費小計"
+        <span class="input-group-text px-2 py-1 fw-bold fs-5 bg-secondary" alt="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>"
               data-controller="tippy"
-              data-tippy-content="発送方法一日経費小計">
+              data-tippy-content="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>">
               <% total_extra_costs = @buyer_daily_cost_total + @shipping_method_costs_total %>
-              - <%= yenify(total_extra_costs) %> 円
+              - <%= yenify(total_extra_costs) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
         </span>
       </div>
     </div>

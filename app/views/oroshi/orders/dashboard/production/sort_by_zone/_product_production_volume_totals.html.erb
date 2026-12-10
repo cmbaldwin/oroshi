@@ -1,6 +1,6 @@
 <% if @product_volume_totals.values.sum.positive? %>
   <div class="d-flex flex-column justify-content-end align-items-end align-middle gap-1">
-    <div class="fw-bold w-100 border-bottom text-end">合計</div>
+    <div class="fw-bold w-100 border-bottom text-end"><%= t('oroshi.orders.dashboard.financials.total') %></div>
     <% @product_volume_totals.each do |production_supply_name, volume| %>
       <% next if volume.zero? %>
 

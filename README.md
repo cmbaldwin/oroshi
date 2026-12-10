@@ -27,7 +27,7 @@
 - **認証**: Devise
 - **フロントエンド**: Hotwire（Turbo + Stimulus）+ Bootstrap 5
 - **アセット**: Propshaft + Importmap（Node.js 不要）
-- **PDF 生成**: Prawn（日本語フォント：MPLUS1p、Sawarabi、TakaoPMincho）
+- **PDF 生成**: Typst（`typst` gem、A4 / JIS B4、日本語フォント：M PLUS 1p、さわらび明朝、Takao P明朝）
 
 ## クイックスタート（3 コマンド）
 
@@ -667,3 +667,40 @@ Rails エンジンへの変換は [Spree](https://spreecommerce.org/) と [Solid
 ---
 
 **Made in Japan** 🇯🇵 | **Powered by Rails** 🚂
+
+## Testing
+
+Run per directory with a single worker and a timeout (the suites are DB-heavy and
+some render Typst PDFs):
+
+```bash
+PARALLEL_WORKERS=1 timeout 1500 bin/rails test test/integration   # includes layers 1 & 2
+PARALLEL_WORKERS=1 timeout 600  bin/rails test test/models test/lib
+PARALLEL_WORKERS=1 timeout 900  bin/rails test:system               # headless Chrome
+```
+
+The suite has four layers that guard against regressions that unit tests miss:
+
+1. **Route smoke** (`test/integration/oroshi/route_smoke_test.rb`): generated from
+   `Oroshi::Engine.routes` at load time. Every GET route is requested as an admin
+   plain, with a `Turbo-Frame` header and as a Turbo Stream; any 5xx/exception fails.
+   Every Typst document endpoint is rendered on `paper=a4` and `b4` and must return
+   `application/pdf`. Route params come from `test/support/route_smoke_world.rb`; a
+   new dynamic segment without a fixture fails loudly. Intentional skips live in
+   `RouteSmokeWorld::SKIP` with a reason (currently only `invoices#send_mail_now`).
+2. **Form param shape** (`test/integration/oroshi/form_param_shape_test.rb`): renders
+   every GET page, parses each real `<form>` with Nokogiri, fills its actual input
+   names and submits to its action/method. A 400 (e.g. `ParameterMissing` from
+   `supply[...]` vs `oroshi_supply[...]`) or 5xx fails. Broadcast payloads are
+   rendered explicitly in `test/models/concerns/engine_broadcast_rendering_test.rb`
+   (test_helper no-ops Turbo's `broadcast_*` methods, so this is the only coverage).
+3. **System tests** (`test/system`, Selenium + headless Chrome). Click-throughs in
+   `test/system/oroshi/click_through_test.rb`: supply entry tabs and quantity save,
+   単価入力 submit, 供給ツールパネル opening/date change/tooltips, 製造表 inventory
+   modal, 概況, orders export toolbar. `test/support/capybara_chrome_reset_fix.rb`
+   works around Capybara 3.40 sending `Storage.clearDataForOrigin` with origin `*`,
+   which current Chrome rejects ("* is not a valid URL").
+4. **Host demo reset** (in the host app, e.g. oroshi-moab
+   `test/integration/demo_reset_pages_test.rb`): runs `DemoDataResetJob` and checks
+   the demo admin sees real data on the orders dashboard, supply calendar JSON,
+   supply entry, 製造依頼/在庫表, invoices (PDFs attached; needs `qpdf`) and 概況.

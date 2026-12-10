@@ -15,7 +15,7 @@
                 class: 'd-block production_inventory_link cursor-pointer flex-nowrap text-nowrap small align-middle justify-content-center align-items-center bg-light w-100 h-100',
                 data: {
                   controller: 'tippy',
-                  tippy_content: "製造日：#{inventory_edit_date}の在庫管理",
+                  tippy_content: t('oroshi.orders.dashboard.production.inventory_management_tooltip', date: inventory_edit_date),
                   action: 'oroshi--orders--order-dashboard#showModal:passive',
                   turbo_frame: 'orders_modal_content'
                 } do %>
@@ -42,8 +42,8 @@
                       controller: 'tippy',
                       tippy_content: [
                         "<b>#{counts[0]}</b>#{product_variation.product.units}",
-                        "<b>#{counts[1]}</b>発送容器",
-                        "<b>#{counts[2]}</b>貨物"
+                        t('oroshi.orders.dashboard.shipping.shipping_containers_label', count: counts[1]),
+                        t('oroshi.orders.dashboard.shipping.freight_units_label', count: counts[2])
                       ].join(' | '),
                       action: 'oroshi--orders--order-dashboard#showModal:passive',
                       turbo_frame: 'orders_modal_content'

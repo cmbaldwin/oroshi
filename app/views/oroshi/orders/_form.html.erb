@@ -16,7 +16,7 @@
 
 <div class="row mb-2 border-bottom pb-2">
     <div class="col-12 text-center text-muted">
-        <b>入力</b> → <%= Oroshi::Order.statuses.keys.map{|key| I18n.t("enums.oroshi_order.status.#{key}") }.join(' → ') %>
+        <b><%= t('oroshi.orders.dashboard.actions.status_input') %></b> → <%= Oroshi::Order.statuses.keys.map{|key| I18n.t("enums.oroshi_order.status.#{key}") }.join(' → ') %>
     </div>
 </div>
 
@@ -48,7 +48,7 @@
         <div class="input-group">
             <%= form.select :buyer_id, 
           buyer_select_options,
-          { prompt: "選択してください" },
+          { prompt: t('oroshi.orders.modal.select_prompt') },
           class: "form-select form-select-sm",
           data: {
             oroshi__orders__order_form_target: "buyerSelect",
@@ -66,7 +66,7 @@
         <%= label_with_validation_warning(form, :shipping_method, @order) %>
         <%= form.select :shipping_method_id, 
         shipping_method_select_options,
-        { prompt: "選択してください" },
+        { prompt: t('oroshi.orders.modal.select_prompt') },
         class: "form-select form-select-sm disabled",
         disabled: @order.shipping_method_id.blank? || @order.buyer_id.blank? ? 'disabled' : nil,
         data: {
@@ -78,7 +78,7 @@
         <%= label_with_validation_warning(form, :product, @order) %>
         <%= select_tag :product, 
         product_select_options, 
-        prompt: "選択してください", 
+        prompt: t('oroshi.orders.modal.select_prompt'), 
         class: "form-select form-select-sm",
         data: {
           oroshi__orders__order_form_target: "productSelect",
@@ -90,7 +90,7 @@
         <%= label_with_validation_warning(form, :product_variation, @order) %>
         <%= form.select :product_variation_id, 
         product_variation_select_options,
-        { prompt: "選択してください" },
+        { prompt: t('oroshi.orders.modal.select_prompt') },
         class: "form-select form-select-sm disabled",
         disabled: 'disabled',
         data: {
@@ -103,7 +103,7 @@
         <%= label_with_validation_warning(form, :shipping_receptacle, @order) %>
         <%= form.select :shipping_receptacle_id,
                                   shipping_receptacle_select_options, 
-                                  { prompt: "選択してください" },
+                                  { prompt: t('oroshi.orders.modal.select_prompt') },
                                   class: "form-select form-select-sm disabled",
                                   disabled: 'disabled',
                                   data: {
@@ -114,15 +114,15 @@
             <div class="input-group-text" data-oroshi--orders--order-form-target="shippingReceptacleEstimatePerBoxQuantity">
                 0
             </div>
-            <div class="input-group-text">商品変種／発送容器</div>
+            <div class="input-group-text"><%= t('oroshi.orders.dashboard.shipping.product_variation_per_container') %></div>
             <div class="input-group-text" data-oroshi--orders--order-form-target="shippingReceptacleDefaultFreightCount">
                 0
             </div>
-            <div class="input-group-text">発送容器／荷物括り</div>
+            <div class="input-group-text"><%= t('oroshi.orders.dashboard.shipping.container_per_freight') %></div>
         </div>
         <div class="form-check form-switch d-flex gap-1 justify-content-center mt-1">
             <input class="form-check-input" checked type="checkbox" id="quantityLinkToggle" data-oroshi--orders--order-form-target="quantityLinkToggle" data-action="change->oroshi--orders--order-form#toggleQuantityLink">
-            <label class="form-check-label" for="quantityLinkToggle">数量入力にデフォルトを合わせる</label>
+            <label class="form-check-label" for="quantityLinkToggle"><%= t('oroshi.orders.dashboard.actions.link_quantity_to_default') %></label>
         </div>
     </div>
 
@@ -167,7 +167,7 @@
                               action: "click->oroshi--orders--order-form#toggleQuantityInput change->oroshi--orders--order-form#updateQuantityInputs"
                             },
                             readonly: 'readonly' %>
-            <span class="input-group-text p-1" alt="数" data-controller="tippy" data-tippy-content="商品数"><%= icon('tag') %></span>
+            <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.item_quantity_tooltip') %>"><%= icon('tag') %></span>
         </div>
     </div>
 
@@ -180,7 +180,7 @@
                               oroshi__orders__order_form_target: "quantityInput",
                               action: "click->oroshi--orders--order-form#toggleQuantityInput change->oroshi--orders--order-form#updateQuantityInputs"
                             } %>
-            <span class="input-group-text p-1" alt="箱" data-controller="tippy" data-tippy-content="箱数"><%= icon('box-seam') %></span>
+            <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.box_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.box_quantity_tooltip') %>"><%= icon('box-seam') %></span>
         </div>
     </div>
 
@@ -195,7 +195,7 @@
                               action: "click->oroshi--orders--order-form#toggleQuantityInput change->oroshi--orders--order-form#updateQuantityInputs"
                             },
                             readonly: 'readonly' %>
-            <span class="input-group-text p-1" alt="荷" data-controller="tippy" data-tippy-content="荷物数"><%= icon('truck-front') %></span>
+            <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.freight_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.freight_quantity_tooltip') %>"><%= icon('truck-front') %></span>
         </div>
     </div>
 
@@ -261,7 +261,7 @@
         <%= label_with_validation_warning(form, :bundled_with_order, @order) %>
         <%= form.collection_select :bundled_with_order_id, 
                 @order&.buyer&.orders_with_date(@date) || [], :id, :to_s, 
-                { prompt: "選択してください" },
+                { prompt: t('oroshi.orders.modal.select_prompt') },
                 class: "form-select form-select-sm",
                 data: {
                   oroshi__orders__order_form_target: "bundledOrderSelect"
@@ -317,7 +317,7 @@
         </div>
 
         <div class="<%= @order.order_template.present? ? '' : 'd-none ' %>w-100 small p-2 d-flex place-items-center justify-content-center align-middle text-center border rounded bg-warning" data-oroshi--orders--order-form-target="templateWarning">
-            注文テンプレートの場合、計算はフォームに表示されますが、実行されません。注文テンプレートはテンプレートとしてのみ表示され、財務に影響を与える注文として表示されることはありません。
+            <%= t('oroshi.orders.dashboard.templates.template_note') %>
         </div>
 
     </div>

@@ -1,7 +1,7 @@
 <% if @supply_dates.any? %>
 <div id="price_actions_container" class="container" data-controller="oroshi--supplies--supply-price-actions">
     <%= form_with url: set_supply_prices_oroshi_supply_dates_path(supply_dates: @supply_dates.pluck(:date)), data: { oroshi__supplies__supply_price_actions_target: "priceForm" } do |f| %>
-    <%= f.fields_for :prices do |prices_form| %>
+    <%= fields_for :prices do |prices_form| %>
     <nav>
         <div class="nav nav-tabs" id="nav-tab" role="tablist">
             <% @supplier_organizations.each_with_index do |supplier_organization, index| %>
@@ -22,7 +22,7 @@
     <div class="d-flex flex-row justify-content-center align-items-center">
         <%= f.submit  t('oroshi.supplies.modals.price_actions.update_button'),
                     data: {
-                      confirm: "#{l(@supply_dates.first.date, format: :long)} ~ #{l(@supply_dates.last.date, format: :long)}#{t('oroshi.supplies.modals.price_actions.reflect_confirmation')}"
+                      confirm: t('oroshi.supplies.modals.price_actions.reflect_range_confirmation', start_date: l(@supply_dates.first.date, format: :long), end_date: l(@supply_dates.last.date, format: :long))
                     },
                     class: 'btn btn-primary' %>
     </div>

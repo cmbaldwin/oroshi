@@ -1,4 +1,5 @@
-<% suppliers = supplier_organization.suppliers.active %>
+<% suppliers = supplier_organization.suppliers.active.order(:supplier_number).to_a %>
+<% supplier_options = suppliers.map { |s| [t("oroshi.supplies.modals.price_actions.supplier_option", number: s.supplier_number, name: s.company_name), s.id] } %>
 <% variants = find_variants(@supply_dates, suppliers) %>
 <%= prices_form.fields_for supplier_organization.id.to_s do |organization_form| %>
   <div class="d-flex justify-content-center align-items-center">
@@ -7,13 +8,13 @@
     </div>
   </div>
   <div class="row">
-    <% suppliers.count.times do |i| %>
+    <% suppliers.size.times do |i| %>
       <%= organization_form.fields_for i.to_s do |basket_form| %>
         <div class="col-6 mb-3<%= ' d-none' if i.positive? %> price_card">
           <div class="card d-flex flex-row p-1 org_prices">
             <div id="suppliers_select_<%= i %>" class="suppliers_select flex-grow w-100 me-1">
               <%= basket_form.select 'supplier_ids', 
-                                      options_for_select(suppliers.order(:supplier_number).map{|s| ["#{s.supplier_number}番（#{s.company_name})", s.id] }), 
+                                      options_for_select(supplier_options), 
                                       {}, 
                                       { class: 'custom-select form-control form-control-sm h-100', 
                                         multiple: true,

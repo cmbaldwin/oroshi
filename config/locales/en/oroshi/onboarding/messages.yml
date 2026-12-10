@@ -1,0 +1,11 @@
+en:
+  oroshi:
+    onboarding:
+      messages:
+        step_completed: Step completed!
+        complete: Onboarding complete!
+        skipped: Onboarding skipped. You can resume at any time.
+        resuming: Resuming onboarding...
+        deleted: Deleted
+        invalid_step: Invalid step
+        sign_in_required: Please sign in to continue.

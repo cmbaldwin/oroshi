@@ -97,7 +97,7 @@ class Oroshi::ProductsController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def product_params
-    params.require(:oroshi_product)
+    oroshi_params(:product)
           .permit(:name, :units, :exterior_height, :exterior_width,
                   :exterior_depth, :active, :supply_type_id, :tax_rate,
                   :supply_loss_adjustment, :position, material_ids: [])

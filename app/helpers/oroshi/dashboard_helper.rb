@@ -43,14 +43,12 @@ module Oroshi::DashboardHelper
   end
 
   def print_product_variation_cost_estimate(explanation)
-    html = ""
-    html << "<b>#{explanation['title']}</b><br>"
-    html << "#{explanation['shipping_receptacle']}<br>"
-    html << "#{explanation['packagings']}<br>"
-    explanation["materials"].each do |material, data|
-      html << "<i>#{material}の #{data[:text]}</i><br>（#{data[:work]}）<br>"
+    br = tag.br
+    parts = [ tag.b(explanation["title"]), br, explanation["shipping_receptacle"], br, explanation["packagings"], br ]
+    (explanation["materials"] || {}).each do |material, data|
+      parts.push(tag.i("#{material}の #{data[:text]}"), br, "（#{data[:work]}）", br)
     end
-    html.html_safe
+    safe_join(parts)
   end
 
   def information_tippy(translation_key_suffix)

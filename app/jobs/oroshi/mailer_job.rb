@@ -4,11 +4,11 @@ class Oroshi::MailerJob < ApplicationJob
   queue_as :default
 
   def perform(invoice_id = nil, message_id = nil)
-    if invoice_id.nil? || message_id.nil?
+    if invoice_id.nil?
       send_all_unsent
     else
       invoice = Oroshi::Invoice.find(invoice_id)
-      message = Message.find(message_id)
+      message = Oroshi::JobMessage.find(message_id)
       send_invoices(invoice, message)
     end
   end
@@ -32,6 +32,7 @@ class Oroshi::MailerJob < ApplicationJob
       message&.message = "\u30E1\u30FC\u30EB\u306E\u9001\u4FE1\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002"
     end
     message&.save
+    invoice.broadcast_replace if invoice.respond_to?(:broadcast_replace)
   end
 
   def send_invoice_notifications(invoice)

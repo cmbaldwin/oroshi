@@ -246,10 +246,9 @@ en:
         order_categories: |
           Order categories are used to separate orders for financial
           and analytics purposes on pages such as Order Processing Income & Calculation.
-        order_categories: |
-          Buyer categories are used to separate orders for financial
-          and analytics purposes on pages such as Order Processing
-          Shipping Table, Income & Calculation.
+        payment_receipt_adjustment_types: |
+          Payment receipt adjustment types classify adjustments on a
+          payment receipt, such as transfer fees or discounts.
         payment_receipt: |
           Orders can be registered as payment receipts by buyers for
           record-keeping and tax purposes. In quick entry mode,

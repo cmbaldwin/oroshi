@@ -3,7 +3,7 @@
     <div class="modal-title w-100 d-flex flex-column gap-1 justify-content-center align-items-center align-middle" id="supplyActionModalLabel">
       <div class="fs-5"><%= Oroshi::ProductInventory.model_name.human %>管理</div>
     </div>
-    <button type="button" class="btn-close" data-action="oroshi--orders--order-dialog#close" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-action="oroshi--orders--order-dialog#close" aria-label="<%= t('common.buttons.close') %>"></button>
   </div>
   
   <div class="modal-header text-center d-flex flex-column gap-1">
@@ -16,14 +16,14 @@
     <% if @product_inventory.persisted? %>
       <%= turbo_frame_tag dom_id(@product_inventory), src: edit_oroshi_product_inventory_path(@product_inventory) %>
     <% else %>
-      <%= render 'new' %>
+      <%= render 'oroshi/product_inventories/new' %>
     <% end %>
 
   </div>
 
   <div class="modal-body">
 
-    <%= render partial: 'product_inventory', locals: { product_inventory: @product_inventory } %>
+    <%= render partial: 'oroshi/product_inventories/product_inventory', locals: { product_inventory: @product_inventory } %>
 
   </div>
   <div class="modal-footer">

@@ -3,6 +3,7 @@
 require "test_helper"
 require "capybara/rails"
 require "capybara/minitest"
+require_relative "support/capybara_chrome_reset_fix"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   include Devise::Test::IntegrationHelpers

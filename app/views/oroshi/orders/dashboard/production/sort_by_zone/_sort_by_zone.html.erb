@@ -2,7 +2,7 @@
   <div class="w-100 d-flex flex-column justify-content-start align-items-stretch align-middle gap-2">
     <% sorted = @products.group_by {|p| p.product_variations.map{|pv| pv.production_zones.map(&:name)}.flatten.uniq.join(', ') } %>
     <% sorted.each do |production_zone_ids, products| %>
-      <h6 class="fw-bold mt-2 align-self-start"><%= production_zone_ids %> ゾーン</h6>
+      <h6 class="fw-bold mt-2 align-self-start"><%= t('oroshi.orders.dashboard.production.zone_header', zone: production_zone_ids) %></h6>
       <% products.each do |product| %>
         <%= render "oroshi/orders/dashboard/production/sort_by_zone/#{output_format}", 
                     product: product, sort_by: sort_by %>

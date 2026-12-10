@@ -1,0 +1,174 @@
+<% scope = "oroshi.quick_look.index" %>
+<% ql = @quick_look %>
+<% content_for :title, t("#{scope}.title") %>
+<div class="container-fluid py-3 px-lg-4 quick-look" aria-label="<%= t("#{scope}.aria") %>">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h4 mb-0 d-flex align-items-center gap-2">
+      <%= icon("speedometer2", class: "text-primary") %><%= t("#{scope}.title") %>
+    </h1>
+    <div class="btn-group btn-group-sm" role="group">
+      <%= link_to icon("chevron-left"), oroshi.quick_look_path(date: @date - 1), class: "btn btn-outline-secondary", title: t("#{scope}.prev_day"), aria: { label: t("#{scope}.prev_day") } %>
+      <span class="btn btn-outline-secondary disabled text-body fw-semibold"><%= l(@date, format: :long) %></span>
+      <%= link_to icon("chevron-right"), oroshi.quick_look_path(date: @date + 1), class: "btn btn-outline-secondary", title: t("#{scope}.next_day"), aria: { label: t("#{scope}.next_day") } %>
+      <% unless @date == Time.zone.today %>
+        <%= link_to t("#{scope}.today"), oroshi.quick_look_path, class: "btn btn-outline-primary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if ql.empty? %>
+    <div class="card shadow-sm">
+      <div class="card-body text-center py-5">
+        <%= icon("inbox", class: "text-muted", size: 40) %>
+        <h2 class="h5 mt-3"><%= t("#{scope}.empty_title") %></h2>
+        <p class="text-muted mb-3"><%= t("#{scope}.empty_body") %></p>
+        <%= link_to t("#{scope}.open_orders"), oroshi.orders_path, class: "btn btn-primary btn-sm me-2" %>
+        <%= link_to t("#{scope}.open_supplies"), oroshi.supplies_path, class: "btn btn-outline-primary btn-sm" %>
+      </div>
+    </div>
+  <% else %>
+    <%# Stat tiles %>
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-xl-3">
+        <div class="card shadow-sm h-100 quick-look-stat"><div class="card-body">
+          <div class="quick-look-stat-label"><%= icon("clipboard-check") %> <%= t("#{scope}.stat_orders") %></div>
+          <div class="quick-look-stat-value"><%= number_with_delimiter(ql.order_count) %></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="card shadow-sm h-100 quick-look-stat"><div class="card-body">
+          <div class="quick-look-stat-label"><%= icon("truck") %> <%= t("#{scope}.stat_shipped") %></div>
+          <div class="quick-look-stat-value"><%= number_with_delimiter(ql.shipped_count) %></div>
+          <div class="progress mt-2" role="progressbar" style="height: 6px" aria-valuenow="<%= ql.shipped_ratio %>" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-success" style="width: <%= ql.shipped_ratio %>%"></div>
+          </div>
+          <div class="small text-muted mt-1"><%= t("#{scope}.stat_shipped_detail", count: ql.order_count, percent: ql.shipped_ratio) %></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="card shadow-sm h-100 quick-look-stat"><div class="card-body">
+          <div class="quick-look-stat-label"><%= icon("currency-yen") %> <%= t("#{scope}.stat_revenue") %></div>
+          <div class="quick-look-stat-value">¥<%= number_with_delimiter(ql.revenue.round) %></div>
+        </div></div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="card shadow-sm h-100 quick-look-stat"><div class="card-body">
+          <div class="quick-look-stat-label"><%= icon("box-seam") %> <%= t("#{scope}.stat_supply") %></div>
+          <% lines = ql.supply_today %>
+          <% if lines.any? %>
+            <% lines.first(3).each_with_index do |line, i| %>
+              <div class="<%= i.zero? ? 'quick-look-stat-value' : 'small text-muted' %>">
+                <%= number_with_delimiter(line.quantity.round(1)) %><small class="fs-6 fw-normal ms-1"><%= line.units %></small>
+                <span class="small text-muted fw-normal"><%= line.name %></span>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="text-muted mt-2"><%= t("#{scope}.no_supply") %></div>
+          <% end %>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <%# Buyers table + shipping status %>
+      <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold"><%= t("#{scope}.buyers_title") %></span>
+            <%= link_to t("#{scope}.open_orders"), oroshi.orders_path, class: "small" %>
+          </div>
+          <div class="card-body pb-2">
+            <div class="mb-3">
+              <div class="small text-muted mb-1"><%= t("#{scope}.shipping_status") %></div>
+              <div class="d-flex flex-wrap gap-2">
+                <% { "estimate" => "secondary", "confirmed" => "primary", "shipped" => "success" }.each do |status, color| %>
+                  <span class="badge rounded-pill text-bg-<%= color %> bg-opacity-75">
+                    <%= t("#{scope}.statuses.#{status}") %> <%= ql.status_counts[status] %>
+                  </span>
+                <% end %>
+              </div>
+            </div>
+            <% rows, others = ql.buyers %>
+            <% if rows.any? %>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <thead><tr>
+                    <th scope="col"><%= t("#{scope}.col_buyer") %></th>
+                    <th scope="col" class="text-end"><%= t("#{scope}.col_orders") %></th>
+                    <th scope="col" class="text-end"><%= t("#{scope}.col_items") %></th>
+                  </tr></thead>
+                  <tbody>
+                    <% rows.each do |b| %>
+                      <tr>
+                        <td class="text-truncate" style="max-width: 14rem">
+                          <span class="quick-look-dot" style="background-color: <%= b.color.presence || '#adb5bd' %>"></span><%= b.name %>
+                        </td>
+                        <td class="text-end"><%= number_with_delimiter(b.orders) %></td>
+                        <td class="text-end"><%= number_with_delimiter(b.items) %></td>
+                      </tr>
+                    <% end %>
+                    <% if others %>
+                      <tr class="text-muted">
+                        <td><span class="quick-look-dot"></span><%= t("#{scope}.other_buyers") %></td>
+                        <td class="text-end"><%= number_with_delimiter(others.orders) %></td>
+                        <td class="text-end"><%= number_with_delimiter(others.items) %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            <% else %>
+              <p class="text-muted text-center my-4"><%= t("#{scope}.no_orders") %></p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <%# Charts %>
+      <div class="col-lg-7 d-flex flex-column gap-3">
+        <% revenue = ql.revenue_series %>
+        <div class="card shadow-sm">
+          <div class="card-header bg-white fw-semibold"><%= t("#{scope}.revenue_chart") %></div>
+          <div class="card-body">
+            <% max = revenue.values.max.to_f %>
+            <% if max.positive? %>
+              <div class="quick-look-chart" role="img" aria-label="<%= t("#{scope}.revenue_chart") %>">
+                <% revenue.each do |day, value| %>
+                  <div class="quick-look-bar-col <%= 'is-today' if day == @date %> <%= 'is-future' if day > @date %>" title="<%= l(day, format: :short) %>: ¥<%= number_with_delimiter(value.round) %>">
+                    <div class="quick-look-bar" style="height: <%= (value / max * 100).round(1) %>%"></div>
+                    <div class="quick-look-bar-label"><%= day.day %></div>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-muted text-center my-3"><%= t("#{scope}.no_revenue") %></p>
+            <% end %>
+          </div>
+        </div>
+
+        <% supply = ql.supply_series %>
+        <div class="card shadow-sm">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-semibold"><%= ql.primary_supply_type ? t("#{scope}.supply_chart", name: ql.primary_supply_type[:name]) : t("#{scope}.stat_supply") %></span>
+            <%= link_to t("#{scope}.open_supplies"), oroshi.supplies_path, class: "small" %>
+          </div>
+          <div class="card-body">
+            <% smax = supply.values.max.to_f %>
+            <% if smax.positive? %>
+              <div class="quick-look-chart quick-look-chart-supply" role="img" aria-label="<%= t("#{scope}.supply_chart", name: ql.primary_supply_type[:name]) %>">
+                <% supply.each do |day, value| %>
+                  <div class="quick-look-bar-col <%= 'is-today' if day == @date %>" title="<%= l(day, format: :short) %>: <%= number_with_delimiter(value.round(1)) %><%= ql.primary_supply_type[:units] %>">
+                    <div class="quick-look-bar" style="height: <%= (value / smax * 100).round(1) %>%"></div>
+                    <div class="quick-look-bar-label"><%= day.day %></div>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <p class="text-muted text-center my-3"><%= t("#{scope}.no_supply_chart") %></p>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

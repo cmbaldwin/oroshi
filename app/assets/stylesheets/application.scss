@@ -18,6 +18,11 @@
 // Layout specific
 @import "onboarding";
 
+// Print styles for printable dashboard tables
+@import "oroshi/print";
+@import "oroshi/ticker";
+@import "oroshi/quick_look";
+
 // Controller specific
 @import "controllers/application";
 

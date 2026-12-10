@@ -18,11 +18,12 @@
             </thead>
             <tbody>
                 <% @supplies = Oroshi::Supply.where(supply_date: @supply_dates)
-                              .includes(supplier: :supplier_organization)
-                              .select{ |supply| supply.quantity&.positive? } %>
+                              .includes(:supply_date, supply_type_variation: :supply_type, supplier: :supplier_organization)
+                              .where("quantity > 0").to_a %>
                 <% @supplier_organizations.each do |supplier_organization| %>
                 <%# next if no supplies from this organization %>
-                <% current_supplies = @supplies.select{ |supply| supply.supplier.supplier_organization_id == supplier_organization.id } %>
+                <% @supplies_by_org ||= @supplies.group_by { |supply| supply.supplier.supplier_organization_id } %>
+                <% current_supplies = @supplies_by_org.fetch(supplier_organization.id, []) %>
                 <% if current_supplies.blank? %>
                 <tr>
                     <th scope="row" rowspan="1" class="align-middle table-secondary">

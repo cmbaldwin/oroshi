@@ -1,0 +1,5 @@
+en:
+  oroshi:
+    production_zones:
+      index:
+        loading: Loading...

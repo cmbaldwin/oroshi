@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Oroshi::Supply < ApplicationRecord
+  prepend Oroshi::EngineBroadcastRendering
   include ActionView::RecordIdentifier # for broadcasts
 
   # Callbacks

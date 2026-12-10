@@ -1,10 +1,10 @@
 <%= turbo_frame_tag 'oroshi_modal_content', class: 'modal-content' do  %>
 <div class="modal-header">
     <h5 class="modal-title"><%= Oroshi::OrderCategory.model_name.human %><%= t('common.buttons.edit') %></h5>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t('common.buttons.close') %>"></button>
 </div>
 <div class="modal-body">
-    <%= render 'order_categories_times_modal_form' %>
+    <%= render 'order_categories_modal_form' %>
     <div class="alert alert-success" role="alert">
         <%= t('common.messages.updated') %>
     </div>

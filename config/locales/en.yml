@@ -1,67 +1,48 @@
 en:
   common:
     buttons:
-      save: "Save"
-      cancel: "Cancel"
-      back: "Back"
-      next: "Next"
-      skip: "Skip"
-      close: "Close"
-      submit: "Submit"
-      delete: "Delete"
-      edit: "Edit"
-      create: "Create"
-      update: "Update"
-      search: "Search"
-      reset: "Reset"
-      clear: "Clear"
+      save: Save
+      cancel: Cancel
+      back: Back
+      next: Next
+      skip: Skip
+      close: Close
+      submit: Submit
+      delete: Delete
+      edit: Edit
+      create: Create
+      update: Update
+      search: Search
+      reset: Reset
     confirmations:
-      are_you_sure: "Are you sure?"
-      delete_confirmation: "Are you sure you want to delete this?"
+      are_you_sure: Are you sure?
     messages:
-      success: "Operation completed successfully"
-      error: "An error occurred"
-      not_found: "Not found"
+      success: Operation completed successfully
+      error: An error occurred
   oroshi:
-    common:
-      buttons:
-        skip_for_now: "Skip for now"
-        go_back: "Go back"
-        continue: "Continue"
-        finish: "Finish"
     onboarding:
-      title: "Welcome to Oroshi"
-      subtitle: "Let's set up your wholesale management system"
-      buttons:
-        skip_for_now: "Skip for now"
-        start: "Get Started"
       messages:
-        skip_confirm: "Are you sure you want to skip onboarding?"
-        checklist_hidden: "Onboarding checklist has been hidden"
-        completed: "Onboarding completed successfully"
-      steps:
-        company_info: "Company Information"
-        supply_reception_time: "Supply Reception Times"
-        supplier_organization: "Supplier Organizations"
-        supplier: "Suppliers"
-        supply_type: "Supply Types"
-        supply_type_variation: "Supply Type Variations"
-        buyer: "Buyers"
-        product: "Products"
-        product_variation: "Product Variations"
-        shipping_organization: "Shipping Organizations"
-        shipping_method: "Shipping Methods"
-        shipping_receptacle: "Shipping Receptacles"
-        order_category: "Order Categories"
+        checklist_hidden: Onboarding checklist has been hidden
       phases:
-        foundation: "Foundation"
-        supply_chain: "Supply Chain"
-        sales: "Sales"
-        shipping: "Shipping"
-      checklist:
-        title: "Setup Checklist"
-        incomplete: "%{count} incomplete"
-        view_progress: "View Progress"
-        dismiss: "Dismiss"
-    modal:
-      panel_title: "Order Details"
+        foundation: Foundation
+        supply_chain: Supply Chain
+        sales: Sales
+        shipping: Shipping
+  pending: Pending
+  ready: Ready
+  shipped: Shipped
+  demo_indicator:
+    banner: Demo mode
+    message: You are signed in to a demo account. The session ends automatically after 5 minutes.
+    switch_user: Sign in as another user
+    logout: Log out
+    time_left: Time left
+  activerecord:
+    template:
+      body: 'Please check the following fields:'
+      header:
+        one: 1 error occurred
+        other: "%{count} errors occurred"
+  date:
+    formats:
+      medium: "%b %d, %Y"

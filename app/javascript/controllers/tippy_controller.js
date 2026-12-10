@@ -17,6 +17,17 @@ export default class extends Controller {
       touch: "hold",
       theme: 'light-border', // Default theme with styled background
       placement: 'top', // Default placement
+      maxWidth: 350,
+      // Inside a <dialog> (top layer) or Bootstrap modal, mount in it so the tooltip stacks above it
+      // (and stays inside its focus trap); elsewhere use <body>.
+      appendTo: () => element.closest('dialog, .modal') || document.body,
+      zIndex: 2000, // above Bootstrap modals (1055) and offcanvas
+      popperOptions: {
+        modifiers: [
+          { name: 'flip', options: { fallbackPlacements: ['bottom', 'right', 'left'] } },
+          { name: 'preventOverflow', options: { padding: 8, altAxis: true } },
+        ],
+      },
     };
 
     // Merge options: basicOptions <- dataOptions <- expCardOptions (if exp_card class is present)

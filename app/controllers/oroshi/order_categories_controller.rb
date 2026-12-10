@@ -60,6 +60,6 @@ class Oroshi::OrderCategoriesController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def order_category_params
-    params.require(:oroshi_order_category).permit(:name, :color)
+    oroshi_params(:order_category).permit(:name, :color)
   end
 end

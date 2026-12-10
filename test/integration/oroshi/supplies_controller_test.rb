@@ -21,4 +21,12 @@ class Oroshi::SuppliesControllerTest < ActionDispatch::IntegrationTest
     patch oroshi_supply_path(supply), params: { oroshi_supply: updated_attributes }
     assert_response :success
   end
+
+  # Regression: the entry form posts params under `supply`, not `oroshi_supply`.
+  test "PATCH update accepts the form param key" do
+    supply = create(:oroshi_supply)
+    patch oroshi_supply_path(supply), params: { supply: { quantity: 12 } }
+    assert_response :success
+    assert_equal 12, supply.reload.quantity
+  end
 end

@@ -1,3 +1,4 @@
+import "controllers/oroshi/globals"
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
@@ -30,6 +31,15 @@ export default class extends Controller {
         emailTarget.classList.add('d-none');
       }
     });
+  }
+
+  // Preview links open the Typst PDF in a new tab; carry the form's paper size (A4/B4).
+  withPaper(event) {
+    const paper = this.element.querySelector('select[name="paper"]')?.value;
+    if (!paper) return;
+    const url = new URL(event.currentTarget.href, window.location.origin);
+    url.searchParams.set('paper', paper);
+    event.currentTarget.href = url.toString();
   }
 
   toggleSendAtInput(_event) {

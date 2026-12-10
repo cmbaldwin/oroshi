@@ -2,12 +2,13 @@ ja:
   layouts:
     application:
       title: "Oroshi"
-      description: "Oroshi Mangement System"
+      description: "Oroshi Management System"
       meta:
         title: "船曳商店"
       navbar:
         toggle: "トグルナビ"
         brand: "OROSHI"
+        quick_look: "概況"
         supplies: "原料供給"
         orders: "注文記載"
         order_search: "注文明細"

@@ -1,0 +1,7 @@
+en:
+  oroshi:
+    invoices:
+      modal:
+        mail_preview_title: Email preview
+        attachments_label: 'Attachments:'
+        browser_notice: 'Note: The display may vary slightly depending on the recipient''s browser or email client.'

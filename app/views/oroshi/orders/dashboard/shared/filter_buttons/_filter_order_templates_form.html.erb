@@ -21,22 +21,22 @@
                 } do |form| %>
 
     <!-- Select Fields -->
-    <%= form.label :order_category_ids, t('.order_category_ids_label'), class: 'form-label' %>
+    <%= form.label :order_category_ids, t('oroshi.orders.dashboard.shared.filter_buttons.order_category_ids_label'), class: 'form-label' %>
     <%= form.select :order_category_ids,
                     @unique_order_categories.map { |oc| [oc.name, oc.id] },
                     { selected: @order_category_ids },
                     { multiple: true, class: 'form-select form-select-sm' } %>
-    <%= form.label :buyer_category_ids, t('.buyer_category_ids_label'), class: 'form-label' %>
+    <%= form.label :buyer_category_ids, t('oroshi.orders.dashboard.shared.filter_buttons.buyer_category_ids_label'), class: 'form-label' %>
     <%= form.select :buyer_category_ids,
                     @unique_buyer_categories.map { |oc| [oc.name, oc.id] },
                     { selected: @buyer_category_ids },
                     { multiple: true, class: 'form-select form-select-sm' } %>
-    <%= form.label :buyer_ids, t('.buyer_ids_label'), class: 'form-label' %>
+    <%= form.label :buyer_ids, t('oroshi.orders.dashboard.shared.filter_buttons.buyer_ids_label'), class: 'form-label' %>
     <%= form.select :buyer_ids,
                     @unique_buyers.map { |buyer| [buyer.name, buyer.id] },
                     { selected: @buyer_ids },
                     { multiple: true, class: 'form-select form-select-sm' } %>
-    <%= form.label :shipping_method_ids, t('.shipping_method_ids_label'), class: 'form-label' %>
+    <%= form.label :shipping_method_ids, t('oroshi.orders.dashboard.shared.filter_buttons.shipping_method_ids_label'), class: 'form-label' %>
     <%= form.select :shipping_method_ids, 
                     @unique_shipping_methods.map { |shipping_method| [shipping_method.name, shipping_method.id] }, 
                     { selected: @shipping_method_ids }, 
@@ -51,13 +51,13 @@
     <div class="form-check form-switch">
         <%= form.check_box toggle_param, 
                            { checked: toggle_state, class: 'form-check-input' }, '1', '0' %>
-        <%= form.label toggle_param, "#{model_name}のボタンを表示する", class: 'form-check-label' %>
+        <%= form.label toggle_param, t('oroshi.orders.dashboard.shared.filter_buttons.show_model_buttons_label', model: model_name), class: 'form-check-label' %>
     </div>
     <% end %>
 
     <!-- Submit Buttons -->
-    <%= form.submit "フィルター", class: 'btn btn-sm btn-primary' %>
-    <%= form.submit 'リセット', class: 'btn btn-sm btn-secondary', data: { action: 'click->oroshi--orders--order-dashboard#resetOrderFilters' } %>
+    <%= form.submit t('oroshi.orders.dashboard.shared.filter_buttons.filter_label'), class: 'btn btn-sm btn-primary' %>
+    <%= form.submit t('oroshi.orders.dashboard.shared.filter_buttons.reset_label'), class: 'btn btn-sm btn-secondary', data: { action: 'click->oroshi--orders--order-dashboard#resetOrderFilters' } %>
 
     <% end %>
 </div>

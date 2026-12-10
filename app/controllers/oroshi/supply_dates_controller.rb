@@ -6,7 +6,6 @@ class Oroshi::SupplyDatesController < Oroshi::ApplicationController
   before_action :set_supply_dates
   before_action :set_supplier_organizations
   before_action :set_entry_vars, only: %i[entry]
-  before_action :set_message, only: %i[checklist]
 
   # GET /oroshi/supply_dates/:date
   def show; end
@@ -15,10 +14,15 @@ class Oroshi::SupplyDatesController < Oroshi::ApplicationController
   def entry; end
 
   # GET /oroshi/supply_dates/:date/checklist/:region_id/:supply_reception_time_ids
+  # Renders the Typst 供給・受入チェック表 in-request and opens it inline (paper: a4 | b4).
   def checklist
-    Oroshi::SupplyCheckJob.perform_later(params[:date], @message.id,
-                                         [ params[:subregion_ids] ], params[:supply_reception_time_ids])
-    head :ok
+    return head :not_found unless Oroshi::SupplyDate.exists?(date: params[:date])
+
+    document = Oroshi::Documents::SupplyCheck.new(params[:date], [ params[:subregion_ids] ],
+                                                  params[:supply_reception_time_ids].to_s.split("/"),
+                                                  paper: params[:paper].presence)
+    filename = "#{t('oroshi.supply_dates.pdf.filename')} #{params[:date]}.pdf"
+    send_data document.render, filename: filename, type: "application/pdf", disposition: "inline"
   end
 
   def supply_price_actions
@@ -46,7 +50,7 @@ class Oroshi::SupplyDatesController < Oroshi::ApplicationController
   end
 
   def supply_date_params
-    params.require(:oroshi_supply_date)
+    oroshi_params(:supply_date)
           .permit(:date)
   end
 
@@ -61,10 +65,12 @@ class Oroshi::SupplyDatesController < Oroshi::ApplicationController
 
   def set_supply_dates
     date = params[:date]
-    @dates = params[:supply_dates]
+    # Collection actions (price/invoice modals) take ?supply_dates[]=...; with none
+    # given they render an empty modal instead of raising on nil.
+    @dates = Array(params[:supply_dates]).compact_blank
     if date
       @supply_date = Oroshi::SupplyDate.find_or_create_by(date: params[:date])
-    elsif @dates
+    else
       @supply_dates = Oroshi::SupplyDate.where(date: @dates).order(:date)
       @supplier_organizations = @supply_dates.map(&:supplier_organizations).flatten.uniq
     end
@@ -85,22 +91,6 @@ class Oroshi::SupplyDatesController < Oroshi::ApplicationController
                 .includes(:supplier, :supply_type_variation, :supply_date, :supply_reception_time)
                 .where(supply_date: @supply_date, supply_reception_time: @supply_reception_time,
                        supplier: @supplier_organization.suppliers)
-  end
-
-  def set_message
-    @filename = "#{t('oroshi.supply_dates.pdf.filename')} #{params.values[2..].join}.pdf"
-    @message = Message.new(
-      state: false,
-      message: "#{params[:date]}#{t('oroshi.supply_dates.pdf.processing_message')}",
-      data: {
-        user: current_user.id,
-        model: "supply_check",
-        supply_date: params[:date],
-        filename: @filename,
-        expiration: (DateTime.now + 1.day)
-      }
-    )
-    @message.save
   end
 
   def render_modal(path)

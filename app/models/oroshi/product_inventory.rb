@@ -33,17 +33,11 @@ class Oroshi::ProductInventory < ApplicationRecord
   end
 
   def convert_outstanding_orders_to_requests
-    order_item_sum = orders.map do |order|
-      next if order.shipped?
+    order_item_sum = orders.reject(&:shipped?).sum { |order| order.item_quantity.to_i }
 
-      order.item_quantity
-    end.sum
-
-    request_item_sum = production_requests.map do |production_request|
-      next if production_request.completed?
-
-      [ production_request.request_quantity, production_request.fulfilled_quantity ].max
-    end.sum
+    request_item_sum = production_requests.reject(&:completed?).sum do |production_request|
+      [ production_request.request_quantity.to_i, production_request.fulfilled_quantity.to_i ].max
+    end
 
     request_amount = order_item_sum - request_item_sum
     return if request_amount.zero?

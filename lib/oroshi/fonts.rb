@@ -2,7 +2,7 @@
 
 module Oroshi
   # Helper module for managing Japanese font paths in the engine
-  # Used by Prawn PDF generation classes
+  # Used by the Typst document renderer (Oroshi::TypstRenderer)
   module Fonts
     class << self
       # Returns the absolute path to a font file in the engine's assets
@@ -10,24 +10,6 @@ module Oroshi
       # @return [String] Absolute path to the font file
       def font_path(font_name)
         Oroshi::Engine.root.join("app/assets/fonts/#{font_name}").to_s
-      end
-
-      # Configures Prawn document with Japanese fonts
-      # @param pdf [Prawn::Document] The Prawn document instance
-      def configure_prawn_fonts(pdf)
-        pdf.font_families.update(
-          "MPLUS1p" => {
-            normal: font_path("MPLUS1p-Regular.ttf"),
-            bold: font_path("MPLUS1p-Bold.ttf"),
-            light: font_path("MPLUS1p-Light.ttf")
-          },
-          "SawarabiMincho" => {
-            normal: font_path("SawarabiMincho-Regular.ttf")
-          },
-          "TakaoPMincho" => {
-            normal: font_path("TakaoPMincho.ttf")
-          }
-        )
       end
 
       # Returns all available font families

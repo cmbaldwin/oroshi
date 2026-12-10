@@ -4,6 +4,7 @@ require "test_helper"
 
 class Oroshi::SupplyDatesControllerTest < ActionDispatch::IntegrationTest
   include Oroshi::SuppliesHelper
+  include PdfAssertions
 
   setup do
     @admin = create(:user, :admin)
@@ -21,9 +22,22 @@ class Oroshi::SupplyDatesControllerTest < ActionDispatch::IntegrationTest
   end
 
   # GET #checklist
-  test "GET checklist returns http success" do
+  test "GET checklist renders the supply check PDF inline, A4 by default and B4 on request" do
+    supply_date = create(:oroshi_supply_date)
+    reception_time = create(:oroshi_supply_reception_time)
+    get checklist_oroshi_supply_date_path(supply_date.date, "1", reception_time.id)
+    assert_response :success
+    assert_equal "application/pdf", response.media_type
+    assert_pdf_paper response.body, :a4, :portrait
+
+    get checklist_oroshi_supply_date_path(supply_date.date, "1", reception_time.id, paper: "b4")
+    assert_pdf_paper response.body, :b4, :portrait
+  end
+
+  test "GET checklist for a date without supplies still renders" do
     get checklist_oroshi_supply_date_path("2022-01-01", "1", "1")
     assert_response :success
+    assert_equal "application/pdf", response.media_type
   end
 
   # GET #supply_price_actions

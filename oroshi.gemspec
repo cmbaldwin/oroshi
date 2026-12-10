@@ -59,11 +59,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "order_query", "~> 0.5"
 
   # PDF Generation
-  spec.add_dependency "prawn", "2.4.0"
-  spec.add_dependency "prawn-table", "~> 0.2"
+  spec.add_dependency "typst", ">= 0.15.1.10", "< 0.16" # precompiled native gems, no system binary needed
   spec.add_dependency "combine_pdf", "~> 1.0"
-  spec.add_dependency "ttfunk", "1.7.0"
-  spec.add_dependency "matrix", "~> 0.4"
 
   # File handling
   spec.add_dependency "file_validators", "~> 3.0"

@@ -9,7 +9,7 @@
       <!-- Header Row -->
       <tr>
         <th class="fst-italic small fw-normal">
-          <%= sort_by == 'shipping_date' ? '出荷日' : '製造日' %>/商品変種 
+          <%= t('oroshi.orders.dashboard.production.sort_by_label', sort_by: (sort_by == 'shipping_date' ? t('oroshi.orders.dashboard.production.shipping_date_label') : t('oroshi.orders.dashboard.production.manufacture_date_label'))) %> 
         </th>
         <% product_variations_by_region.each do |region, region_product_variations| %>
           <th scope="col" class="p-1 bg-light opacity-50 align-middle justify-content-center align-items-center small vertical" rowspan=4> 

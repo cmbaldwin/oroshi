@@ -23,7 +23,9 @@ module SupplyPriceAssignment
   def process_price_assignments
     clean_supply_dates
     @results = {}
-    supply_prices_params["prices"].each do |supplier_organization_id, baskets|
+    # Accept legacy "[prices]" keys (form_with without a scope) as well as "prices".
+    prices = supply_prices_params["prices"] || supply_prices_params["[prices]"] || {}
+    prices.each do |supplier_organization_id, baskets|
       @current_organization = supplier_organization_id
       process_baskets(baskets)
     end
@@ -35,8 +37,8 @@ module SupplyPriceAssignment
 
   def process_baskets(baskets)
     baskets.each_value do |basket_hash|
-      supplier_ids = basket_hash["supplier_ids"].compact_blank
-      basket_prices = basket_hash["basket_prices"]
+      supplier_ids = Array(basket_hash["supplier_ids"]).compact_blank
+      basket_prices = basket_hash["basket_prices"] || {}
       next if supplier_ids.empty? || basket_prices.values.map(&:to_f).sum.zero?
 
       process_supply_prices(supplier_ids, basket_prices)

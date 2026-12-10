@@ -95,6 +95,10 @@ module Oroshi
                    desc: "Skip User model generation (if already exists)"
       class_option :run_migrations, type: :boolean, default: false,
                    desc: "Run db:migrate after copying migrations"
+      class_option :demo_data, type: :boolean, default: nil,
+                   desc: "Seed demo data (skips the interactive question)"
+      class_option :onboarding, type: :boolean, default: nil,
+                   desc: "Enable onboarding UI (skips the interactive question)"
 
       # Step 1: Display welcome message
       def welcome
@@ -110,8 +114,7 @@ module Oroshi
         say ""
 
         # Ask about data seeding
-        @seed_choice = ask("Would you like to seed demo data?", :cyan, limited_to: %w[yes no y n])
-        @seed_demo_data = %w[yes y].include?(@seed_choice.downcase)
+        @seed_demo_data = setup_answer(:demo_data, "Would you like to seed demo data?")
 
         say ""
 
@@ -120,8 +123,7 @@ module Oroshi
           say "Note: Demo data includes all required records, so onboarding is not needed.", :yellow
           @enable_onboarding = false
         else
-          @onboarding_choice = ask("Enable onboarding UI for initial setup?", :cyan, limited_to: %w[yes no y n])
-          @enable_onboarding = %w[yes y].include?(@onboarding_choice.downcase)
+          @enable_onboarding = setup_answer(:onboarding, "Enable onboarding UI for initial setup?")
         end
 
         say ""
@@ -272,13 +274,13 @@ module Oroshi
         say ""
 
         # Prompt for admin credentials
-        admin_email = ask("Admin email (default: admin@#{app_name}.local):", :cyan)
+        admin_email = interactive_ask("Admin email (default: admin@#{app_name}.local):", :cyan)
         admin_email = "admin@#{app_name}.local" if admin_email.blank?
 
-        admin_username = ask("Admin username (default: admin):", :cyan)
+        admin_username = interactive_ask("Admin username (default: admin):", :cyan)
         admin_username = "admin" if admin_username.blank?
 
-        admin_password = ask("Admin password (default: auto-generated):", :cyan, echo: false)
+        admin_password = interactive_ask("Admin password (default: auto-generated):", :cyan, echo: false)
         say "" # New line after password input
 
         if admin_password.blank?
@@ -423,6 +425,22 @@ module Oroshi
         say "  - CLAUDE.md - Production deployment guide"
         say ""
         say "=" * 80, :green
+      end
+
+      private
+
+      # Free-text prompt; returns "" (so the caller's default applies) when not on a TTY.
+      def interactive_ask(question, *args, **kwargs)
+        $stdin.tty? ? ask(question, *args, **kwargs) : ""
+      end
+
+      # An explicit --[no-]<option> wins; otherwise ask, but only on an interactive
+      # terminal (CI, test runs and piped installs would otherwise block on stdin).
+      def setup_answer(option, question)
+        return options[option] unless options[option].nil?
+        return false unless $stdin.tty?
+
+        %w[yes y].include?(ask(question, :cyan, limited_to: %w[yes no y n]).to_s.downcase)
       end
     end
   end

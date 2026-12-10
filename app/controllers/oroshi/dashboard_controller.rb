@@ -67,7 +67,9 @@ class Oroshi::DashboardController < Oroshi::ApplicationController
 
   # GET /oroshi/dashboard/subregions
   def subregions
-    country = Carmen::Country.coded(params[:country_id])
+    country = Carmen::Country.coded(params[:country_id].to_s)
+    return render(json: { subregions: [] }, status: :not_found) unless country
+
     subregions = country.subregions.map { |s| { name: s.name, code: s.code } }
 
     render json: { subregions: subregions }

@@ -10,12 +10,12 @@
 
     <% new_production_request_path = if @product_inventory.persisted?
                                     new_oroshi_production_request_path(
-                                      oroshi_production_request: {
+                                      production_request: {
                                         product_inventory_id: @product_inventory.id
                                       })
                                   else
                                     new_oroshi_production_request_path(
-                                      oroshi_production_request: {
+                                      production_request: {
                                         product_inventory_attributes: {
                                           product_variation_id: @product_inventory.product_variation_id,
                                           manufacture_date: @product_inventory.manufacture_date,

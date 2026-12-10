@@ -44,7 +44,7 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
     @unique_buyers_with_outstanding_payments = Oroshi::Buyer.active.joins(:orders)
                                                             .merge(Oroshi::Order.payment_orphans)
                                                             .distinct
-    render "oroshi/payment_receipts/dashboard/quick_entry/buyer_outstanding_list"
+    render partial: "oroshi/payment_receipts/dashboard/quick_entry/buyer_outstanding_list"
   end
 
   # POST /oroshi/payment_receipts
@@ -106,20 +106,19 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
   end
 
   def convert_date_format(date_param_key)
-    return unless params[:oroshi_payment_receipt][date_param_key].present?
+    # Forms post `payment_receipt[...]` (engine param_key); older callers `oroshi_payment_receipt[...]`.
+    receipt_params = oroshi_params(:payment_receipt)
+    japanese_date = receipt_params[date_param_key]
+    return if japanese_date.blank?
 
-    japanese_date = params[:oroshi_payment_receipt][date_param_key]
-    begin
-      parsed_date = Date.strptime(japanese_date, "%Y\u5E74%m\u6708%d\u65E5")
-      params[:oroshi_payment_receipt][date_param_key] = parsed_date.strftime("%Y-%m-%d")
-    rescue ArgumentError
-      # Handle invalid date format if necessary
-    end
+    receipt_params[date_param_key] = Date.strptime(japanese_date, "%Y\u5E74%m\u6708%d\u65E5").strftime("%Y-%m-%d")
+  rescue ArgumentError
+    # Already ISO (or invalid): leave it for model validation.
   end
 
   # Only allow a list of trusted parameters through.
   def payment_receipt_params
-    params.require(:oroshi_payment_receipt).permit(
+    oroshi_params(:payment_receipt).permit(
       :buyer_id, :deposit_date, :total, :payment_receipt_adjustment_type_id,
       :deposit_total, :note, :issue_date, :deadline_date,
       order_ids: [],

@@ -3,7 +3,7 @@
     <div class="d-flex justify-content-around place-items-center align-middle mb-1">
       <% @materials.each do |material| %>
         <% if material.image.attached? %>
-          <%= image_tag url_for(material.image), 
+          <%= image_tag main_app.url_for(material.image), 
                         class: 'img-thumbnail rounded',
                         style: 'height: 70px;' %>
         <% end %>

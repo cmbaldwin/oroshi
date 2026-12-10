@@ -45,6 +45,9 @@ Oroshi::Engine.routes.draw do
     end
   end
 
+  # 概況 overview (today's orders, shipping, supply, revenue)
+  get "quick_look", to: "quick_look#index", as: :quick_look
+
   namespace :dashboard do
     %w[home suppliers_organizations supply_types
        shipping buyers materials products stats company].each do |tab|
@@ -154,7 +157,7 @@ Oroshi::Engine.routes.draw do
   get "orders/calendar", to: "orders#calendar", as: :orders_calendar
   get "orders/calendar/orders", to: "orders#calendar_orders", as: :calendar_orders
   get "orders/search", to: "orders#search", as: :search_orders
-  get "orders(/:date)", to: "orders#index", as: :orders
+  get "orders(/:date)", to: "orders#index", as: :orders, constraints: { date: /\d{4}-\d{1,2}-\d{1,2}/ }
   get "orders(/:date)/new", to: "orders#new", as: :new_order
   post "orders/from_template/:template_id", to: "orders#new_order_from_template", as: :new_order_from_template
   delete "orders/templates/:template_id", to: "orders#destroy_template", as: :delete_template
@@ -170,6 +173,10 @@ Oroshi::Engine.routes.draw do
     get "/shipping_chart", to: "orders#shipping_chart", as: :order_shipping_chart
     get "/shipping_list", to: "orders#shipping_list", as: :order_shipping_list
     get "/shipping_slips", to: "orders#shipping_slips", as: :order_shipping_slips
+
+    # Typst PDF / CSV exports of the other dashboard tabs (Oroshi::Documents::Dashboard::TYPES)
+    get "/documents/:document_type", to: "orders#dashboard_document", as: :order_dashboard_document,
+                                     defaults: { format: :pdf }, constraints: { document_type: /[a-z_]+/ }
 
     # Supply Usage view sub-frames
     get "/supply_volumes", to: "orders#supply_volumes", as: :order_supply_volumes
@@ -193,7 +200,6 @@ Oroshi::Engine.routes.draw do
   end
 
   resources :payment_receipt_adjustment_types, except: %i[destroy show]
-  resources :payment_receipt_adjustments, except: %i[index]
   %w[quick_entry single_entry search buyer_outstanding_list].each do |action|
     get "payment_receipts/#{action}", to: "payment_receipts##{action}", as: "payment_receipts_#{action}"
   end

@@ -45,7 +45,7 @@ gem "statistics" # Statistical calculations
 gem "jbuilder", "~> 2.5"
 
 # Core utilities
-gem "bcrypt", "~> 3.1.7"              # Password hashing
+gem "bcrypt", "~> 3.1.22"             # Password hashing
 gem "bootsnap", ">= 1.1.0", require: false # Boot time optimization
 gem "awesome_print"                   # Pretty print Ruby objects
 gem "carmen"                          # Country and region data

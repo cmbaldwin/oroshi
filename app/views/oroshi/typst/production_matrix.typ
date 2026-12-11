@@ -18,7 +18,7 @@
       text(size: size-xs, fill: muted, l.label),
       text(size: size-md, weight: "bold", num(main)))
     if l.stock != none {
-      align(right, text(size: size-xs, fill: muted)[#num(l.freight) − 在庫 #num(l.stock)])
+      align(right, text(size: size-xs, fill: muted)[#num(l.freight) − #lbl("in_stock", "在庫") #num(l.stock)])
     }
   }))
 }
@@ -26,7 +26,7 @@
 #let totals-box(totals) = {
   if totals.len() == 0 { return [] }
   block(width: 100%, inset: (x: 6pt, y: 5pt), fill: zebra-fill, stroke: (top: rule), {
-    text(size: size-xs, fill: muted, tracking: 0.04em)[必要供給量]
+    text(size: size-xs, fill: muted, tracking: 0.04em, lbl("required_supply", "必要供給量"))
     v(-2pt)
     for t in totals {
       grid(columns: (1fr, auto), column-gutter: 6pt, align: (left + bottom, right + bottom),
@@ -65,7 +65,7 @@
 }
 
 #if d.zones.len() == 0 {
-  align(center, pad(top: 30mm, text(fill: muted, size: size-md)[この期間の注文・在庫はありません。]))
+  align(center, pad(top: 30mm, text(fill: muted, size: size-md, lbl("no_data", "この期間の注文・在庫はありません。"))))
 }
 
 #for zone in d.zones {
@@ -85,11 +85,11 @@
 
 #if d.totals.len() > 0 {
   block(breakable: false, {
-    block-title[必要供給量 合計]
+    block-title(lbl("required_supply_total", "必要供給量 合計"))
     data-table(
       columns: (1fr, 30mm, 14mm),
       aligns: (left, right, left),
-      head: ("供給", "量", "単位"),
+      head: (lbl("supply", "供給"), lbl("volume", "量"), lbl("unit", "単位")),
       rows: d.totals.map(t => (t.name, text(weight: "bold", size: size-md, num(t.volume)), text(fill: muted, t.units))),
     )
   })

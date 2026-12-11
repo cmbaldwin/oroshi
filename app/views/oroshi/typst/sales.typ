@@ -36,7 +36,7 @@
         text(weight: "bold", yen(r.revenue)),
       )),
       foot: ((
-        tt(colspan: 2, align: left)[#lbl("subtotal", "小計")　#text(weight: "regular", size: size-sm, fill: muted)[#b.rows.len() #lbl("items_suffix", "件")]],
+        tt(colspan: 2, align: left)[#lbl("subtotal", "小計")#h(1em)#text(weight: "regular", size: size-sm, fill: muted)[#b.rows.len() #lbl("items_suffix", "件")]],
         tt(num(b.quantity)),
         tt[],
         tt(text(fill: accent, yen(b.revenue))),

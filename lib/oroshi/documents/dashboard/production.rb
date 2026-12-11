@@ -51,14 +51,27 @@ module Oroshi
 
         def zone_label(zone)
           name = zone.presence || "—"
-          name.include?("ゾーン") ? name : "#{name} ゾーン"
+          name.downcase.include?(doc_format(:zone_word)) ? name : I18n.t("oroshi.documents.formats.zone", name: name)
         end
 
         # Readable form of ProductVariation#production_supply_name (which carries HTML and blanks).
         def supply_name(variation)
           supply_variations = variation.supply_type_variations.map(&:name).compact_blank
           name = [ variation.region&.name, variation.supply_type&.name ].compact_blank.join(" · ")
-          supply_variations.any? ? "#{name}（#{supply_variations.join('・')}）" : name
+          return name if supply_variations.none?
+
+          I18n.t("oroshi.documents.formats.supply_with_variations",
+                 name: name, variations: supply_variations.join(doc_format(:variation_separator)))
+        end
+
+        # ProductInventory#to_s / #to_short_s in the document locale.
+        def shelf_life(inventory)
+          I18n.t("oroshi.documents.formats.shelf_life", days: (inventory.expiration_date - inventory.manufacture_date).to_i)
+        end
+
+        def inventory_text(inventory)
+          I18n.t("oroshi.documents.formats.inventory", date: I18n.l(inventory.manufacture_date, format: doc_format(:short)),
+                                                       shelf_life: shelf_life(inventory))
         end
 
         def variation_label(variation)

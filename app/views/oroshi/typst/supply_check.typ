@@ -24,7 +24,7 @@
     box(stroke: grid-line, inset: 6pt, width: 52mm, {
       set text(size: size-sm)
       set par(leading: 0.4em)
-      [*〇*＝#lbl("ok", "適切")　*×*＝#lbl("ng", "不適切") \ #lbl("ng_instructions", "不適切な場合は備考欄に日付と説明を書いてください。")]
+      [*#lbl("ok_mark", "〇")*#lbl("equals", "＝")#lbl("ok", "適切")#lbl("gap", "　")*×*#lbl("equals", "＝")#lbl("ng", "不適切") \ #lbl("ng_instructions", "不適切な場合は備考欄に日付と説明を書いてください。")]
     }),
     table(
       columns: (17mm, 17mm), inset: 3pt, stroke: grid-line, align: center + horizon,
@@ -86,7 +86,7 @@
     cells.push(table.cell(colspan: 5, fill: if s.inactive { off-fill }, inset: (x: 5pt, y: 3.5pt), {
       set text(size: size-sm, weight: "light")
       if s.buckets.len() == 0 { box(height: 3.2mm) }
-      s.buckets.map(b => [#text(weight: "regular", b.variation)#h(3pt)#b.quantities.map(q => num(q)).join(h(5pt))]).join([#h(5pt)・#h(5pt)])
+      s.buckets.map(b => [#text(weight: "regular", b.variation)#h(3pt)#b.quantities.map(q => num(q)).join(h(5pt))]).join([#h(5pt)#lbl("list_separator", "・")#h(5pt)])
     }))
   }
   cells
@@ -104,8 +104,8 @@
       #lbl("criteria_tag", "漁獲場所、むき身の量、生産者の名前または記録番号を記載するタグを確認する。")
     ],
     [
-      *● #lbl("frequency_title", "記録の頻度")*：#lbl("frequency_body", "入荷ごとに海域および生産者別に行う。") \
-      *● #lbl("remarks_title", "備考欄")*：#lbl("remarks_body", "生産者の原料の質・状態についての一言を記入する、または最終判定が×の場合、その理由と措置を記入する。")
+      *● #lbl("frequency_title", "記録の頻度")*#lbl("colon", "：")#lbl("frequency_body", "入荷ごとに海域および生産者別に行う。") \
+      *● #lbl("remarks_title", "備考欄")*#lbl("colon", "：")#lbl("remarks_body", "生産者の原料の質・状態についての一言を記入する、または最終判定が×の場合、その理由と措置を記入する。")
     ],
   )
 }
@@ -116,7 +116,7 @@
 
 #for (i, p) in d.pages.enumerate() {
   if i > 0 { pagebreak() }
-  section(none, subtitle: p.subregion + "　" + p.time)
+  section(none, subtitle: p.subregion + lbl("contact_separator", "　") + p.time)
   form-header(p)
   table(
     columns: (15mm, 20mm, 1fr, 1fr, 1fr, 1fr, 1fr, 1.25fr),

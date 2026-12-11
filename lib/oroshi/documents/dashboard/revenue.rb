@@ -34,7 +34,7 @@ module Oroshi
           expenses = orders.sum(&:expenses)
           profit = orders.sum(&:total)
 
-          { meta: document_meta("収入・計算"),
+          { meta: document_meta(doc_t(:kind)),
             summary: { income: yen(income), expenses: yen(expenses), extra: yen(buyer_costs + method_costs),
                        total: yen(profit - buyer_costs - method_costs) },
             products: products,

@@ -6,8 +6,6 @@ module Oroshi
       # 供給量: supply volume needed per region/product/variation for the day's orders,
       # and ordered vs. inventoried quantities per product variation.
       class SupplyVolumes < Dashboard
-        UNSET_REGION = "未設定地域"
-
         private
 
         def template
@@ -23,11 +21,11 @@ module Oroshi
         end
 
         def build_data
-          { meta: document_meta("供給量"), regions: regions, inventories: inventories }
+          { meta: document_meta(doc_t(:kind)), regions: regions, inventories: inventories }
         end
 
         def regions
-          orders.group_by { |order| order.product_variation.region&.name || UNSET_REGION }.sort_by(&:first)
+          orders.group_by { |order| order.product_variation.region&.name || doc_t(:unset_region) }.sort_by(&:first)
                 .map do |region, region_orders|
             products = region_orders.group_by(&:product).map do |product, product_orders|
               adjustment = product.supply_loss_adjustment.to_f

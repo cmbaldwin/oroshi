@@ -74,11 +74,11 @@ module Oroshi
       end
 
       def document_meta(kind)
-        meta(kind: kind, title: title_text, subtitle: filter_details.presence, date: jp_date(@date))
+        meta(kind: kind, title: title_text, subtitle: filter_details.presence, date: doc_date(@date))
       end
 
       def title_text
-        [ @shipping_organization&.name, "出荷表" ].compact.join(" ")
+        [ @shipping_organization&.name, I18n.t("oroshi.documents.shipping.title") ].compact.join(" ")
       end
 
       def filter_details
@@ -114,7 +114,7 @@ module Oroshi
             total: number(buyer_orders.sum(&:freight_quantity)) }
         end
 
-        { meta: document_meta("荷物確認用出荷表"),
+        { meta: document_meta(doc_t(:kind)),
           buyer_label: Oroshi::Buyer.model_name.human,
           products: @products.map(&:name),
           rows: rows,
@@ -130,7 +130,7 @@ module Oroshi
             item_quantity: number(order.item_quantity), freight_quantity: number(order.freight_quantity),
             note: order.note.presence }
         end
-        { meta: document_meta("まとめた出荷明細表"),
+        { meta: document_meta(doc_t(:kind)),
           rows: rows,
           totals: { item_quantity: number(orders_list.sum { |o| o.item_quantity.to_f }),
                     freight_quantity: number(orders_list.sum { |o| o.freight_quantity.to_f }) } }
@@ -148,7 +148,7 @@ module Oroshi
             totals: { item_quantity: number(buyer_orders.sum { |o| o.item_quantity.to_f }),
                       freight_quantity: number(buyer_orders.sum { |o| o.freight_quantity.to_f }) } }
         end
-        { meta: document_meta("卸先用出荷表"),
+        { meta: document_meta(doc_t(:kind)),
           shipping_organization: @shipping_organization&.name,
           slips: slips }
       end

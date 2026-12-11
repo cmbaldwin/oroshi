@@ -53,7 +53,7 @@ module Oroshi
       end
 
       def title
-        I18n.t("oroshi.orders.documents.#{@document_type}", locale: :ja)
+        I18n.t("oroshi.orders.documents.#{@document_type}")
       end
 
       private
@@ -68,11 +68,11 @@ module Oroshi
       end
 
       def document_meta(kind, subtitle: nil)
-        meta(kind: kind, title: title, subtitle: subtitle.presence || filter_details.presence, date: jp_date(@date))
+        meta(kind: kind, title: title, subtitle: subtitle.presence || filter_details.presence, date: doc_date(@date))
       end
 
       def short_date(date)
-        I18n.l(date, format: "%-m月%-d日(%a)", locale: :ja)
+        I18n.l(date, format: doc_format(:day))
       end
 
       def plain(text)

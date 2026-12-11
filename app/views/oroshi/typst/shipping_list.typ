@@ -27,14 +27,15 @@
   columns: (9pt, auto, 1.3fr, 1.2fr, 1fr, 13mm, 13mm, 1.8fr),
   aligns: (center, left, left, left, left, right, right, left),
   head: (
-    table.cell(colspan: 2, align: left + horizon, fill: accent-tint, text(size: size-sm, weight: "bold")[卸先]),
-    "商品", "規格", "出荷方法", "個数", "箱数", "備考",
+    table.cell(colspan: 2, align: left + horizon, fill: accent-tint, text(size: size-sm, weight: "bold", lbl("buyer", "卸先"))),
+    lbl("product", "商品"), lbl("variation", "規格"), lbl("shipping_method", "出荷方法"),
+    lbl("item_quantity", "個数"), lbl("freight_quantity", "箱数"), lbl("note", "備考"),
   ),
   rows: rows,
   group-rules: group-rules,
   zebra: false,
   foot: ((
-    tt(colspan: 5, align: left)[合計　#text(weight: "regular", size: size-sm, fill: muted)[#d.rows.len() 件]],
+    tt(colspan: 5, align: left)[#lbl("total", "合計")#h(1em)#text(weight: "regular", size: size-sm, fill: muted, fmt("count", "%{count} 件", count: d.rows.len()))],
     tt(num(d.totals.item_quantity)),
     tt(text(fill: accent, num(d.totals.freight_quantity))),
     tt[],

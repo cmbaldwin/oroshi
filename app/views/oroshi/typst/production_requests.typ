@@ -12,14 +12,14 @@
 }
 
 #summary-boxes((
-  ("依頼件数", num(d.summary.count)),
-  ("未完了", num(d.summary.open)),
-  ("依頼数 合計", num(d.summary.requested)),
-  ("完了数 合計", num(d.summary.fulfilled)),
+  (lbl("request_count", "依頼件数"), num(d.summary.count)),
+  (lbl("open", "未完了"), num(d.summary.open)),
+  (lbl("requested_total", "依頼数 合計"), num(d.summary.requested)),
+  (lbl("fulfilled_total", "完了数 合計"), num(d.summary.fulfilled)),
 ), emphasis: 1)
 
 #if d.zones.len() == 0 {
-  align(center, pad(top: 20mm, text(fill: muted, size: size-md)[この期間の生産依頼はありません。]))
+  align(center, pad(top: 20mm, text(fill: muted, size: size-md, lbl("no_requests", "この期間の生産依頼はありません。"))))
 }
 
 #for zone in d.zones {
@@ -46,12 +46,13 @@
     block(breakable: true, above: 6pt, {
       text(weight: "bold")[#p.name]
       h(4pt)
-      text(size: size-xs, fill: muted)[（単位：#opt(p.units)）]
+      text(size: size-xs, fill: muted, fmt("units", "（単位：%{units}）", units: opt(p.units)))
       v(-3pt)
       data-table(
         columns: (1.5fr, 1fr, 11mm, 11mm, 11mm, 14mm, 0.9fr, 1.4fr),
         aligns: (left, left, right, right, right, center, left, left),
-        head: ("商品変種", "在庫", "依頼", "完了", "残", "状態", "ゾーン", "容器"),
+        head: (lbl("variation", "商品変種"), lbl("inventory", "在庫"), lbl("requested", "依頼"), lbl("fulfilled", "完了"),
+               lbl("remaining", "残"), lbl("status", "状態"), lbl("zone", "ゾーン"), lbl("receptacle", "容器")),
         rows: rows,
         zebra: false,
         group-rules: rules,

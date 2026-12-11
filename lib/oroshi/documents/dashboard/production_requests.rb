@@ -24,7 +24,7 @@ module Oroshi
             { name: zone_label(zone), products: blocks } if blocks.any?
           end
           all_rows = zones.flat_map { |z| z[:products].flat_map { |p| p[:rows] } }
-          { meta: document_meta("製造表"),
+          { meta: document_meta(doc_t(:kind)),
             zones: zones,
             summary: { count: all_rows.size,
                        open: all_rows.count { |r| r[:status_key] != "completed" },
@@ -33,11 +33,11 @@ module Oroshi
         end
 
         def request_row(variation, inventory, request)
-          { variation: variation_label(variation), inventory: inventory.to_s,
+          { variation: variation_label(variation), inventory: inventory_text(inventory),
             requested: number(request.request_quantity), fulfilled: number(request.fulfilled_quantity),
             remaining: number([ request.request_quantity.to_i - request.fulfilled_quantity.to_i, 0 ].max),
             status_key: request.status,
-            status: I18n.t("oroshi.orders.documents.request_status.#{request.status}", locale: :ja),
+            status: I18n.t("oroshi.orders.documents.request_status.#{request.status}"),
             zone: request.production_zone&.name, receptacle: request.shipping_receptacle&.name }
         end
 

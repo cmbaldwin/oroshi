@@ -12,7 +12,7 @@
 }
 
 #if d.zones.len() == 0 {
-  align(center, pad(top: 30mm, text(fill: muted, size: size-md)[この期間の在庫はありません。]))
+  align(center, pad(top: 30mm, text(fill: muted, size: size-md, lbl("no_inventory", "この期間の在庫はありません。"))))
 }
 
 #for zone in d.zones {
@@ -39,12 +39,14 @@
     block(breakable: true, above: 6pt, {
       text(weight: "bold")[#p.name]
       h(4pt)
-      text(size: size-xs, fill: muted)[（単位：#if p.units != none { p.units }）]
+      text(size: size-xs, fill: muted, fmt("units", "（単位：%{units}）", units: if p.units != none { p.units } else { "" }))
       v(-3pt)
       data-table(
         columns: (1.7fr, 1fr, 1.3fr, 14mm, 12mm, 14mm, 14mm, 14mm),
         aligns: (left, left, left, right, right, right, right, right),
-        head: ("商品変種", "製造日", "賞味期限", "在庫数", "箱数", "注文数", "差", "依頼残"),
+        head: (lbl("variation", "商品変種"), lbl("manufacture_date", "製造日"), lbl("expiration_date", "賞味期限"),
+               lbl("quantity", "在庫数"), lbl("freight_quantity", "箱数"), lbl("ordered", "注文数"), lbl("balance", "差"),
+               lbl("open_requests", "依頼残")),
         rows: rows,
         zebra: false,
         group-rules: rules,

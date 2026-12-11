@@ -21,7 +21,7 @@ module Oroshi
             end
             { name: zone_label(zone), products: blocks } if blocks.any?
           end
-          { meta: document_meta("製造表"), zones: zones }
+          { meta: document_meta(doc_t(:kind)), zones: zones }
         end
 
         def inventory_row(variation, inventory)
@@ -29,7 +29,7 @@ module Oroshi
           open_requests = inventory.production_requests.reject(&:completed?)
                                    .sum { |r| [ r.request_quantity.to_i - r.fulfilled_quantity.to_i, 0 ].max }
           { variation: variation_label(variation), manufacture: short_date(inventory.manufacture_date),
-            expiration: short_date(inventory.expiration_date), shelf: inventory.to_short_s,
+            expiration: short_date(inventory.expiration_date), shelf: shelf_life(inventory),
             quantity: number(inventory.quantity), freight: number(inventory.freight_quantity),
             ordered: number(ordered), balance: number(inventory.quantity.to_i - ordered),
             requested: open_requests.positive? ? number(open_requests) : nil }

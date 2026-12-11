@@ -17,8 +17,7 @@
 #let rule = 0.6pt + ink
 #let strong-rule = 0.9pt + ink
 
-#let sans = ("Mplus 1p",)
-#let mincho = ("Sawarabi Mincho", "TakaoPMincho", "Mplus 1p")
+
 
 #let size-xs = 6.5pt
 #let size-sm = 7.5pt
@@ -33,6 +32,23 @@
 // a template renderable when a key is absent.
 #let labels = load-data().at("labels", default: (:))
 #let lbl(key, fallback) = labels.at(key, default: fallback)
+// lbl() with %{name} placeholders filled from named arguments: fmt("count", "%{count} 件", count: 3)
+#let fmt(key, fallback, ..args) = {
+  let s = lbl(key, fallback)
+  for (k, v) in args.named() { s = s.replace("%{" + k + "}", str(v)) }
+  s
+}
+#let doc-lang = lbl("text_lang", "ja")
+#let latin = doc-lang != "ja"
+// Fonts. M+ 1p is bundled with a complete Latin set, so it serves both locales as the sans
+// face. The Mincho faces' Latin glyphs are weak, so English documents set serif text in
+// Typst's built-in Libertinus Serif and fall back to Mincho for Japanese data values.
+#let sans = ("Mplus 1p",)
+#let mincho = if latin {
+  ("Libertinus Serif", "Sawarabi Mincho", "TakaoPMincho", "Mplus 1p")
+} else {
+  ("Sawarabi Mincho", "TakaoPMincho", "Mplus 1p")
+}
 #let paper = sys.inputs.at("paper", default: "a4")
 #let landscape = sys.inputs.at("orientation", default: "portrait") == "landscape"
 #let is-b4 = paper == "jis-b4"
@@ -62,7 +78,8 @@
 }
 
 #let yen(v) = if v == none { "" } else { "¥" + num(calc.round(v)) }
-#let en(v) = if v == none { "" } else { num(calc.round(v)) + "円" }
+// Locale yen amount: "1,234円" (ja) or "¥1,234" (en).
+#let en(v) = if v == none { "" } else { fmt("yen_format", "%{amount}円", amount: num(calc.round(v))) }
 
 // ── Small pieces ────────────────────────────────────────────────────────────
 #let swatch(color, size: 6.5pt) = {
@@ -90,12 +107,12 @@
   set par(leading: 0.42em)
   align(align-to, {
     if c.at("name", default: none) != none { text(weight: "bold", size: size + 1pt, c.name); linebreak() }
-    if c.at("postal_code", default: none) not in (none, "") { [〒#c.postal_code ] }
+    if c.at("postal_code", default: none) not in (none, "") { [#lbl("postal_mark", "〒")#c.postal_code ] }
     if c.at("address", default: none) not in (none, "") { c.address }
     let tel = ()
     if c.at("phone", default: none) not in (none, "") { tel.push("TEL " + c.phone) }
     if c.at("fax", default: none) not in (none, "") { tel.push("FAX " + c.fax) }
-    if tel.len() > 0 { linebreak(); tel.join("　") }
+    if tel.len() > 0 { linebreak(); tel.join(lbl("contact_separator", "　")) }
     if c.at("mail", default: none) not in (none, "") { linebreak(); c.mail }
     if c.at("invoice_number", default: none) not in (none, "") {
       linebreak(); text(fill: muted)[#lbl("registration_number", "登録番号") ] + c.invoice_number
@@ -176,7 +193,8 @@
         text(fill: muted, weight: "bold")[#p / #total])
     },
   )
-  set text(font: sans, size: size-base, lang: "ja", region: "JP", fill: ink, number-width: "tabular")
+  set text(font: sans, size: size-base, lang: doc-lang, region: lbl("text_region", "JP"), fill: ink,
+           number-width: "tabular")
   set par(leading: 0.45em, spacing: 0.7em)
   set table(stroke: none)
   body

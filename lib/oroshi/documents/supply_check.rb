@@ -21,7 +21,7 @@ module Oroshi
       end
 
       def build_data
-        { meta: meta(kind: "供給・受入チェック表", title: "供給・受入チェック表", date: jp_date(@supply_date.date)),
+        { meta: meta(kind: doc_t(:kind), title: doc_t(:kind), date: doc_date(@supply_date.date)),
           pages: pages }
       end
 

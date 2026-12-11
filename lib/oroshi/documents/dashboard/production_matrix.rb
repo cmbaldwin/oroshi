@@ -30,8 +30,8 @@ module Oroshi
             blocks = zone_products.filter_map { |product| product_block(product, grand) }
             { name: zone_label(zone), products: blocks } if blocks.any?
           end
-          { meta: document_meta("製造表"),
-            date_label: by_manufacture? ? "製造日" : "出荷日",
+          { meta: document_meta(doc_t(:kind)),
+            date_label: doc_t(by_manufacture? ? :manufacture_date : :shipping_date),
             dates: dates.map { |d| short_date(d) },
             zones: zones,
             totals: grand.filter_map do |(name, units), volume|
@@ -94,7 +94,7 @@ module Oroshi
         def inventory_label(inventory)
           return "—" if inventory.nil?
 
-          by_manufacture? ? inventory.to_short_s : inventory.to_s
+          by_manufacture? ? shelf_life(inventory) : inventory_text(inventory)
         end
 
         def csv_tables

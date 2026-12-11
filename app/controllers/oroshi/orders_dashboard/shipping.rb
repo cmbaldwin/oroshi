@@ -70,7 +70,7 @@ module Oroshi
                                                @print_empty_buyers, @order_document_options.stringify_keys,
                                                paper: shipping_document_params[:paper])
     send_data pdf.render,
-              filename: "#{@date}_#{document_type}.pdf",
+              filename: "#{@date}_#{t("oroshi.orders.documents.#{document_type}")}.pdf",
               type: "application/pdf",
               disposition: "inline"
   end

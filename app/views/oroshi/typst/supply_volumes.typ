@@ -13,12 +13,12 @@
 }
 
 #if d.regions.len() == 0 and d.inventories.len() == 0 {
-  align(center, pad(top: 30mm, text(fill: muted, size: size-md)[この日の注文はありません。]))
+  align(center, pad(top: 30mm, text(fill: muted, size: size-md, lbl("no_orders", "この日の注文はありません。"))))
 }
 
 // ── 供給変種量 ──────────────────────────────────────────────────────────────
 #if d.regions.len() > 0 {
-  block-title[供給変種量]
+  block-title(lbl("variation_volumes", "供給変種量"))
   for region in d.regions {
     let rows = ()
     let rules = ()
@@ -47,8 +47,8 @@
       data-table(
         columns: (1.3fr, 1.7fr, 18mm, 10mm),
         aligns: (left, left, right, left),
-        head: ("商品変種", "供給変種", table.cell(colspan: 2, align: center + horizon, fill: accent-tint,
-               text(size: size-sm, weight: "bold")[供給量])),
+        head: (lbl("product_variation", "商品変種"), lbl("supply_variation", "供給変種"), table.cell(colspan: 2, align: center + horizon, fill: accent-tint,
+               text(size: size-sm, weight: "bold", lbl("volume", "供給量")))),
         rows: rows,
         zebra: false,
         group-rules: rules,
@@ -59,7 +59,7 @@
 
 // ── 商品変種在庫 ──────────────────────────────────────────────────────────
 #if d.inventories.len() > 0 {
-  block-title(aside: [差 = 在庫数 − 注文数])[商品変種在庫]
+  block-title(aside: lbl("balance_note", "差 = 在庫数 − 注文数"), lbl("stock_title", "商品変種在庫"))
   let rows = ()
   let rules = ()
   for p in d.inventories {
@@ -80,7 +80,8 @@
   data-table(
     columns: (1.2fr, 1.8fr, 20mm, 20mm, 18mm),
     aligns: (left, left, right, right, right),
-    head: ("商品", "商品変種", "注文数", "在庫数", "差"),
+    head: (lbl("product", "商品"), lbl("product_variation", "商品変種"), lbl("ordered", "注文数"), lbl("stock", "在庫数"),
+           lbl("balance", "差")),
     rows: rows,
     zebra: false,
     group-rules: rules,

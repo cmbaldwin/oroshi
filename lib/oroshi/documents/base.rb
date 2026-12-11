@@ -40,7 +40,7 @@ module Oroshi
       end
 
       def data
-        @data ||= with_japanese_place_names { build_data }.merge(labels: document_labels)
+        @data ||= with_document_place_names { build_data }.merge(labels: document_labels)
       end
 
       # Static template text (headings, column names) in the current locale. Templates
@@ -76,7 +76,7 @@ module Oroshi
 
       def meta(kind:, title:, subtitle: nil, date: nil)
         { kind:, title:, subtitle:, date:, company: company_info,
-          generated_at: I18n.l(Time.zone.now, format: "%Y年%m月%d日 %H:%M") }
+          generated_at: I18n.l(Time.zone.now, format: doc_format(:generated)) }
       end
 
       def company_info
@@ -87,17 +87,32 @@ module Oroshi
         end
       end
 
-      # Carmen (countries/prefectures) is localized globally; documents are Japanese.
-      def with_japanese_place_names
+      # Carmen (countries/prefectures) is localized globally; render place names in the
+      # document's locale.
+      def with_document_place_names
         previous = Carmen.i18n_backend.locale
-        Carmen.i18n_backend.locale = :ja
+        Carmen.i18n_backend.locale = I18n.locale
         yield
       ensure
         Carmen.i18n_backend.locale = previous
       end
 
-      def jp_date(date, format: :long)
-        I18n.l(date.to_date, format: format, locale: :ja)
+      # Date in the current locale using the document formats (oroshi.documents.formats).
+      def doc_date(date, format: :long)
+        I18n.l(date.to_date, format: doc_format(format))
+      end
+
+      def doc_format(name)
+        I18n.t("oroshi.documents.formats.#{name}")
+      end
+
+      def doc_period(from, to)
+        I18n.t("oroshi.documents.formats.period", from: doc_date(from), to: doc_date(to))
+      end
+
+      # Static text owned by one document (oroshi.documents.<template>.<key>).
+      def doc_t(key, **options)
+        I18n.t("oroshi.documents.#{template}.#{key}", **options)
       end
 
       def color(value)

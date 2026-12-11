@@ -42,7 +42,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
                                          invoice_format: invoice_format, layout: layout,
                                          paper: document_paper)
     entity_name = Oroshi::SupplierOrganization.find(supplier_organization).entity_name
-    send_data pdf.render, filename: "#{entity_name} (#{start_date} ~ #{end_date}) - #{invoice_format}.pdf".squish,
+    send_data pdf.render, filename: "#{entity_name} #{t("oroshi.documents.invoice.kind")} (#{start_date} ~ #{end_date}) - #{invoice_format}.pdf".squish,
                           type: "application/pdf", disposition: "inline"
   end
 

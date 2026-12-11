@@ -38,7 +38,7 @@ module Oroshi
       end
 
       def build_data
-        { meta: meta(kind: "支払明細書", title: "#{@supplier_organization.entity_name} 支払明細書",
+        { meta: meta(kind: doc_t(:kind), title: doc_t(:title, name: @supplier_organization.entity_name),
                      subtitle: period_label, date: invoice_date_label),
           layout: @layout,
           tax_rate_label: "#{(TAX_RATE * 100).round}%",
@@ -73,7 +73,8 @@ module Oroshi
           suppliers.map do |supplier|
             section = section_for(supplies.select { |supply| supply.supplier == supplier },
                                   receiver: supplier_receiver(supplier),
-                                  title: "〔#{supplier.supplier_number}〕 #{supplier.company_name}")
+                                  title: doc_t(:supplier_title, number: supplier.supplier_number,
+                                                           name: supplier.company_name))
             section[:year_to_date] = year_to_date_for(supplier) if @year_to_date && @layout == "standard"
             section
           end
@@ -118,7 +119,7 @@ module Oroshi
           end
         end
         total = variations.values.sum { |prices| prices.sum { |price, volume| price * volume } }
-        { date: jp_date(date, format: :short), weekday: weekday(date), lines: lines,
+        { date: doc_date(date, format: :short), weekday: weekday(date), lines: lines,
           total: total.round, tax: (total * TAX_RATE).round, tax_exact: total * TAX_RATE,
           subtotals: variations.map do |variation, prices|
             { variation: variation.to_s, units: variation.units, volume: number(prices.values.sum),
@@ -130,7 +131,7 @@ module Oroshi
         subtotals.flat_map do |date, variations|
           variations.sort_by { |variation, _| variation.id }.flat_map do |variation, prices|
             prices.sort.map do |price, volume|
-              { date: jp_date(date, format: :short), variation: variation.to_s, units: variation.units,
+              { date: doc_date(date, format: :short), variation: variation.to_s, units: variation.units,
                 volume: number(volume), price: number(price), amount: (price * volume).round }
             end
           end
@@ -159,8 +160,8 @@ module Oroshi
             average_price: average(values), prior_average_price: average(before),
             amount: values[:amount].round, prior_amount: before[:amount].round }
         end
-        { period: "#{jp_date(range.first)} 〜 #{jp_date(range.last)}",
-          prior_period: "#{jp_date(prior_range.first)} 〜 #{jp_date(prior_range.last)}", rows: rows }
+        { period: doc_period(range.first, range.last),
+          prior_period: doc_period(prior_range.first, prior_range.last), rows: rows }
       end
 
       def ytd_totals(supplier, range)
@@ -188,30 +189,30 @@ module Oroshi
 
       def organization_receiver
         { name: @supplier_organization.invoice_name.presence || @supplier_organization.entity_name,
-          honorific: @supplier_organization.honorific_title.presence || "様",
+          honorific: @supplier_organization.honorific_title.presence || doc_t(:honorific).presence,
           invoice_number: @supplier_organization.invoice_number, number: nil }
       end
 
       def supplier_receiver(supplier)
         { name: supplier.invoice_name.presence || supplier.company_name,
-          honorific: supplier.honorific_title.presence || "様",
+          honorific: supplier.honorific_title.presence || doc_t(:honorific).presence,
           invoice_number: supplier.invoice_number, number: supplier.circled_number }
       end
 
       # ── Labels ────────────────────────────────────────────────────────────────
       def period_label
-        return "#{jp_date(@date_range.first)} 〜 #{jp_date(@date_range.last)}" if supply_dates.empty?
+        return doc_period(@date_range.first, @date_range.last) if supply_dates.empty?
 
-        "#{jp_date(supply_dates.first.date)} 〜 #{jp_date(supply_dates.last.date)}"
+        doc_period(supply_dates.first.date, supply_dates.last.date)
       end
 
       def invoice_date_label
         date = @invoice_date || supply_dates.last&.date || @date_range.last
-        jp_date(date)
+        doc_date(date)
       end
 
       def weekday(date)
-        %w[日 月 火 水 木 金 土][date.wday]
+        I18n.l(date, format: doc_format(:weekday))
       end
     end
   end

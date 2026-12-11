@@ -25,7 +25,7 @@
   head: (
     table.cell(colspan: 2, align: left + horizon, fill: accent-tint, text(size: size-sm, weight: "bold", d.buyer_label)),
     ..d.products,
-    "合計",
+    lbl("total", "合計"),
   ),
   rows: d.rows.map(r => (
     swatch(r.color),
@@ -34,7 +34,7 @@
     text(weight: "bold", size: size-md, if r.total > 0 { num(r.total) } else { text(fill: faint)[–] }),
   )),
   foot: ((
-    tt(colspan: 2, align: left)[合計],
+    tt(colspan: 2, align: left, lbl("total", "合計")),
     ..d.totals.map(t => tt(align: left, box(width: qty-w, align(right, if t > 0 { num(t) } else { "" })))),
     tt(text(size: size-md, fill: accent, num(d.grand_total))),
   ),),

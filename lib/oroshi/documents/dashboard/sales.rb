@@ -37,7 +37,7 @@ module Oroshi
               quantity: number(buyer_orders.sum { |o| o.item_quantity.to_f }),
               revenue: yen(buyer_orders.sum(&:revenue)), unpriced: rows.count { |r| r[:unpriced] } }
           end
-          { meta: document_meta("単価記載"), buyers: buyers,
+          { meta: document_meta(doc_t(:kind)), buyers: buyers,
             totals: { count: orders.size, revenue: yen(orders.sum(&:revenue)),
                       unpriced: buyers.sum { |b| b[:unpriced] } } }
         end

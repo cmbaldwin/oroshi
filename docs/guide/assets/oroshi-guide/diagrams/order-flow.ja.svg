@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="of-title of-desc" lang="ja">
+  <title id="of-title">ひとつの注文のライフサイクル</title>
+  <desc id="of-desc">ひとつの注文の流れ。注文記載で新規注文を作成（注文テンプレートからも作成可）し、卸先・商品変種・数量・出荷日などを入力します。注文はその出荷日のダッシュボードの注文表・供給量・製造表・出荷表・単価記載・収入・計算の各タブに表示されます。出荷表からは荷物確認用出荷表・まとめた出荷明細表・卸先用出荷表を PDF で印刷し、他のタブも PDF・CSV で出力できます。単価記載で単価を入力すると収入・計算の収入小計・経費小計・合計に反映され、最後に入金で卸先を選び、未入金の注文を選んで入金と照合します。</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", system-ui, sans-serif; fill: #2d3142; }
+    .t1 { font-size: 30px; font-weight: 800; letter-spacing: .01em; }
+    .t2 { font-size: 16px; fill: #4f5d75; }
+    .eb { font-size: 12.5px; font-weight: 700; letter-spacing: .22em; fill: #ef8354; }
+    .h { font-size: 18px; font-weight: 700; }
+    .hb { font-size: 22px; font-weight: 800; }
+    .s { font-size: 13px; fill: #4f5d75; }
+    .xs { font-size: 11.5px; fill: #4f5d75; }
+    .lab { font-size: 12px; font-weight: 700; }
+    .tab { font-size: 13.5px; font-weight: 700; }
+    .num { font-size: 13px; font-weight: 800; fill: #fff; }
+    .card { fill: #fff; stroke: #e3e5ea; stroke-width: 1; }
+    .ic { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .icd { fill: none; stroke: #4f5d75; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .track { fill: none; stroke: #d5d8de; stroke-width: 2.5; stroke-linecap: round; }
+    .dot { fill: none; stroke-linecap: round; stroke-dasharray: .01 200; }
+    .glow { fill: none; stroke-width: 3; opacity: 0; }
+    .pulse { transform-box: fill-box; transform-origin: center; }
+    .hen { font-size: 16.5px; }
+    @keyframes f0 { 0.00% { transform: scaleX(0) } 0.00% { transform: scaleX(0) } 2.50% { transform: scaleX(1) } 95.00% { transform: scaleX(1); opacity: 1 } 99.00% { opacity: 0 } 100.00% { transform: scaleX(0); opacity: 0 } }
+    .f0 { animation: f0 14.0s ease-out infinite; }
+    @keyframes f1 { 0.00% { transform: scaleX(0) } 1.60% { transform: scaleX(0) } 4.10% { transform: scaleX(1) } 95.00% { transform: scaleX(1); opacity: 1 } 99.00% { opacity: 0 } 100.00% { transform: scaleX(0); opacity: 0 } }
+    .f1 { animation: f1 14.0s ease-out infinite; }
+    @keyframes f2 { 0.00% { transform: scaleX(0) } 3.20% { transform: scaleX(0) } 5.70% { transform: scaleX(1) } 95.00% { transform: scaleX(1); opacity: 1 } 99.00% { opacity: 0 } 100.00% { transform: scaleX(0); opacity: 0 } }
+    .f2 { animation: f2 14.0s ease-out infinite; }
+    @keyframes f3 { 0.00% { transform: scaleX(0) } 4.80% { transform: scaleX(0) } 7.30% { transform: scaleX(1) } 95.00% { transform: scaleX(1); opacity: 1 } 99.00% { opacity: 0 } 100.00% { transform: scaleX(0); opacity: 0 } }
+    .f3 { animation: f3 14.0s ease-out infinite; }
+    @keyframes tb0 { 0.00% { opacity: 0 } 2.92% { opacity: 0 } 3.92% { opacity: 1 } 8.42% { opacity: 1 } 10.42% { opacity: 0 } 100.00% { opacity: 0 } }
+    .tb0 { animation: tb0 14.0s linear infinite; }
+    @keyframes tb1 { 0.00% { opacity: 0 } 8.22% { opacity: 0 } 9.22% { opacity: 1 } 13.72% { opacity: 1 } 15.72% { opacity: 0 } 100.00% { opacity: 0 } }
+    .tb1 { animation: tb1 14.0s linear infinite; }
+    @keyframes tb2 { 0.00% { opacity: 0 } 13.52% { opacity: 0 } 14.52% { opacity: 1 } 19.02% { opacity: 1 } 21.02% { opacity: 0 } 100.00% { opacity: 0 } }
+    .tb2 { animation: tb2 14.0s linear infinite; }
+    @keyframes tb3 { 0.00% { opacity: 0 } 18.82% { opacity: 0 } 19.82% { opacity: 1 } 24.32% { opacity: 1 } 26.32% { opacity: 0 } 100.00% { opacity: 0 } }
+    .tb3 { animation: tb3 14.0s linear infinite; }
+    @keyframes tb4 { 0.00% { opacity: 0 } 24.13% { opacity: 0 } 25.13% { opacity: 1 } 29.63% { opacity: 1 } 31.63% { opacity: 0 } 100.00% { opacity: 0 } }
+    .tb4 { animation: tb4 14.0s linear infinite; }
+    @keyframes tb5 { 0.00% { opacity: 0 } 29.43% { opacity: 0 } 30.43% { opacity: 1 } 34.93% { opacity: 1 } 36.93% { opacity: 0 } 100.00% { opacity: 0 } }
+    .tb5 { animation: tb5 14.0s linear infinite; }
+    @keyframes tok { 0.00% { stroke-dashoffset: 0; opacity: 1 } 78.00% { stroke-dashoffset: -100; opacity: 1 } 80.00% { stroke-dashoffset: -100; opacity: 0 } 100.00% { stroke-dashoffset: -100; opacity: 0 } }
+    .tok { animation: tok 14.0s linear infinite; }
+    @keyframes d0 { 0.00% { transform: translateY(0) } 48.06% { transform: translateY(0) } 49.56% { transform: translateY(-6px) } 51.56% { transform: translateY(0) } 100.00% { transform: translateY(0) } }
+    .d0 { animation: d0 14.0s ease-in-out infinite; }
+    @keyframes d1 { 0.00% { transform: translateY(0) } 49.56% { transform: translateY(0) } 51.06% { transform: translateY(-6px) } 53.06% { transform: translateY(0) } 100.00% { transform: translateY(0) } }
+    .d1 { animation: d1 14.0s ease-in-out infinite; }
+    @keyframes d2 { 0.00% { transform: translateY(0) } 51.06% { transform: translateY(0) } 52.56% { transform: translateY(-6px) } 54.56% { transform: translateY(0) } 100.00% { transform: translateY(0) } }
+    .d2 { animation: d2 14.0s ease-in-out infinite; }
+    @keyframes s0 { 0.00% { transform: scaleX(1) } 61.36% { transform: scaleX(1) } 61.86% { transform: scaleX(.05) } 65.86% { transform: scaleX(1) } 100.00% { transform: scaleX(1) } }
+    .s0 { animation: s0 14.0s ease-out infinite; }
+    @keyframes s1 { 0.00% { transform: scaleX(1) } 62.86% { transform: scaleX(1) } 63.36% { transform: scaleX(.05) } 67.36% { transform: scaleX(1) } 100.00% { transform: scaleX(1) } }
+    .s1 { animation: s1 14.0s ease-out infinite; }
+    @keyframes s2 { 0.00% { transform: scaleX(1) } 64.36% { transform: scaleX(1) } 64.86% { transform: scaleX(.05) } 68.86% { transform: scaleX(1) } 100.00% { transform: scaleX(1) } }
+    .s2 { animation: s2 14.0s ease-out infinite; }
+    @keyframes k0 { 0.00% { opacity: 0 } 76.21% { opacity: 0 } 77.21% { opacity: 1 } 95.00% { opacity: 1 } 98.00% { opacity: 0 } 100.00% { opacity: 0 } }
+    .k0 { animation: k0 14.0s linear infinite; }
+    @keyframes k1 { 0.00% { opacity: 0 } 77.81% { opacity: 0 } 78.81% { opacity: 1 } 95.00% { opacity: 1 } 98.00% { opacity: 0 } 100.00% { opacity: 0 } }
+    .k1 { animation: k1 14.0s linear infinite; }
+    @keyframes k2 { 0.00% { opacity: 0 } 79.41% { opacity: 0 } 80.41% { opacity: 1 } 95.00% { opacity: 1 } 98.00% { opacity: 0 } 100.00% { opacity: 0 } }
+    .k2 { animation: k2 14.0s linear infinite; }
+    @keyframes stp { 0.00% { opacity: 0 } 81.71% { opacity: 0 } 82.71% { opacity: 1 } 95.00% { opacity: 1 } 98.00% { opacity: 0 } 100.00% { opacity: 0 } }
+    .stp { animation: stp 14.0s linear infinite; }
+    @keyframes g3 { 0.00% { opacity: 0 } 45.56% { opacity: 0 } 46.56% { opacity: 1 } 62.86% { opacity: 1 } 65.86% { opacity: 0 } 100.00% { opacity: 0 } }
+    .g3 { animation: g3 14.0s linear infinite; }
+    @keyframes g4 { 0.00% { opacity: 0 } 59.36% { opacity: 0 } 60.36% { opacity: 1 } 77.21% { opacity: 1 } 80.21% { opacity: 0 } 100.00% { opacity: 0 } }
+    .g4 { animation: g4 14.0s linear infinite; }
+    @keyframes g5 { 0.00% { opacity: 0 } 73.71% { opacity: 0 } 74.71% { opacity: 1 } 95.00% { opacity: 1 } 98.00% { opacity: 0 } 100.00% { opacity: 0 } }
+    .g5 { animation: g5 14.0s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .dot { display: none; }
+      .glow { opacity: 0; }
+      .fin { opacity: 1 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fb"/><stop offset="1" stop-color="#eef1f6"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#dfe3ea"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#2d3142" flood-opacity=".10"/></filter>
+    <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8 5 1 8.5z" fill="#9aa0ab"/></marker>
+    <marker id="ahT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8 5 1 8.5z" fill="#1f9e96"/></marker>
+    <marker id="ahB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8 5 1 8.5z" fill="#3f7fb8"/></marker>
+    <marker id="ahO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8 5 1 8.5z" fill="#d9663a"/></marker>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M8 4h8v3H8z M6 5H5v16h14V5h-1 M8 11h8 M8 15h8 M8 19h5"/></symbol>
+    <symbol id="i-crate" viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5L3 9z M7 9l3-5 M17 9l-3-5 M9 13v4 M15 13v4 M12 13v4"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17z M7 17h2 M12 17h2 M17 17h2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2z M14 9h4l3 4v3h-7 M6 19a2 2 0 1 0 0.01 0 M17 19a2 2 0 1 0 0.01 0"/></symbol>
+    <symbol id="i-yen" viewBox="0 0 24 24"><path d="M6 3l6 8 6-8 M12 11v10 M7 13h10 M7 17h10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16 M6 16v-4 M10 16V8 M14 16v-6 M18 16V5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z M15 2v4h4 M9 11h7 M9 15h7 M9 19h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  </defs>
+  <rect width="1200" height="660" fill="url(#bg)"/>
+  <rect width="1200" height="660" fill="url(#dots)" opacity=".7"/>
+<text x="40.0" y="48.0" class="eb">OROSHI</text>
+<text x="40.0" y="84.0" class="t1">ひとつの注文のライフサイクル</text>
+<text x="40.0" y="112.0" class="t2">作成から入金まで、注文がたどる画面と書類</text>
+  <rect x="40" y="140" width="250" height="232" rx="16" class="card" filter="url(#sh)"/>
+  <circle cx="66" cy="168" r="13" fill="#6ba3d4"/>
+  <text x="66" y="172.5" class="num" text-anchor="middle">1</text>
+<text x="88.0" y="174.0" class="h">注文を作成</text>
+<text x="58.0" y="206.0" class="xs">卸先</text>
+  <rect x="58" y="211" width="214" height="12" rx="6" fill="#eef0f4"/>
+  <rect x="58" y="211" width="182" height="12" rx="6" fill="#6ba3d4" fill-opacity=".55" class="pulse f0" style="transform-origin: left center"/>
+<text x="58.0" y="240.0" class="xs">商品変種</text>
+  <rect x="58" y="245" width="214" height="12" rx="6" fill="#eef0f4"/>
+  <rect x="58" y="245" width="156" height="12" rx="6" fill="#6ba3d4" fill-opacity=".55" class="pulse f1" style="transform-origin: left center"/>
+<text x="58.0" y="274.0" class="xs">商品数量・容器数量・貨物数量</text>
+  <rect x="58" y="279" width="214" height="12" rx="6" fill="#eef0f4"/>
+  <rect x="58" y="279" width="131" height="12" rx="6" fill="#6ba3d4" fill-opacity=".55" class="pulse f2" style="transform-origin: left center"/>
+<text x="58.0" y="308.0" class="xs">出荷日・到着日</text>
+  <rect x="58" y="313" width="214" height="12" rx="6" fill="#eef0f4"/>
+  <rect x="58" y="313" width="182" height="12" rx="6" fill="#6ba3d4" fill-opacity=".55" class="pulse f3" style="transform-origin: left center"/>
+  <rect x="58" y="336" width="214" height="26" rx="13" fill="#fff" stroke="#3f7fb8" stroke-opacity=".6" stroke-dasharray="4 3"/>
+<use href="#i-doc" x="68.5" y="341.5" width="15" height="15" class="icd"/>
+<text x="90.0" y="353.5" class="xs">注文テンプレートから</text>
+  <rect x="330" y="140" width="830" height="232" rx="16" class="card" filter="url(#sh)"/>
+  <path d="M330 156a16 16 0 0 1 16 -16h798a16 16 0 0 1 16 16v20h-830z" fill="#2d3142"/>
+  <circle cx="352" cy="158" r="4.5" fill="#ef8354"/>
+  <circle cx="368" cy="158" r="4.5" fill="#bfc0c0"/>
+  <circle cx="384" cy="158" r="4.5" fill="#4ecdc4"/>
+  <circle cx="426" cy="158" r="10" fill="#6ba3d4"/><text x="426" y="162.5" class="num" text-anchor="middle" style="font-size:11.5px">2</text>
+  <text x="444" y="163" class="lab" style="fill:#fff">注文記載 › 出荷日ごとのダッシュボード</text>
+  <rect x="346" y="186" width="127" height="40" rx="9" fill="#f1f3f7"/>
+<text x="409.5" y="211.0" class="tab" text-anchor="middle">注文表</text>
+  <g class="tb0" style="opacity:0"><rect x="346" y="186" width="127" height="40" rx="9" fill="#6ba3d4"/><text style="fill:#fff" x="409.5" y="211.0" class="tab" text-anchor="middle">注文表</text></g>
+  <circle cx="409.5" cy="280" r="18" fill="#6ba3d4"/>
+<use href="#i-clipboard" x="399.5" y="270.0" width="20" height="20" class="ic"/>
+<text x="409.5" y="324.0" class="s" text-anchor="middle">その日の注文を</text>
+<text x="409.5" y="342.0" class="s" text-anchor="middle">卸先・商品別に</text>
+  <path d="M476 286v52" stroke="#eceef2"/>
+  <rect x="479" y="186" width="127" height="40" rx="9" fill="#f1f3f7"/>
+<text x="542.5" y="211.0" class="tab" text-anchor="middle">供給量</text>
+  <g class="tb1" style="opacity:0"><rect x="479" y="186" width="127" height="40" rx="9" fill="#4ecdc4"/><text style="fill:#fff" x="542.5" y="211.0" class="tab" text-anchor="middle">供給量</text></g>
+  <circle cx="542.5" cy="280" r="18" fill="#4ecdc4"/>
+<use href="#i-crate" x="532.5" y="270.0" width="20" height="20" class="ic"/>
+<text x="542.5" y="324.0" class="s" text-anchor="middle">必要な原料の量</text>
+<text x="542.5" y="342.0" class="s" text-anchor="middle">と商品在庫</text>
+  <path d="M609 286v52" stroke="#eceef2"/>
+  <rect x="612" y="186" width="127" height="40" rx="9" fill="#f1f3f7"/>
+<text x="675.5" y="211.0" class="tab" text-anchor="middle">製造表</text>
+  <g class="tb2" style="opacity:0"><rect x="612" y="186" width="127" height="40" rx="9" fill="#4f5d75"/><text style="fill:#fff" x="675.5" y="211.0" class="tab" text-anchor="middle">製造表</text></g>
+  <circle cx="675.5" cy="280" r="18" fill="#4f5d75"/>
+<use href="#i-factory" x="665.5" y="270.0" width="20" height="20" class="ic"/>
+<text x="675.5" y="324.0" class="s" text-anchor="middle">製造ゾーン別の</text>
+<text x="675.5" y="342.0" class="s" text-anchor="middle">製造数・製造依頼</text>
+  <path d="M742 286v52" stroke="#eceef2"/>
+  <rect x="745" y="186" width="127" height="40" rx="9" fill="#f1f3f7"/>
+<text x="808.5" y="211.0" class="tab" text-anchor="middle">出荷表</text>
+  <g class="tb3" style="opacity:0"><rect x="745" y="186" width="127" height="40" rx="9" fill="#4ecdc4"/><text style="fill:#fff" x="808.5" y="211.0" class="tab" text-anchor="middle">出荷表</text></g>
+  <circle cx="808.5" cy="280" r="18" fill="#4ecdc4"/>
+<use href="#i-truck" x="798.5" y="270.0" width="20" height="20" class="ic"/>
+<text x="808.5" y="324.0" class="s" text-anchor="middle">出荷組織・卸先別</text>
+<text x="808.5" y="342.0" class="s" text-anchor="middle">の容器・荷物数</text>
+  <path d="M875 286v52" stroke="#eceef2"/>
+  <rect x="878" y="186" width="127" height="40" rx="9" fill="#f1f3f7"/>
+<text x="941.5" y="211.0" class="tab" text-anchor="middle">単価記載</text>
+  <g class="tb4" style="opacity:0"><rect x="878" y="186" width="127" height="40" rx="9" fill="#ef8354"/><text style="fill:#fff" x="941.5" y="211.0" class="tab" text-anchor="middle">単価記載</text></g>
+  <circle cx="941.5" cy="280" r="18" fill="#ef8354"/>
+<use href="#i-yen" x="931.5" y="270.0" width="20" height="20" class="ic"/>
+<text x="941.5" y="324.0" class="s" text-anchor="middle">商品ごとに</text>
+<text x="941.5" y="342.0" class="s" text-anchor="middle">単価を入力</text>
+  <path d="M1008 286v52" stroke="#eceef2"/>
+  <rect x="1011" y="186" width="127" height="40" rx="9" fill="#f1f3f7"/>
+<text x="1074.5" y="211.0" class="tab" text-anchor="middle">収入・計算</text>
+  <g class="tb5" style="opacity:0"><rect x="1011" y="186" width="127" height="40" rx="9" fill="#ef8354"/><text style="fill:#fff" x="1074.5" y="211.0" class="tab" text-anchor="middle">収入・計算</text></g>
+  <circle cx="1074.5" cy="280" r="18" fill="#ef8354"/>
+<use href="#i-chart" x="1064.5" y="270.0" width="20" height="20" class="ic"/>
+<text x="1074.5" y="324.0" class="s" text-anchor="middle">収入・経費・</text>
+<text x="1074.5" y="342.0" class="s" text-anchor="middle">合計を計算</text>
+  <path d="M292 256H324" class="track" marker-end="url(#ah)"/>
+  <path d="M346 240H1146" stroke="#e3e6ec" stroke-width="2" stroke-dasharray="2 6" fill="none"/>
+  <path d="M292.0 256.0 L320.0 256.0 C333.0 256.0 333.0 240.0 346.0 240.0 L409.5 240.0 L542.5 240.0 L675.5 240.0 L808.5 240.0 L941.5 240.0 L1074.5 240.0 L1146.0 240.0 C1172.0 240.0 1180.0 250.0 1180.0 276.0 L1180.0 480.0 C1180.0 504.0 1170.0 518.0 1146.0 518.0 L995.0 518.0 L800.0 518.0 L630.0 518.0 L440.0 518.0 L370.0 518.0" pathLength="100" class="dot tok" stroke="#ef8354" stroke-width="12"/>
+  <path d="M292.0 256.0 L320.0 256.0 C333.0 256.0 333.0 240.0 346.0 240.0 L409.5 240.0 L542.5 240.0 L675.5 240.0 L808.5 240.0 L941.5 240.0 L1074.5 240.0 L1146.0 240.0 C1172.0 240.0 1180.0 250.0 1180.0 276.0 L1180.0 480.0 C1180.0 504.0 1170.0 518.0 1146.0 518.0 L995.0 518.0 L800.0 518.0 L630.0 518.0 L440.0 518.0 L370.0 518.0" pathLength="100" class="dot tok" stroke="#fff" stroke-width="4.5"/>
+  <path d="M808.5 374C808.5 402 900 390 900 414" fill="none" stroke="#1f9e96" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round" marker-end="url(#ahT)"/>
+  <path d="M828 518H796" class="track" marker-end="url(#ah)"/>
+  <path d="M468 518H436" class="track" marker-end="url(#ah)"/>
+  <rect x="825" y="415" width="340" height="206" rx="20" class="glow g3" stroke="#4ecdc4"/>
+  <rect x="830" y="420" width="330" height="196" rx="16" class="card" filter="url(#sh)"/>
+  <circle cx="856" cy="448" r="13" fill="#4ecdc4"/>
+  <text x="856" y="452.5" class="num" text-anchor="middle">3</text>
+<text x="878.0" y="454.0" class="h">書類を印刷・出力</text>
+  <g class="pulse d0"><path d="M858 476h40l14 14v56h-54z" fill="#fff" stroke="#4f5d75" stroke-width="1.6"/><path d="M898 476v14h14" fill="none" stroke="#4f5d75" stroke-width="1.6"/>
+  <path d="M867 504h36M867 514h36M867 524h24" stroke="#bfc0c0" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="864" y="484" width="26" height="13" rx="3" fill="#ef8354"/><text x="877" y="494" text-anchor="middle" style="font-size:8.5px;font-weight:800;fill:#fff">PDF</text></g>
+<text x="885.0" y="565.0" class="xs" text-anchor="middle">荷物確認用</text>
+<text x="885.0" y="580.0" class="xs" text-anchor="middle">出荷表</text>
+  <g class="pulse d1"><path d="M958 476h40l14 14v56h-54z" fill="#fff" stroke="#4f5d75" stroke-width="1.6"/><path d="M998 476v14h14" fill="none" stroke="#4f5d75" stroke-width="1.6"/>
+  <path d="M967 504h36M967 514h36M967 524h24" stroke="#bfc0c0" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="964" y="484" width="26" height="13" rx="3" fill="#ef8354"/><text x="977" y="494" text-anchor="middle" style="font-size:8.5px;font-weight:800;fill:#fff">PDF</text></g>
+<text x="985.0" y="565.0" class="xs" text-anchor="middle">まとめた</text>
+<text x="985.0" y="580.0" class="xs" text-anchor="middle">出荷明細表</text>
+  <g class="pulse d2"><path d="M1058 476h40l14 14v56h-54z" fill="#fff" stroke="#4f5d75" stroke-width="1.6"/><path d="M1098 476v14h14" fill="none" stroke="#4f5d75" stroke-width="1.6"/>
+  <path d="M1067 504h36M1067 514h36M1067 524h24" stroke="#bfc0c0" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="1064" y="484" width="26" height="13" rx="3" fill="#ef8354"/><text x="1077" y="494" text-anchor="middle" style="font-size:8.5px;font-weight:800;fill:#fff">PDF</text></g>
+<text x="1085.0" y="565.0" class="xs" text-anchor="middle">卸先用</text>
+<text x="1085.0" y="580.0" class="xs" text-anchor="middle">出荷表</text>
+<text x="848.0" y="604.0" class="xs">出荷表から PDF（A4・B4）／他のタブも PDF・CSV</text>
+  <rect x="465" y="415" width="330" height="206" rx="20" class="glow g4" stroke="#ef8354"/>
+  <rect x="470" y="420" width="320" height="196" rx="16" class="card" filter="url(#sh)"/>
+  <circle cx="496" cy="448" r="13" fill="#ef8354"/>
+  <text x="496" y="452.5" class="num" text-anchor="middle">4</text>
+<text x="518.0" y="454.0" class="h">売上を記録</text>
+<text x="490.0" y="484.0" class="s">単価記載で単価を入力すると</text>
+<text x="490.0" y="502.0" class="s">収入・計算に反映されます</text>
+  <text x="490" y="538" class="xs">収入小計</text>
+  <rect x="610" y="528" width="160" height="12" rx="6" fill="#f1f3f7"/>
+  <rect x="610" y="528" width="131" height="12" rx="6" fill="#1f9e96" class="pulse s0" style="transform-origin: left center"/>
+  <text x="490" y="564" class="xs">経費小計</text>
+  <rect x="610" y="554" width="160" height="12" rx="6" fill="#f1f3f7"/>
+  <rect x="610" y="554" width="54" height="12" rx="6" fill="#4f5d75" class="pulse s1" style="transform-origin: left center"/>
+  <path d="M490 573H770" stroke="#e3e6ec"/>
+  <text x="490" y="590" class="xs" style="font-weight:700">合計</text>
+  <rect x="610" y="580" width="160" height="12" rx="6" fill="#f1f3f7"/>
+  <rect x="610" y="580" width="77" height="12" rx="6" fill="#ef8354" class="pulse s2" style="transform-origin: left center"/>
+  <rect x="35" y="415" width="400" height="206" rx="20" class="glow g5" stroke="#ef8354"/>
+  <rect x="40" y="420" width="390" height="196" rx="16" class="card" filter="url(#sh)"/>
+  <circle cx="66" cy="448" r="13" fill="#d9663a"/>
+  <text x="66" y="452.5" class="num" text-anchor="middle">5</text>
+<text x="88.0" y="454.0" class="h">入金を照合</text>
+<text x="60.0" y="484.0" class="xs" style="font-weight:700">関係する注文選択（未入金のみ）</text>
+  <rect x="60" y="498" width="200" height="22" rx="6" fill="#f6f7fa" stroke="#e6e8ed"/>
+  <rect x="67" y="503" width="12" height="12" rx="3" fill="#fff" stroke="#4f5d75"/>
+  <g class="k0"><rect x="67" y="503" width="12" height="12" rx="3" fill="#d9663a"/><use href="#i-check" x="67.5" y="503.5" width="11" height="11" class="ic"/></g>
+  <rect x="88" y="506" width="70" height="6" rx="3" fill="#bfc0c0"/>
+  <rect x="212" y="506" width="38" height="6" rx="3" fill="#4f5d75" fill-opacity=".45"/>
+  <rect x="60" y="526" width="200" height="22" rx="6" fill="#f6f7fa" stroke="#e6e8ed"/>
+  <rect x="67" y="531" width="12" height="12" rx="3" fill="#fff" stroke="#4f5d75"/>
+  <g class="k1"><rect x="67" y="531" width="12" height="12" rx="3" fill="#d9663a"/><use href="#i-check" x="67.5" y="531.5" width="11" height="11" class="ic"/></g>
+  <rect x="88" y="534" width="90" height="6" rx="3" fill="#bfc0c0"/>
+  <rect x="212" y="534" width="38" height="6" rx="3" fill="#4f5d75" fill-opacity=".45"/>
+  <rect x="60" y="554" width="200" height="22" rx="6" fill="#f6f7fa" stroke="#e6e8ed"/>
+  <rect x="67" y="559" width="12" height="12" rx="3" fill="#fff" stroke="#4f5d75"/>
+  <g class="k2"><rect x="67" y="559" width="12" height="12" rx="3" fill="#d9663a"/><use href="#i-check" x="67.5" y="559.5" width="11" height="11" class="ic"/></g>
+  <rect x="88" y="562" width="70" height="6" rx="3" fill="#bfc0c0"/>
+  <rect x="212" y="562" width="38" height="6" rx="3" fill="#4f5d75" fill-opacity=".45"/>
+  <rect x="276" y="472" width="138" height="104" rx="10" fill="#fffaf6" stroke="#ef8354" stroke-opacity=".5"/>
+<text x="286.0" y="496.0" class="xs">総合金額</text>
+  <rect x="286" y="501" width="94" height="5" rx="2.5" fill="#bfc0c0"/>
+<text x="286.0" y="526.0" class="xs">調整を追加</text>
+  <rect x="286" y="531" width="53" height="5" rx="2.5" fill="#bfc0c0"/>
+<text x="286.0" y="556.0" class="xs" style="font-weight:700">入金金額</text>
+  <rect x="286" y="561" width="94" height="5" rx="2.5" fill="#ef8354"/>
+  <g class="stp"><rect x="323.4" y="436" width="89" height="26" rx="13" fill="#1f9e96"/><use href="#i-check" x="332.4" y="442.0" width="14" height="14" class="ic"/><text x="376.7" y="453.5" class="lab" text-anchor="middle" style="fill:#fff">照合済み</text></g>
+<text x="60.0" y="602.0" class="xs">卸先を選ぶと、まだ入金に結び付いていない注文だけが並びます</text>
+</svg>

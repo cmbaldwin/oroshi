@@ -25,9 +25,9 @@ Close the panel with **×** at the top, **Close** at the bottom, or by clicking 
 
 ## Choosing the period
 
-- Drag across the days on the calendar, then click **Unit prices**. The selection is used when you drag across three days or more.
-- If nothing is selected, the period covers every month shown on the calendar, including the gray days of the previous and next month.
-- You can also fix the period with the date fields at the top of the panel. When you change a date, the content is hidden and **Change date** becomes available; click it to reload with the new period (the start date must be before the end date).
+- Drag across the days on the calendar, then click **Unit prices**. The selection is used when you drag across two days or more.
+- If nothing is selected, the period is the month shown on the calendar (the 1st to the last day).
+- You can also fix the period with the date fields at the top of the panel. When you change a date, the content is hidden and **Change date** becomes available; click it to reload with the new period (set the same start and end date for a single day; the start date cannot be after the end date).
 
 > [!IMPORTANT]
 > Always check the period at the top of the panel first. Every matching supply in the period gets the new price.
@@ -60,11 +60,11 @@ After **Update**, only organizations whose prices were written are shown as tabs
 | What gets a price | Every supply in the period for the selected suppliers and that variation with a quantity above 0 (all reception times). |
 | Empty or 0 price | That variation is not changed; existing prices stay. |
 | A group with no supplier, or with all prices empty | Nothing happens. |
-| Supplies locked by an invoice | Locked supplies get the price too. See the warning below. |
+| Supplies locked by an invoice | Not changed. The results show "N locked supplies were skipped" at the top. |
 | Tidying up | **Update** also deletes empty entries (quantity and price both 0) in the period and re-orders the remaining entries from largest to smallest quantity per supplier, variation and reception time. Open supply entry sheets refresh. |
 
 > [!WARNING]
-> Changing prices in a period that already has a supplier invoice does not change the PDFs that were already made. If the invoice is not sent yet, click **更新・送信予約** (Update and schedule) in [Supplier invoices](supplier-invoices.md) to rebuild the PDFs. Don't change prices for periods whose invoices were already sent.
+> Supplies in a period that already has a supplier invoice are locked and the price tool does not change them. To correct a price, delete the unsent invoice in [Supplier invoices](supplier-invoices.md) to unlock the supplies, set the price, then create the invoice again. Sent invoices cannot be deleted.
 
 ## Fields
 

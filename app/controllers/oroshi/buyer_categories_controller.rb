@@ -42,10 +42,9 @@ class Oroshi::BuyerCategoriesController < Oroshi::ApplicationController
     respond_to do |format|
       format.html { redirect_to root_path }
       format.turbo_stream do
+        @buyer_categories = Oroshi::BuyerCategory.all
         render turbo_stream: turbo_stream
-          .replace("buyer_categories",
-                   partial: "oroshi/buyer_categories/index",
-                   locals: { buyer_categories: Oroshi::BuyerCategory.all })
+          .replace("buyer_categories", template: "oroshi/buyer_categories/index")
       end
     end
   end

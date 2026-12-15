@@ -1,0 +1,15 @@
+ja:
+  oroshi:
+    supplies:
+      helper:
+        quantity_placeholder: "数量"
+        price_placeholder: "値段"
+        copy_price_tooltip: "クリックしたら一番前の同じ種類の単価をここにコピーします"
+        preview_tooltip: "%{name}の%{invoice_format}の<br>仕切りプレビューを作成<br>(%{layout})"
+        click_to_copy: "クリックしてコピー"
+        invoice_formats:
+          organization: "組織版"
+          supplier: "生産者版"
+        invoice_layouts:
+          standard: "標準版"
+          simple: "簡易版"

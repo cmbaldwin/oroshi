@@ -45,10 +45,7 @@ To edit a type, click it in the list and change the fields on the **Supply types
 
 1. Click a supply type in the list, then click the **Supply type variations** tab on the right.
 2. Click **Add**. The "NewSupply Type Variation" window opens.
-3. Pick the parent type in **Supply Type**.
-
-   > [!IMPORTANT]
-   > **Supply Type** does not default to the type you have open — it shows the first active type. Always check it and pick the right one.
+3. **Supply Type** is preset to the type you have open. Pick another one in the list if the variation belongs elsewhere.
 
 4. Enter **Variation Name**, **Handle** and **Input Count in Supply Form**.
 5. Click **Create Supply Type Variation**. The window closes and the list refreshes.

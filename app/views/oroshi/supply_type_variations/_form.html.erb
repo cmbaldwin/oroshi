@@ -19,7 +19,7 @@
         <%= label_with_validation_warning(form, :supply_type_id, @supply_type_variation) %>
         <%= form.collection_select :supply_type_id, 
                             @supply_types, :id, :to_s, 
-                            { selected: @supply_type_variation.supply_type_id }, 
+                            { selected: @supply_type_variation.supply_type_id || params[:supply_type_id].presence&.to_i }, 
                             { class: 'form-select form-select-sm' } %>
     </div>
 

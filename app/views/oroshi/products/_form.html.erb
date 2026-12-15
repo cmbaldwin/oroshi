@@ -71,7 +71,7 @@
 </div>
 
 
-<div class="input-group input-group-sm mb-1 flex-wrap justify-content-center place-items-center align-middle mt-2">
+<div class="input-group input-group-sm mb-1 flex-wrap justify-content-center place-items-center align-middle mt-2" data-check-toggle-group>
     <%= content_tag :span, 
                   class: 'input-group-text me-1 rounded mb-1 cursor-pointer no-select', 
                   data: { 
@@ -79,7 +79,7 @@
                     controller: 'tippy',
                     tippy_content: t('oroshi.products.form.select_all_tooltip'),
                   } do %>
-    <%= form.label :materials, class: 'form-label small' %>
+    <%= form.label :materials, class: 'form-label small m-0 cursor-pointer', for: nil %>
     <% end %>
     <div class="input-group-text d-flex flex-column rounded mb-1 p-0 flex-grow-1 justify-content-center place-items-center align-middle">
         <% Oroshi::Material.active.active.includes(:material_category).group_by(&:material_category).each do |material_category, materials| %>

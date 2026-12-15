@@ -32,9 +32,7 @@
 
         <div class="row mb-2">
             <div class="col input-group input-group-sm mb-2">
-                <span class="input-group-text" data-controller="tippy" data-tippy-content="
-                組織にEメールが設定されている場合、仕切り書は自動的にこのEメールに送信されます。選択された組織のEメールは右のリストで確認できます。
-                ">
+                <span class="input-group-text" data-controller="tippy" data-tippy-content="<%= t('.supplier_organizations_tooltip') %>">
                     <%= I18n.t('oroshi.invoice.supplier_organization_ids') %>
                 </span>
                 <%= form.collection_select :supplier_organization_ids, 
@@ -47,29 +45,27 @@
                                         action: 'change->oroshi--supplies--invoice#updateEmailList',
                                         oroshi__supplies__invoice_target: 'supplierOrganizationSelect',
                                         controller: 'tippy',
-                                        tippy_content: 'クリックしてドラッグするか、Shift（MacではCommand）を押したままでクリックすると複数の仕入先を選択する'
+                                        tippy_content: t('.multi_select_tooltip')
                                       },
                                       disabled: !@invoice.sent_at.nil? } %>
             </div>
             <div class="col p-0">
                 <ul class="list-group small">
-                    <li class="list-group-item list-group-item-secondary fw-bold">送信先</li>
+                    <li class="list-group-item list-group-item-secondary fw-bold"><%= t('.recipients') %></li>
                     <% @supplier_organizations.each do |supplier_organization| %>
                     <li class="list-group-item d-none" data-oroshi--supplies--invoice-target="email" data-supplier-organization-id="<%= supplier_organization.id %>">
-                        <%= supplier_organization.entity_name %>: <samp><%= supplier_organization.email.presence || '（メールアドレスなし）' %></samp>
+                        <%= supplier_organization.entity_name %>: <samp><%= supplier_organization.email.presence || t('.no_email') %></samp>
                     </li>
                     <% end %>
                     <li class="list-group-item list-group-item-secondary">
-                        設定された当社Eメール: <samp><%= Setting.find_by(name: 'oroshi_company_settings')&.settings&.dig('mail') %></samp>
+                        <%= t('.company_email') %> <samp><%= Setting.find_by(name: 'oroshi_company_settings')&.settings&.dig('mail') %></samp>
                     </li>
                 </ul>
             </div>
         </div>
 
         <div class="d-flex gap-2 align-middle justify-content-center align-items-center mb-2">
-            <div class="form-check form-switch" data-controller="tippy" data-tippy-content="
-                このチェックボックスをオフにすると、送信を行わずにPDFのみを作成します。
-                ">
+            <div class="form-check form-switch" data-controller="tippy" data-tippy-content="<%= t('.send_email_tooltip') %>">
                 <%= form.check_box :send_email, { 
                                     class: 'form-check-input',
                                     data: {
@@ -77,13 +73,11 @@
                                     oroshi__supplies__invoice_target: 'sendEmailSwitch'
                                     },
                                     disabled: !@invoice.sent_at.nil? } %>
-                <%= form.label I18n.t('oroshi.invoice.send_email'), class: 'form-check-label text-nowrap' %>
+                <%= form.label :send_email, I18n.t('oroshi.invoice.send_email'), class: 'form-check-label text-nowrap' %>
             </div>
 
             <div class="input-group input-group-sm align-middle justify-content-center align-items-center <%= @invoice.send_email? ? '' : 'd-none' %>" data-oroshi--supplies--invoice-target="sendAtInput">
-                <span class="input-group-text" data-controller="tippy" data-tippy-content="
-                右側で選択した時間から10分以内に、格生産者の仕切り書PDFと組織が収集した仕切り書へのリンクを含むメールを送信します。
-                ">
+                <span class="input-group-text" data-controller="tippy" data-tippy-content="<%= t('.send_at_tooltip') %>">
                     <%= I18n.t('oroshi.invoice.send_at') %>
                 </span>
                 <%= form.text_field :send_at, 
@@ -94,7 +88,7 @@
                               controller: "flatpickr",
                               include_time: 'true',
                               supply_link: 'false',
-                              init_date_time: @invoice.send_at&.strftime('%Y-%m-%d %H:%M') || (Time.now + ((4 - Time.now.wday) % 7).days).strftime('%Y-%m-%d 09:00')
+                              init_date_time: @invoice.send_at&.strftime('%Y-%m-%d %H:%M') || (Time.zone.now + ((4 - Time.zone.now.wday) % 7).days).strftime('%Y-%m-%d 09:00')
                             },
                             disabled: !@invoice.sent_at.nil? %>
                 <span class="input-group-text">
@@ -103,47 +97,41 @@
             </div>
 
             <div class="input-group input-group-sm align-middle justify-content-center align-items-center">
-                <span class="input-group-text" data-controller="tippy" data-tippy-content="
-                選択したテンプレートを使用してPDFを生成します。各テンプレートのプレビューを見るには、上のプレビューボタンをお試しください。
-                ">
+                <span class="input-group-text" data-controller="tippy" data-tippy-content="<%= t('.layout_tooltip') %>">
                     <%= I18n.t('oroshi.invoice.invoice_layout') %>
                 </span>
                 <%= form.select :invoice_layout, 
-                          options_for_select(Oroshi::Invoice.invoice_layouts.keys.map { |layout| [I18n.t("enums.oroshi_invoice.invoice_layout.#{layout}"), layout] }, 'simple'), 
+                          options_for_select(Oroshi::Invoice.invoice_layouts.keys.map { |layout| [I18n.t("enums.oroshi_invoice.invoice_layout.#{layout}"), layout] }, @invoice.invoice_layout || 'simple'), 
                           {}, 
                           {class: 'form-select', disabled: !@invoice.sent_at.nil? } %>
                 <%= select_tag :paper,
-                          options_for_select([[t('oroshi.orders.documents.paper_a4'), 'a4'], [t('oroshi.orders.documents.paper_b4'), 'b4']], 'a4'),
+                          options_for_select([[t('oroshi.orders.documents.paper_a4'), 'a4'], [t('oroshi.orders.documents.paper_b4'), 'b4']], params[:paper].presence_in(%w[a4 b4]) || 'a4'),
                           class: 'form-select', style: 'max-width: 5.5rem',
                           aria: { label: t('oroshi.orders.documents.paper') },
                           disabled: !@invoice.sent_at.nil? %>
             </div>
         </div>
-        <div class="d-flex gap-2 align-middle justify-content-between align-items-center" <% if @invoice.sent_at.nil? %> data-controller="tippy" data-tippy-content="
-       このボタンをクリックすると、選択した日付の仕切り書PDFが即座に作成されます。PDFはメール送信前にいつでも変更することができるけど、送信後は変更できません。
-       " <% else %> data-controller="tippy" data-tippy-content="
-       この仕切り書は既に送信されましたので、受信者、フォーマット、ドキュメント、および関連する供給はこれ以上編集できません。
-       " <% end %>>
+        <div class="d-flex gap-2 align-middle justify-content-between align-items-center" data-controller="tippy" data-tippy-content="<%= @invoice.sent_at.nil? ? t('.submit_tooltip') : t('.sent_tooltip') %>">
 
             <% if @invoice.persisted? %>
-            <%= link_to "メールのプレビュー", 
+            <%= link_to t('.mail_preview'),
                       mail_notification_preview_oroshi_invoice_path(@invoice),
                       class: 'btn btn-sm btn-secondary text-nowrap',
                       data: {
                         turbo_frame: "invoice_notification_mail_preview_#{@invoice.id}",
                       } %>
             <% else %>
-            <div>仕切り書を作成後、ここでメールのプレビューを表示できます。</div>
+            <div><%= t('.mail_preview_after_create') %></div>
             <% end %>
 
             <% if @invoice.sent_at.present? %>
             <div class="input-group input-group-sm">
                 <input type="text" class="form-control text-right" value="<%= l(@invoice.sent_at, format: :long) %>" readonly disabled>
-                <span class="input-group-text">に送信済み</span>
+                <span class="input-group-text"><%= t('.sent') %></span>
             </div>
             <% end %>
 
-            <%= form.submit "#{@invoice.persisted? ? '更新' : '作成'}・送信予約", 
+            <%= form.submit t('.submit', action: @invoice.persisted? ? t('.actions.update') : t('.actions.create')),
                         class: "btn btn-sm #{@invoice.persisted? ? 'btn-primary' : 'btn-success'}", 
                         disabled: !@invoice.sent_at.nil?,
                         data: {

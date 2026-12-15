@@ -2,7 +2,12 @@
 <% title "Oroshi - #{t('oroshi.supplies.index.page_title')}" %>
 <div data-controller="oroshi--supplies--calendar"
      data-oroshi--supplies--calendar-locale-value="<%= I18n.locale %>"
-     data-oroshi--supplies--calendar-i18n-value="<%= t('oroshi.supplies.index.calendar').to_json %>">
+     data-oroshi--supplies--calendar-i18n-value="<%= t('oroshi.supplies.index.calendar').to_json %>"
+     data-oroshi--supplies--calendar-events-url-value="<%= oroshi_supplies_path(format: :json) %>"
+     data-oroshi--supplies--calendar-invoices-url-value="<%= oroshi_invoices_path %>"
+     data-oroshi--supplies--calendar-supply-dates-url-value="<%= oroshi_supply_dates_path %>"
+     data-oroshi--supplies--calendar-supply-invoice-actions-url-value="<%= supply_invoice_actions_oroshi_supply_dates_path %>"
+     data-oroshi--supplies--calendar-supply-price-actions-url-value="<%= supply_price_actions_oroshi_supply_dates_path %>">
 
     <%= render partial: 'oroshi/supplies/modal/init_supply_modal' %>
 

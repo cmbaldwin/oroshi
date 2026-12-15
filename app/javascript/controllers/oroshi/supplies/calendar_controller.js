@@ -17,24 +17,17 @@ export default class extends Controller {
   static targets = ['calendar', 'dateChangeForm',
     'startDate', 'endDate', 'supplyDates', 'modalBody',
     'selectedSupplyDates', 'modalChangeDateSubmitButton'];
-  static values = { i18n: Object, locale: { type: String, default: 'ja' } };
+  // URLs come from Rails route helpers (supplies/index.html.erb) so they follow the engine mount path.
+  static values = {
+    i18n: Object, locale: { type: String, default: 'ja' },
+    eventsUrl: String, invoicesUrl: String, supplyDatesUrl: String,
+    supplyInvoiceActionsUrl: String, supplyPriceActionsUrl: String
+  };
 
   // UI strings come from the view (oroshi.supplies.index.calendar.*); Japanese fallbacks
   // keep the calendar usable if the value is missing.
   t(key, fallback) {
     return (this.hasI18nValue && this.i18nValue[key]) || fallback;
-  }
-
-  // Get the engine mount path from the body data attribute
-  get mountPath() {
-    return document.body.dataset.oroshiMountPath || '';
-  }
-
-  // Helper to construct full paths with mount prefix
-  enginePath(path) {
-    const mount = this.mountPath;
-    const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    return mount ? `${mount}${cleanPath}` : cleanPath;
   }
 
   connect() {
@@ -43,7 +36,7 @@ export default class extends Controller {
     this.calendar = new FullCalendar.Calendar(this.calendarTarget, {
       ...controllerInstance.settings(controllerInstance),
       datesSet: function (info) { controllerInstance.onDatesSet(info) },
-      events: 'supplies.json',
+      events: this.eventsUrlValue,
       eventClick: function (info) { controllerInstance.onEventClick(info) },
       selectable: true,
       dateClick: function (info) { controllerInstance.onDateClick(info) },
@@ -105,11 +98,17 @@ export default class extends Controller {
     }
   }
 
+  // Default range for the tool panel = the month on screen (view.currentStart/currentEnd),
+  // not the whole grid (which spills into the neighbouring months).
   onDatesSet(info) {
-    const startDate = moment(info.startStr).startOf('month').format('YYYY-MM-DD');
-    const endDate = moment(info.endStr).endOf('month').format('YYYY-MM-DD');
-    this.calendarTarget.dataset.startDate = startDate;
-    this.calendarTarget.dataset.endDate = endDate;
+    this.visibleStartDate = moment(info.view.currentStart).format('YYYY-MM-DD');
+    this.visibleEndDate = moment(info.view.currentEnd).subtract(1, 'days').format('YYYY-MM-DD');
+    this.resetSelectedRange();
+  }
+
+  resetSelectedRange() {
+    this.calendarTarget.dataset.startDate = this.visibleStartDate;
+    this.calendarTarget.dataset.endDate = this.visibleEndDate;
   }
 
   customButtons(controllerInstance) {
@@ -124,9 +123,9 @@ export default class extends Controller {
       shikiriList: {
         text: controllerInstance.t('invoice_list', '仕切り表'),
         click: function () {
-          Turbo.visit(controllerInstance.enginePath('/invoices'), { frame: 'app ', action: 'advance' })
+          Turbo.visit(controllerInstance.invoicesUrlValue, { frame: 'app', action: 'advance' })
         },
-        hint: controllerInstance.t('invoice_list_hint', 'すべとの仕切りを表示します。')
+        hint: controllerInstance.t('invoice_list_hint', 'すべての仕切りを表示します。')
       },
       shikiriNew: {
         text: controllerInstance.t('invoice_new', '仕切り作成'),
@@ -152,9 +151,9 @@ export default class extends Controller {
     }
   }
 
-  requestAction = (_controllerInstance, path) => {
-    const startDate = new Date(document.getElementById('supply_calendar').dataset.startDate);
-    const endDate = new Date(document.getElementById('supply_calendar').dataset.endDate);
+  requestAction = (_controllerInstance, action) => {
+    const startDate = new Date(this.calendarTarget.dataset.startDate || this.visibleStartDate);
+    const endDate = new Date(this.calendarTarget.dataset.endDate || this.visibleEndDate);
 
     // Create an array of dates
     const supplyDates = [];
@@ -167,8 +166,12 @@ export default class extends Controller {
 
     // Use Turbo to load content into the supply_modal_content frame
     // The dialog will open automatically via the onFrameLoad listener
-    const url = `supply_dates/${path}?${queryString}`;
-    // Open the dialog immediately with a spinner instead of waiting for the frame to load.
+    const baseUrl = action === 'supply_price_actions' ? this.supplyPriceActionsUrlValue : this.supplyInvoiceActionsUrlValue;
+    this.openModalFrame(`${baseUrl}?${queryString}`);
+  }
+
+  // Open the tool-panel dialog immediately with a spinner and load url into its frame.
+  openModalFrame(url) {
     const frame = document.getElementById('supply_modal_content');
     if (frame) frame.innerHTML = '<div class="w-100 text-center py-4"><div class="spinner-border" role="status"></div></div>';
     const dialog = document.querySelector('dialog[data-oroshi--supplies--dialog-target="dialog"]');
@@ -181,8 +184,12 @@ export default class extends Controller {
     info.jsEvent.preventDefault();
     switch (info.event.extendedProps.type) {
       case 'invoice':
-        // Use Turbo to open the invoice edit modal
-        Turbo.visit(this.enginePath(`/invoices/${info.event.id}/edit`), { frame: "modal" });
+        // Open the invoice in the supply tool panel (InvoicesController#edit renders into supply_modal_content)
+        if (info.event.extendedProps.editUrl) {
+          this.openModalFrame(info.event.extendedProps.editUrl);
+        } else if (info.event.url) {
+          Turbo.visit(info.event.url, { action: 'advance' });
+        }
         break;
       default:
         this.onDateClick(info);
@@ -194,15 +201,15 @@ export default class extends Controller {
     if (info?.event?.url) return Turbo.visit(info.event.url, { frame: 'app', action: 'advance' })
 
     const new_date = moment(info.date).format('YYYY-MM-DD');
-    const url = this.enginePath(`/supply_dates/${encodeURI(new_date)}`);
+    const url = `${this.supplyDatesUrlValue}/${encodeURIComponent(new_date)}`;
     Turbo.visit(url, { frame: 'app', action: 'advance' })
   }
 
   onSelect(info) {
     const start_date = info.startStr;
     let end_date = moment(info.endStr).subtract(1, 'days').format('YYYY-MM-DD');
-    const difference = moment(end_date).diff(moment(start_date), "hours");
-    if (difference > 24) {
+    // a drag over 2+ days (a plain click is handled by dateClick)
+    if (moment(end_date).diff(moment(start_date), 'days') >= 1) {
       this.calendarTarget.dataset.startDate = start_date;
       this.calendarTarget.dataset.endDate = end_date;
     }
@@ -215,8 +222,7 @@ export default class extends Controller {
     if (button_list.some((button) => targetClass.contains(button))) {
       return;
     } else {
-      delete this.calendarTarget.dataset.startDate;
-      delete this.calendarTarget.dataset.endDate;
+      this.resetSelectedRange();
     }
   }
 
@@ -249,7 +255,7 @@ export default class extends Controller {
     const initStartDate = moment(this.startDateTarget.dataset.initDate);
     const initEndDate = moment(this.endDateTarget.dataset.initDate);
 
-    if (startDate.isValid() && endDate.isValid() && startDate.isBefore(endDate)) {
+    if (startDate.isValid() && endDate.isValid() && startDate.isSameOrBefore(endDate)) {
       let dates = [];
       let currentDate = startDate.clone();
 
@@ -284,7 +290,7 @@ export default class extends Controller {
     frame.innerHTML = `
       <div class="w-100 text-center">
         <div class="spinner-border spinner-border-sm" role="status">
-          <span class="visually-hidden">読み込み中...</span>
+          <span class="visually-hidden">${this.t('loading', '読み込み中...')}</span>
         </div>
       </div>`;
 

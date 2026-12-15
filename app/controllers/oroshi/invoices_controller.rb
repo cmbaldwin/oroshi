@@ -65,7 +65,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
   def send_mail_now
     # create_message(model, state, message_text, data)
     message = create_message("send_oroshi_invoice_mail", false,
-                             "\u4ECA\u3059\u3050\u4ED5\u5207\u308A\u66F8\u306E\u30E1\u30FC\u30EB\u3092\u9001\u4FE1\u4E2D\u2026", { oroshi_invoice_id: @invoice.id })
+                             t("oroshi.invoices.messages.sending_now"), { oroshi_invoice_id: @invoice.id })
     Oroshi::MailerJob.perform_later(@invoice.id, message&.id)
     # The link lives inside the invoice turbo-frame: answer with that frame so it
     # doesn't show "Content missing". The job re-broadcasts the frame once sent.
@@ -166,7 +166,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
     data = {
       invoice_id: @invoice.id
     }
-    create_message("oroshi_invoice", false, "\u4F9B\u7D66\u4ED5\u5207\u308A\u4F5C\u6210\u51E6\u7406\u4E2D\u2026", data)
+    create_message("oroshi_invoice", false, t("oroshi.invoices.messages.creating"), data)
   end
 
   # Optional paper size ("a4" or "b4") for the generated PDFs; blank means the default (A4).

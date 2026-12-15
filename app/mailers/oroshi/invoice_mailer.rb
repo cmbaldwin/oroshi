@@ -36,31 +36,24 @@ class Oroshi::InvoiceMailer < ApplicationMailer
     end
   end
 
+  # Only what the company settings contain: never fall back to another company's details.
   def company_info
-    settings = Setting.find_by(name: "oroshi_company_settings")&.settings
-    return company_info_text_backup unless settings
-
-    <<~INFO
-      <b>#{settings['name']}</b><br>
-      〒#{settings['postal_code']}<br>
-      #{settings['address']}<br>
-      #{phone_and_fax(settings['phone'], settings['fax'])}<br>
-      メール: #{settings['mail']}<br>
-    INFO
-  end
-
-  def company_info_text_backup
-    "<b>株式会社MOAB</b><br>
-        〒678-0215<br>
-        兵庫県赤穂市御崎151-2<br>
-        TEL +81-791-25-4986<br>
-        メール [email protected]<br>"
+    settings = Setting.find_by(name: "oroshi_company_settings")&.settings || {}
+    lines = []
+    lines << "<b>#{ERB::Util.html_escape(settings['name'])}</b>" if settings["name"].present?
+    if settings["postal_code"].present?
+      lines << ERB::Util.html_escape(t("mailers.invoices.postal_code", postal_code: settings["postal_code"]))
+    end
+    lines << ERB::Util.html_escape(settings["address"]) if settings["address"].present?
+    phone_and_fax = phone_and_fax(settings["phone"], settings["fax"])
+    lines << phone_and_fax if phone_and_fax.present?
+    lines << ERB::Util.html_escape(t("mailers.invoices.mail", mail: settings["mail"])) if settings["mail"].present?
+    lines.map { |line| "#{line}<br>" }.join("\n")
   end
 
   def phone_and_fax(phone, fax)
-    print_non_nil = ->(prefix, text) { "#{prefix} #{text}" if text }
-    "#{print_non_nil['TEL', phone]}<br>
-      #{print_non_nil['FAX', fax]}"
+    [ ("TEL #{ERB::Util.html_escape(phone)}" if phone.present?),
+      ("FAX #{ERB::Util.html_escape(fax)}" if fax.present?) ].compact.join("<br>")
   end
 
   private
@@ -69,28 +62,22 @@ class Oroshi::InvoiceMailer < ApplicationMailer
     ENV.fetch("MAIL_SENDER", nil) || Setting.find_by(name: "oroshi_company_settings")&.settings&.dig("mail")
   end
 
+  def date_range_string
+    invoice = @invoice_supplier_organization.invoice
+    [ invoice.start_date, invoice.end_date ].map { |date| l(date, format: :long) }.join(" \u301C ")
+  end
+
   def subject
     company_name = Setting.find_by(name: "oroshi_company_settings")&.settings&.dig("name")
-    invoice = @invoice_supplier_organization.invoice
     supplier_organization = @invoice_supplier_organization.supplier_organization
-    date_range_string = [ invoice.start_date, invoice.end_date ]
-                        .map { |date| l(date, format: :long) }
-                        .join(" \u301C ")
-    <<~HEREDOC
-      #{company_name} ー #{supplier_organization.micro_region} 支払い明細書（#{date_range_string}）
-    HEREDOC
+    text = t("mailers.invoices.subject", micro_region: supplier_organization.micro_region, date_range: date_range_string)
+    company_name.present? ? "#{company_name} \u30FC #{text}" : text
   end
 
   def header
-    invoice = @invoice_supplier_organization.invoice
     supplier_organization = @invoice_supplier_organization.supplier_organization
-    date_range_string = [ invoice.start_date, invoice.end_date ]
-                        .map { |date| l(date, format: :long) }
-                        .join(" \u301C ")
-    <<~HEREDOC
-      #{supplier_organization.entity_name}
-      (#{supplier_organization.subregion} - #{supplier_organization.micro_region} )
-      【 #{date_range_string} 】の 支払い明細書
-    HEREDOC
+    [ ERB::Util.html_escape(supplier_organization.entity_name),
+      ERB::Util.html_escape("(#{supplier_organization.subregion} - #{supplier_organization.micro_region} )"),
+      ERB::Util.html_escape(t("mailers.invoices.header", date_range: date_range_string)) ].join("\n")
   end
 end

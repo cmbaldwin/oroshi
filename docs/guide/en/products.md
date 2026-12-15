@@ -55,7 +55,7 @@ The product order (**Position (List Order)**) is updated on the [Orders](orders.
 
 1. Click a product in the list and open the **Product variations** tab in the settings panel. The variation list and the first variation's edit form appear.
 2. Click **Add** below the list. The "New Product Variation" window opens.
-3. Under **Product**, choose the product this variation belongs to (it defaults to the first product in the list, not the one you have open, so always check it).
+3. **Product** is preset to the product you have open. Pick another one if the variation belongs elsewhere.
 4. Enter or choose **Name**, **Handle**, **Default Shipping Receptacle**, **Primary Content Volume**, **Primary Content Country** and **Primary Content Prefecture**.
 5. Check at least one **Production Zones** entry.
 6. If needed, set **Packaging**, **Supply Type Variations**, **Default Items Per Shipping Receptacle**, shelf life and an image.

@@ -11,7 +11,7 @@ class Oroshi::InvoiceJob < ApplicationJob
     create_or_refresh_invoices(invoice)
     # Replace the invoice frame so pages showing spinners pick up the finished PDFs.
     invoice.broadcast_replace if invoice.respond_to?(:broadcast_replace)
-    message&.update(state: true, message: "\u4F9B\u7D66\u6599\u4ED5\u5207\u308A\u66F8\u4F5C\u6210\u5B8C\u4E86")
+    message&.update(state: true, message: I18n.t("oroshi.invoices.messages.created"))
   end
 
   private
@@ -59,7 +59,7 @@ class Oroshi::InvoiceJob < ApplicationJob
   end
 
   def filename(invoice, join, invoice_format)
-    template_name = invoice_format == "organization" ? "\u7D44\u7E54" : "\u4F9B\u7D66\u8005"
+    template_name = I18n.t("oroshi.invoices.messages.filename_formats.#{invoice_format == 'organization' ? 'organization' : 'supplier'}")
     "#{join.supplier_organization.entity_name} (#{invoice.start_date} ~ #{invoice.end_date}) - #{template_name}.pdf".squish
   end
 end

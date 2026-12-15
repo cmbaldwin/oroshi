@@ -9,7 +9,7 @@ Create the PDF payment statements (仕切り書, "supplier invoices") for the ra
 - **Set up first:** quantities in [Supplies](supplies.md) · [supply prices](supply-prices.md) · email and invoice details of [supplier organizations](suppliers.md) · company settings (name, address, email, invoice registration number) in the [settings dashboard](settings-dashboard.md)
 
 > [!NOTE]
-> Most labels on the invoice card and form are currently shown in Japanese even when the app is in English. This page gives the Japanese label you see, followed by its meaning.
+> Labels on the invoice card and form follow the app language. This page quotes the Japanese labels, followed by their English meaning (what you see when the app is in English).
 
 ## Screen layout
 
@@ -91,7 +91,7 @@ Creating the invoice locks the selected organizations' supplies for that period 
 
 > [!IMPORTANT]
 > - Updating rebuilds the PDFs **with new passwords**. Passwords you shared earlier stop working.
-> - The paper size goes back to A4 every time, and the Template field may not show the saved choice. Always check both before clicking **更新・送信予約**.
+> - The Template field shows the saved template. The paper size is not saved, so it goes back to A4 when you reopen the invoice: pick B4 again before clicking **更新・送信予約** if you need it.
 > - The period can't be changed after creating. To change it, delete the unsent invoice and create a new one.
 > - Once sent, the recipients, format, PDFs and related supplies can no longer be changed.
 

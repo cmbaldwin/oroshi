@@ -32,7 +32,7 @@ Click **Supplies** in the navbar to open a month calendar (page title "Raw mater
 | Lines like "むき身原料 (大) 120kg" (supply type (variation) total + unit) | The day's total per supply variation, largest first. If they don't fit, click "Show N more" to see them all. |
 | Light gray background with a holiday name | Japanese national holiday |
 | Darker gray background | Closing day of the Tokyo Metropolitan Central Wholesale Market (fisheries). Not shown if the market's website could not be reached. |
-| Dark green bar "Supplier invoice … – … (organizations)" | A supplier invoice covers this period. To open it, use **Supplier invoices**. |
+| Dark green bar "Supplier invoice … – … (organizations)" | A supplier invoice covers this period. Click it to open that invoice in the supply tool panel. |
 
 A spinner covers the calendar while data is loading.
 
@@ -102,7 +102,7 @@ The number of boxes per variation comes from the variation's "Input Count in Sup
 | Role | Calendar | Supply entry sheet |
 |---|---|---|
 | Admin, VIP user | Can view | Can enter and correct all supplies |
-| Employee | Can view | View only; values typed in are not saved |
+| Employee | Can view | View only; the entry boxes are grayed out and cannot be typed in |
 | Supplier | Can view | Can enter and correct their own supplies (the supplier linked to their login). Boxes already filled in for other suppliers are not shown |
 | User | Cannot open | – |
 

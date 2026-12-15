@@ -26,10 +26,10 @@ class Oroshi::MailerJob < ApplicationJob
       invoice.sent_at = Time.zone.now
       invoice.save
       message&.state = true
-      message&.message = "\u30E1\u30FC\u30EB\u3092\u9001\u4FE1\u3057\u307E\u3057\u305F\u3002"
+      message&.message = I18n.t("oroshi.invoices.messages.mail_sent")
     else
       message&.state = false
-      message&.message = "\u30E1\u30FC\u30EB\u306E\u9001\u4FE1\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002"
+      message&.message = I18n.t("oroshi.invoices.messages.mail_failed")
     end
     message&.save
     invoice.broadcast_replace if invoice.respond_to?(:broadcast_replace)

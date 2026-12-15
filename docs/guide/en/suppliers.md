@@ -47,7 +47,7 @@ To edit an organization, click it in the list and change the fields on the **Sup
 | **Organization Type** | Choose **Union**, **Company**, **Individual** or **Other** | ✓ | Union |
 | **Invoice Name (for invoices)** | The addressee name on organization payment statements. If blank, the organization name is used | | Example Fishery Co-op |
 | **Honorific Title (for invoices)** | Honorific printed after the addressee name. If blank, Japanese documents print "様"; English documents print nothing | | 御中 |
-| **Organization Country** | The country. Japan (日本) is selected | ✓ | 日本 |
+| **Organization Country** | The country. New organizations start with Japan (日本) | ✓ | 日本 |
 | **Organization Prefecture** | The prefecture. Supply check sheets get one page per prefecture | ✓ | 兵庫県 |
 | **Organization Region/Sea Area** | A local area or sea-area name. Printed vertically in the "area" column of check sheets and used in the subject and body of payment statement emails | | Sakoshi |
 | **Invoice ID** | The organization's qualified invoice registration number. Printed as the registration number on simple-layout payment statements | ✓ | T1234567890123 |
@@ -65,10 +65,7 @@ To edit an organization, click it in the list and change the fields on the **Sup
 1. Click the organization in the list.
 2. Click the **Supplier** tab on the right. Its title is "Edit Supplier for …".
 3. Click **Add**. The "NewSupplier" window opens.
-4. Pick the organization in the **Organization** list.
-
-   > [!IMPORTANT]
-   > **Organization** does not default to the organization you have open — it shows the first active organization. Always check it and pick the right one.
+4. **Organization** is preset to the organization you have open. Pick another one in the list if the supplier belongs elsewhere.
 
 5. Fill in **Company Name**, **Supplier Number**, **Representatives** and **Invoice ID**.
 6. Under **Supply Type Variations**, tick the raw materials this supplier delivers.

@@ -1,0 +1,15 @@
+en:
+  oroshi:
+    addresses:
+      edit:
+        address_number: "Address %{number}"
+        country_prompt: "Select a country"
+        subregion_prompt: "Select a prefecture"
+        placeholders:
+          name: "Name"
+          company: "Example Co., Ltd."
+          phone: "000-0000-0000"
+          postal_code: "000-0000"
+          city: "City"
+          address1: "Street address"
+          address2: "Building, room"

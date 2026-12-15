@@ -30,7 +30,7 @@
         <%= label_with_validation_warning(form, :product_id, @packaging) %>
         <%= form.select :product_id,
                               options_for_select(
-                                [['全ての商品の材料', nil]] +
+                                [[t('oroshi.master_data.packagings.all_products'), nil]] +
                                 Oroshi::Product.active.order(:name).pluck(:name, :id),
                                 selected: @packaging.product_id),
                               {},
@@ -53,6 +53,6 @@
                       action: 'click->oroshi--dashboard#toggleActive',
                       refresh_targets: 'packagings'
                     } } %>
-        <%= form.label :active, class: 'form-check-label', for: 'activeSwitch' %>
+        <%= form.label :active, class: 'form-check-label' %>
     </div>
 </div>

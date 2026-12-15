@@ -72,13 +72,19 @@ class Oroshi::SupplyDatesController < Oroshi::ApplicationController
       @supply_date = Oroshi::SupplyDate.find_or_create_by(date: params[:date])
     else
       @supply_dates = Oroshi::SupplyDate.where(date: @dates).order(:date)
-      @supplier_organizations = @supply_dates.map(&:supplier_organizations).flatten.uniq
     end
   end
 
+  # The price tool only lists organizations with supply in the selected range; every other
+  # screen lists all active organizations.
   def set_supplier_organizations
     @supplier_organizations = Oroshi::SupplierOrganization.active.by_subregion.by_supplier_count
                                                   .includes(:supply_reception_times)
+    return unless @supply_dates && action_name.in?(%w[supply_price_actions set_supply_prices])
+
+    ids = Oroshi::SupplierOrganization.joins(:supply_dates).where(oroshi_supply_dates: { id: @supply_dates.select(:id) })
+                                      .distinct.pluck(:id)
+    @supplier_organizations = @supplier_organizations.where(id: ids)
   end
 
   # Supply Entry Page Setup

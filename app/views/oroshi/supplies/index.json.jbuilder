@@ -6,7 +6,7 @@ json.array!(@invoices) do |invoice|
   json.extract! invoice, :id, :start_date, :end_date
   json.title t("oroshi.supplies.index.invoice_event_title",
                start_date: to_nengapi(invoice.start_date),
-               end_date: to_nengapi(invoice.end_date - 1.day),
+               end_date: to_nengapi(invoice.end_date),
                organizations: invoice.supplier_organizations.map(&:entity_name).join(" "))
   json.className "invoice_event"
   json.type "invoice"
@@ -17,6 +17,7 @@ json.array!(@invoices) do |invoice|
   json.textColor "white"
   json.borderColor "rgba(255, 255, 255, 0)"
   json.url oroshi_invoice_path(invoice)
+  json.editUrl edit_oroshi_invoice_path(invoice)
   json.order(-999_999)
 end
 

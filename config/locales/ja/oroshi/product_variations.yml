@@ -2,6 +2,7 @@ ja:
   oroshi:
     product_variations:
       index:
+        title_for_product: "%{product}の%{model_name}"
         no_variations_warning: "商品変種が登録されていません。まずは商品変種を登録してください。"
       edit:
         title: "%{name}の商品変種を編集する"

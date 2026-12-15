@@ -1,0 +1,26 @@
+# Fixture mini-guide for Oroshi::Guide / HelpController tests.
+locales: [ja, en]
+default_locale: ja
+sections:
+  - key: start
+    title: { ja: "はじめに", en: "Getting started" }
+    icon: rocket-takeoff
+    pages:
+      - slug: index
+        icon: house-door
+      - slug: alpha
+        icon: cart3
+        screens: ["oroshi/orders#search", "oroshi/payment_receipts"]
+        video: alpha
+  - key: more
+    title: { ja: "その他", en: "More" }
+    icon: gear
+    pages:
+      - slug: beta
+        icon: box-seam
+        screens: ["oroshi/orders", "oroshi/quick_look"]
+        video: beta
+      - slug: ghost
+        icon: question-circle
+diagrams:
+  - name: flow

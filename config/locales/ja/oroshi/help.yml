@@ -1,0 +1,54 @@
+ja:
+  oroshi:
+    help:
+      title: "ヘルプセンター"
+      home: "ヘルプ"
+      navbar:
+        button: "ヘルプ"
+        tooltip: "この画面の使い方（ヘルプ）"
+      footer:
+        link: "ヘルプ"
+      sidebar:
+        title: "ユーザーガイド"
+        toggle: "ガイドの目次"
+        close: "閉じる"
+        video_badge: "動画あり"
+      search:
+        label: "ガイドを検索"
+        placeholder: "ガイドを検索…"
+        submit: "検索"
+        title: "検索結果"
+        summary: "「%{query}」の検索結果：%{count}件"
+        empty: "「%{query}」に一致するページは見つかりませんでした。別の言葉や短い言葉で検索してみてください。"
+        prompt: "キーワードを入力すると、ガイド全体を検索します。"
+        all_results: "すべての検索結果を見る"
+        no_results: "一致するページはありません"
+      toc:
+        title: "このページの内容"
+      page:
+        breadcrumb: "パンくずリスト"
+        open_screen: "%{screen}を開く"
+        print: "印刷"
+        view_source: "GitHub でこのページのソースを見る"
+        fallback_notice: "このページはまだ%{requested}版がないため、%{shown}版を表示しています。"
+        previous: "前のページ"
+        next: "次のページ"
+        sections: "ガイドの章"
+        empty: "ガイドは準備中です。"
+      language:
+        label: "ガイドの言語"
+        ja: "日本語"
+        en: "English"
+      not_found:
+        title: "ページが見つかりません"
+        message: "お探しのガイドページは見つかりませんでした。移動したか、名前が変わった可能性があります。"
+        back: "ヘルプのトップへ戻る"
+      video:
+        coming_soon: "動画は準備中です"
+        open: "動画を開く"
+      alerts:
+        note: "メモ"
+        tip: "ヒント"
+        important: "重要"
+        warning: "警告"
+        caution: "注意"

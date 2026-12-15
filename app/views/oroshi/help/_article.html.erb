@@ -1,0 +1,9 @@
+<article class="oroshi-guide-article" lang="<%= page.content_locale %>">
+  <h1 class="oroshi-guide-title"><%= page.title %></h1>
+  <%= raw page.html(help_linker) %>
+</article>
+<p class="oroshi-help-source">
+  <%= link_to help_source_url(page), target: "_blank", rel: "noopener noreferrer" do %>
+    <i class="bi bi-github" aria-hidden="true"></i> <%= t("oroshi.help.page.view_source") %>
+  <% end %>
+</p>

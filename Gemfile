@@ -101,6 +101,9 @@ gem "resend" # Email delivery service
 # Pagination
 gem "will_paginate" # Pagination library
 
+# User guide / Help Center
+gem "commonmarker", "~> 3.0" # GitHub Flavored Markdown (comrak), precompiled native gem
+
 # PDF generation
 gem "combine_pdf"  # Merge and manipulate PDF files
 gem "typst"        # PDF generation (Typst, precompiled native gem)

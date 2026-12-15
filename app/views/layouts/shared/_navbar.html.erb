@@ -1,4 +1,5 @@
-<nav id="top_nav" class="navbar navbar-light bg-silver navbar-expand-lg px-3" data-turbo-permanent data-controller="navbar">
+<nav id="top_nav" class="navbar navbar-light bg-silver navbar-expand-lg px-3" data-turbo-permanent
+     data-controller="navbar oroshi--help--navbar" data-action="turbo:load@document->oroshi--help--navbar#refresh">
     <%= link_to oroshi.root_path, class: 'navbar-brand p-0 d-block d-lg-none', data: { turbo: false } do %>
     <%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 30 %>
     <% end %>
@@ -22,12 +23,29 @@
             <li><%= link_to t('layouts.application.navbar.payments'), oroshi.payment_receipts_path, class: "nav-link light_link" %></li>
             <% end %>
         </ul>
-        <ul class="navbar-nav align-items-center gap-2">
-            <%# Language Picker %>
+        <% end %>
+        <ul class="navbar-nav align-items-center gap-2 ms-auto">
+            <% if help_visible? %>
+            <%# Help for the current screen; href is refreshed on turbo:load (navbar is permanent) %>
+            <li class="nav-item">
+                <%= link_to help_url_for_screen, id: "oroshi_help_button",
+                      class: "btn btn-outline-dark border-0 p-2",
+                      aria: { label: t('oroshi.help.navbar.button') },
+                      data: { controller: "tippy", tippy_content: t('oroshi.help.navbar.tooltip'),
+                              "oroshi--help--navbar-target": "help" } do %>
+                <%= icon("question-circle") %>
+                <% end %>
+            </li>
+            <% end %>
+            <%# Language Picker: reloads the current page in the other language %>
             <li class="nav-item">
                 <div class="btn-group" role="group">
-                    <%= link_to "🇯🇵", oroshi.root_path(locale: :ja), class: "btn btn-sm btn-outline-secondary border-0 #{'active' if I18n.locale == :ja}", title: "日本語" %>
-                    <%= link_to "🇬🇧", oroshi.root_path(locale: :en), class: "btn btn-sm btn-outline-secondary border-0 #{'active' if I18n.locale == :en}", title: "English" %>
+                    <% { ja: ["🇯🇵", "日本語"], en: ["🇬🇧", "English"] }.each do |locale, (flag, name)| %>
+                    <%= link_to flag, current_url_with_locale(locale),
+                          class: "btn btn-sm btn-outline-secondary border-0 #{'active' if I18n.locale == locale}",
+                          title: name, lang: locale, hreflang: locale,
+                          data: { turbo: false, locale: locale, "oroshi--help--navbar-target": "locale" } %>
+                    <% end %>
                 </div>
             </li>
             <% if user_signed_in? %>
@@ -54,16 +72,11 @@
                 </div>
             </li>
             <% else %>
-            <span class="ms-auto navbar-text">
+            <li class="nav-item navbar-text">
                 <%= link_to t('layouts.application.navbar.signup'), main_app.new_user_registration_path, class: 'navbar-link'  %> |
                 <%= link_to t('layouts.application.navbar.login'), main_app.new_user_session_path, method: :post, class: 'navbar-link'  %>
-            </span>
+            </li>
             <% end %>
         </ul>
-        <% else %>
-        <span class="ms-auto navbar-text">
-            <%= link_to t('layouts.application.navbar.signup'), main_app.new_user_registration_path, class: 'navbar-link'  %> |
-            <%= link_to t('layouts.application.navbar.login'), main_app.new_user_session_path, method: :post, class: 'navbar-link'  %>
-            <% end %>
     </div>
 </nav>

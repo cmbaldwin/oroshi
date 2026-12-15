@@ -109,6 +109,7 @@ module RouteSmokeWorld
     when :production_view then "manufacture_date_production"
     when :item_quantity, :receptacle_quantity, :freight_quantity then 1
     when :order_id then world.fetch(:order).id
+    when :slug then Oroshi::Guide.entries.find { |entry| entry.slug != "index" }&.slug || "index"
     else
       key = part.to_s.delete_suffix("_id").to_sym
       world.key?(key) or flunk "No fixture for :#{part} in #{route.path.spec}; add it to RouteSmokeWorld#build_world!"

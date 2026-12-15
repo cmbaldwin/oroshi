@@ -113,8 +113,14 @@ Oroshi.configure do |config|
 
   # アプリケーションドメイン（URL生成用）
   config.domain = ENV.fetch("OROSHI_DOMAIN", "localhost")
+
+  # ヘルプセンター（/help）をログインなしで公開する（デフォルトは false）
+  config.public_help = false
 end
 ```
+
+ヘルプセンター（`/help`）は `docs/guide/` のユーザーガイド（日本語・英語の Markdown と動画）をアプリ内に表示します。
+`config.public_help = true` にすると、未ログインの訪問者もガイドを閲覧できます（デモサイト向け）。
 
 ### マルチデータベース設定
 

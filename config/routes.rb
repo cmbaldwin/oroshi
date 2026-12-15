@@ -34,6 +34,11 @@ Oroshi::Engine.routes.draw do
   get "privacy_policy", to: "legal#privacy_policy", as: :privacy_policy
   get "terms_of_service", to: "legal#terms_of_service", as: :terms_of_service
 
+  # Help Center: the user guide (docs/guide) rendered in the app
+  get "help", to: "help#index", as: :help
+  get "help/search", to: "help#search", as: :help_search
+  get "help/:slug", to: "help#show", as: :help_page, constraints: { slug: /[a-z0-9-]+/ }
+
   # Onboarding wizard
   resources :onboarding, only: [ :index, :show, :update ] do
     member do

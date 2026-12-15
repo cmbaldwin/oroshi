@@ -17,11 +17,13 @@ Gem::Specification.new do |spec|
   spec.metadata["changelog_uri"] = "https://github.com/cmbaldwin/oroshi/blob/master/CHANGELOG.md"
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
-    Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"].reject do |f|
+    Dir["{app,config,db,lib}/**/*", "docs/guide/**/*", "MIT-LICENSE", "Rakefile", "README.md"].reject do |f|
       # Exclude standalone app routes - engine uses proper config/routes.rb
       f == "config/routes_standalone_app.rb" ||
       f == "config/routes.rb.engine" ||
-      f == "config/routes_oroshi_engine.rb"
+      f == "config/routes_oroshi_engine.rb" ||
+      # The user guide ships with the gem (Help Center at /help); its recording tools do not
+      f.start_with?("docs/guide/tools/")
     end
   end
 
@@ -61,6 +63,9 @@ Gem::Specification.new do |spec|
   # PDF Generation
   spec.add_dependency "typst", ">= 0.15.1.10", "< 0.16" # precompiled native gems, no system binary needed
   spec.add_dependency "combine_pdf", "~> 1.0"
+
+  # User guide / Help Center (GitHub Flavored Markdown; precompiled native gems)
+  spec.add_dependency "commonmarker", "~> 3.0"
 
   # File handling
   spec.add_dependency "file_validators", "~> 3.0"

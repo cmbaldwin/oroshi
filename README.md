@@ -2,7 +2,7 @@
 
 > **English version**: [README.en.md](README.en.md)
 
-日本の食品流通ビジネス向けに構築された、Ruby on Rails 8.1.1 による包括的な卸売注文管理システム Rails エンジン Gem。
+日本の食品流通ビジネス向けに構築された、Ruby on Rails 8.1 による包括的な卸売注文管理システム Rails エンジン Gem。
 
 ## 機能
 
@@ -15,12 +15,29 @@
 - **マルチデータベースアーキテクチャ**: プライマリ、キュー、キャッシュ、ケーブル用の分離されたデータベース
 - **日本語ファースト設計**: 完全な日本語ローカライゼーション（i18n）と Asia/Tokyo タイムゾーン
 
+## 使い方ガイド
+
+<p align="center"><img src="docs/guide/assets/oroshi-guide/diagrams/workflow.ja.svg" alt="原料供給から入金・仕切り書までの Oroshi の一日のサイクル" width="860"></p>
+
+画面ごとの操作手順・計算式・帳票を説明したユーザーガイド（日本語・英語、29 ページ、操作動画付き）を用意しています。アプリ内では右上の「?」ボタンまたは `/help` から、今開いている画面のページを表示できます。
+
+| セクション | ページ |
+|---|---|
+| はじめに | [Oroshi ユーザーガイド](docs/guide/ja/index.md) · [アカウントと画面の基本](docs/guide/ja/getting-started.md) · [ロールと権限](docs/guide/ja/roles.md) · [初期設定ウィザード](docs/guide/ja/onboarding.md) · [概況](docs/guide/ja/quick-look.md) |
+| 原料設定・マスタ登録 | [原料設定ダッシュボード](docs/guide/ja/settings-dashboard.md) · [供給組織・供給者・受入時間](docs/guide/ja/suppliers.md) · [供給種類・変種](docs/guide/ja/supply-types.md) · [卸先と卸先カテゴリー](docs/guide/ja/buyers.md) · [商品・商品変種・製造ゾーン](docs/guide/ja/products.md) · [出荷組織・出荷方法・発送容器](docs/guide/ja/shipping-setup.md) · [製造材料と商品包装](docs/guide/ja/materials.md) · [注文カテゴリー](docs/guide/ja/order-categories.md) |
+| 原料供給 | [原料供給の記録](docs/guide/ja/supplies.md) · [受入チェック表](docs/guide/ja/supply-check-sheets.md) · [供給単価の設定](docs/guide/ja/supply-prices.md) · [仕切り書（支払明細書）](docs/guide/ja/supplier-invoices.md) |
+| 注文 | [注文記載（注文ダッシュボード）](docs/guide/ja/orders.md) · [注文の作成・編集](docs/guide/ja/creating-orders.md) · [注文テンプレート](docs/guide/ja/order-templates.md) · [供給量（原料の必要量と在庫）](docs/guide/ja/supply-usage.md) · [製造表・在庫・製造依頼](docs/guide/ja/production.md) · [出荷表と出荷書類](docs/guide/ja/shipping.md) · [単価記載と収入・計算](docs/guide/ja/sales-and-revenue.md) · [注文明細（注文検索）](docs/guide/ja/order-search.md) |
+| 入金 | [入金](docs/guide/ja/payments.md) |
+| リファレンス | [帳票・出力一覧](docs/guide/ja/documents.md) · [用語集](docs/guide/ja/glossary.md) · [よくある質問](docs/guide/ja/faq.md) |
+
+英語版は [docs/guide/en](docs/guide/en/index.md)。執筆ルールは [STYLE.md](docs/guide/STYLE.md)、ページ構成は [guide.yml](docs/guide/guide.yml) にあります。
+
 ## 技術スタック
 
-- **Ruby** 4.0.0
-- **Rails** 8.1.1
+- **Ruby** 4.0.9
+- **Rails** 8.1
 - **データベース**: PostgreSQL 16（4 データベース構成）
-- **テスト**: Minitest（539 テスト成功）
+- **テスト**: Minitest（1,000 件以上）
 - **バックグラウンドジョブ**: Solid Queue
 - **リアルタイム**: Solid Cable（PostgreSQL 経由 WebSockets）
 - **キャッシュ**: Solid Cache
@@ -218,7 +235,7 @@ DB=mysql bin/sandbox     # PostgreSQLの代わりにMySQLで作成
 ### テストの実行
 
 ```bash
-# 完全なテストスイートを実行（539例）
+# 完全なテストスイートを実行
 bin/rails test
 
 # 特定のテストファイルを実行
@@ -247,7 +264,7 @@ bundle exec brakeman
 
 ## デプロイメント
 
-Oroshi は Rails エンジン gem であり、デプロイメントは親アプリケーションで設定します。以下は [oroshi.moab.jp](https://oroshi.moab.jp) の本番デプロイメントに基づく Kamal 2 を使用した完全ガイドです。
+Oroshi は Rails エンジン gem であり、デプロイメントは親アプリケーションで設定します。以下は PostgreSQL（4 データベース構成）と Kamal 2 を使った本番デプロイの完全ガイドです。なお、デモサイト [oroshi.moab.jp](https://oroshi.moab.jp) は SQLite で同じ 4 データベース構成を運用しています。
 
 ### 前提条件（ユーザー側の準備）
 
@@ -664,7 +681,7 @@ Copyright © 2026 MOAB Co., Ltd. All rights reserved.
 
 ## 謝辞
 
-Ruby on Rails 8.1.1 とモダン Web 技術で ❤️ を込めて構築されました。
+Ruby on Rails 8.1 とモダン Web 技術で ❤️ を込めて構築されました。
 
 Rails コミュニティ、および Solid Queue、Solid Cache、Solid Cable の作成者に特別な感謝を。
 

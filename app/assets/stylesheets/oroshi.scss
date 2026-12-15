@@ -256,11 +256,10 @@ form {
 .alert_container {
   position: fixed;
   top: 4rem;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 1.5rem;
   z-index: 1050; // Above onboarding sidebar (1040)
   min-width: 300px;
-  max-width: 600px;
+  max-width: 400px;
 }
 
 #notifications {

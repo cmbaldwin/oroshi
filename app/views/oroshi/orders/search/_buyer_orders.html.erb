@@ -1,11 +1,11 @@
 <% buyer, orders = grouped_orders %>
-<div class="card m-2">
-    <div class="card-header d-flex justify-content-between">
-        <div class="d-flex text-nowrap gap-2 justify-content-center align-items-center h5 fw-bold"><%= buyer_color_and_handle(buyer).html_safe %></div>
-        <div><%= buyer.associated_system_id %></div>
+<div class="mx-2 mt-2 rounded-2 border overflow-hidden" style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+    <div class="px-3 py-2 d-flex justify-content-between align-items-center" style="background-color: #f8f9fa; border-bottom: 2px solid #a8dadc;">
+        <div class="d-flex text-nowrap gap-2 align-items-center fw-bold"><%= buyer_color_and_handle(buyer).html_safe %></div>
+        <span class="badge rounded-pill text-dark" style="background-color: #a8dadc;"><%= buyer.associated_system_id %></span>
     </div>
     <div class="list-group list-group-flush">
-        <div class="list-group-item fw-semibold">
+        <div class="list-group-item fw-semibold small text-muted" style="background-color: #fafbfc;">
             <div class="row">
                 <div class="col"><%= Oroshi::Order.human_attribute_name(:id) %></div>
                 <div class="col"><%= Oroshi::Order.human_attribute_name(:product) %></div>
@@ -21,8 +21,8 @@
             </div>
         </div>
         <% orders.each do |order| %>
-        <div class="list-group-item">
-            <div class="row">
+        <div class="list-group-item small">
+            <div class="row align-items-center">
                 <div class="col"><%= order.id %></div>
                 <div class="col"><%= order.product %></div>
                 <div class="col"><%= order.product_variation.name %></div>
@@ -32,8 +32,8 @@
                 <div class="col"><%= order.arrival_date %></div>
                 <div class="col"><%= order.item_quantity %></div>
                 <div class="col">
-                    <%= order.receptacle_quantity %><br>
-                    <small>（<%= order.shipping_receptacle.name %>）</small>
+                    <%= order.receptacle_quantity %>
+                    <small class="text-muted d-block">(<%= order.shipping_receptacle.name %>)</small>
                 </div>
                 <div class="col"><%= order.freight_quantity %></div>
                 <div class="col"><%= order.sale_price_per_item %></div>
@@ -41,9 +41,4 @@
         </div>
         <% end %>
     </div>
-    <!--
-    <div class="card-body">
-        Print buttons here
-    </div>
-    -->
 </div>

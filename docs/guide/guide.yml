@@ -1,0 +1,159 @@
+# Oroshi User Guide manifest.
+#
+# Single source of truth for the Help Center (/help) and the guide on GitHub.
+#   - Section and page order = order in this file.
+#   - Each page needs docs/guide/ja/<slug>.md AND docs/guide/en/<slug>.md.
+#     The page title is the file's H1.
+#   - screens: controller paths ("oroshi/orders") or controller#action
+#     ("oroshi/orders#search") the page explains. The navbar "?" button links the
+#     current screen to its page (exact controller#action wins over controller).
+#   - video: slug of docs/guide/assets/oroshi-guide/videos/<video>.<locale>.mp4
+#     (+ posters/<video>.<locale>.webp). Recorded by docs/guide/tools/.
+#   - icon: Bootstrap Icons name (without the "bi-" prefix).
+# See docs/guide/STYLE.md for writing conventions.
+
+locales: [ja, en]
+default_locale: ja
+
+sections:
+  - key: basics
+    title: { ja: "はじめに", en: "Getting started" }
+    icon: rocket-takeoff
+    pages:
+      - slug: index
+        icon: house-door
+        video: tour
+      - slug: getting-started
+        icon: signpost-split
+        screens: ["users/registrations#edit"]
+        video: sign-in-and-layout
+      - slug: roles
+        icon: people
+      - slug: onboarding
+        icon: list-check
+        screens: ["oroshi/onboarding"]
+        video: onboarding
+      - slug: quick-look
+        icon: speedometer2
+        screens: ["oroshi/quick_look"]
+        video: quick-look
+
+  - key: settings
+    title: { ja: "原料設定・マスタ登録", en: "Settings & master data" }
+    icon: gear
+    pages:
+      - slug: settings-dashboard
+        icon: grid-1x2
+        screens: ["oroshi/dashboard"]
+        video: settings-dashboard
+      - slug: suppliers
+        icon: building
+        screens: ["oroshi/supplier_organizations", "oroshi/suppliers", "oroshi/supply_reception_times"]
+        video: suppliers
+      - slug: supply-types
+        icon: tags
+        screens: ["oroshi/supply_types", "oroshi/supply_type_variations"]
+        video: supply-types
+      - slug: buyers
+        icon: shop
+        screens: ["oroshi/buyers", "oroshi/buyer_categories"]
+        video: buyers
+      - slug: products
+        icon: box-seam
+        screens: ["oroshi/products", "oroshi/product_variations", "oroshi/production_zones"]
+        video: products
+      - slug: shipping-setup
+        icon: truck
+        screens: ["oroshi/shipping_organizations", "oroshi/shipping_methods", "oroshi/shipping_receptacles"]
+        video: shipping-setup
+      - slug: materials
+        icon: boxes
+        screens: ["oroshi/materials", "oroshi/material_categories", "oroshi/packagings"]
+        video: materials
+      - slug: order-categories
+        icon: bookmark
+        screens: ["oroshi/order_categories"]
+
+  - key: supplies
+    title: { ja: "原料供給", en: "Supplies" }
+    icon: basket
+    pages:
+      - slug: supplies
+        icon: calendar3
+        screens: ["oroshi/supply_dates", "oroshi/supplies"]
+        video: supplies
+      - slug: supply-check-sheets
+        icon: clipboard-check
+        screens: ["oroshi/supply_dates#checklist"]
+        video: supply-check-sheets
+      - slug: supply-prices
+        icon: currency-yen
+        screens: ["oroshi/supply_dates#supply_price_actions", "oroshi/supply_dates#set_supply_prices"]
+        video: supply-prices
+      - slug: supplier-invoices
+        icon: receipt
+        screens: ["oroshi/invoices", "oroshi/supply_dates#supply_invoice_actions"]
+        video: supplier-invoices
+
+  - key: orders
+    title: { ja: "注文", en: "Orders" }
+    icon: cart3
+    pages:
+      - slug: orders
+        icon: calendar-week
+        screens: ["oroshi/orders#index", "oroshi/orders#calendar", "oroshi/orders#orders"]
+        video: orders
+      - slug: creating-orders
+        icon: plus-square
+        screens: ["oroshi/orders#new", "oroshi/orders#edit", "oroshi/orders#show"]
+        video: creating-orders
+      - slug: order-templates
+        icon: files
+        screens: ["oroshi/orders#templates"]
+        video: order-templates
+      - slug: supply-usage
+        icon: diagram-3
+        screens: ["oroshi/orders#supply_usage", "oroshi/orders#supply_volumes"]
+        video: supply-usage
+      - slug: production
+        icon: tools
+        screens: ["oroshi/orders#production", "oroshi/orders#production_view", "oroshi/product_inventories", "oroshi/production_requests"]
+        video: production
+      - slug: shipping
+        icon: box-arrow-right
+        screens: ["oroshi/orders#shipping"]
+        video: shipping
+      - slug: sales-and-revenue
+        icon: graph-up-arrow
+        screens: ["oroshi/orders#sales", "oroshi/orders#revenue", "oroshi/orders#buyer_sales"]
+        video: sales-and-revenue
+      - slug: order-search
+        icon: search
+        screens: ["oroshi/orders#search"]
+        video: order-search
+
+  - key: payments
+    title: { ja: "入金", en: "Payments" }
+    icon: wallet2
+    pages:
+      - slug: payments
+        icon: cash-coin
+        screens: ["oroshi/payment_receipts", "oroshi/payment_receipt_adjustment_types"]
+        video: payments
+
+  - key: reference
+    title: { ja: "リファレンス", en: "Reference" }
+    icon: journal-text
+    pages:
+      - slug: documents
+        icon: file-earmark-pdf
+      - slug: glossary
+        icon: translate
+      - slug: faq
+        icon: question-circle
+
+# Animated SVG diagrams (docs/guide/assets/oroshi-guide/diagrams/<name>.<locale>.svg)
+diagrams:
+  - name: workflow        # the daily wholesale cycle; used on index + README
+  - name: setup-map       # how master data connects; used on onboarding + settings-dashboard
+  - name: order-flow      # order → production → shipping docs → sales → invoice → payment; used on orders

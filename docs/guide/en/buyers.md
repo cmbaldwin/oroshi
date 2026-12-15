@@ -55,7 +55,7 @@ Hover over the ⓘ icon at the top right for a short explanation of buyers.
 | **Associated System ID** | The buyer's code in another system. The list is sorted by this value. Must be unique (may be blank). | | 1001 |
 | **Color** | Pick from the color chooser. Shown as the colored dot next to the buyer's name in the list, the shipping chart, and the sales and revenue screens. Must be a hex color (e.g. `#ff6b6b`). | Yes | #ff6b6b |
 | **Shipping Methods** | Shipping methods used for this buyer (checkboxes, several allowed). Only active methods are listed; hover over one to see "shipping organization - method" and its costs. | | Chilled freight |
-| **Commission Percentage** | A multiplier (decimal) applied to each order's sales. See "How costs are calculated" below. | Yes | 0.95 |
+| **Commission Percentage** | The commission (%) this buyer deducts from sales. See "How costs are calculated" below. | Yes | 5 |
 | Addresses (**住所1**, **住所2**) | See "Addresses" below. | | |
 | **Buyer Category** | Categories for this buyer (checkboxes, several allowed). Shown only when at least one category exists. | | Markets |
 | **Handling Cost (per bundle)** | Cost in yen for each package (one shipping receptacle) sent to this buyer. | Yes | 150 |
@@ -87,13 +87,13 @@ Buyer costs are used when an order is saved and on the revenue screen:
 | Calculation | Formula |
 |---|---|
 | Order shipping cost | Receptacle quantity × (**Handling Cost** + optional cost* + the shipping method's per-receptacle cost) + freight quantity × the shipping method's per-freight-unit cost |
-| Revenue after commission | Sales (sale price per item × item quantity) × **Commission Percentage** |
+| Revenue after commission | Sales (sale price per item × item quantity) × (1 − **Commission Percentage** ÷ 100) |
 | Extra costs for the day | Sum of the **Daily Cost** of every buyer with orders that day + sum of the **Daily Cost** of every shipping method used |
 
 \* The optional cost is added only to orders where **Add buyer optional cost** is checked on the order form. An order bundled with another order has a shipping cost of 0.
 
 > [!TIP]
-> **Commission Percentage** is a multiplier on sales. To deduct a 5% commission enter `0.95`; with no commission enter `1`. Entering `5` would multiply sales by five.
+> Enter **Commission Percentage** as a percent (0–100): `5` for a 5% commission, `0` for none. An order with ¥10,000 of sales and a commission of 5 has an income of ¥9,500.
 
 Changing a cost does not recalculate orders that are already saved. The new values are used the next time an order is saved (including quantity updates). See [Sales and revenue](sales-and-revenue.md).
 

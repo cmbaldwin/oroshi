@@ -210,7 +210,7 @@ ja:
       optional_cost_explanation: "※オプション・コストとは、オプションで選択できる卸売業者1社への荷物ー括りのコストである。(例え：取扱コストと同じように、注文がこのバイヤーのための単一の商品変種が行われるたびにしばしば適用される一般的な調整がある場合のように)"
       optional_cost_notes: "オプションコストのメモ"
       commission_percentage: "手数料率"
-      commission_percentage_explanation: "※手数料率は、総製造コストを差し引く前に、各注文がこの単一の卸売業者のために乗算される利益である数字（小数パーセントとして）である"
+      commission_percentage_explanation: "※手数料率（%）は、この卸先が売上から差し引く手数料の割合です。例：5 と入力すると、売上 10,000円 の収入は 9,500円 になります。手数料がなければ 0。"
       brokerage: "仲買・スーパーなど"
       shipping_method_ids: "出荷方法"
       shipping_methods: "出荷方法"

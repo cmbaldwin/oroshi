@@ -41,6 +41,15 @@ class Oroshi::BuyerTest < ActiveSupport::TestCase
     assert_not @buyer.valid?
   end
 
+  test "commission_percentage is a percent between 0 and 100" do
+    @buyer.commission_percentage = 100
+    assert @buyer.valid?
+    @buyer.commission_percentage = -1
+    assert_not @buyer.valid?
+    @buyer.commission_percentage = 100.5
+    assert_not @buyer.valid?
+  end
+
   test "is not valid without a commission_percentage" do
     @buyer.commission_percentage = nil
     assert_not @buyer.valid?

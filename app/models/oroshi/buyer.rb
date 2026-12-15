@@ -24,6 +24,8 @@ class Oroshi::Buyer < ApplicationRecord
             :optional_cost, :commission_percentage, presence: true
   validates :name, :handle, :representative_phone, :fax,
             :associated_system_id, uniqueness: true, allow_blank: true
+  validates :commission_percentage, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 },
+                                    allow_nil: true
   validates :color, format: { with: /\A#(?:[0-9a-fA-F]{3}){1,2}\z/, message: :invalid_hex }
 
   # Scopes

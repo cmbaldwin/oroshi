@@ -40,7 +40,7 @@ A price box showing 0 is yellow; the yellow clears as soon as you type a non-zer
 Each order line shows the order category colors, the buyer (click to open the order), then the calculation:
 
 ```
-freight  boxes  items @ price ¥  = sales ¥  x commission =  income ¥
+freight  boxes  items @ price ¥  = sales ¥  − commission % =  income ¥
 🚚 - shipping ¥   🏷 - materials ¥   (Adjustment ¥)   Total ¥
 ```
 
@@ -71,7 +71,7 @@ Each order is calculated as follows (values are computed when the order is saved
 | Item | Formula |
 |---|---|
 | Sales | unit price × item quantity |
-| Income | sales × buyer's **Commission Percentage** |
+| Income | sales × (1 − buyer's **Commission Percentage** ÷ 100) |
 | Shipping | box quantity × (buyer's **Handling Cost (per bundle)** + **Optional Cost (per bundle)**\* + method's **Per Shipping Receptacle Cost**) + freight quantity × method's **Per Freight Unit Cost** |
 | Materials | receptacle **Cost** × box quantity + the product's material costs + the variation's packaging cost × item quantity |
 | Expenses | materials + shipping − adjustment |
@@ -94,7 +94,7 @@ Grand Total             = Σ total − Extra Expenses Subtotal
 ```
 
 > [!NOTE]
-> The commission is applied only to **Income**. An order's **Total** and the **Grand Total** use sales before commission. So if any buyer's commission is not 1, "Revenue Subtotal − Expense Subtotal − Extra Expenses Subtotal" does not equal the **Grand Total**. The commission is used as a decimal multiplier (1 = 100%, 0.95 = 95%).
+> The commission is applied only to **Income**. An order's **Total** and the **Grand Total** use sales before commission. So if any buyer's commission is not 0, "Revenue Subtotal − Expense Subtotal − Extra Expenses Subtotal" does not equal the **Grand Total**. The commission is a percent (5 = deduct 5% of sales).
 
 The third figure at the bottom of a product card (dark background) is the product's **Total** (profit), labeled "<product> Total".
 

@@ -106,8 +106,10 @@ class Oroshi::Order < ApplicationRecord
     sale_price_per_item * item_quantity
   end
 
+  # Revenue after the buyer's commission. commission_percentage is a percent
+  # (5 = the buyer keeps 5%), so 10,000 with 5 gives 9,500.
   def revenue_minus_handling
-    revenue * buyer.commission_percentage
+    revenue * (1 - (buyer.commission_percentage.to_d / 100))
   end
 
   def expenses

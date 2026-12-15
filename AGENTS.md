@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/cmbaldwin/oroshi
 **Type:** Rails Engine Gem for wholesale order management
-**Rails:** 8.1.1 | **Ruby:** 4.0.0
+**Rails:** 8.1 | **Ruby:** 4.0.9
 
 ## Project Overview
 
@@ -13,7 +13,8 @@ Oroshi is a Rails engine gem providing a complete wholesale order management sys
 - **Opinionated & Complete**: Works out-of-box with sensible defaults
 - **Japanese-First**: All UI, i18n, and documentation in Japanese
 - **Modern Rails 8**: Uses Solid Queue, Solid Cache, Solid Cable
-- **Well-Tested**: 617 test examples with comprehensive coverage
+- **Well-Tested**: 1,000+ tests (models, controllers, integration, system, documents)
+- **Documented**: bilingual user guide with an in-app Help Center (see below)
 - **Generated Sandbox**: Full demo app for testing and development
 
 ## Build & Run
@@ -45,10 +46,10 @@ For cloud-based development with automatic environment setup, use [Claude Code o
 2. Connect your GitHub account
 3. Select the `cmbaldwin/oroshi` repository
 4. Create or select the "Oroshi Development" environment
-5. Submit your task - Ruby 4.0.0, dependencies, and databases are automatically configured
+5. Submit your task - Ruby 4.0.9, dependencies, and databases are automatically configured
 
 **Key Features:**
-- ✅ Automatic Ruby 4.0.0 installation via rbenv
+- ✅ Automatic Ruby 4.0.9 installation via rbenv
 - ✅ Auto-configured PostgreSQL with 4 databases
 - ✅ Dependency installation (bundle install)
 - ✅ Schema loading and migrations
@@ -224,7 +225,7 @@ gitleaks detect --source . --log-level info
 
 ## Technology Stack
 
-- **Rails**: 8.1.1 (Ruby 4.0.0)
+- **Rails**: 8.1 (Ruby 4.0.9)
 - **Database**: PostgreSQL 16 (4 separate databases)
 - **Background Jobs**: Solid Queue (NOT Sidekiq)
 - **Caching**: Solid Cache (PostgreSQL-backed)
@@ -274,20 +275,20 @@ oroshi/
 │   │   └── fonts.rb                 # Font path helpers
 │   ├── generators/oroshi/
 │   │   └── install_generator.rb    # Main installer
-│   ├── printables/                  # PDF generation
+│   ├── oroshi/documents/            # PDF/CSV document builders (Typst)
 │   └── tasks/                       # Rake tasks
 ├── app/                             # Engine application
-│   ├── models/oroshi/              # 44 models
-│   ├── controllers/oroshi/         # 37 controllers
+│   ├── models/oroshi/              # 34 models
+│   ├── controllers/oroshi/         # 31 controllers
 │   ├── views/oroshi/               # All views
-│   ├── jobs/oroshi/                # 5 background jobs
+│   ├── jobs/oroshi/                # 3 background jobs
 │   ├── assets/                     # CSS, JS, images, fonts
 │   └── helpers/oroshi/             # Helpers
 ├── db/
 │   └── migrate/                    # All migrations (timestamped)
 ├── config/
 │   ├── routes.rb                   # Engine routes
-│   ├── locales/                    # Japanese i18n (21 files)
+│   ├── locales/                    # ja/en locale files (~90)
 │   └── recurring.yml               # Solid Queue recurring tasks
 ├── test/                           # Test suite
 │   ├── dummy/                      # Minimal test app
@@ -525,6 +526,16 @@ ja:
 2. Use the `t()` helper in the view/controller
 3. Never commit hardcoded strings in user-facing code
 
+## User Guide & Help Center
+
+The bilingual user guide lives in `docs/guide/` and is rendered in the app by the Help Center (`/help`, `/help/:slug`, `/help/search`).
+
+- **Pages:** `docs/guide/{ja,en}/<slug>.md`, one file per language with parallel headings. `docs/guide/guide.yml` is the manifest (sections, page order, icons, video and the screens each page documents, which drive the navbar "?" button). `docs/guide/STYLE.md` is the writing contract.
+- **Rendering:** `lib/oroshi/guide*` with commonmarker (GitHub's engine, so anchors and `> [!NOTE]` alerts match GitHub). `Oroshi.configuration.public_help` (default false) lets signed-out visitors read it.
+- **Media:** `docs/guide/assets/oroshi-guide/{videos,posters,diagrams}`. Diagrams are self-contained animated SVGs. Videos are recorded with the Playwright pipeline in `docs/guide/tools/` (not shipped in the gem).
+- **Checks:** `test/integration/oroshi/guide_integrity_test.rb` verifies every page, link, anchor and media file (`GUIDE_SKIP_MEDIA=1` skips media).
+- **When you change behaviour a page describes, update both languages of that page in the same commit.**
+
 ## Recurring Tasks
 
 Oroshi uses Solid Queue's recurring task scheduler. Tasks are defined in `config/recurring.yml`:
@@ -691,10 +702,10 @@ qmd search "production deployment" --collection oroshi-moab
 
 ```bash
 # Step 1: Understand the pattern (qmd)
-qmd search "how to write printables with japanese fonts"
+qmd search "how PDF documents are rendered with Typst"
 
 # Step 2: Find existing examples (Grep)
-grep -r "class.*Printable" lib/printables/
+grep -rn "class" lib/oroshi/documents/
 
 # Step 3: Implement using discovered patterns
 ```
@@ -909,136 +920,6 @@ end
 5. Check for initialization order issues in `log/development.log`
 6. Verify all conditional initializers have `if defined?(GemName)` wrappers
 
-## Ralph - Autonomous Development Workflow
-
-### Overview
-
-Ralph is an autonomous AI development agent that incrementally implements features from Product Requirements Documents (PRDs) stored in `.ralph/prd.json`.
-
-### Quick Start
-
-1. **Review Current Tasks:**
-
-   ```bash
-   cat .ralph/prd.json | jq '.userStories[] | select(.passes == false) | {id, title, priority}'
-   ```
-
-2. **Start Working:**
-   Open VS Code and invoke Copilot Chat. Ralph will automatically:
-
-   - Read `prd.json` for incomplete tasks
-   - Read `progress.txt` for learnings from previous work
-   - Select the highest-priority incomplete story
-   - Implement it completely
-   - Run quality checks (rubocop + tests)
-   - Commit if all checks pass
-   - Update prd.json and progress.txt
-
-3. **Monitor Progress:**
-
-   ```bash
-   # View completed stories
-   cat .ralph/prd.json | jq '.userStories[] | select(.passes == true) | .title'
-
-   # View recent learnings
-   tail -n 50 .ralph/progress.txt
-   ```
-
-### Ralph's Custom Instructions
-
-Ralph operates according to custom instructions defined in:
-
-- `.github/copilot-instructions.md` - Main Ralph instructions (workspace-wide)
-- `CLAUDE.md` (this file) - Oroshi-specific patterns and conventions
-- `.ralph/prd.json` - Task tracking with user stories
-- `.ralph/progress.txt` - Append-only learning journal
-
-### Key Ralph Behaviors
-
-1. **One Story Per Session** - Ralph completes one user story fully before moving on
-2. **Quality First** - All changes must pass linting and tests before committing
-3. **Search Before Coding** - Ralph searches the codebase for existing patterns
-4. **Document Learnings** - After each story, Ralph updates progress.txt
-
-### Quality Gates
-
-Ralph enforces these checks before marking any story complete:
-
-```bash
-# 1. Linting
-bundle exec rubocop --autocorrect
-
-# 2. Tests
-bin/rails test
-
-# 3. No failures
-```
-
-### Git Commit Format
-
-Ralph commits use this format:
-
-```
-<type>: <description>
-
-Co-Authored-By: Ralph (Autonomous Agent) <ralph@example.com>
-```
-
-Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`
-
-### Working with Ralph
-
-**To have Ralph work on the current PRD:**
-
-1. Open VS Code
-2. Start a Copilot Chat session
-3. Say "Start working on the PRD" or just "Go"
-4. Ralph will automatically select and implement the next incomplete story
-
-**To check Ralph's progress:**
-
-```bash
-# View completion status
-cat .ralph/progress.txt
-
-# View remaining tasks
-cat scripts/ralph/prd.json | jq '.userStories[] | select(.passes == false)'
-```
-
-### Available Skills
-
-Ralph has access to specialized skills in `.claude/skills/`:
-
-- **prd** - Generate Product Requirements Documents with structured user stories
-- **ralph** - Convert markdown PRDs to `prd.json` format for autonomous execution
-- **web-browser** - Remote control Chrome/Chromium to verify UI changes
-
-Skills automatically activate based on context and trigger phrases.
-
-### PRD Structure
-
-Each PRD (`prd.json`) contains:
-
-- `project` - Project name
-- `branchName` - Git branch for this work
-- `description` - Overall feature description
-- `userStories` - Array of stories with:
-  - `id` - Unique identifier (e.g., "US-001")
-  - `title` - Short story title
-  - `description` - User story in "As a... I want... So that..." format
-  - `acceptanceCriteria` - Array of specific requirements
-  - `priority` - Order of implementation (1 = highest)
-  - `passes` - Boolean, set to `true` when complete
-  - `notes` - Additional context or learnings
-
-### Files Reference
-
-- `.github/copilot-instructions.md` - Ralph's core instructions
-- `CLAUDE.md` (this file) - Oroshi patterns and conventions
-- `.ralph/prd.json` - Current task tracking
-- `.ralph/progress.txt` - Learning journal
-- `.ralph/prompt.md` - Legacy prompt (for reference)
-
 ## Project File Structure
 
 ```
@@ -1058,7 +939,7 @@ config/
   database.yml              # 4 database connections
   recurring.yml             # Solid Queue recurring tasks
   routes.rb                 # Engine routes (namespace :oroshi)
-  locales/                  # i18n files (21 files)
+  locales/                  # ja/en locale files (~90)
 
 db/
   migrate/                  # Migrations
@@ -1075,7 +956,7 @@ lib/
     fonts.rb                # Font helpers
   generators/oroshi/
     install_generator.rb    # Installation generator
-  printables/               # PDF generation library
+  oroshi/documents/         # PDF/CSV document builders (Typst)
   tasks/                    # Rake tasks
 
 test/                       # Test suite (Test::Unit)
@@ -1088,17 +969,13 @@ test/                       # Test suite (Test::Unit)
   sandbox_e2e_test.rb       # E2E sandbox test
 
 sandbox/                    # Generated demo app (not committed)
-.ralph/                     # Ralph agent files
-  prd.json                  # Task tracking
-  progress.txt              # Learning journal
-  prompt.md                 # Agent instructions
+docs/guide/                 # Bilingual user guide (ja/en) + media
 ```
 
 ## Getting Help
 
 - Check this file for patterns
 - Search codebase for similar implementations
-- Review `.ralph/progress.txt` for past learnings
 - Check Rails 8 guides for modern patterns
 - Review [README.md](README.md) for installation and usage
 - Check [docs/SANDBOX_TESTING.md](docs/SANDBOX_TESTING.md) for sandbox details
@@ -1121,12 +998,10 @@ Deployment is configured in parent applications. See [README.md § Deployment](R
 - **Claude Web Setup**: [docs/CLAUDE_WEB_SETUP.md](docs/CLAUDE_WEB_SETUP.md) - Cloud environment configuration
 - **Sandbox Testing**: [docs/SANDBOX_TESTING.md](docs/SANDBOX_TESTING.md)
 - **Sandbox Research**: [docs/archives/SANDBOX_RESEARCH.md](docs/archives/SANDBOX_RESEARCH.md)
-- **Ralph Instructions**: [.github/copilot-instructions.md](.github/copilot-instructions.md)
-- **PRD Tasks**: [.ralph/prd.json](.ralph/prd.json)
+- **User Guide**: [docs/guide/](docs/guide/) - Bilingual usage guide ([style](docs/guide/STYLE.md), [manifest](docs/guide/guide.yml))
 
 ---
 
-**Last Updated:** January 31, 2026
-**Rails Version:** 8.1.1
-**Ruby Version:** 4.0.0
-**Test Coverage:** 539+ examples
+**Last Updated:** December 16, 2026
+**Rails Version:** 8.1
+**Ruby Version:** 4.0.9

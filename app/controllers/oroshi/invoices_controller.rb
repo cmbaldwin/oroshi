@@ -134,6 +134,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
 
   def parsed_invoice_params
     parsed_params = invoice_params.dup
+    parsed_params[:paper] = document_paper if params.key?(:paper)
     invoice_params[:send_at].present? &&
       parsed_params[:send_at] = parse_send_at(invoice_params[:send_at])
     parsed_params
@@ -159,7 +160,7 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
   def process_invoice
     message = invoice_message
     Oroshi::InvoiceJob
-      .perform_later(@invoice.id, message&.id, document_paper)
+      .perform_later(@invoice.id, message&.id, @invoice.paper)
   end
 
   def invoice_message

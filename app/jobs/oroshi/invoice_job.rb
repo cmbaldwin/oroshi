@@ -7,7 +7,7 @@ class Oroshi::InvoiceJob < ApplicationJob
     message = Oroshi::JobMessage.find(message_id)
     invoice = Oroshi::Invoice.find(invoice_id)
 
-    @paper = paper
+    @paper = paper || invoice.paper
     create_or_refresh_invoices(invoice)
     # Replace the invoice frame so pages showing spinners pick up the finished PDFs.
     invoice.broadcast_replace if invoice.respond_to?(:broadcast_replace)

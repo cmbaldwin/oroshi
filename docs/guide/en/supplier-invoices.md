@@ -91,7 +91,7 @@ Creating the invoice locks the selected organizations' supplies for that period 
 
 > [!IMPORTANT]
 > - Updating rebuilds the PDFs **with new passwords**. Passwords you shared earlier stop working.
-> - The Template field shows the saved template. The paper size is not saved, so it goes back to A4 when you reopen the invoice: pick B4 again before clicking **更新・送信予約** if you need it.
+> - The Template field shows the saved template. The paper size is saved with the invoice too, and regenerated PDFs keep it.
 > - The period can't be changed after creating. To change it, delete the unsent invoice and create a new one.
 > - Once sent, the recipients, format, PDFs and related supplies can no longer be changed.
 
@@ -126,7 +126,7 @@ Creating the invoice locks the selected organizations' supplies for that period 
 | Send Email? | On schedules sending; off makes PDFs only. On by default. | No | On |
 | Send At | When to send. Required while Send Email? is on. | If sending | 2026-12-17 09:00 |
 | Template | Standard / Simple. Simple by default. | Yes | Simple |
-| Paper | A4 / B4. A4 by default. Not saved with the invoice. | No | A4 |
+| Paper | A4 / B4. A4 by default. Saved with the invoice. | No | A4 |
 
 ## Tips and gotchas
 

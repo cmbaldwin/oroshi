@@ -38,11 +38,12 @@ class Oroshi::ProductVariation < ApplicationRecord
   delegate :units, to: :product
 
   def country
-    Carmen::Country.coded(primary_content_country_id.to_s)
+    Oroshi::Address.find_country(primary_content_country_id)
   end
 
+  # Prefectures are stored as integers (1 = 北海道, Carmen code "01")
   def region
-    country.subregions.coded(primary_content_subregion_id.to_s)
+    Oroshi::Address.find_subregion(country, primary_content_subregion_id)
   end
 
   def to_s

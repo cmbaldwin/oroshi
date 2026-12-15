@@ -48,6 +48,15 @@ module Oroshi
       assert_select "label[for$='_send_email']"
     end
 
+    test "the chosen paper size is saved with the invoice and preselected" do
+      invoice = create(:oroshi_invoice, sent_at: nil, supplier_organizations: [ @supplier_org ])
+      patch oroshi_invoice_path(invoice), params: { paper: "b4", invoice: { invoice_layout: "standard" } }
+      assert_equal "b4", invoice.reload.paper
+
+      get oroshi_invoice_path(invoice)
+      assert_select "select[name='paper'] option[selected][value='b4']"
+    end
+
     # B4-8
     test "price tool skips locked supplies and reports how many" do
       @supply.update_columns(locked: true)

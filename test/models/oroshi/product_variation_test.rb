@@ -37,6 +37,12 @@ class Oroshi::ProductVariationTest < ActiveSupport::TestCase
     assert_not variation.valid?
   end
 
+  test "region finds single-digit prefectures stored as integers" do
+    variation = build(:oroshi_product_variation, primary_content_country_id: 392, primary_content_subregion_id: 1)
+    assert_equal "JP", variation.country.code
+    assert_equal "01", variation.region.code
+  end
+
   test "is not valid without a primary_content_subregion_id" do
     variation = create(:oroshi_product_variation)
     variation.primary_content_subregion_id = nil

@@ -105,7 +105,7 @@
                           {}, 
                           {class: 'form-select', disabled: !@invoice.sent_at.nil? } %>
                 <%= select_tag :paper,
-                          options_for_select([[t('oroshi.orders.documents.paper_a4'), 'a4'], [t('oroshi.orders.documents.paper_b4'), 'b4']], params[:paper].presence_in(%w[a4 b4]) || 'a4'),
+                          options_for_select([[t('oroshi.orders.documents.paper_a4'), 'a4'], [t('oroshi.orders.documents.paper_b4'), 'b4']], params[:paper].presence_in(%w[a4 b4]) || @invoice.paper.presence_in(%w[a4 b4]) || 'a4'),
                           class: 'form-select', style: 'max-width: 5.5rem',
                           aria: { label: t('oroshi.orders.documents.paper') },
                           disabled: !@invoice.sent_at.nil? %>

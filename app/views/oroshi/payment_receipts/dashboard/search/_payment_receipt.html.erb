@@ -1,9 +1,19 @@
-<div class="list-group-item">
-    <div class="row">
+<div class="list-group-item" id="<%= dom_id(payment_receipt) %>">
+    <div class="row align-items-center">
         <div class="col text-start"><%= payment_receipt.deposit_date %></div>
         <div class="col text-start"><%= payment_receipt.id %></div>
         <div class="col text-start">[<%= payment_receipt.buyer.associated_system_id %>] <%= payment_receipt.buyer.name %></div>
         <div class="col text-end"><%= number_to_currency(payment_receipt.total) %></div>
+        <div class="col-auto d-flex gap-1 justify-content-end" style="min-width: 9rem;">
+            <%= link_to t('common.buttons.edit'),
+                        oroshi_edit_payment_receipt_path(payment_receipt, q: @search_params),
+                        class: 'btn btn-sm btn-outline-primary' %>
+            <%= button_to t('common.buttons.delete'), oroshi_payment_receipt_path(payment_receipt),
+                          method: :delete,
+                          params: (@search_params ? { q: @search_params } : {}),
+                          class: 'btn btn-sm btn-outline-danger',
+                          form: { data: { turbo_confirm: t('oroshi.payment_receipts.messages.delete_confirm') } } %>
+        </div>
     </div>
     <% if payment_receipt.adjustments.any? %>
     <% payment_receipt.adjustments.each do |adjustment| %>
@@ -14,8 +24,8 @@
         <div class="col text-end"><%= number_to_currency(adjustment.amount) %></div>
     </div>
     <% end %>
+    <% end %>
     <div class="row">
         <div class="col text-end"><%= number_to_currency(payment_receipt.deposit_total) %></div>
     </div>
-    <% end %>
 </div>

@@ -3,6 +3,9 @@
 class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
   include Oroshi::PaymentReceiptsDashboard::Ransack
 
+  ENTRY_TEMPLATE = "oroshi/payment_receipts/dashboard/quick_entry/buyer_outstanding"
+  SEARCH_KEYS = [ :deposit_date_gteq, :deposit_date_lteq, :id_eq, { buyer_id_in: [] } ].freeze
+
   before_action :filter_payment_receipt_adjustments, only: %i[create update]
   before_action :convert_date_formats, only: %i[create update]
   before_action :set_payment_receipt, only: %i[edit update destroy]
@@ -14,9 +17,7 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
 
   # GET /oroshi/payment_receipts/quick_entry
   def quick_entry
-    @unique_buyers_with_outstanding_payments = Oroshi::Buyer.active.joins(:orders)
-                                                            .merge(Oroshi::Order.payment_orphans)
-                                                            .distinct
+    load_buyers_with_outstanding_payments
     render "oroshi/payment_receipts/dashboard/quick_entry"
   end
 
@@ -29,54 +30,53 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
   # GET /oroshi/payment_receipts/search
   def search
     @q = Oroshi::PaymentReceipt.ransack(params[:q])
-    @payment_receipts = @q.result(distinct: true)
+    @payment_receipts = @q.result(distinct: true).includes(:buyer, payment_receipt_adjustments: :payment_receipt_adjustment_type)
+    @search_params = search_query_params
     render "oroshi/payment_receipts/dashboard/search"
   end
 
   # GET /oroshi/payment_receipts/buyer/:buyer_id
   def buyer_outstanding
     @payment_receipt = Oroshi::PaymentReceipt.new(buyer_id: params[:buyer_id])
-    render "oroshi/payment_receipts/dashboard/quick_entry/buyer_outstanding"
+    render ENTRY_TEMPLATE
   end
 
   # GET /oroshi/payment_receipts/buyer_outstanding_list
   def buyer_outstanding_list
-    @unique_buyers_with_outstanding_payments = Oroshi::Buyer.active.joins(:orders)
-                                                            .merge(Oroshi::Order.payment_orphans)
-                                                            .distinct
+    load_buyers_with_outstanding_payments
     render partial: "oroshi/payment_receipts/dashboard/quick_entry/buyer_outstanding_list"
   end
 
   # POST /oroshi/payment_receipts
   def create
     @payment_receipt = Oroshi::PaymentReceipt.new(payment_receipt_params.except(:order_ids))
-    @buyer = Oroshi::Buyer.find(payment_receipt_params[:buyer_id]) if payment_receipt_params[:buyer_id].present?
-    associate_orders if @payment_receipt.save
-    render "oroshi/payment_receipts/dashboard/quick_entry/buyer_outstanding"
+    saved = Oroshi::PaymentReceipt.transaction do
+      @payment_receipt.save && sync_orders
+    end
+    respond_with_entry(saved, t(".success", id: @payment_receipt.id))
   end
 
   # GET /oroshi/payment_receipts/1/edit
-  def edit; end
+  def edit
+    @search_params = search_query_params
+  end
 
   # PATCH/PUT /oroshi/payment_receipts/1
   def update
-    return unless @payment_receipt.update(payment_receipt_params)
-
-    head :ok
+    saved = Oroshi::PaymentReceipt.transaction do
+      @payment_receipt.update(payment_receipt_params.except(:order_ids)) && sync_orders
+    end
+    respond_with_entry(saved, t(".success", id: @payment_receipt.id))
   end
 
   # DELETE /oroshi/payment_receipts/1
   def destroy
-    @payment_receipt.destroy
-
-    respond_to do |format|
-      format.html { redirect_to root_path }
-      format.turbo_stream do
-        render turbo_stream: turbo_stream
-          .replace("payment_receipts",
-                   partial: "oroshi/payment_receipts/index",
-                   locals: { payment_receipts: Oroshi::PaymentReceipt.all })
-      end
+    @payment_receipt.destroy!
+    notice = t(".success", id: @payment_receipt.id)
+    if (search = search_query_params)
+      redirect_to payment_receipts_search_path(q: search), notice: notice, status: :see_other
+    else
+      redirect_to payment_receipts_path, notice: notice, status: :see_other
     end
   end
 
@@ -88,13 +88,40 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
     @payment_receipt = id ? Oroshi::PaymentReceipt.find(id) : Oroshi::PaymentReceipt.new
   end
 
-  def filter_payment_receipt_adjustments
-    return unless params[:payment_receipt] && params[:payment_receipt][:payment_receipt_adjustments_attributes]
+  def load_buyers_with_outstanding_payments
+    @unique_buyers_with_outstanding_payments = Oroshi::Buyer.active.joins(:orders)
+                                                            .merge(Oroshi::Order.payment_orphans)
+                                                            .merge(Oroshi::Order.non_template)
+                                                            .distinct
+  end
 
-    params[:payment_receipt][:payment_receipt_adjustments_attributes].each do |key, adjustment|
-      if adjustment[:amount].to_f == 0.0
-        Oroshi::PaymentReceiptAdjustment.find(adjustment[:id])&.destroy if adjustment[:id]
-        params[:payment_receipt][:payment_receipt_adjustments_attributes].delete(key)
+  # Re-render the entry card (in the `buyer_payment_entry` frame) with feedback.
+  def respond_with_entry(saved, success_message)
+    if saved
+      @message = success_message
+      load_buyers_with_outstanding_payments
+      render ENTRY_TEMPLATE
+    else
+      @selected_order_ids = Array(payment_receipt_params[:order_ids]).map(&:to_i)
+      @error_message = t("oroshi.payment_receipts.messages.save_failed")
+      render ENTRY_TEMPLATE, status: :unprocessable_entity
+    end
+  end
+
+  # Zero-amount adjustments are dropped (new) or marked for destruction (saved).
+  def filter_payment_receipt_adjustments
+    receipt_params = params[:payment_receipt] || params[:oroshi_payment_receipt]
+    adjustments = receipt_params && receipt_params[:payment_receipt_adjustments_attributes]
+    return unless adjustments
+
+    adjustments.each_key.to_a.each do |key|
+      adjustment = adjustments[key]
+      next unless adjustment[:amount].to_f.zero?
+
+      if adjustment[:id].present?
+        adjustment[:_destroy] = "1"
+      else
+        adjustments.delete(key)
       end
     end
   end
@@ -111,14 +138,14 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
     japanese_date = receipt_params[date_param_key]
     return if japanese_date.blank?
 
-    receipt_params[date_param_key] = Date.strptime(japanese_date, "%Y\u5E74%m\u6708%d\u65E5").strftime("%Y-%m-%d")
+    receipt_params[date_param_key] = Date.strptime(japanese_date, "%Y年%m月%d日").strftime("%Y-%m-%d")
   rescue ArgumentError
     # Already ISO (or invalid): leave it for model validation.
   end
 
   # Only allow a list of trusted parameters through.
   def payment_receipt_params
-    oroshi_params(:payment_receipt).permit(
+    @payment_receipt_params ||= oroshi_params(:payment_receipt).permit(
       :buyer_id, :deposit_date, :total, :payment_receipt_adjustment_type_id,
       :deposit_total, :note, :issue_date, :deadline_date,
       order_ids: [],
@@ -128,7 +155,25 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
     end
   end
 
-  def associate_orders
-    Oroshi::Order.where(id: payment_receipt_params[:order_ids]).update_all(payment_receipt_id: @payment_receipt.id)
+  # Make the receipt's orders exactly the submitted selection. Only the buyer's
+  # own orders that are unpaid or already on this receipt can be linked.
+  # When the form sends no `order_ids` key at all the links are left alone.
+  def sync_orders
+    return true unless payment_receipt_params.key?(:order_ids)
+
+    selected = Oroshi::Order.non_template
+                            .where(id: payment_receipt_params[:order_ids], buyer_id: @payment_receipt.buyer_id)
+                            .where(payment_receipt_id: [ nil, @payment_receipt.id ])
+    @payment_receipt.orders.where.not(id: selected.select(:id)).update_all(payment_receipt_id: nil)
+    selected.update_all(payment_receipt_id: @payment_receipt.id)
+    @payment_receipt.orders.reset
+    true
+  end
+
+  # The search conditions to return to (search results' edit/delete links).
+  def search_query_params
+    return unless params[:q].respond_to?(:permit)
+
+    params[:q].permit(*SEARCH_KEYS).to_h.presence
   end
 end

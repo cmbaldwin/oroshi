@@ -3,6 +3,9 @@ import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
   static targets = ['paymentReceiptBuyerHeader', 'adjustments', 'adjustment', 'orderSelectDatePicker', 'buyerSelect', 'orderIdsSelect', 'total', 'adjustmentAmount', 'depositTotal'];
+  // URL template from the buyers#outstanding_payment_orders route helper, with
+  // a __BUYER_ID__ placeholder, so it works wherever the engine is mounted.
+  static values = { outstandingOrdersUrl: String };
 
   connect() {
   }
@@ -24,20 +27,19 @@ export default class extends Controller {
 
   formatValue(target) {
     if (target && target.value) {
-      target.value = parseFloat(target.value).toFixed(2);
+      const number = parseFloat(target.value);
+      if (!Number.isNaN(number)) { target.value = number.toString(); }
     }
   }
 
+  // Select every order shipped on or before the chosen 締日 (Y-m-d from flatpickr).
   filterOrdersByEndDate(event) {
-    const date = event.target.dataset.date;
-    const orderIdsSelect = this.orderIdsSelectTarget;
-    const selectOptions = orderIdsSelect.querySelectorAll('option');
-    selectOptions.forEach((option) => {
-      option.selected = false;
-      const optionDate = option.text.match(/\d{4}-\d{2}-\d{2}/)[0];
-      if (optionDate <= date) {
-        option.selected = true;
-      }
+    const date = event.target.value;
+    if (!date || !this.hasOrderIdsSelectTarget) { return }
+
+    this.orderIdsSelectTarget.querySelectorAll('option').forEach((option) => {
+      const match = option.text.match(/\d{4}-\d{2}-\d{2}/);
+      option.selected = !!match && match[0] <= date;
     });
   }
 
@@ -103,18 +105,24 @@ export default class extends Controller {
 
   removeAdjustment(event) {
     event.preventDefault();
-    if (this.adjustmentTargets.length > 0) {
-      const lastAdjustment = this.adjustmentTargets[this.adjustmentTargets.length - 1];
-      lastAdjustment.remove();
-    }
+    const visible = this.adjustmentTargets.filter((adjustment) => adjustment.dataset.removed !== 'true');
+    const lastAdjustment = visible[visible.length - 1];
+    if (!lastAdjustment) { return }
+
+    // A saved adjustment keeps its hidden id field: zero it and hide it so the
+    // server deletes it. A new one can simply be dropped from the form.
+    const amount = lastAdjustment.querySelector('input[type="number"]');
+    if (amount) { amount.value = 0; }
+    lastAdjustment.dataset.removed = 'true';
+    lastAdjustment.classList.add('d-none');
+    this.depositChange();
   }
 
+  // deposit_total = total − adjustments (the server recalculates it on save).
   depositChange(_event) {
-    // take all :amount from adjustment tagets and subtract them from 'total' target to get the 'deposit_total', and put it at that target
-    let deposit = this.totalTarget.value;
+    let deposit = parseFloat(this.totalTarget.value) || 0;
     this.adjustmentAmountTargets.forEach((adjustmentAmount) => {
-      const amount = adjustmentAmount.value;
-      deposit -= parseFloat(amount);
+      deposit -= parseFloat(adjustmentAmount.value) || 0;
     });
     this.depositTotalTarget.value = deposit;
   }
@@ -127,8 +135,12 @@ export default class extends Controller {
 
     this.loading(true);
     // get the buyer outstanding payment orders from the endpoint
-    fetch(`/oroshi/buyers/${buyerId}/outstanding_payment_orders`)
-      .then(response => response.json())
+    const url = this.outstandingOrdersUrlValue.replace('__BUYER_ID__', encodeURIComponent(buyerId));
+    fetch(url, { headers: { Accept: 'application/json' } })
+      .then(response => {
+        if (!response.ok) { throw new Error(`HTTP ${response.status}`) }
+        return response.json();
+      })
       // for each order, create an option and reset and append it to this.orderIdsSelectTarget
       .then(data => {
         const optionsSelect = this.orderIdsSelectTarget;

@@ -1,0 +1,37 @@
+<%# Payment receipt entry/edit card: used by quick entry, manual entry and edit. %>
+<% buyer = @payment_receipt.buyer %>
+<div class="card"
+     data-controller="oroshi--payment-receipts--dashboard"
+     data-oroshi--payment-receipts--dashboard-outstanding-orders-url-value="<%= outstanding_payment_orders_oroshi_buyer_path('__BUYER_ID__') %>">
+    <div class="card-header <%= 'bg-info text-white' if @payment_receipt.persisted? %>">
+        <h5 class="mb-0 d-flex justify-content-between align-middle align-items-center">
+            <div class="me-auto d-flex align-middle align-items-center <%= 'd-none' unless buyer %>"
+                 data-oroshi--payment-receipts--dashboard-target="paymentReceiptBuyerHeader">
+                <%= render 'oroshi/shared/color_circle', color: buyer&.color %>
+                <div class="fw-bold ms-3 overflow-hidden buyer-name"><%= buyer&.name %></div>
+            </div>
+            <div class="me-auto d-flex flex-grow-1 align-middle align-items-end justify-content-end text-right">
+                <%= @payment_receipt.persisted? ? t('oroshi.payment_receipts.entry.receipt_number', id: @payment_receipt.id) : t('oroshi.payment_receipts.entry.title') %>
+            </div>
+        </h5>
+    </div>
+    <div class="card-body">
+        <% if @message %>
+        <div class="alert alert-success py-2" role="status"><%= @message %></div>
+        <% elsif @error_message %>
+        <div class="alert alert-danger py-2" role="alert"><%= @error_message %></div>
+        <% end %>
+        <%= render 'oroshi/payment_receipts/form' %>
+    </div>
+    <% if @payment_receipt.persisted? %>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <small class="text-muted"><%= t('oroshi.payment_receipts.entry.linked_orders', count: @payment_receipt.orders.size) %></small>
+        <%= button_to t('common.buttons.delete'), oroshi_payment_receipt_path(@payment_receipt),
+                      method: :delete,
+                      params: (@search_params ? { q: @search_params } : {}),
+                      class: 'btn btn-sm btn-outline-danger',
+                      form: { data: { turbo_confirm: t('oroshi.payment_receipts.messages.delete_confirm'),
+                                      turbo_frame: (@search_params ? 'payment_receipts_dashboard' : '_top') } } %>
+    </div>
+    <% end %>
+</div>

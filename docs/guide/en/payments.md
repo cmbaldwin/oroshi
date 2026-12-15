@@ -25,11 +25,11 @@ The Payments screen is one card with three tabs at the top. Hover over the **ⓘ
 - If no buyer has unpaid orders, the left side shows "There are no Buyer with orders that have not been registered for payment." and the right side shows "No payment receipt records".
 
 > [!NOTE]
-> The unpaid count is the number of orders that are not linked to any payment receipt, regardless of shipping date or order status. The app does not calculate a yen balance (accounts receivable) here.
+> The unpaid count is the number of orders that are not linked to any payment receipt, regardless of shipping date or order status. Order templates are not counted. The app does not calculate a yen balance (accounts receivable) here.
 
 ### Entry card
 
-The card header shows the buyer's color and name and the text 入金入力 (the header text is shown in Japanese even in English mode). After you save, the header turns blue and shows 入金伝票番号:<number>, the new payment receipt number.
+The card header shows the buyer's color and name and the text **Payment Entry**. After you save, a green message confirms the save, and the header turns blue and shows **Payment Receipt No. <number>**. The card then stays open on the saved receipt so you can correct it (see [Edit or delete a payment receipt](#edit-or-delete-a-payment-receipt)).
 
 ### Manual Entry tab
 
@@ -46,11 +46,11 @@ The same form as the entry card, but you choose the **Buyer** from a list of act
 7. Enter the **Total Amount**, the amount being settled (the billed amount). **Deposit Amount** is calculated automatically.
 8. If anything was deducted, click **Add Adjustment** to add an adjustment row (see [Enter adjustments](#enter-adjustments)).
 9. Add a **Note** if needed.
-10. Click **Create Payment Receipt**. When it saves, the header turns blue and shows the receipt number. The selected orders are now paid and no longer appear in the unpaid lists.
+10. Click **Create Payment Receipt**. When it saves, a green "Payment receipt (No. …) recorded." message appears and the header turns blue and shows the receipt number. If something is missing, a red message and the field errors appear instead. The selected orders are now paid and no longer appear in the unpaid lists.
 11. To enter the next deposit, click the next buyer in the list on the left.
 
 > [!TIP]
-> The unpaid badges in the buyer list do not update right after you save. Click the **Quick Entry** tab again to refresh the counts.
+> The unpaid badges in the buyer list update as soon as you save.
 
 ### Enter adjustments
 
@@ -69,7 +69,7 @@ Use adjustments when the deposit differs from the billed amount, for example whe
 Example: you billed ¥100,000 and the buyer paid after deducting a ¥440 transfer fee. Enter 100000 in **Total Amount** and add an adjustment "振込手数料, 440". **Deposit Amount** becomes 99560, which matches what reached your bank account.
 
 > [!NOTE]
-> Amount fields show two decimal places (for example 100000.00). **Remove Adjustment** does not recalculate the deposit amount, so re-enter the **Total Amount** and check **Deposit Amount** before saving. Adjustment rows with an amount of 0 are not saved.
+> **Remove Adjustment** removes the last row and recalculates **Deposit Amount**; on a saved receipt the removed adjustment is deleted when you click **Update Payment Receipt**. Adjustment rows with an amount of 0 are not saved. The deposit amount is recalculated on save, so the saved value always equals Total Amount minus adjustments.
 
 ## How to search payments (Payment Receipt Search & Statement Output)
 
@@ -86,11 +86,23 @@ The results header shows the period (for example "2026年12月01日 ~ 2026年12�
 
 | Line | Shows |
 |---|---|
-| First line | **Deposit Date**, **Payment Receipt Number**, [Associated System ID] buyer name, **Total Amount** |
+| First line | **Deposit Date**, **Payment Receipt Number**, [Associated System ID] buyer name, **Total Amount**, and the **Edit** and **Delete** buttons |
 | Adjustment lines (only if the receipt has adjustments) | **Adjustment Type Number**, **Adjustment Type Name**, **Amount** |
-| Last line (only if the receipt has adjustments) | **Deposit Amount** |
+| Last line | **Deposit Amount** |
 
 For receipts without adjustments, the total amount and deposit amount are the same. If nothing matches, you see "No payment receipts found matching search criteria."
+
+### Edit or delete a payment receipt
+
+**Edit:**
+
+1. Find the receipt in the search results and click **Edit**. The receipt opens in the entry card with its orders already selected (**Back to search results** returns to the list).
+2. Change the dates, orders, amounts, adjustments or note. Orders you deselect become unpaid again; the buyer's other unpaid orders are offered too.
+3. Click **Update Payment Receipt**. A green "Payment receipt (No. …) updated." message confirms the change.
+
+You can also correct a receipt right after saving it in **Quick Entry** or **Manual Entry**: the card stays on the saved receipt.
+
+**Delete:** click **Delete** in the search results (or at the bottom of the entry card) and confirm. The receipt and its adjustments are deleted and its orders become unpaid again.
 
 ## Manage adjustment types
 
@@ -107,7 +119,7 @@ Payment receipt adjustment types are the choices you pick from when entering an 
 **Rename a type:** each row in the list is an edit field. Change the **Adjustment Type Name** and it saves automatically.
 
 > [!NOTE]
-> Adjustment types cannot be deleted, and the payment entry form offers every saved type.
+> Adjustment types cannot be deleted. To retire one, turn off its **Use in payment entry** switch: it is no longer offered for new adjustments, while receipts that already use it keep it.
 
 ## Fields
 
@@ -129,13 +141,9 @@ If you save with a required field empty, an error box appears above the form ("�
 
 - **What does "paid" mean?** An order is paid when it is linked to a payment receipt. Paid orders disappear from the **Quick Entry** counts and from the **Select Related Orders** choices.
 - **Can I record a partial payment?** An order can be linked to only one payment receipt. The app does not match order amounts against the deposit, so take the **Total Amount** from your invoice.
-- **Can I edit or delete a saved receipt?** The search results have no edit or delete buttons. Check the buyer, dates, orders and amounts carefully before you save.
-
-> [!CAUTION]
-> After saving, the form's button changes to **Update Payment Receipt**. Clicking it can unlink the orders you selected and make them unpaid again. If you spot a mistake after saving, ask your administrator.
-
-- **Picking a Deadline Date does not select any orders.** If the automatic selection does not work, click the orders in **Select Related Orders** directly.
-- **Amounts show a "$" sign in English mode.** All amounts are in yen.
+- **Can I edit or delete a saved receipt?** Yes. Use **Edit** or **Delete** in the search results (see [Edit or delete a payment receipt](#edit-or-delete-a-payment-receipt)). Deleting a receipt makes its orders unpaid again.
+- **Picking a Deadline Date replaces the selection.** It selects exactly the orders shipped on or before that date; Ctrl/⌘-click to adjust afterwards.
+- **Amounts are in yen** in both Japanese and English mode.
 
 ## Related pages
 

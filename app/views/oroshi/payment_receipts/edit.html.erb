@@ -1,0 +1,12 @@
+<%= turbo_frame_tag 'payment_receipts_dashboard' do %>
+<% if @search_params %>
+<div class="mb-2 text-start">
+    <%= link_to t('oroshi.payment_receipts.entry.back_to_search'),
+                oroshi_payment_receipts_search_path(q: @search_params),
+                class: 'btn btn-sm btn-outline-secondary' %>
+</div>
+<% end %>
+<%= turbo_frame_tag 'buyer_payment_entry', class: 'd-block text-start' do %>
+<%= render 'oroshi/payment_receipts/entry_card' %>
+<% end %>
+<% end %>

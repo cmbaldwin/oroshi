@@ -1,5 +1,27 @@
 ja:
+  activerecord:
+    attributes:
+      oroshi/payment_receipt_adjustment_type:
+        active: "入金入力で使用する"
   oroshi:
     payment_receipts:
       dashboard:
         no_outstanding_buyers: "支払い受け取りレコードがありません"
+      index:
+        page_title: "Oroshi - 入金記載"
+      entry:
+        title: "入金入力"
+        receipt_number: "入金伝票番号:%{id}"
+        back_to_search: "検索結果に戻る"
+        linked_orders:
+          one: "関連注文 %{count}件"
+          other: "関連注文 %{count}件"
+      create:
+        success: "入金記載（番号:%{id}）を登録しました。"
+      update:
+        success: "入金記載（番号:%{id}）を更新しました。"
+      destroy:
+        success: "入金記載（番号:%{id}）を削除しました。関連注文は未入金に戻りました。"
+      messages:
+        save_failed: "入金記載を保存できませんでした。入力内容を確認してください。"
+        delete_confirm: "この入金記載を削除しますか？関連する注文は未入金に戻ります。"

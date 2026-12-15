@@ -3,7 +3,7 @@
     <h2>
         <%= t('oroshi.dashboard.form_error_header', 
         error_count: @payment_receipt_adjustment_type.errors.count, 
-        model_name: Oroshi::PaymentReceiptAdjustmentTypes.model_name.human) %>
+        model_name: Oroshi::PaymentReceiptAdjustmentType.model_name.human) %>
     </h2>
 
     <ul>
@@ -25,7 +25,8 @@
 
 <div class="d-flex justify-content-end align-items-center align-middle">
     <div class="form-check form-switch">
-        <%= form.check_box :active, class: 'form-check-input', id: 'activeSwitch', checked: true  %>
-        <%= form.label :active, t('oroshi.production_zone.active'), class: 'form-check-label', for: 'activeSwitch' %>
+        <% switch_id = dom_id(@payment_receipt_adjustment_type, :active) %>
+        <%= form.check_box :active, class: 'form-check-input', id: switch_id, checked: @payment_receipt_adjustment_type.active? %>
+        <%= form.label :active, class: 'form-check-label', for: switch_id %>
     </div>
 </div>

@@ -34,6 +34,6 @@ class Oroshi::Buyer < ApplicationRecord
   end
 
   def outstanding_payment_orders
-    orders.where(payment_receipt_id: nil)
+    orders.payment_orphans.non_template.order(:shipping_date, :id)
   end
 end

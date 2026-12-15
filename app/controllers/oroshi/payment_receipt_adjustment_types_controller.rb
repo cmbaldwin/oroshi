@@ -60,6 +60,6 @@ class Oroshi::PaymentReceiptAdjustmentTypesController < Oroshi::ApplicationContr
 
   # Only allow a list of trusted parameters through.
   def payment_receipt_adjustment_type_params
-    oroshi_params(:payment_receipt_adjustment_type).permit(:name)
+    oroshi_params(:payment_receipt_adjustment_type).permit(:name, :active)
   end
 end

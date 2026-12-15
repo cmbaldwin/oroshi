@@ -14,6 +14,7 @@ class Oroshi::PaymentReceipt < ApplicationRecord
   validates :total, :deposit_total, numericality: { greater_than: 0 }
 
   # Callbacks
+  before_validation :calculate_deposit_total
   before_destroy :remove_order_associations
 
   # Scopes
@@ -26,6 +27,14 @@ class Oroshi::PaymentReceipt < ApplicationRecord
   end
 
   private
+
+  # 入金金額 = 総合金額 − 調整額. Computed here so it never depends on the form's JS.
+  def calculate_deposit_total
+    return if total.nil?
+
+    kept = payment_receipt_adjustments.reject(&:marked_for_destruction?)
+    self.deposit_total = total - kept.sum { |adjustment| adjustment.amount.to_d }
+  end
 
   def remove_order_associations
     orders.update_all(payment_receipt_id: nil)

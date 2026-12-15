@@ -1,6 +1,9 @@
 <%= turbo_frame_tag 'payment_receipts_dashboard' do %>
 <div class="tab-content" id="pills-tabContent">
     <div class="tab-pane fade show active" id="pills-search" role="tabpanel" aria-labelledby="pills-search-tab" tabindex="0">
+        <% if notice %>
+        <div class="alert alert-success mx-3 mt-3 py-2" role="status"><%= notice %></div>
+        <% end %>
         <%= render 'oroshi/payment_receipts/dashboard/search/search_form' %>
 
         <% if @payment_receipts.present? %>
@@ -16,9 +19,9 @@
                         <div class="row border-bottom pb-1">
                             <div class="col text-start"><%= Oroshi::PaymentReceipt.human_attribute_name(:deposit_date) %></div>
                             <div class="col text-start"><%= Oroshi::PaymentReceipt.human_attribute_name(:id) %></div>
-                            <div class="col text-start"><%= Oroshi::PaymentReceipt.human_attribute_name(:id) %></div>
                             <div class="col text-start">[<%= Oroshi::Buyer.human_attribute_name(:associated_system_id) %>] <%= Oroshi::PaymentReceipt.human_attribute_name(:buyer) %></div>
                             <div class="col text-end"><%= Oroshi::PaymentReceipt.human_attribute_name(:total) %></div>
+                            <div class="col-auto" style="min-width: 9rem;"></div>
                         </div>
                         <div class="row pt-1">
                             <div class="col-6"></div>

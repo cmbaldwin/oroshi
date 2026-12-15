@@ -51,11 +51,11 @@ A PDF contains only that shipping organization's orders. The header shows the do
 | Button | Document | Default paper | Contents |
 |---|---|---|---|
 | **Check** | Packing check chart | B4 landscape | Buyer (color, handle) × product grid. Cells list freight units and handle per variation. A **Total** per buyer ("–" for 0); last row with product totals and the grand total |
-| **List** | Combined shipping list | B4 landscape | One row per order: buyer, product, variation (handle), shipping method, Qty, Boxes, Notes (the order note). A rule separates buyers; the **Total** row shows the order count, Qty and Boxes |
-| **Slips** | Per-buyer shipping slips | A4 portrait | One page per buyer with orders: "Deliver to" with the buyer name, your company contact block, shipping date, "Shipped by" (organization), a No. / product / variation / Qty / Boxes table with **Total**, the line "The items above have been shipped. Please check them on arrival.", and **Shipped** / **Inspected** stamp boxes. With nothing to ship: "No matching shipments." |
+| **List** | Combined shipping list | B4 landscape | One row per order: buyer, product, variation (handle), shipping method, Qty, Freight Quantity, Notes (the order note). A rule separates buyers; the **Total** row shows the order count, Qty and Freight Quantity |
+| **Slips** | Per-buyer shipping slips | A4 portrait | One page per buyer with orders: "Deliver to" with the buyer name, your company contact block, shipping date, "Shipped by" (organization), a No. / product / variation / Qty / Freight Quantity table with **Total**, the line "The items above have been shipped. Please check them on arrival.", and **Shipped** / **Inspected** stamp boxes. With nothing to ship: "No matching shipments." |
 
 - Paper can be **Paper: auto** (the defaults above), **A4** or **B4**. Orientation is fixed per document.
-- In these PDFs **Qty** is the order's item quantity and **Boxes** is the order's freight quantity.
+- In these PDFs **Qty** is the order's item quantity and **Freight Quantity** is the order's freight quantity.
 - The "buyers without orders" choice only affects **Check**. **List** and **Slips** always contain only buyers with orders.
 - The **buyer**, **shipping method** and **order category** filters are applied to the PDFs.
 
@@ -64,10 +64,9 @@ A PDF contains only that shipping organization's orders. The header shows the do
 
 ## How to download the CSV
 
-Click **CSV** on a card to download "出荷表_<date>.csv". Columns (headings in Japanese): shipping organization (出荷先), buyer, product, variation, shipping method, Qty (個数), Boxes = freight units (箱数).
+Click **CSV** on a card to download "Shipping Table_<date>.csv". Columns: shipping organization, buyer, product, variation, shipping method, quantity, freight quantity.
 
-> [!NOTE]
-> Whichever card you click, the CSV contains the day's orders for **all shipping organizations**, and filters are not applied.
+The CSV holds only the orders of the card's **shipping organization**, narrowed by the active filters (buyers, buyer categories, order categories, shipping methods). The file name and column headings follow the display language.
 
 ## Tips and gotchas
 

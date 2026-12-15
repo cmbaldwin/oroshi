@@ -10,7 +10,7 @@ You create, edit and delete single orders in the **Order Details** panel of the 
 
 ## Screen layout
 
-The Order Details panel opens in the middle of the screen. Its header reads **Order Details**, and the form below it is titled **New Order**. From top to bottom the form has these parts:
+The Order Details panel opens in the middle of the screen. Its header reads **Order Details**, and the form below it is titled **New Order** (or **Edit Order** when you open an existing order). From top to bottom the form has these parts:
 
 1. **Status flow**: "**Entry** → Estimate → Confirmed → Shipped". This only explains how an order progresses; there is no status field on this screen.
 2. **Basics**: shipping date, arrival date, buyer, shipping method, product, product variation, shipping receptacle
@@ -155,7 +155,7 @@ There is no button to copy an order. For orders you enter again and again, creat
 
 ## Tips and gotchas
 
-- **The form title still says "New Order".** It says **New Order** even when you edit an existing order. If the bottom button reads **Update**, you are editing.
+- **New or editing?** When the title reads **Edit Order** and the bottom button reads **Update**, you are editing an existing order.
 - **I can't choose a shipping method.** Choose the buyer first. If the buyer has no shipping methods, assign some in [Buyers](buyers.md).
 - **I can't choose a variation or receptacle.** Choose the product first. Inactive (hidden) variations and receptacles are not listed.
 - **I want a quantity of 0.** Quantities must be above 0. Delete the order if it isn't needed.

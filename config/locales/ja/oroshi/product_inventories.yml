@@ -1,0 +1,11 @@
+ja:
+  oroshi:
+    product_inventories:
+      management_title: "%{model}管理"
+      manufacture_date: 製造日
+      expiration_date: 賞味・消費期限
+      inventory_quantity: 在庫数量
+      production_requests: 生産依頼
+      related_orders: 関係ある注文
+      total: 合計
+      no_expiration_date: 未設定

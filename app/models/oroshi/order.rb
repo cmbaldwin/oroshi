@@ -187,7 +187,8 @@ class Oroshi::Order < ApplicationRecord
     product_cost = product&.material_cost(shipping_receptacle,
                                           item_quantity:,
                                           receptacle_quantity:,
-                                          freight_quantity:) || 0
+                                          freight_quantity:,
+                                          product_variation:) || 0
     packaging_cost = (product_variation&.packaging_cost || 0) * item_quantity
     receptacle_cost + product_cost + packaging_cost
   end

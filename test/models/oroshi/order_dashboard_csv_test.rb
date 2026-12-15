@@ -25,7 +25,7 @@ class Oroshi::OrderDashboardCsvTest < ActiveSupport::TestCase
   test "shipping csv has header and order row" do
     rows = CSV.parse(Oroshi::OrderDashboardCsv.shipping([ @order ]))
 
-    assert_equal %w[出荷先 卸先 商品 規格 出荷方法 個数 箱数], rows.first
+    assert_equal %w[出荷先 卸先 商品 規格 出荷方法 個数 荷物数], rows.first
     assert_equal @shipping_organization.name, rows.second[0]
     assert_equal "卸先ハンドル", rows.second[1]
     assert_equal @order.product.name, rows.second[2]
@@ -65,5 +65,17 @@ class Oroshi::OrderDashboardCsvTest < ActiveSupport::TestCase
     assert_equal "出荷表_2026-12-09.csv", Oroshi::OrderDashboardCsv.filename("shipping", date)
     assert_equal "単価記載_2026-12-09.csv", Oroshi::OrderDashboardCsv.filename("sales", date)
     assert_equal "収入・計算_2026-12-09.csv", Oroshi::OrderDashboardCsv.filename("revenue", date)
+  end
+
+  test "headers, totals label and filename follow the locale" do
+    I18n.with_locale(:en) do
+      shipping = CSV.parse(Oroshi::OrderDashboardCsv.shipping([ @order ]))
+      revenue = CSV.parse(Oroshi::OrderDashboardCsv.revenue([ @order ]))
+
+      assert_equal "Freight quantity", shipping.first.last
+      assert_equal "Buyer", revenue.first.first
+      assert_equal "Total", revenue.last.first
+      assert_no_match(/\p{Han}|\p{Hiragana}|\p{Katakana}/, Oroshi::OrderDashboardCsv.filename("shipping", Date.new(2026, 12, 9)))
+    end
   end
 end

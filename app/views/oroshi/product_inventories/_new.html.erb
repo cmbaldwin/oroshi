@@ -22,10 +22,16 @@
     <% end %>
 
     <%= form.hidden_field :product_variation_id, value: @product_inventory.product_variation_id %>
-    <%= form.hidden_field :expiration_date, value: @product_inventory.expiration_date %>
     <%= form.hidden_field :manufacture_date, value: @product_inventory.manufacture_date %>
-    
+    <% if @product_inventory.expiration_date %>
+      <%= form.hidden_field :expiration_date, value: @product_inventory.expiration_date %>
+    <% end %>
+
     <div class="input-group input-group-sm">
+      <% unless @product_inventory.expiration_date %>
+        <span class="input-group-text"><%= t('oroshi.product_inventories.expiration_date') %></span>
+        <%= form.date_field :expiration_date, class: 'form-control', required: true %>
+      <% end %>
       <span class="input-group-text"><%= t('common.labels.quantity') %></span>
       <%= form.number_field :quantity, class: 'form-control text-end' %>
       <span class="input-group-text"><%= @product_inventory.product_variation.product.units %></span>

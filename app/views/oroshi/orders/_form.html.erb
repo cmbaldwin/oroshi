@@ -163,7 +163,7 @@
                             class: "form-control form-control-sm text-center cursor-pointer",
                             style: "background-color: #f8f9fa;",
                             data: {
-                              oroshi__orders__order_form_target: "quantityInput",
+                              oroshi__orders__order_form_target: "quantityInput itemQuantity",
                               action: "click->oroshi--orders--order-form#toggleQuantityInput change->oroshi--orders--order-form#updateQuantityInputs"
                             },
                             readonly: 'readonly' %>
@@ -177,7 +177,7 @@
             <%= form.number_field :receptacle_quantity, 
                             class: "form-control form-control-sm text-center cursor-pointer",
                             data: {
-                              oroshi__orders__order_form_target: "quantityInput",
+                              oroshi__orders__order_form_target: "quantityInput receptacleQuantity",
                               action: "click->oroshi--orders--order-form#toggleQuantityInput change->oroshi--orders--order-form#updateQuantityInputs"
                             } %>
             <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.box_short') %>" data-controller="tippy" data-tippy-content="<%= t('oroshi.orders.dashboard.labels.box_quantity_tooltip') %>"><%= icon('box-seam') %></span>
@@ -191,7 +191,7 @@
                             class: "form-control form-control-sm text-center cursor-pointer",
                             style: "background-color: #f8f9fa;",
                             data: {
-                              oroshi__orders__order_form_target: "quantityInput",
+                              oroshi__orders__order_form_target: "quantityInput freightQuantity",
                               action: "click->oroshi--orders--order-form#toggleQuantityInput change->oroshi--orders--order-form#updateQuantityInputs"
                             },
                             readonly: 'readonly' %>

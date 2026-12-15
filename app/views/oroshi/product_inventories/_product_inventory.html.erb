@@ -3,7 +3,7 @@
   <%= render 'oroshi/product_inventories/orders/orders' if @product_inventory.orders.any? %>
 
   <div class="d-flex flex-column flex-fill gap-1 justify-content-start align-items-center align-middle">
-    <div class="fw-bold">生産依頼</div>
+    <div class="fw-bold"><%= t('oroshi.product_inventories.production_requests') %></div>
     <%= render partial: 'oroshi/production_requests/production_request', 
                 collection: @product_inventory.production_requests, 
                 as: :production_request %>

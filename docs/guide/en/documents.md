@@ -62,7 +62,7 @@ Created from the top right of each shipping organization's card on the [Shipping
 
 ### Packing check chart
 
-- **Contents:** a table of buyers (rows) by products (columns). Each cell shows the freight quantity (boxes) per product variation, each row ends with the buyer's total, and the bottom row shows per-product totals and the grand total. Buyers are color-coded and sorted by associated system ID.
+- **Contents:** a table of buyers (rows) by products (columns). Each cell shows the freight quantity per product variation, each row ends with the buyer's total, and the bottom row shows per-product totals and the grand total. Buyers are color-coded and sorted by associated system ID.
 - **Paper:** B4 landscape (default)
 - **File name:** `<shipping date>_Packing check chart.pdf`
 
@@ -78,7 +78,7 @@ Created from the top right of each shipping organization's card on the [Shipping
 
 ### Shipping CSV
 
-- **Columns:** 出荷先 (shipping organization), 卸先 (buyer), 商品 (product), 規格 (variation), 出荷方法 (shipping method), 個数 (items), 箱数 (boxes)
+- **Columns:** shipping organization, buyer, product, variation, shipping method, quantity, freight quantity (only the clicked card's shipping organization, with the active filters applied)
 - Contains every order of the date for all shipping organizations. The file is named `出荷表_<date>.csv`.
 
 ## Supply volumes
@@ -86,7 +86,7 @@ Created from the top right of each shipping organization's card on the [Shipping
 Created on the [Supply usage](supply-usage.md) page (**Supply Quantity** tab).
 
 - **Contents:** the raw supply needed for the day's shipments, grouped by region › product › product variation (supply type, supply variations, volume, unit, product totals), followed by stock per product variation (ordered, in stock, difference).
-- **CSV columns:** 地域・商品・供給種類・商品変種・供給変種・供給量・単位 / 商品・商品変種・注文数・在庫数・差・単位 (region, product, supply type, variation, supply variations, volume, unit / product, variation, ordered, stock, difference, unit), two tables separated by a blank line
+- **CSV columns:** region, product, supply type, product variation, supply variation, supply volume, unit / product, product variation, ordered, stock, balance, unit, two tables separated by a blank line
 - **Paper:** A4 portrait (default)
 
 ## Production documents
@@ -96,19 +96,19 @@ Created above each table on the [Production](production.md) page (**Production T
 ### Production by manufacture date / by shipping date
 
 - **Contents:** per production zone, a products × dates (manufacture or shipping date) table showing, per product variation, the boxes needed, the stock, and what is still needed after stock.
-- **CSV columns:** ゾーン・商品・日付・商品変種・名称・在庫・箱数・在庫箱数・必要箱数 (zone, product, date, variation, name, stock, boxes, boxes in stock, boxes needed)
+- **CSV columns:** zone, product, date, product variation, name, stock, freight quantity, freight in stock, freight needed
 - **Paper:** B4 landscape (default)
 
 ### Production requests
 
 - **Contents:** the list of production requests.
-- **CSV columns:** ゾーン・商品・商品変種・在庫・依頼数・完了数・残数・状態・製造ゾーン・容器 (zone, product, variation, stock, requested, completed, remaining, status — Pending / In progress / Completed — production zone, receptacle)
+- **CSV columns:** zone, product, product variation, stock, requested, fulfilled, remaining, status (Pending / In progress / Completed), production zone, receptacle
 - **Paper:** A4 portrait (default)
 
 ### Inventory sheet
 
 - **Contents:** the list of product inventories.
-- **CSV columns:** ゾーン・商品・商品変種・製造日・賞味期限・在庫数・箱数・注文数・差・依頼残・単位 (zone, product, variation, manufacture date, expiration date, stock, boxes, ordered, difference, open requests, unit)
+- **CSV columns:** zone, product, product variation, manufacture date, expiration date, stock, freight quantity, ordered, balance, open requests, unit
 - **Paper:** A4 portrait (default)
 
 ## Price sheet
@@ -146,7 +146,7 @@ Created from the supply date screen by choosing a region and reception times, as
 
 - **The PDF does not open.** Documents open in a new tab; check your browser's pop-up blocker.
 - **The document is empty.** There may be no orders (other than templates) on the selected date, or none that match the filters.
-- **I want an English document.** Switch the app to English with 🇬🇧 first. CSV column names are always Japanese.
+- **I want an English document.** Switch the app to English with 🇬🇧 first. CSV file names and column headings follow the display language too.
 - **I'm told a password-protected PDF can't be created.** Password encryption needs the qpdf tool on the server. Contact your administrator.
 
 ## Related pages

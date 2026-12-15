@@ -72,7 +72,7 @@ The file name is "Supply volumes_<date>".
 - **A Total Quantity of 0 is red too.** Having nothing left over is treated as a warning.
 
 > [!NOTE]
-> When several orders for the same variation share the same manufacturing and expiration dates, the on-screen **Inventory Quantity** can count that one inventory once per order. For the true stock figure use the PDF/CSV "stock" column (each inventory counted once) or the inventory view on the Production Table tab.
+> When several orders use the same inventory (same variation, manufacturing and expiration dates), **Inventory Quantity** counts that inventory once. The screen and the PDF/CSV stock figures match.
 
 ## Related pages
 

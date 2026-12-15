@@ -12,9 +12,10 @@ module Oroshi
       # @param date [String, Date]
       # @param document_type [String] one of DOCUMENT_TYPES
       # @param shipping_organization_id [Integer, String, nil]
-      # @param print_empty_buyers [String, nil] "0" = all buyers of the organization,
-      #   a buyer category id = buyers of that category, blank = only buyers with orders
-      # @param options [Hash] "order_category_ids", "buyer_ids", "shipping_method_ids"
+      # @param print_empty_buyers [String, nil] buyers with orders are always listed; additionally
+      #   "0" = every buyer of the organization, a buyer category id = the organization's buyers in
+      #   that category, blank = nobody else (as the dashboard's shipping tab select does)
+      # @param options [Hash] "order_category_ids", "buyer_category_ids", "buyer_ids", "shipping_method_ids"
       # @param paper [Symbol, String, nil] :a4 or :b4; defaults per document type
       def initialize(date, document_type, shipping_organization_id, print_empty_buyers, options = {}, paper: nil)
         raise ArgumentError, "Unknown document type: #{document_type}" unless DOCUMENT_TYPES.include?(document_type)
@@ -39,14 +40,7 @@ module Oroshi
       def init_vars(shipping_organization_id, print_empty_buyers)
         filter_orders
         group_by_shipping_organization(shipping_organization_id)
-        @buyers = if print_empty_buyers == "0"
-                    (@shipping_organization&.buyers || Oroshi::Buyer.all).uniq.sort_by(&:associated_system_id)
-        elsif print_empty_buyers.to_i.positive?
-                    Oroshi::Buyer.joins(:buyer_categories).where(buyer_categories: { id: print_empty_buyers })
-                                 .sort_by(&:associated_system_id)
-        else
-                    Array(@orders).map(&:buyer).uniq.sort_by(&:associated_system_id)
-        end
+        @buyers = select_buyers(print_empty_buyers)
         @products = Oroshi::Product.all.includes(%i[product_variations supply_type])
       end
 
@@ -58,12 +52,33 @@ module Oroshi
         @orders = Oroshi::Order.non_template.includes(:buyer, :product, :product_variation, :shipping_method,
                                                       :shipping_organization)
 
+        if @options["buyer_category_ids"].present?
+          @orders = @orders.joins(buyer: :buyer_categories)
+                           .where(oroshi_buyer_categories: { id: @options["buyer_category_ids"] })
+        end
+
         if @options["order_category_ids"].present?
           @orders = @orders.joins(:order_order_categories)
                            .where(order_order_categories: { order_category_id: @options["order_category_ids"] })
         end
 
-        @orders = @orders.where(conditions).to_a
+        @orders = @orders.where(conditions).distinct.to_a
+      end
+
+      def select_buyers(print_empty_buyers)
+        empty_buyers = if print_empty_buyers.to_s == "0"
+                         organization_buyers
+        elsif print_empty_buyers.to_i.positive?
+                         organization_buyers.select { |buyer| buyer.buyer_category_ids.include?(print_empty_buyers.to_i) }
+        else
+                         []
+        end
+        (Array(@orders).map(&:buyer) + empty_buyers).uniq.sort_by { |buyer| buyer.associated_system_id.to_s }
+      end
+
+      def organization_buyers
+        scope = @shipping_organization ? @shipping_organization.buyers : Oroshi::Buyer.all
+        scope.includes(:buyer_categories).to_a.uniq
       end
 
       def group_by_shipping_organization(shipping_organization_id)
@@ -86,6 +101,10 @@ module Oroshi
         if @options["order_category_ids"].present?
           details << "#{Oroshi::OrderCategory.model_name.human}: " \
                      "#{Oroshi::OrderCategory.where(id: @options['order_category_ids']).pluck(:name).join(', ')}"
+        end
+        if @options["buyer_category_ids"].present?
+          details << "#{Oroshi::BuyerCategory.model_name.human}: " \
+                     "#{Oroshi::BuyerCategory.where(id: @options['buyer_category_ids']).pluck(:name).join(', ')}"
         end
         if @options["buyer_ids"].present?
           details << "#{Oroshi::Buyer.model_name.human}: " \

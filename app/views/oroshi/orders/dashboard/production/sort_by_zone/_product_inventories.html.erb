@@ -7,8 +7,6 @@
       </h5>
     </div>
     <% @current_grouped_orders_by_product.each do |product_variation, product_inventories| %>
-      <% next if product_inventories.all? { |product_inventory| product_inventory.production_requests.empty? } %>
-
       <% product_inventories.each do |product_inventory| %>
         <% @product_variation = product_variation %>
         <% @product_inventory = product_inventory %>

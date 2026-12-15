@@ -14,7 +14,9 @@ module Oroshi
 
   # GET /oroshi/orders/:date/shipping
   def shipping
-    handle_dashboard_response("shipping")
+    handle_dashboard_response("shipping") do
+      @dashboard_csv_orders = shipping_csv_orders if request.format.csv?
+    end
   end
 
   # GET /oroshi/orders/:date/shipping_chart(.:format)
@@ -47,6 +49,17 @@ module Oroshi
     set_filters
     @grouped_orders = @grouped_orders.group_by(&:shipping_organization)
     @products = Oroshi::Product.all.includes(%i[product_variations supply_type])
+  end
+
+  # The CSV button sits on one shipping organization's card: export that organization's
+  # orders, narrowed by the active dashboard filters.
+  def shipping_csv_orders
+    organization_id = params[:shipping_organization_id].presence
+    @grouped_orders.flat_map do |shipping_organization, orders|
+      next [] if organization_id && shipping_organization&.id.to_s != organization_id.to_s
+
+      orders
+    end
   end
 
   def filter_order_document_params

@@ -1,7 +1,7 @@
 <%= turbo_frame_tag 'orders_modal_content', class: 'modal-content overflow-hidden' do  %>
   <div class="modal-header">
     <div class="modal-title w-100 d-flex flex-column gap-1 justify-content-center align-items-center align-middle" id="supplyActionModalLabel">
-      <div class="fs-5"><%= t('oroshi.orders.modal.new_order_title') %></div>
+      <div class="fs-5"><%= @order.persisted? ? t('oroshi.orders.modal.edit_order_title') : t('oroshi.orders.modal.new_order_title') %></div>
     </div>
     <button type="button" class="btn-close" data-action="oroshi--orders--order-dialog#close" aria-label="<%= t('common.buttons.close') %>"></button>
   </div>
@@ -11,6 +11,9 @@
                         action: 'submit->oroshi--orders--order-dashboard#orderModalFormSubmit:prevent',
                         refresh_target: 'orders_dashboard',
                         order_id: @order.id,
+                        'oroshi--orders--order-form-estimate-url-value': order_form_estimate_url_template,
+                        'oroshi--orders--order-form-material-cost-url-value': order_form_material_cost_url_template,
+                        'oroshi--orders--order-form-bundlable-orders-url-value': order_form_bundlable_orders_url_template
                       } do |form| %>
     <div class="modal-body">
       <%= render 'form', form: form %>

@@ -115,7 +115,7 @@ When you save, the system recalculates:
 - The results are a guide. Correct them by hand before saving if needed.
 
 > [!WARNING]
-> A quantity can't be 0. A 0 turns the box yellow, and saving gives an error such as "数量は0にできません" (quantity can't be 0). If an order is no longer needed, open it and **Delete** it instead ([Creating and editing orders](creating-orders.md)).
+> A quantity can't be 0. A 0 turns the box yellow, and saving gives the error "Quantities cannot be 0". If an order is no longer needed, open it and **Delete** it instead ([Creating and editing orders](creating-orders.md)).
 
 ## How to create an order from a template row
 
@@ -176,7 +176,7 @@ While the Order Table is open, rows update automatically when another user creat
 
 - **Does the Order Table show totals?** No. Use **Supply Quantity** for supply amounts, **Production Table** for production counts, **Shipping Table** for box and freight counts, and **Revenue & Calculation** for money totals.
 - **I need to change the buyer, date or price, not just quantities.** Click the buyer name in the row to open the Order Details panel and edit there ([Creating and editing orders](creating-orders.md)).
-- **Employees** can open the calendar and every tab, but can't create, edit or delete orders.
+- **Employees** can open the calendar and every tab, but can't create, edit or delete orders. Their Order Table rows show the quantities read-only, without the update button.
 - **The navbar shows Orders but I can't open it.** Viewing orders is limited to Admin, VIP user and Employee. User and Supplier accounts can't use it.
 - **A buyer, variation or receptacle is missing from the choices.** Inactive (hidden) buyers, product variations and shipping receptacles can't be used for new orders. Check their settings in master data.
 

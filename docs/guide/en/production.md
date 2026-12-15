@@ -35,8 +35,8 @@ Each product has a card: product name on the left, the table in the middle, requ
   - The label is "+3日" (days until expiration) on the manufacturing date table, and "12月16日 +3日" (manufacturing date and days until expiration) on the shipping date table.
   - The number is the total **freight quantity** of the orders. Hover it to see "items | shipping containers | freight units".
   - If that inventory holds at least one freight unit of stock, the number turns red and is followed by "- stock freight units (green) = freight units to make".
-  - Click it to open the **Product Inventory** window for that inventory.
-- **Cells without orders:** a grey blank. Click it to open the **Product Inventory** window and enter stock for that date. The manufacturing date is the row date on the manufacturing date table, and the **day after** the row date on the shipping date table; the expiration date is the manufacturing date plus the variation's Default Shelf Life. If stock already exists, its freight units (and production request numbers) appear in faint text.
+  - Click it to open the **Product Inventory management** window for that inventory.
+- **Cells without orders:** a grey blank. Click it to open the **Product Inventory management** window and enter stock for that date. The manufacturing date is the row date on the manufacturing date table, and the **day after** the row date on the shipping date table; the expiration date is the manufacturing date plus the variation's Default Shelf Life. For a variation without a Default Shelf Life you enter the expiration date in the window. If stock already exists, its freight units (and production request numbers) appear in faint text.
 
 > [!IMPORTANT]
 > Opening a cell without orders needs the variation's **Default Shelf Life**. If a variation has no shelf life set, the table may fail to display.
@@ -57,29 +57,26 @@ Stock that exceeds orders is subtracted. Supplies with a total of zero or less a
 2. Click **Submit Request** (⏩) at the top right. The confirmation "Create production request for this day?" appears.
 3. Click **OK**. The Production Table tab reloads.
 
-For every inventory used by **orders shipping on the selected date**, one production request is created for this difference:
+For every inventory used by **orders shipping on the selected date**, one production request is created for the missing quantity:
 
 ```
-Requested qty = items of all orders using that inventory − sum of existing requests (the larger of requested and fulfilled qty for each)
+Requested qty = items of unshipped orders using that inventory − inventory quantity − sum of what open (not completed) requests still have to make (requested − fulfilled)
 ```
 
-- Nothing is created when the difference is zero, so clicking again only adds what is still missing.
+- Nothing is created when nothing is missing (no negative requests), so clicking again only adds what is still missing.
+- Fulfilled quantities are already in the inventory quantity, so they are not counted twice.
 - The production zone is the variation's first production zone; the container is its default shipping receptacle.
-- The inventory quantity is not subtracted (only orders and existing requests count).
-
-> [!NOTE]
-> If you reduced orders after requesting, the difference is negative and a request with a negative quantity is created. Delete it if you do not need it.
 
 ## How to enter product inventory
 
-1. Click a cell on the manufacturing or shipping date table. The **Product Inventory** window opens. Its title, date captions and section headings appear in Japanese (for example "商品在庫管理", "製造日", "関係ある注文", "生産依頼", "閉じる").
+1. Click a cell on the manufacturing or shipping date table. The **Product Inventory management** window opens.
 2. The top shows "variation - manufacturing date +days" and the manufacturing and expiration dates.
 3. Enter the stock quantity and click **Update**. The button changes to "更新中..." while it saves.
-4. Close the window with **閉じる** (Close) or the × button.
+4. Close the window with **Close** or the × button.
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
-| **Quantity** (new) / **在庫数量** (existing) | Number of finished items, in the product's unit | Yes | 120 |
+| **Quantity** (new) / **Inventory quantity** (existing) | Number of finished items, in the product's unit | Yes | 120 |
 
 - The quantity must be a whole number of 0 or more.
 - Manufacturing date, expiration date and variation cannot change after the inventory is created (you get an error). The expiration date must be after the manufacturing date. There is only one inventory per variation + manufacturing date + expiration date.
@@ -87,14 +84,14 @@ Requested qty = items of all orders using that inventory − sum of existing req
 
 The lower part of the window shows:
 
-- **関係ある注文** (related orders): the orders using this inventory (buyer, shipping date, items, boxes, freight units) and a **合計** (total) row.
-- **生産依頼** (production requests): existing requests and a form for a new one.
+- **Related orders**: the orders using this inventory (buyer, shipping date, items, boxes, freight units) and a **Total** row.
+- **Production requests**: existing requests and a form for a new one.
 
 ## How to create and update production requests
 
-1. In the **生産依頼** section of the **Product Inventory** window, choose a **Production zone** and **Shipping container** (prefilled with the variation's first production zone and default receptacle).
+1. In the **Production requests** section of the **Product Inventory management** window, choose a **Production zone** and **Shipping container** (prefilled with the variation's first production zone and default receptacle).
 2. Enter the **Requested qty** and click **Create**. The window refreshes and the request is listed.
-3. As work is done, enter the finished amount in **Fulfilled qty** and click **Update**.
+3. As work is done, enter the finished amount in **Fulfilled qty**, choose the **Status** (Pending, In progress, Completed) and click **Update**.
 4. To remove a request, click **Delete** and confirm "Are you sure you want to delete this?".
 
 | Field | What it means | Required | Example |
@@ -103,19 +100,19 @@ The lower part of the window shows:
 | **Shipping container** | Container to pack into (chosen only when creating; shown in 【】 afterwards) | Yes | Large foam box |
 | **Requested qty** | Quantity to make (whole number, product unit) | Yes | 60 |
 | **Fulfilled qty** | Quantity finished (shown after creating) | Yes | 40 |
+| **Status** | Pending, In progress or Completed (shown after creating). Completed requests are left out of **Submit Request** | Yes | In progress |
 
 > [!IMPORTANT]
 > Changing **Fulfilled qty** changes the inventory quantity by the same difference. Example: 0 → 40 adds 40 to stock. Do not also add the same items by hand in the inventory quantity, or they are counted twice.
 
-The container shown in 【】 on a saved request is the variation's default shipping receptacle.
+The container shown in 【】 on a saved request is the one chosen for that request.
 
 ## Production Request and Inventory Table sub-tabs
 
-- **Production Request:** for inventory with a manufacturing date from the selected day to two days later, request forms are listed by product › variation › inventory ("12月16日 +3日"). You can update **Requested qty** / **Fulfilled qty** or delete in place. With no requests you see "No production requests for (date)."
+- **Production Request:** for inventory with a manufacturing date from the selected day to two days later, request forms are listed by product › variation › inventory ("12月16日 +3日"). You can update **Requested qty** / **Fulfilled qty** / **Status** or delete in place. With no requests you see "No production requests for (date)."
 - **Inventory Table:** for the same window, each inventory with its related orders, production requests and a new-request form.
 
-> [!NOTE]
-> The Inventory Table sub-tab only lists inventory of variations that have at least one production request. Open other inventory from a cell on the manufacturing or shipping date table. Days without inventory also show "No production requests for (date)."
+The Inventory Table sub-tab lists every inventory in the window, with or without production requests. Days without inventory show "No inventory for (date)."
 
 ## How to export (PDF and CSV)
 

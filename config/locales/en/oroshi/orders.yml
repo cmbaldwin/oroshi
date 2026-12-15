@@ -1,11 +1,24 @@
 en:
   oroshi:
     orders:
+      messages:
+        quantity_cannot_be_zero: Quantities cannot be 0
+      calendar:
+        more_orders: "Show %{count} orders"
+      helper:
+        buyer_without_shipping_methods: "%{name} (no shipping methods)"
+        product_without_variations: "%{name} (no product variations)"
+        click_to_create_order: Click to create an order
+        click_to_show_order: Click to view or edit the order
+        click_to_show_product: Click to view or edit the product
+        click_to_show_product_variation: Click to view or edit the product variation
       index:
         page_title: Order Table
         search_page_title: Wholesale Order Table Search
       modal:
         new_order_title: New Order
+        edit_order_title: Edit Order
+        delete_template_confirm: Delete this order template?
         tool_panel_title: Order Tool Panel
         close_button: Close
         create_button: Create
@@ -24,6 +37,7 @@ en:
           template_note: For order templates, calculations are displayed in the form but are not executed. Order templates are only displayed as templates and will never appear as orders that affect finances.
         production:
           no_production_requests: No production requests for %{date}.
+          no_product_inventory: "No inventory for %{date}."
           convert_to_production_request_tooltip: Convert missing inventory to production request
           create_production_request_confirm: Create production request for this day?
           submit_production_request: Submit Request
@@ -122,6 +136,8 @@ en:
           buyer_shipping_method_extra_expenses: Buyer & Shipping Method Extra Expenses Total
           product_revenue_subtotal: "%{product} Revenue Subtotal"
           product_revenue_subtotal_tooltip: "%{product} Revenue Subtotal"
+          product_total: "%{product} Total"
+          product_total_tooltip: "%{product} Total (revenue − expenses)"
           product_expense_subtotal: "%{product} Expense Subtotal"
           product_expense_subtotal_tooltip: "%{product} Expense Subtotal"
           product_variation_revenue_subtotal: "%{name} Revenue Subtotal"
@@ -143,4 +159,7 @@ en:
           status_workflow: "<b>Input</b> → %{statuses}"
           status_input: Entry
         yen_suffix: "¥"
+        yen_amount: "¥%{amount}"
+        supply_usage:
+          unset_region: No region set
         supply_usage_title: Supply variations & inventory

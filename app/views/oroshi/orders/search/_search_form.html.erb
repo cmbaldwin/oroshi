@@ -50,17 +50,19 @@
         <div class="row g-3 mb-3">
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::OrderCategory.model_name.human %></label>
-                <%= f.select :order_category_id_in,
-                    @order_categories.map { |oc| [oc.name, oc.id] },
-                    { selected: params[:order_category_id_in] },
-                    { multiple: true, class: 'form-select form-select-sm' } %>
+                <%= select_tag 'q[order_category_id_in]',
+                    options_for_select(@order_categories.map { |oc| [oc.name, oc.id] },
+                                       category_filter_ids('order_category_id_in')),
+                    multiple: true, id: 'q_order_category_id_in',
+                    class: 'form-select form-select-sm' %>
             </div>
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::BuyerCategory.model_name.human %></label>
-                <%= f.select :buyer_category_id_in,
-                    @buyer_categories.map { |oc| [oc.name, oc.id] },
-                    { selected: params[:buyer_category_id_in] },
-                    { multiple: true, class: 'form-select form-select-sm' } %>
+                <%= select_tag 'q[buyer_category_id_in]',
+                    options_for_select(@buyer_categories.map { |bc| [bc.name, bc.id] },
+                                       category_filter_ids('buyer_category_id_in')),
+                    multiple: true, id: 'q_buyer_category_id_in',
+                    class: 'form-select form-select-sm' %>
             </div>
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::Buyer.model_name.human %></label>
@@ -73,35 +75,35 @@
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::ShippingOrganization.model_name.human %></label>
                 <%= f.select :shipping_organization_id_in,
                     @shipping_organizations.map { |so| [so.name, so.id] },
-                    { selected: @shipping_method_ids },
+                    { },
                     { multiple: true, class: 'form-select form-select-sm' } %>
             </div>
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::ShippingMethod.model_name.human %></label>
                 <%= f.select :shipping_method_id_in,
                     @shipping_methods.map { |sm| [sm.name, sm.id] },
-                    { selected: @shipping_method_ids },
+                    { },
                     { multiple: true, class: 'form-select form-select-sm' } %>
             </div>
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::Product.model_name.human %></label>
                 <%= f.select :product_id_in,
                     @products.map { |product| [product.name, product.id] },
-                    { selected: @product_ids },
+                    { },
                     { multiple: true, class: 'form-select form-select-sm' } %>
             </div>
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::ProductVariation.model_name.human %></label>
                 <%= f.select :product_variation_id_in,
                     @product_variations.map { |pv| [pv.name, pv.id] },
-                    { selected: @product_variation_ids },
+                    { },
                     { multiple: true, class: 'form-select form-select-sm' } %>
             </div>
             <div class="col-md-6 col-lg-4">
                 <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::ShippingReceptacle.model_name.human %></label>
                 <%= f.select :shipping_receptacle_id_in,
                     @shipping_receptacles.map { |sr| [sr.name, sr.id] },
-                    { selected: @shipping_receptacle_ids },
+                    { },
                     { multiple: true, class: 'form-select form-select-sm' } %>
             </div>
         </div>

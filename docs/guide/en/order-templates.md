@@ -83,7 +83,7 @@ If you switch on **Copy and Create Template** at the bottom before clicking **Up
 2. Click the red **⊖** (tooltip "Delete order template") in the template's row.
 
 > [!WARNING]
-> There is no confirmation: the template is deleted immediately and can't be restored. Orders already created from it are not deleted.
+> You are asked "Delete this order template?" first. Once deleted, the template can't be restored. Orders already created from it are not deleted.
 
 ## Tips and gotchas
 

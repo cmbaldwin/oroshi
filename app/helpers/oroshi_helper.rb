@@ -8,7 +8,7 @@ module OroshiHelper
 
     content_tag(:span, "&nbsp;*".html_safe,
                 class: "required cursor-default",
-                data: { controller: "tippy", tippy_content: "\u5FC5\u8981" })
+                data: { controller: "tippy", tippy_content: t("common.labels.required_field") })
   end
 
   def required_fields(validators)

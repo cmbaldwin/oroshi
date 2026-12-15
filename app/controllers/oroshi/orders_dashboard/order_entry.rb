@@ -21,7 +21,10 @@ module Oroshi
   # PATCH/PUT /oroshi/orders/1/quantity_update
   def quantity_update
     # if any of the item_quantity, receptacle_quantity, or freight_quantity are 0, return json error with message
-    render json: { errors: [ "\u6570\u91CF\u306F0\u306B\u3067\u304D\u307E\u305B\u3093" ] }, status: :unprocessable_entity if quantity_to_zero?
+    if quantity_to_zero?
+      return render json: { errors: [ t("oroshi.orders.messages.quantity_cannot_be_zero") ] },
+                    status: :unprocessable_entity
+    end
 
     if @order.update(quantity_update_order_params)
       head :ok

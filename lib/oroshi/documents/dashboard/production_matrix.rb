@@ -112,7 +112,7 @@ module Oroshi
               end
             end
           end
-          [ [ [ "ゾーン", "商品", data[:date_label], "商品変種", "名称", "在庫", "箱数", "在庫箱数", "必要箱数" ], rows ] ]
+          [ [ csv_header(:production_matrix).insert(2, data[:date_label]), rows ] ]
         end
       end
     end

@@ -45,7 +45,7 @@ module Oroshi
       volume = calculate_volume(order)
       product_variation = order.product_variation
       product = product_variation.product
-      region_name = product_variation.region&.name || "未設定地域"
+      region_name = product_variation.region&.name || t("oroshi.orders.dashboard.supply_usage.unset_region")
 
       hash[region_name] ||= {}
       hash[region_name][product] ||= { total: 0, units: product.supply_type.units }
@@ -67,6 +67,7 @@ module Oroshi
   def set_product_inventories
     @orders = Oroshi::Order.non_template.where(shipping_date: @date)
                            .includes(:product_inventory, product_variation: [ :product ])
+    counted_inventory_ids = Set.new
     @product_inventories = @orders.each_with_object({}) do |order, hash|
       product_variation = order.product_variation
       product = product_variation.product
@@ -74,7 +75,11 @@ module Oroshi
       hash[product] ||= {}
       hash[product][product_variation] ||= [ 0, 0 ]
       hash[product][product_variation][0] += order.item_quantity
-      hash[product][product_variation][1] += order.product_inventory.quantity
+      # Several orders can draw on the same inventory record; count its stock once.
+      inventory = order.product_inventory
+      next unless inventory && counted_inventory_ids.add?(inventory.id)
+
+      hash[product][product_variation][1] += inventory.quantity.to_i
     end
   end
     end

@@ -44,7 +44,7 @@ freight  boxes  items @ price ¥  = sales ¥  x commission =  income ¥
 🚚 - shipping ¥   🏷 - materials ¥   (Adjustment ¥)   Total ¥
 ```
 
-The shipping tooltip reads "(Calculated when order updated) Shipping Cost Total"; the adjustment tooltip shows the order note. The adjustment is hidden when it is 0. Amounts are followed by "¥" (for example "1,200 ¥").
+The shipping tooltip reads "(Calculated when order updated) Shipping Cost Total"; the adjustment tooltip shows the order note. The adjustment is hidden when it is 0. In English, amounts are shown with a leading "¥" (for example "¥1,200").
 
 ## How to enter unit prices (Unit Price Entry)
 
@@ -96,8 +96,7 @@ Grand Total             = Σ total − Extra Expenses Subtotal
 > [!NOTE]
 > The commission is applied only to **Income**. An order's **Total** and the **Grand Total** use sales before commission. So if any buyer's commission is not 1, "Revenue Subtotal − Expense Subtotal − Extra Expenses Subtotal" does not equal the **Grand Total**. The commission is used as a decimal multiplier (1 = 100%, 0.95 = 95%).
 
-> [!NOTE]
-> The third figure at the bottom of a product card (dark background) is the product's **Total** (profit), but its label reads "<product> Revenue Subtotal".
+The third figure at the bottom of a product card (dark background) is the product's **Total** (profit), labeled "<product> Total".
 
 ## How to export (PDF and CSV)
 
@@ -111,12 +110,12 @@ Grand Total             = Σ total − Extra Expenses Subtotal
 3. Click **CSV** to download right away.
 
 - Price sheet CSV ("Price sheet_<date>.csv"): buyer, product, variation, Qty, unit price, subtotal. The price sheet has no filters and covers all of the day's orders.
-- Revenue CSV ("Revenue statement_<date>.csv"): buyer, product, variation, Qty, unit price, sales, materials, shipping, adjustment, expenses, profit, plus a **合計** (total) row. Filters are applied.
-- CSV column headings are in Japanese. In the revenue PDF, "Income" is after commission; in the CSV, "売上" (sales) is before commission.
+- Revenue CSV ("Revenue statement_<date>.csv"): buyer, product, variation, Qty, unit price, sales, materials, shipping, adjustment, expenses, profit, plus a **Total** row. Filters are applied.
+- CSV column headings follow the display language. In the revenue PDF, "Income" is after commission; in the CSV, "Sales" is before commission.
 
 ## Tips and gotchas
 
-- **A buyer button is missing:** the buyer is inactive (hidden) or has no orders that day. Orders of inactive buyers do not appear on this tab.
+- **A buyer button is missing:** the buyer has no orders that day. Inactive (hidden) buyers still get a button when they have orders that day, so their prices can be entered.
 - **No decimals in the price box:** unit prices are shown as whole numbers.
 - **Shipping or materials use old settings:** these costs are calculated when the order is saved. After changing settings, re-save the price or update the order to recalculate.
 

@@ -53,4 +53,7 @@
 <% end %>
 
 <% end %>
+<% if local_assigns[:errors].present? %>
+<div class="alert alert-danger small py-1 px-2 mb-1" role="alert"><%= safe_join(errors, tag.br) %></div>
+<% end %>
 <% end %>

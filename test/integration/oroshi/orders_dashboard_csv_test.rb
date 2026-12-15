@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "csv"
 
 class Oroshi::OrdersDashboardCsvTest < ActionDispatch::IntegrationTest
   setup do
@@ -15,7 +16,40 @@ class Oroshi::OrdersDashboardCsvTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_equal "text/csv", response.media_type
-    assert_csv_body(%w[出荷先 卸先 商品 規格 出荷方法 個数 箱数])
+    assert_csv_body(%w[出荷先 卸先 商品 規格 出荷方法 個数 荷物数])
+  end
+
+  test "shipping csv exports only the clicked organization's orders, narrowed by the active filters" do
+    other_method = create(:oroshi_shipping_method, shipping_organization: create(:oroshi_shipping_organization))
+    other_order = create(:oroshi_order, shipping_date: @date, buyer: create(:oroshi_buyer), shipping_method: other_method)
+    second_buyer_order = create(:oroshi_order, shipping_date: @date, buyer: create(:oroshi_buyer),
+                                               shipping_method: @order.shipping_method)
+    organization = @order.shipping_organization
+    assert_not_equal organization, other_order.shipping_organization
+
+    get oroshi_orders_shipping_path(date: @date, format: :csv, shipping_organization_id: organization.id)
+    handles = csv_rows.map { |row| row[1] }
+
+    assert_includes handles, @order.buyer.handle
+    assert_includes handles, second_buyer_order.buyer.handle
+    assert_not_includes handles, other_order.buyer.handle
+
+    get oroshi_orders_shipping_path(date: @date, format: :csv, shipping_organization_id: organization.id,
+                                    buyer_ids: [ @order.buyer_id ])
+
+    assert_equal [ @order.buyer.handle ], csv_rows.map { |row| row[1] }
+  end
+
+  test "csv headers and filename follow the locale" do
+    get oroshi_orders_shipping_path(date: @date, format: :csv, locale: "en")
+
+    assert_response :success
+    assert_csv_body([ "Shipping organization", "Buyer" ])
+    assert_includes response.headers["Content-Disposition"], "Shipping"
+
+    get oroshi_orders_order_dashboard_document_path(@date, "supply_volumes", format: :csv, locale: "en")
+
+    assert_csv_body(%w[Region Product])
   end
 
   test "sales csv returns a BOM prefixed csv export" do
@@ -70,6 +104,10 @@ class Oroshi::OrdersDashboardCsvTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def csv_rows
+    CSV.parse(response.body.dup.force_encoding("UTF-8").delete_prefix("\uFEFF")).drop(1)
+  end
 
   def assert_csv_body(expected_header_start)
     body = response.body.dup.force_encoding("UTF-8")

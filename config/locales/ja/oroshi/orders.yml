@@ -1,11 +1,24 @@
 ja:
   oroshi:
     orders:
+      messages:
+        quantity_cannot_be_zero: 数量は0にできません
+      calendar:
+        more_orders: "%{count}注文を表示"
+      helper:
+        buyer_without_shipping_methods: "%{name}（発送方法なし）"
+        product_without_variations: "%{name}（商品変種なし）"
+        click_to_create_order: クリックして注文を作成する
+        click_to_show_order: クリックして注文を表示・編集する
+        click_to_show_product: クリックして商品を表示・編集する
+        click_to_show_product_variation: クリックして商品変種を表示・編集する
       index:
         page_title: 注文表
         search_page_title: 卸注文表検索
       modal:
         new_order_title: 新規注文
+        edit_order_title: 注文編集
+        delete_template_confirm: この注文テンプレートを削除しますか？
         tool_panel_title: 注文ツールパネル
         close_button: 閉じる
         create_button: 作成
@@ -23,6 +36,7 @@ ja:
           template_note: 注文テンプレートの場合、計算はフォームに表示されますが、実行されません。注文テンプレートはテンプレートとしてのみ表示され、財務に影響を与える注文として表示されることはありません。
         production:
           no_production_requests: "%{date}の生産依頼はありません。"
+          no_product_inventory: "%{date}の在庫はありません。"
           convert_to_production_request_tooltip: 不足している在庫を生産リクエストに変換する
           create_production_request_confirm: この日の生産依頼を作成しますか？
           submit_production_request: 依頼反映
@@ -121,6 +135,8 @@ ja:
           buyer_shipping_method_extra_expenses: 卸先・出荷方法の別経費合計
           product_revenue_subtotal: "%{product} 収入小計"
           product_revenue_subtotal_tooltip: "%{product} 収入小計"
+          product_total: "%{product} 合計"
+          product_total_tooltip: "%{product} 合計（収入 − 経費）"
           product_expense_subtotal: "%{product} 経費小計"
           product_expense_subtotal_tooltip: "%{product} 経費小計"
           product_variation_revenue_subtotal: "%{name} 収入小計"
@@ -142,4 +158,7 @@ ja:
           status_workflow: "<b>入力</b> → %{statuses}"
           status_input: 入力
         yen_suffix: 円
+        yen_amount: "%{amount}円"
+        supply_usage:
+          unset_region: 未設定地域
         supply_usage_title: 供給変種・在庫

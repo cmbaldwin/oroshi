@@ -7,7 +7,8 @@ import FullCalendar from 'fullcalendar';
 export default class extends Controller {
   static calendar;
   static targets = ['calendar'];
-  static values = { eventsUrl: String };
+  // URLs and labels come from Rails (route helpers / I18n) so they follow the mount path and locale
+  static values = { eventsUrl: String, dayUrl: String, moreLabel: String, locale: String };
 
   // Get the engine mount path from the body data attribute
   get mountPath() {
@@ -48,7 +49,7 @@ export default class extends Controller {
 
   settings(_controllerInstance) {
     return {
-      locale: 'ja',
+      locale: this.localeValue || document.documentElement.lang || 'ja',
       aspectRatio: 1.78, // 16:9
       themeSystem: 'bootstrap5',
       headerToolbar: {
@@ -60,8 +61,8 @@ export default class extends Controller {
       dayMaxEventRows: true, // for all non-TimeGrid views
       moreLinkClassNames: 'text-center w-100',
       eventOrder: ['order', 'title'],
-      moreLinkContent: function (args) {
-        return `${args.num}注文を表示`;
+      moreLinkContent: (args) => {
+        return (this.moreLabelValue || '__count__').replace('__count__', args.num);
       }
     }
   }
@@ -73,6 +74,10 @@ export default class extends Controller {
 
   onDateClick(info) {
     this.closeModal();
+    if (this.hasDayUrlValue) {
+      window.location.href = this.dayUrlValue.replace('__date__', info.dateStr);
+      return;
+    }
     let url = new URL(window.location.origin);
     url.pathname = this.enginePath(`/orders/${info.dateStr}`);
     window.location.href = url.href;

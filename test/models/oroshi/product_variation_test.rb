@@ -62,4 +62,26 @@ class Oroshi::ProductVariationTest < ActiveSupport::TestCase
   #     expect { create(:oroshi_product_variation) }.to change(Oroshi::ProductInventory, :count).by(1)
   #   end
   # end
+
+  # Per box quantity
+  test "find_per_box_quantity uses default_per_box only for the default receptacle" do
+    default_receptacle = create(:oroshi_shipping_receptacle)
+    other_receptacle = create(:oroshi_shipping_receptacle)
+    variation = create(:oroshi_product_variation, default_shipping_receptacle: default_receptacle, default_per_box: 7)
+
+    assert_equal 7, variation.find_per_box_quantity
+    assert_equal 7, variation.find_per_box_quantity(default_receptacle)
+    assert_equal other_receptacle.estimate_per_box_quantity(variation.product, adjustment: variation.spacing_volume_adjustment || 0.90),
+                 variation.find_per_box_quantity(other_receptacle)
+  end
+
+  test "production_cost_estimate prices supply type unit materials without raising" do
+    variation = create(:oroshi_product_variation, primary_content_volume: 2.0)
+    variation.product.materials = [ create(:oroshi_material, per: "supply_type_unit", cost: 50) ]
+
+    value, work = variation.production_cost_estimate(quantity: 3)
+
+    assert_operator value, :>=, 50 * 2.0 * 3
+    assert work["materials"].present?
+  end
 end

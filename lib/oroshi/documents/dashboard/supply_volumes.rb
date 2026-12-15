@@ -65,8 +65,8 @@ module Oroshi
           stock = data[:inventories].flat_map do |product|
             product[:rows].map { |r| [ product[:name], r[:name], r[:ordered], r[:stock], r[:balance], product[:units] ] }
           end
-          [ [ %w[地域 商品 供給種類 商品変種 供給変種 供給量 単位], volumes ],
-            [ %w[商品 商品変種 注文数 在庫数 差 単位], stock ] ]
+          [ [ csv_header(:supply_volumes), volumes ],
+            [ csv_header(:supply_stock), stock ] ]
         end
       end
     end

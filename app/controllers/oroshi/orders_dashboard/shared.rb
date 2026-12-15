@@ -61,7 +61,6 @@ module Oroshi
     Date.strptime(date_str, "%Y\u5E74%m\u6708%d\u65E5")
   rescue Date::Error
     Date.parse(date_str) # ISO dates from <input type="date"> / API callers
-  
   end
 
   # All dashboard views use this method to render the view
@@ -76,7 +75,7 @@ module Oroshi
 
   # Downloads the dashboard's orders as an Excel friendly (BOM prefixed) CSV
   def send_dashboard_csv(view)
-    csv = Oroshi::OrderDashboardCsv.public_send(view, @orders)
+    csv = Oroshi::OrderDashboardCsv.public_send(view, @dashboard_csv_orders || @orders)
     send_data("\uFEFF#{csv}",
               filename: Oroshi::OrderDashboardCsv.filename(view, @date),
               type: "text/csv; charset=utf-8")

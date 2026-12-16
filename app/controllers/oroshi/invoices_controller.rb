@@ -153,7 +153,14 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
 
   def setup_show_invoice
     @supply_dates = Oroshi::SupplyDate.find(@invoice.supply_date_ids)
-    @dates = [ *@invoice.start_date..@invoice.end_date ].map(&:to_s)
+    # A malformed or partial submission has no usable range yet; the form shows its
+    # validation errors instead of raising "cannot convert endless range to an array".
+    @dates =
+      if @invoice.start_date && @invoice.end_date
+        [ *@invoice.start_date..@invoice.end_date ].map(&:to_s)
+      else
+        []
+      end
     @supplier_organizations = Oroshi::SupplierOrganization.active.by_supplier_count
   end
 

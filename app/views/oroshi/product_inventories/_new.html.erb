@@ -34,7 +34,7 @@
       <% end %>
       <span class="input-group-text"><%= t('common.labels.quantity') %></span>
       <%= form.number_field :quantity, class: 'form-control text-end' %>
-      <span class="input-group-text"><%= @product_inventory.product_variation.product.units %></span>
+      <span class="input-group-text"><%= @product_inventory.product_variation&.product&.units %></span>
       <%= form.submit t('common.buttons.update'), class: 'btn btn-sm btn-secondary border' %>
     </div>
 

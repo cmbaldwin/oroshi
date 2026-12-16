@@ -123,7 +123,7 @@ export default class extends Controller {
       shikiriList: {
         text: controllerInstance.t('invoice_list', '仕切り表'),
         click: function () {
-          Turbo.visit(controllerInstance.invoicesUrlValue, { frame: 'app', action: 'advance' })
+          Turbo.visit(controllerInstance.invoicesUrlValue, { action: 'advance' })
         },
         hint: controllerInstance.t('invoice_list_hint', 'すべての仕切りを表示します。')
       },

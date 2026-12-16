@@ -7,7 +7,8 @@ class Oroshi::SuppliersController < Oroshi::ApplicationController
 
   # Authorization callbacks
   before_action :authorize_supplier_index, only: %i[index]
-  before_action :authorize_supplier, only: %i[edit update]
+  before_action :authorize_supplier_show, only: %i[edit]
+  before_action :authorize_supplier, only: %i[update]
   before_action :authorize_supplier_create, only: %i[new create]
 
   # GET /oroshi/suppliers
@@ -68,17 +69,24 @@ class Oroshi::SuppliersController < Oroshi::ApplicationController
 
   # Only allow a list of trusted parameters through.
   def supplier_params
-    oroshi_params(:supplier)
-          .permit(:company_name, :supplier_number, :user_id, :location,
-                  :invoice_number, :invoice_name, :honorific_title,
-                  :active, :short_name, :supplier_organization_id,
-                  { representatives: [] },
-                  supply_type_variation_ids: [],
-                  addresses_attributes: %i[id default active name company country_id phone
-                                           subregion_id postal_code city address1 address2])
+    permitted = [
+      :company_name, :location, :invoice_number, :invoice_name, :honorific_title, :short_name,
+      { representatives: [] },
+      { supply_type_variation_ids: [] },
+      { addresses_attributes: %i[id default active name company country_id phone
+                                 subregion_id postal_code city address1 address2] }
+    ]
+    if current_user&.admin? || current_user&.vip?
+      permitted.unshift(:supplier_number, :user_id, :active, :supplier_organization_id)
+    end
+    oroshi_params(:supplier).permit(*permitted)
   end
 
   # Pundit authorization methods
+  def authorize_supplier_show
+    authorize @supplier, :show?
+  end
+
   def authorize_supplier
     authorize @supplier
   end

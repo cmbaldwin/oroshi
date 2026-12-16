@@ -7,7 +7,7 @@ module Oroshi
     class Renderer
       OPTIONS = {
         parse: { smart: false },
-        render: { unsafe: true, hardbreaks: false, github_pre_lang: true },
+        render: { unsafe: false, hardbreaks: false, github_pre_lang: true },
         extension: { table: true, strikethrough: true, autolink: true, tasklist: true, footnotes: true,
                      alerts: true, header_ids: "", tagfilter: true }
       }.freeze
@@ -159,6 +159,8 @@ module Oroshi
         return unless path.start_with?(ASSET_PREFIX)
 
         URI.decode_uri_component(path.delete_prefix(ASSET_PREFIX))
+      rescue ArgumentError
+        nil
       end
 
       # [{heading:, anchor:, level:, text:}] — the part before the first H2 has no heading.

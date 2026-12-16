@@ -47,16 +47,18 @@ module Oroshi
         return if href.start_with?("#", "/")
 
         if href.match?(%r{\A[a-z][a-z0-9+.-]*:}i)
-          if href.start_with?("http://", "https://")
+          if href.match?(%r{\Ahttps?://}i)
             link["target"] = "_blank"
             link["rel"] = "noopener noreferrer"
+          elsif !href.match?(/\Amailto:/i)
+            link.replace(link.children)
           end
           return
         end
 
         path, anchor = href.split("#", 2)
-        path = URI.decode_uri_component(path.to_s)
-        anchor = URI.decode_uri_component(anchor) if anchor
+        path = decode_component(path.to_s)
+        anchor = decode_component(anchor) if anchor
         if (slug = path[PAGE_LINK, 1]) && Guide.entry(slug)
           link["href"] = @page_url.call(slug, anchor.presence)
         elsif (logical = Renderer.asset_logical_path(href))
@@ -67,6 +69,12 @@ module Oroshi
           link["target"] = "_blank"
           link["rel"] = "noopener noreferrer"
         end
+      end
+
+      def decode_component(str)
+        URI.decode_uri_component(str)
+      rescue ArgumentError
+        str
       end
 
       def github_url(href)

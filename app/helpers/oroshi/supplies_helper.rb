@@ -61,8 +61,7 @@ module Oroshi::SuppliesHelper
     if supply.persisted?
       policy(supply).update?
     else
-      @supply_create_allowed = policy(Oroshi::Supply).create? if @supply_create_allowed.nil?
-      @supply_create_allowed
+      policy(supply).create?
     end
   end
 

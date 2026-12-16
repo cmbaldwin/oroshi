@@ -128,7 +128,7 @@ Each sub-tab's button opens a PDF in a new browser tab; **CSV** downloads right 
 - PDFs cover the selected day through two days later. Products with neither orders nor stock are left out of the production grids.
 - **Status** on the requests sheet is Pending, In progress or Completed. There is no status field on screen, so requests normally show Pending.
 - **Boxes** on the inventory sheet is the stock converted to freight units.
-- File names are "<document>_<date>". CSV column headings are in Japanese.
+- File names are `<document>_<date>`. CSV column headings are in Japanese.
 
 ## Tips and gotchas
 

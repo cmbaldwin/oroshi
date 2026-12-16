@@ -67,7 +67,8 @@ module Oroshi
     def current_url_with_locale(locale)
       return oroshi.root_path(locale: locale) unless request.get? || request.head?
 
-      "#{request.path}?#{request.query_parameters.merge('locale' => locale.to_s).to_query}"
+      path = request.path.sub(%r{\A/+}, "/")
+      "#{path}?#{request.query_parameters.merge('locale' => locale.to_s).to_query}"
     end
 
     def help_page_title(entry)

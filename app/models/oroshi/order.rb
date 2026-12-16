@@ -201,16 +201,19 @@ class Oroshi::Order < ApplicationRecord
   end
 
   def update_product_inventory
-    return unless shipped?
+    was_shipped = status_before_last_save == "shipped"
+    return unless shipped? || was_shipped
 
-    difference = previous_item_quantity - item_quantity
     # Use the order's product_inventory association, not product_variation's
     inventory = product_inventory
+    return if inventory.nil?
 
-    if status_before_last_save == "shipped" # Was already shipped, record difference
-      inventory.quantity += difference
-    else # Was moved to shipped, subtract quantity
-      inventory.quantity -= item_quantity
+    if shipped? && was_shipped # Was already shipped, record difference
+      inventory.quantity = [ inventory.quantity + (previous_item_quantity - item_quantity), 0 ].max
+    elsif shipped? # Was moved to shipped, subtract quantity
+      inventory.quantity = [ inventory.quantity - item_quantity, 0 ].max
+    else # Reverted from shipped back to estimate/confirmed, restore stock
+      inventory.quantity += previous_item_quantity
     end
     self.data = attributes
     inventory.save!

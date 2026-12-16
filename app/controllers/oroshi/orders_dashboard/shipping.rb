@@ -59,7 +59,7 @@ module Oroshi
       next [] if organization_id && shipping_organization&.id.to_s != organization_id.to_s
 
       orders
-    end
+    end.uniq
   end
 
   def filter_order_document_params

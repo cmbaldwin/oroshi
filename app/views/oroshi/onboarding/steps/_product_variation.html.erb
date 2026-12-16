@@ -78,7 +78,7 @@
     <div class="card-header">
       <h5 class="mb-0"><%= t('oroshi.onboarding.messages.add_new_product_variation') %></h5>
     </div>
-    <div class="card-body" data-controller="oroshi--dashboard">
+    <div class="card-body" data-controller="oroshi--dashboard" data-oroshi--dashboard-subregions-url-value="<%= oroshi_dashboard_subregions_path %>">
       <%= f.fields_for :product_variation do |pv| %>
         <div class="row">
           <div class="col-md-4 mb-3">
@@ -139,17 +139,18 @@
           <div class="col-md-6 mb-3">
             <%= pv.label :primary_content_country_id, "#{Oroshi::ProductVariation.human_attribute_name(:primary_content_country_id)} *", class: 'form-label' %>
             <%= pv.select :primary_content_country_id,
-                         Carmen::Country.all.map { |c| [c.name, c.numeric_code] },
-                         { selected: '392' },
+                         Oroshi::Address.country_options,
+                         { selected: Oroshi::Address::DEFAULT_COUNTRY_ID },
                          { class: 'form-select',
                            required: product_variations.empty?,
-                           data: { action: 'change->oroshi--dashboard#updateSubregions' } } %>
+                           data: { action: 'change->oroshi--dashboard#updateSubregions',
+                                   subregions_url: oroshi_dashboard_subregions_path } } %>
           </div>
 
           <div class="col-md-6 mb-3 subregion-select">
             <%= pv.label :primary_content_subregion_id, "#{Oroshi::ProductVariation.human_attribute_name(:primary_content_subregion_id)} *", class: 'form-label' %>
             <%= pv.select :primary_content_subregion_id,
-                         Carmen::Country.coded('JP').subregions.map { |s| [s.name, s.code] },
+                         Oroshi::Address.subregion_options(Oroshi::Address::DEFAULT_COUNTRY_ID),
                          { prompt: t('oroshi.onboarding.select_prompt') },
                          { class: 'form-select', required: product_variations.empty? } %>
           </div>

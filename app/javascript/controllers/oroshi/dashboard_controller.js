@@ -7,7 +7,9 @@ export default class extends Controller {
   static values = { subregionsUrl: String };
 
   connect() {
-    const dialog = this.modalTarget?.querySelector('dialog[data-dialog-target="dialog"]');
+    if (!this.hasModalTarget) return;
+
+    const dialog = this.modalTarget.querySelector('dialog[data-dialog-target="dialog"]');
     if (dialog) {
       dialog.addEventListener('close', () => {
         const turboFrame = this.modalTarget.querySelector('turbo-frame#oroshi_modal_content');
@@ -43,7 +45,9 @@ export default class extends Controller {
   }
 
   showModal(_event) {
-    const dialog = this.modalTarget?.querySelector('dialog[data-dialog-target="dialog"]');
+    if (!this.hasModalTarget) return;
+
+    const dialog = this.modalTarget.querySelector('dialog[data-dialog-target="dialog"]');
     if (dialog) {
       dialog.showModal();
     }
@@ -113,7 +117,7 @@ export default class extends Controller {
   modalFormSubmit(event) {
     // submit the form referenced by the event target, via fetch
     const form = event.target;
-    const dialog = this.modalTarget?.querySelector('dialog[data-dialog-target="dialog"]');
+    const dialog = this.hasModalTarget ? this.modalTarget.querySelector('dialog[data-dialog-target="dialog"]') : null;
     const url = form.action;
     const method = form.method;
     const refreshTarget = form.dataset.refreshTarget

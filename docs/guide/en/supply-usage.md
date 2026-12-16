@@ -63,7 +63,7 @@ Example: a variation with 0.5 kg Primary Content Volume, 40 items ordered, Suppl
 | PDF **Supply volumes** | Company name, date and generation time in the header. "Supply by variation" (one table per region: product variation / supply variation / volume) and "Stock by product variation" (product / product variation / ordered / stock / balance; balance shown as +green, −red or ±0). Days without orders show "No orders for this day." |
 | CSV | Two tables separated by a blank line: ① region, product, supply type, product variation, supply variation, volume, unit; ② product, product variation, ordered, stock, balance, unit. The CSV column headings are always in Japanese. |
 
-The file name is "Supply volumes_<date>".
+The file name is `Supply volumes_<date>`.
 
 ## Tips and gotchas
 

@@ -40,7 +40,7 @@ export default class extends Controller {
       const response = await fetch(url, { headers: { Accept: "application/json" }, signal: this.controller.signal })
       if (!response.ok) return
       const data = await response.json()
-      if (data.query === this.inputTarget.value.trim()) this.render(data.results, q)
+      if (q === this.inputTarget.value.trim()) this.render(data.results, q)
     } catch (error) {
       if (error.name !== "AbortError") console.error(error)
     }

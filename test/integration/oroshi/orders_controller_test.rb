@@ -103,6 +103,35 @@ class Oroshi::OrdersControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "shipping an order without pre-entered inventory does not 500 and reverting restores stock" do
+    @oroshi_order.update_column(:status, Oroshi::Order.statuses[:estimate])
+    @oroshi_order.product_inventory.update_column(:quantity, 0)
+
+    patch oroshi_order_path(@oroshi_order), params: { order: date_params.merge(status: "shipped") }
+    assert_equal "shipped", @oroshi_order.reload.status
+    assert_equal 0, @oroshi_order.product_inventory.reload.quantity
+
+    @oroshi_order.product_inventory.update_column(:quantity, 100)
+    patch oroshi_order_path(@oroshi_order), params: { order: date_params.merge(status: "confirmed") }
+    assert_equal "confirmed", @oroshi_order.reload.status
+    assert_equal 100 + @oroshi_order.item_quantity, @oroshi_order.product_inventory.reload.quantity
+  end
+
+  test "copying a shipped order to a template resets status and payment_receipt_id" do
+    stock_inventory
+    receipt = create(:oroshi_payment_receipt, buyer: @oroshi_order.buyer)
+    @oroshi_order.update_columns(status: Oroshi::Order.statuses[:shipped], payment_receipt_id: receipt.id)
+
+    assert_difference("Oroshi::OrderTemplate.count", 1) do
+      patch oroshi_order_path(@oroshi_order),
+            params: { order: date_params.merge(copy_template: "1", status: "shipped") },
+            as: :turbo_stream
+    end
+    template_order = Oroshi::OrderTemplate.order(:id).last.order
+    assert_equal "estimate", template_order.status
+    assert_nil template_order.payment_receipt_id
+  end
+
   # DELETE #destroy
   test "DELETE destroy destroys the requested oroshi_order" do
     assert_difference("Oroshi::Order.count", -1) do

@@ -46,7 +46,7 @@ The same choice is used for the **Check** PDF (see below).
 4. Click **Check**, **List** or **Slips**. The PDF opens in a new browser tab.
 5. Print it with your browser's print command.
 
-A PDF contains only that shipping organization's orders. The header shows the document type, "<organization> Shipping sheet", any active filters, the date and your company name; the footer shows when it was generated and the page number. The file is named "<date>_<document>.pdf".
+A PDF contains only that shipping organization's orders. The header shows the document type, "`<organization>` Shipping sheet", any active filters, the date and your company name; the footer shows when it was generated and the page number. The file is named `<date>_<document>.pdf`.
 
 | Button | Document | Default paper | Contents |
 |---|---|---|---|
@@ -64,7 +64,7 @@ A PDF contains only that shipping organization's orders. The header shows the do
 
 ## How to download the CSV
 
-Click **CSV** on a card to download "Shipping Table_<date>.csv". Columns: shipping organization, buyer, product, variation, shipping method, quantity, freight quantity.
+Click **CSV** on a card to download `Shipping Table_<date>.csv`. Columns: shipping organization, buyer, product, variation, shipping method, quantity, freight quantity.
 
 The CSV holds only the orders of the card's **shipping organization**, narrowed by the active filters (buyers, buyer categories, order categories, shipping methods). The file name and column headings follow the display language.
 

@@ -33,6 +33,8 @@ class Oroshi::ApplicationController < ApplicationController
   SUPPLIER_AREAS = { "supplies" => :all, "suppliers" => :all, "supply_dates" => %w[show entry] }.freeze
   # POST routes that only render a page.
   READ_ONLY_POSTS = { "supply_dates" => %w[entry] }.freeze
+  # GET routes that mutate state (sending email, creating production requests) are writes.
+  MUTATING_GETS = { "invoices" => %w[send_mail_now], "production_requests" => %w[convert] }.freeze
   ONBOARDING_SELF_SERVICE = %w[skip resume dismiss_checklist].freeze
 
   before_action :enforce_role_access
@@ -69,7 +71,10 @@ class Oroshi::ApplicationController < ApplicationController
     return deny_access(:awaiting_approval) unless approved_for_oroshi?(user)
     return if user.admin? || user.vip?
     # The engine root is a settings page; a supplier's home is the supply calendar.
-    return redirect_to(supplies_path) if user.supplier? && controller_path == "oroshi/dashboard" && action_name == "index"
+    if user.supplier? && controller_path == "oroshi/dashboard" && action_name == "index"
+      flash.keep
+      return redirect_to(supplies_path)
+    end
 
     deny_access(read_request? ? :denied : :read_only) unless role_allows?(user)
   end
@@ -94,7 +99,8 @@ class Oroshi::ApplicationController < ApplicationController
   def supply_param_owned?
     return true unless oroshi_area == "supplies"
 
-    supplier_id = params.dig(:supply, :supplier_id) || params.dig(:oroshi_supply, :supplier_id)
+    raw = params[:supply] || params[:oroshi_supply]
+    supplier_id = raw.is_a?(ActionController::Parameters) || raw.is_a?(Hash) ? raw[:supplier_id] : nil
     return action_name != "create" if supplier_id.blank?
 
     Oroshi::SupplyPolicy.new(current_user, Oroshi::Supply.new(supplier_id: supplier_id)).create?
@@ -107,6 +113,8 @@ class Oroshi::ApplicationController < ApplicationController
   end
 
   def read_request?
+    return false if action_name.in?(MUTATING_GETS.fetch(oroshi_area, []))
+
     request.get? || request.head? || action_name.in?(READ_ONLY_POSTS.fetch(oroshi_area, []))
   end
 
@@ -145,7 +153,9 @@ class Oroshi::ApplicationController < ApplicationController
     return help_path if reason == :awaiting_approval
 
     back = URI.parse(request.referer.to_s)
-    back.path.present? && back.path != request.path ? back.request_uri : root_path
+    same_host = back.is_a?(URI::HTTP) && back.host == request.host
+    safe_path = back.path.present? && !back.path.start_with?("//") && back.path != request.path
+    same_host && safe_path ? back.request_uri : root_path
   rescue URI::InvalidURIError
     root_path
   end

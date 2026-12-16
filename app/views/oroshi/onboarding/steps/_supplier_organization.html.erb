@@ -52,7 +52,7 @@
   </div>
 <% end %>
 
-<div class="card" data-controller="oroshi--dashboard">
+<div class="card" data-controller="oroshi--dashboard" data-oroshi--dashboard-subregions-url-value="<%= oroshi_dashboard_subregions_path %>">
   <div class="card-header">
     <h5 class="mb-0"><%= t('oroshi.onboarding.messages.add_new_organization') %></h5>
   </div>
@@ -82,17 +82,18 @@
         <div class="col-md-4 mb-3">
           <%= org.label :country_id, "#{Oroshi::SupplierOrganization.human_attribute_name(:country_id)} *", class: 'form-label' %>
           <%= org.select :country_id,
-                         Carmen::Country.all.map { |c| [c.name, c.numeric_code] },
-                         { selected: '392' },
+                         Oroshi::Address.country_options,
+                         { selected: Oroshi::Address::DEFAULT_COUNTRY_ID },
                          { class: 'form-select',
                            required: supplier_organizations.empty?,
-                           data: { action: 'change->oroshi--dashboard#updateSubregions' } } %>
+                           data: { action: 'change->oroshi--dashboard#updateSubregions',
+                                   subregions_url: oroshi_dashboard_subregions_path } } %>
         </div>
 
         <div class="col-md-4 mb-3 subregion-select">
           <%= org.label :subregion_id, "#{Oroshi::SupplierOrganization.human_attribute_name(:subregion_id)} *", class: 'form-label' %>
           <%= org.select :subregion_id,
-                         Carmen::Country.coded('JP').subregions.map { |s| [s.name, s.code] },
+                         Oroshi::Address.subregion_options(Oroshi::Address::DEFAULT_COUNTRY_ID),
                          { prompt: t('oroshi.onboarding.select_prompt') },
                          { class: 'form-select', required: supplier_organizations.empty? } %>
         </div>

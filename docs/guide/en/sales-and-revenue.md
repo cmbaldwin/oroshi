@@ -96,7 +96,7 @@ Grand Total             = Σ total − Extra Expenses Subtotal
 > [!NOTE]
 > The commission is applied only to **Income**. An order's **Total** and the **Grand Total** use sales before commission. So if any buyer's commission is not 0, "Revenue Subtotal − Expense Subtotal − Extra Expenses Subtotal" does not equal the **Grand Total**. The commission is a percent (5 = deduct 5% of sales).
 
-The third figure at the bottom of a product card (dark background) is the product's **Total** (profit), labeled "<product> Total".
+The third figure at the bottom of a product card (dark background) is the product's **Total** (profit), labeled "`<product>` Total".
 
 ## How to export (PDF and CSV)
 
@@ -109,8 +109,8 @@ The third figure at the bottom of a product card (dark background) is the produc
 2. Click the PDF button. It opens in a new browser tab.
 3. Click **CSV** to download right away.
 
-- Price sheet CSV ("Price sheet_<date>.csv"): buyer, product, variation, Qty, unit price, subtotal. The price sheet has no filters and covers all of the day's orders.
-- Revenue CSV ("Revenue statement_<date>.csv"): buyer, product, variation, Qty, unit price, sales, materials, shipping, adjustment, expenses, profit, plus a **Total** row. Filters are applied.
+- Price sheet CSV (`Price sheet_<date>.csv`): buyer, product, variation, Qty, unit price, subtotal. The price sheet has no filters and covers all of the day's orders.
+- Revenue CSV (`Revenue statement_<date>.csv`): buyer, product, variation, Qty, unit price, sales, materials, shipping, adjustment, expenses, profit, plus a **Total** row. Filters are applied.
 - CSV column headings follow the display language. In the revenue PDF, "Income" is after commission; in the CSV, "Sales" is before commission.
 
 ## Tips and gotchas

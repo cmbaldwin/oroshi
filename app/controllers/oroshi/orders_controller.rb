@@ -109,7 +109,7 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   # PATCH/PUT /oroshi/orders/1
   def update
     if order_params.delete(:copy_template) == "1"
-      new_template_from_order
+      show_orders_modal(status: :unprocessable_entity) unless new_template_from_order
     elsif @order.update(order_params)
       turbo_stream.replace("oroshi_order_#{@order.id}",
                            partial: "oroshi/orders/order",
@@ -122,12 +122,18 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   def new_template_from_order
     template_order = @order.dup
     template_order.assign_attributes(order_params_without_order_catergory_ids.except(:copy_template))
+    template_order.status = :estimate
+    template_order.payment_receipt_id = nil
     template_order.is_order_template = true # set as template to trigger template creation callback
     template_order.order_template = nil # remove association to original order
-    return unless template_order.save
+    unless template_order.save
+      @order = template_order
+      return false
+    end
 
     # Categories go on the copy (they can only be saved once it has an id), never on the original
     template_order.update(order_categories: Oroshi::OrderCategory.where(id: order_params[:order_category_ids]))
+    true
   end
 
   # DELETE /oroshi/orders/1
@@ -193,6 +199,8 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
     # remove the order template association and make sure the order is not saved as a template
     @order.is_order_template = false
     @order.order_template = nil
+    @order.status = :estimate
+    @order.payment_receipt_id = nil
     # templates cannot be bundled by default
     @order.bundled_with_order_id = nil
     @order.bundled_shipping_receptacle = false

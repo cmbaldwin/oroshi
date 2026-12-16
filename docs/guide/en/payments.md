@@ -29,7 +29,7 @@ The Payments screen is one card with three tabs at the top. Hover over the **ⓘ
 
 ### Entry card
 
-The card header shows the buyer's color and name and the text **Payment Entry**. After you save, a green message confirms the save, and the header turns blue and shows **Payment Receipt No. <number>**. The card then stays open on the saved receipt so you can correct it (see [Edit or delete a payment receipt](#edit-or-delete-a-payment-receipt)).
+The card header shows the buyer's color and name and the text **Payment Entry**. After you save, a green message confirms the save, and the header turns blue and shows **Payment Receipt No. `<number>`**. The card then stays open on the saved receipt so you can correct it (see [Edit or delete a payment receipt](#edit-or-delete-a-payment-receipt)).
 
 ### Manual Entry tab
 

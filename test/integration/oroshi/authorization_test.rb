@@ -229,4 +229,51 @@ class Oroshi::AuthorizationTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_select "#notifications .alert-danger"
   end
+
+  test "employee cannot invoke state-changing GET endpoints (send_mail_now, production convert)" do
+    invoice = create(:oroshi_invoice)
+    sign_in @employee
+
+    get send_mail_now_oroshi_invoice_path(invoice)
+    assert_denied read_only_message
+
+    get convert_oroshi_production_requests_path(Time.zone.today)
+    assert_denied read_only_message
+  end
+
+  test "employee can view supplier rows in settings" do
+    sign_in @employee
+    get edit_oroshi_supplier_path(@supplier)
+    assert_response :success
+  end
+
+  test "supplier cannot set supply price, edit a locked supply, or reassign their supplier record" do
+    sign_in @supplier_user
+
+    patch oroshi_supply_path(@own_supply), params: { supply: { quantity: 5, price: 9999 } }
+    assert_response :ok
+    assert_equal 5, @own_supply.reload.quantity.to_i
+    assert_not_equal 9999, @own_supply.price.to_i
+
+    @own_supply.update_column(:locked, true)
+    patch oroshi_supply_path(@own_supply), params: { supply: { quantity: 10 } }
+    assert_denied
+    assert_equal 5, @own_supply.reload.quantity.to_i
+
+    other_org = create(:oroshi_supplier_organization)
+    patch oroshi_supplier_path(@supplier),
+          params: { supplier: { user_id: @admin.id, supplier_organization_id: other_org.id } }
+    assert_equal @supplier_user.id, @supplier.reload.user_id
+    assert_equal @supplier_org.id, @supplier.supplier_organization_id
+  end
+
+  test "denial_location safely ignores external or non-HTTP referers without 500" do
+    sign_in @employee
+    [ "https://evil.example//evil.example/phish", "about:blank", "/relative/path" ].each do |referer|
+      post oroshi_production_zones_path, params: { production_zone: { name: "Z" } },
+                                         headers: { "HTTP_REFERER" => referer }
+      assert_response :see_other
+      assert_redirected_to oroshi_root_path
+    end
+  end
 end

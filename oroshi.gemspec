@@ -17,12 +17,13 @@ Gem::Specification.new do |spec|
   spec.metadata["changelog_uri"] = "https://github.com/cmbaldwin/oroshi/blob/master/CHANGELOG.md"
 
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
-    Dir["{app,config,db,lib}/**/*", "docs/guide/**/*", "MIT-LICENSE", "Rakefile", "README.md"].reject do |f|
+    Dir["{app,config,db,lib}/**/*", "docs/guide/**/*", "MIT-LICENSE", "Rakefile", "README.md"].select { |f| File.file?(f) }.reject do |f|
       # Exclude standalone app routes - engine uses proper config/routes.rb
       f == "config/routes_standalone_app.rb" ||
       f == "config/routes.rb.engine" ||
       f == "config/routes_oroshi_engine.rb" ||
-      # The user guide ships with the gem (Help Center at /help); its recording tools do not
+      # The user guide ships with the gem (Help Center at /help); its recording tools and authoring guide do not
+      f == "docs/guide/STYLE.md" ||
       f.start_with?("docs/guide/tools/")
     end
   end

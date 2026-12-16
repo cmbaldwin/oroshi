@@ -102,7 +102,7 @@ module Oroshi
 
   def merge_and_sort_buyers
     merge_collections(@order_templates, @orders, :buyer)
-      .sort_by(&:associated_system_id)
+      .sort_by { |buyer| buyer.associated_system_id.to_s } # "" and nil both occur
   end
 
   def merge_and_sort_shipping_methods

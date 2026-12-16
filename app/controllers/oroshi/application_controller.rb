@@ -2,6 +2,8 @@
 
 class Oroshi::ApplicationController < ApplicationController
   include Pundit::Authorization
+  # oroshi_*_path helpers; hosts may replace ::ApplicationController (which also includes it)
+  include Oroshi::UrlHelper
   helper :all
 
   # == Who may do what =========================================================

@@ -50,7 +50,13 @@ module Oroshi::SuppliesHelper
   # Users the SupplyPolicy does not let save this supply (e.g. employees, read-only) get
   # disabled inputs instead of fields that look saved but are rejected by the server.
   def supply_editable?(supply)
-    return true unless respond_to?(:policy) && respond_to?(:current_user) && current_user
+    return true unless respond_to?(:policy) && respond_to?(:current_user)
+    # A pre-rendered broadcast (or any render outside a request) has no Warden, so
+    # there is no signed-in user to check; the controller still enforces the rules.
+    return true unless request.respond_to?(:env) && request.env["warden"]
+
+    user = current_user
+    return true if user.nil?
 
     if supply.persisted?
       policy(supply).update?

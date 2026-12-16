@@ -26,13 +26,20 @@ class ApplicationController < ActionController::Base
     Rails.logger.debug "Skipping authentication: #{e.message}" if Rails.env.development?
   end
 
+  # Unapproved user/employee accounts may only read the help center. Engine pages
+  # enforce this in Oroshi::ApplicationController (so it also holds under host apps
+  # that replace this controller); here it covers the host's own pages. Devise pages
+  # stay open so an unapproved account can still sign out. Redirecting to the help
+  # center (which needs no approval) instead of the root avoids a redirect loop.
   def check_user
     return unless respond_to?(:current_user)
     return unless current_user
+    return if is_a?(Oroshi::ApplicationController)
+    return if respond_to?(:devise_controller?) && devise_controller?
     return if current_user.approved?
     return unless current_user.user? || current_user.employee?
 
-    authentication_notice
+    redirect_to oroshi_help_path, alert: t("oroshi.authorization.awaiting_approval")
   end
 
   def check_admin

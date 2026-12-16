@@ -98,14 +98,12 @@ class Oroshi::OrderEntryAndSearchTest < ActionDispatch::IntegrationTest
     order = create(:oroshi_order)
     employee = create(:user, :employee)
     sign_in employee
-    assert_raises(Pundit::NotAuthorizedError) do
-      patch oroshi_quantity_update_order_path(order),
-            params: { order: { item_quantity: 50, receptacle_quantity: 3, freight_quantity: 1 } }
-    end
-    sign_in employee # the raised request never stored the session cookie
-    assert_raises(Pundit::NotAuthorizedError) do
-      patch oroshi_price_update_order_path(order), params: { order: { sale_price_per_item: 9999 } }
-    end
+    patch oroshi_quantity_update_order_path(order),
+          params: { order: { item_quantity: 50, receptacle_quantity: 3, freight_quantity: 1 } }
+    assert_includes [ 303, 403 ], response.status, "expected the quantity update to be denied"
+    sign_in employee # the denied request never stored the session cookie
+    patch oroshi_price_update_order_path(order), params: { order: { sale_price_per_item: 9999 } }
+    assert_includes [ 303, 403 ], response.status, "expected the price update to be denied"
     assert_not_equal 50, order.reload.item_quantity
     assert_not_equal 9999, order.sale_price_per_item.to_i
   end
@@ -118,7 +116,8 @@ class Oroshi::OrderEntryAndSearchTest < ActionDispatch::IntegrationTest
 
   test "suppliers cannot open the dashboard tabs" do
     sign_in create(:user, :supplier)
-    assert_raises(Pundit::NotAuthorizedError) { get oroshi_orders_orders_path(@today) }
+    get oroshi_orders_orders_path(@today)
+    assert_includes [ 303, 403 ], response.status, "expected suppliers to be kept out of the order tabs"
   end
 
   # --- Templates ----------------------------------------------------------------

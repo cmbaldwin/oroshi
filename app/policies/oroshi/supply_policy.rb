@@ -14,8 +14,13 @@ module Oroshi
       user.admin? || user.vip? || user.employee? || owns_supply?
     end
 
+    # Class-level (`authorize Supply, :create?`): a supplier with any linked supplier
+    # record may open entry. For a built supply: only under their own supplier.
     def create?
-      user.admin? || user.vip? || owns_supplier_organization?
+      return true if user.admin? || user.vip?
+      return false unless user.supplier?
+
+      record.is_a?(Class) ? Oroshi::Supplier.exists?(user_id: user.id) : owns_supply?
     end
 
     def update?
@@ -31,9 +36,8 @@ module Oroshi
         if user.admin? || user.vip? || user.employee?
           scope.all
         elsif user.supplier?
-          # Only supplies belonging to this supplier user's supplier record
-          supplier_record = Oroshi::Supplier.find_by(user: user)
-          supplier_record ? scope.where(supplier: supplier_record) : scope.none
+          # Only supplies of the supplier record(s) linked to this user
+          scope.where(supplier_id: Oroshi::Supplier.where(user_id: user.id).select(:id))
         else
           scope.none
         end
@@ -45,12 +49,6 @@ module Oroshi
     def owns_supply?
       return false unless user.supplier?
       record.supplier&.user_id == user.id
-    end
-
-    def owns_supplier_organization?
-      return false unless user.supplier?
-      supplier_record = Oroshi::Supplier.find_by(user: user)
-      supplier_record.present?
     end
   end
 end

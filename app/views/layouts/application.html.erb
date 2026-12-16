@@ -113,8 +113,10 @@
         </div>
         <% end %>
 
-        <% if user_signed_in? %>
-        <div id="notifications" data-turbo-permanent>
+        <%# Shown to signed-out visitors too (sign-in errors, access notices). Not
+            turbo-permanent: a permanent element keeps the previous page's copy, so a
+            flash set by a redirect (e.g. an access denial) would never appear. %>
+        <div id="notifications">
             <!-- Alerts -->
             <% if notice %>
             <div class="container notice_container mt-2" data-controller="notification" data-notification-delay-value="3000">
@@ -133,7 +135,6 @@
             </div>
             <% end %>
         </div>
-        <% end %>
     </main>
 
     <%= render 'layouts/shared/footer' %>

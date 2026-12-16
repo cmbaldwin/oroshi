@@ -107,6 +107,19 @@ module Oroshi
       assert SupplyPolicy.new(@supplier_user, Supply).create?
     end
 
+    test "supplier can create supply only for their own supplier" do
+      assert SupplyPolicy.new(@supplier_user, Supply.new(supplier: @supplier)).create?
+      assert_not SupplyPolicy.new(@supplier_user, Supply.new(supplier: @other_supplier)).create?
+    end
+
+    test "supplier without a linked supplier record cannot create supply" do
+      assert_not SupplyPolicy.new(create(:user, :supplier), Supply).create?
+    end
+
+    test "admin can create supply for any supplier" do
+      assert SupplyPolicy.new(@admin, Supply.new(supplier: @other_supplier)).create?
+    end
+
     test "supplier can update their own supply" do
       assert SupplyPolicy.new(@supplier_user, @my_supply).update?
     end

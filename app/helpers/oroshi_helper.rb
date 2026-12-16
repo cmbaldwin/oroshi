@@ -1,6 +1,18 @@
 # frozen_string_literal: true
 
 module OroshiHelper
+  # Whether the signed-in account may change data (admin, vip). Employees, suppliers
+  # and users read only; see the role matrix in Oroshi::ApplicationController.
+  # Use it to hide primary "new"/"save" buttons; the controllers enforce it anyway.
+  def oroshi_can_write?
+    return false unless respond_to?(:current_user)
+    # No Warden means no signed-in user (pre-rendered broadcast, mailer, test).
+    return false unless request.respond_to?(:env) && request.env["warden"]
+
+    user = current_user
+    user.present? && (user.admin? || user.vip?)
+  end
+
   def required_field_label(field, object)
     @current_validators ||= object.class.validators
     @current_required_fields ||= required_fields(@current_validators)

@@ -6,6 +6,11 @@ require "selenium-webdriver"
 require "open3"
 require "webmock"
 
+# Chrome >= ~150 rejects Capybara's `Storage.clearDataForOrigin origin: "*"` on
+# reset; this test drives its own Selenium session, so it needs the patch here
+# (application_system_test_case.rb loads it for the system tests).
+require_relative "support/capybara_chrome_reset_fix"
+
 # Allow localhost connections for E2E testing
 # This is needed because we spin up a real sandbox server
 WebMock.allow_net_connect!(allow_localhost: true)

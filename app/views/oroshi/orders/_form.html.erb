@@ -1,3 +1,7 @@
+<%# The form is also rendered outside a dashboard tab (a bare GET /oroshi/orders/new),
+    where no @date is set; fall back to today so the date widgets still initialize. %>
+<% form_date = @date || Time.zone.today %>
+
 <% if @order.errors.any? %>
 <div id="error_explanation" class="m-auto mb-2">
     <h2>
@@ -15,8 +19,13 @@
 <% end %>
 
 <div class="row mb-2 border-bottom pb-2">
-    <div class="col-12 text-center text-muted">
-        <b><%= t('oroshi.orders.dashboard.actions.status_input') %></b> → <%= Oroshi::Order.statuses.keys.map{|key| I18n.t("enums.oroshi_order.status.#{key}") }.join(' → ') %>
+    <div class="col-12 d-flex flex-wrap justify-content-center align-items-center gap-2 text-muted">
+        <span><b><%= t('oroshi.orders.dashboard.actions.status_input') %></b> → <%= Oroshi::Order.statuses.keys.map{|key| I18n.t("enums.oroshi_order.status.#{key}") }.join(' → ') %></span>
+        <%= form.label :status, class: "form-label mb-0 fw-bold" %>
+        <%= form.select :status,
+              Oroshi::Order.statuses.keys.map { |key| [ t("enums.oroshi_order.status.#{key}"), key ] },
+              {},
+              class: "form-select form-select-sm w-auto" %>
     </div>
 </div>
 
@@ -29,7 +38,7 @@
                 data: {
                     controller: "flatpickr",
                     oroshi__orders__order_form_target: "shippingDate",
-                    init_date_time: (@order.shipping_date || @date).to_s
+                    init_date_time: (@order.shipping_date || form_date).to_s
                   } %>
     </div>
 
@@ -39,7 +48,7 @@
                 class: "form-control form-control-sm text-center",
                 data: {
                     controller: "flatpickr",
-                    init_date_time: (@order.arrival_date || @date + 1.day).to_s
+                    init_date_time: (@order.arrival_date || form_date + 1.day).to_s
                   } %>
     </div>
 
@@ -137,7 +146,7 @@
                 data: {
                     controller: "flatpickr",
                     oroshi__orders__order_form_target: "manufactureDate",
-                    init_date_time: (@order.manufacture_date || @date + 1.day).to_s
+                    init_date_time: (@order.manufacture_date || form_date + 1.day).to_s
                   } %>
     </div>
 
@@ -148,7 +157,7 @@
                 data: {
                     controller: "flatpickr",
                     oroshi__orders__order_form_target: "expirationDate",
-                    init_date_time: (@order.expiration_date || @date + ((@order.product_variation&.shelf_life || 3) + 1).days).to_s
+                    init_date_time: (@order.expiration_date || form_date + ((@order.product_variation&.shelf_life || 3) + 1).days).to_s
                   } %>
     </div>
 
@@ -260,7 +269,7 @@
     <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1 d-none" data-oroshi--orders--order-form-target="bundledOrderSelectContainer">
         <%= label_with_validation_warning(form, :bundled_with_order, @order) %>
         <%= form.collection_select :bundled_with_order_id, 
-                @order&.buyer&.orders_with_date(@date) || [], :id, :to_s, 
+                @order&.buyer&.orders_with_date(form_date) || [], :id, :to_s, 
                 { prompt: t('oroshi.orders.modal.select_prompt') },
                 class: "form-select form-select-sm",
                 data: {

@@ -16,11 +16,11 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>名前</th>
-              <th>ハンドル</th>
-              <th>コスト</th>
-              <th>括り数</th>
-              <th>内寸</th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
+              <th><%= t('oroshi.onboarding.columns.handle') %></th>
+              <th><%= t('oroshi.onboarding.columns.cost') %></th>
+              <th><%= t('oroshi.onboarding.columns.bundle_quantity') %></th>
+              <th><%= t('oroshi.onboarding.columns.interior_dimensions') %></th>
               <th></th>
             </tr>
           </thead>
@@ -61,29 +61,29 @@
     <%= f.fields_for :shipping_receptacle do |sr| %>
       <div class="row">
         <div class="col-md-4 mb-3">
-          <%= sr.label :name, '名前 *', class: 'form-label' %>
+          <%= sr.label :name, "#{Oroshi::ShippingReceptacle.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= sr.text_field :name,
-                           placeholder: '例: Sサイズ箱、みかん専用箱',
+                           placeholder: t('.placeholders.name'),
                            required: shipping_receptacles.empty?,
                            class: 'form-control' %>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= sr.label :handle, 'ハンドル *', class: 'form-label' %>
+          <%= sr.label :handle, "#{Oroshi::ShippingReceptacle.human_attribute_name(:handle)} *", class: 'form-label' %>
           <%= sr.text_field :handle,
-                           placeholder: '例: box_s、mikan_box',
+                           placeholder: t('.placeholders.handle'),
                            required: shipping_receptacles.empty?,
                            class: 'form-control' %>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= sr.label :cost, 'コスト *', class: 'form-label' %>
+          <%= sr.label :cost, "#{Oroshi::ShippingReceptacle.human_attribute_name(:cost)} *", class: 'form-label' %>
           <div class="input-group">
             <span class="input-group-text">¥</span>
             <%= sr.number_field :cost,
                                min: 0,
                                step: 1,
-                               placeholder: '0',
+                               placeholder: t('.placeholders.cost'),
                                required: shipping_receptacles.empty?,
                                class: 'form-control' %>
           </div>
@@ -92,14 +92,14 @@
 
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= sr.label :default_freight_bundle_quantity, '括り数 *', class: 'form-label' %>
+          <%= sr.label :default_freight_bundle_quantity, "#{Oroshi::ShippingReceptacle.human_attribute_name(:default_freight_bundle_quantity)} *", class: 'form-label' %>
           <%= sr.number_field :default_freight_bundle_quantity,
                              min: 1,
-                             placeholder: '例: 10',
+                             placeholder: t('.placeholders.default_freight_bundle_quantity'),
                              value: 10,
                              required: shipping_receptacles.empty?,
                              class: 'form-control' %>
-          <div class="form-text">1括り（パレットなど）に含まれる標準的な容器数</div>
+          <div class="form-text"><%= t('.hints.default_freight_bundle_quantity') %></div>
         </div>
       </div>
 
@@ -111,39 +111,39 @@
           <div class="input-group">
             <%= sr.number_field :interior_height,
                                min: 0,
-                               placeholder: '高さ',
+                               placeholder: t('oroshi.onboarding.placeholders.height'),
                                value: 0,
                                required: shipping_receptacles.empty?,
                                class: 'form-control' %>
             <span class="input-group-text">mm</span>
           </div>
-          <div class="form-text text-center">高さ</div>
+          <div class="form-text text-center"><%= t('oroshi.onboarding.placeholders.height') %></div>
         </div>
 
         <div class="col-md-4 mb-3">
           <div class="input-group">
             <%= sr.number_field :interior_width,
                                min: 0,
-                               placeholder: '幅',
+                               placeholder: t('oroshi.onboarding.placeholders.width'),
                                value: 0,
                                required: shipping_receptacles.empty?,
                                class: 'form-control' %>
             <span class="input-group-text">mm</span>
           </div>
-          <div class="form-text text-center">幅</div>
+          <div class="form-text text-center"><%= t('oroshi.onboarding.placeholders.width') %></div>
         </div>
 
         <div class="col-md-4 mb-3">
           <div class="input-group">
             <%= sr.number_field :interior_depth,
                                min: 0,
-                               placeholder: '奥行',
+                               placeholder: t('oroshi.onboarding.placeholders.depth'),
                                value: 0,
                                required: shipping_receptacles.empty?,
                                class: 'form-control' %>
             <span class="input-group-text">mm</span>
           </div>
-          <div class="form-text text-center">奥行</div>
+          <div class="form-text text-center"><%= t('oroshi.onboarding.placeholders.depth') %></div>
         </div>
       </div>
 
@@ -155,7 +155,7 @@
           <div class="input-group">
             <%= sr.number_field :exterior_height,
                                min: 0,
-                               placeholder: '高さ',
+                               placeholder: t('oroshi.onboarding.placeholders.height'),
                                value: 0,
                                class: 'form-control' %>
             <span class="input-group-text">mm</span>
@@ -166,7 +166,7 @@
           <div class="input-group">
             <%= sr.number_field :exterior_width,
                                min: 0,
-                               placeholder: '幅',
+                               placeholder: t('oroshi.onboarding.placeholders.width'),
                                value: 0,
                                class: 'form-control' %>
             <span class="input-group-text">mm</span>
@@ -177,7 +177,7 @@
           <div class="input-group">
             <%= sr.number_field :exterior_depth,
                                min: 0,
-                               placeholder: '奥行',
+                               placeholder: t('oroshi.onboarding.placeholders.depth'),
                                value: 0,
                                class: 'form-control' %>
             <span class="input-group-text">mm</span>

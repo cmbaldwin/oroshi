@@ -16,10 +16,10 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>名前</th>
-              <th>単位</th>
-              <th>ハンドル</th>
-              <th>液体</th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
+              <th><%= t('oroshi.onboarding.columns.units') %></th>
+              <th><%= t('oroshi.onboarding.columns.handle') %></th>
+              <th><%= t('oroshi.onboarding.columns.liquid') %></th>
               <th></th>
             </tr>
           </thead>
@@ -59,35 +59,35 @@
     <%= f.fields_for :supply_type do |st| %>
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= st.label :name, '名前 *', class: 'form-label' %>
+          <%= st.label :name, "#{Oroshi::SupplyType.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= st.text_field :name,
-                           placeholder: '例: みかん、レモン、海苔',
+                           placeholder: t('.placeholders.name'),
                            required: supply_types.empty?,
                            class: 'form-control' %>
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= st.label :units, '単位 *', class: 'form-label' %>
+          <%= st.label :units, "#{Oroshi::SupplyType.human_attribute_name(:units)} *", class: 'form-label' %>
           <%= st.text_field :units,
-                           placeholder: '例: kg、個、枚',
+                           placeholder: t('.placeholders.units'),
                            required: supply_types.empty?,
                            class: 'form-control' %>
-          <div class="form-text">数量を計る単位（kg、個、本など）</div>
+          <div class="form-text"><%= t('.hints.units') %></div>
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= st.label :handle, 'ハンドル *', class: 'form-label' %>
+          <%= st.label :handle, "#{Oroshi::SupplyType.human_attribute_name(:handle)} *", class: 'form-label' %>
           <%= st.text_field :handle,
-                           placeholder: '例: mikan、lemon、nori',
+                           placeholder: t('.placeholders.handle'),
                            required: supply_types.empty?,
                            class: 'form-control' %>
-          <div class="form-text">システム識別子（英数字、アンダースコアのみ）</div>
+          <div class="form-text"><%= t('.hints.handle') %></div>
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= st.label :liquid, '液体', class: 'form-label' %>
+          <%= st.label :liquid, "#{Oroshi::SupplyType.human_attribute_name(:liquid)}", class: 'form-label' %>
           <div class="form-check form-switch mt-2">
             <%= st.check_box :liquid, class: 'form-check-input' %>
             <label class="form-check-label text-muted">この材料は液体です</label>

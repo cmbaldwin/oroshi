@@ -150,13 +150,13 @@ ja:
     supply_type: &oroshi_supply_type
       name: "供給種類名（例：むき身原料）"
       units: "単位（例：kg）"
-      handle: "脈名（例：むき身）"
+      handle: "略名（例：むき身）"
       liquid: "液体"
       position: "位置(リスト順番)"
       active: "供給種類を表示"
     supply_type_variation: &oroshi_supply_type_variation
       name: "変種名"
-      handle: "脈名"
+      handle: "略名"
       supply_type_id: "供給種類"
       supply_type: "供給種類"
       default_container_count: "供給フォームのインプット数"
@@ -177,11 +177,11 @@ ja:
       addresses:
         <<: *oroshi_address
       name: "出荷組織名"
-      handle: "脈名"
+      handle: "略名"
       active: "出荷組織を表示"
     shipping_method: &oroshi_shipping_method
       name: "出荷方法名"
-      handle: "脈名"
+      handle: "略名"
       active: "出荷方法を表示"
       daily_cost: "一日コスト"
       per_shipping_receptacle_cost: "一出荷受付コスト(例え：一箱、一番重など)"
@@ -195,7 +195,7 @@ ja:
     buyer: &oroshi_buyer
       name: "名前"
       entity_type: "卸先タイプ"
-      handle: "脈名"
+      handle: "略名"
       representative_phone: "代表者の電話番号"
       fax: "ファックス番号"
       associated_system_id: "関連システムID"
@@ -217,7 +217,7 @@ ja:
       active: "卸先を表示"
     shipping_receptacle: &oroshi_shipping_receptacle
       name: "名前"
-      handle: "脈名"
+      handle: "略名"
       cost: "コスト"
       default_freight_bundle_quantity: "デフォルトの貨物束数量"
       interior_height: "内部縦(mm)"
@@ -262,7 +262,7 @@ ja:
       drag_to_reorder: "ドラッグして並び替え"
     product_variation: &oroshi_product_variation
       name: "名前"
-      handle: "脈名"
+      handle: "略名"
       product_id: "製品"
       default_shipping_receptacle_id: "デフォルトの発送容器"
       default_shipping_receptacle: "デフォルトの発送容器"
@@ -481,6 +481,16 @@ ja:
       oroshi/payment_receipt_adjustment_type: "入金記載調整種類"
       oroshi/product_inventory: "商品在庫"
       oroshi/production_request: "製造リクエスト"
+      oroshi/order_template: "注文テンプレート"
+      oroshi/supply: "供給"
+      oroshi/supply_date: "供給日"
+      oroshi/onboarding_progress: "オンボーディング進捗"
+      oroshi/buyer/buyer_category: "卸先カテゴリー割当"
+      oroshi/order/order_category: "注文カテゴリー割当"
+      oroshi/invoice/supplier_organization: "仕切り書の供給組織"
+      oroshi/invoice/supply_date: "仕切り書の供給日"
+      oroshi/supply_date/supply_type: "供給日の供給種類"
+      oroshi/supply_date/supply_type_variation: "供給日の供給種類変種"
   enums:
     oroshi_supplier_organization:
       entity_type:

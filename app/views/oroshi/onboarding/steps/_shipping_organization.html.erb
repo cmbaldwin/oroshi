@@ -16,8 +16,8 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>名前</th>
-              <th>ハンドル</th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
+              <th><%= t('oroshi.onboarding.columns.handle') %></th>
               <th></th>
             </tr>
           </thead>
@@ -55,20 +55,20 @@
     <%= f.fields_for :shipping_organization do |so| %>
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= so.label :name, '名前 *', class: 'form-label' %>
+          <%= so.label :name, "#{Oroshi::ShippingOrganization.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= so.text_field :name,
-                           placeholder: '例: ヤマト運輸、佐川急便',
+                           placeholder: t('.placeholders.name'),
                            required: shipping_organizations.empty?,
                            class: 'form-control' %>
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= so.label :handle, 'ハンドル *', class: 'form-label' %>
+          <%= so.label :handle, "#{Oroshi::ShippingOrganization.human_attribute_name(:handle)} *", class: 'form-label' %>
           <%= so.text_field :handle,
-                           placeholder: '例: yamato、sagawa',
+                           placeholder: t('.placeholders.handle'),
                            required: shipping_organizations.empty?,
                            class: 'form-control' %>
-          <div class="form-text">システム識別子（英数字、アンダースコアのみ）</div>
+          <div class="form-text"><%= t('.hints.handle') %></div>
         </div>
       </div>
     <% end %>

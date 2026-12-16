@@ -70,6 +70,39 @@ class Oroshi::OrdersControllerTest < ActionDispatch::IntegrationTest
     assert_equal new_date, @oroshi_order.shipping_date
   end
 
+  test "PATCH update sets the order status" do
+    stock_inventory
+    patch oroshi_order_path(@oroshi_order), params: { order: date_params.merge(status: "shipped") }
+    assert_equal "shipped", @oroshi_order.reload.status
+  end
+
+  test "PATCH update ignores an unknown status" do
+    original_status = @oroshi_order.status
+    patch oroshi_order_path(@oroshi_order), params: { order: date_params.merge(status: "bogus") }
+    assert_equal original_status, @oroshi_order.reload.status
+  end
+
+  test "POST create saves the chosen status" do
+    post oroshi_orders_path, params: { order: @oroshi_order_attributes.merge(status: "confirmed") }
+    assert_equal "confirmed", Oroshi::Order.order(:id).last.status
+  end
+
+  test "order form has a status select" do
+    @oroshi_order_attributes[:shipping_date] = nil
+    post oroshi_orders_path, params: { order: @oroshi_order_attributes }
+    assert_includes response.body, 'name="order[status]"'
+    assert_includes response.body, 'value="shipped"'
+  end
+
+  test "shipped orders count on the overview" do
+    @oroshi_order.update_column(:status, Oroshi::Order.statuses[:estimate])
+    stock_inventory
+    overview = -> { Oroshi::QuickLook.new(date: @oroshi_order.shipping_date).shipped_count }
+    assert_difference(overview, 1) do
+      patch oroshi_order_path(@oroshi_order), params: { order: date_params.merge(status: "shipped") }
+    end
+  end
+
   # DELETE #destroy
   test "DELETE destroy destroys the requested oroshi_order" do
     assert_difference("Oroshi::Order.count", -1) do
@@ -78,6 +111,18 @@ class Oroshi::OrdersControllerTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  # Shipping deducts the order's items from its product inventory, which may not go negative
+  def stock_inventory
+    @oroshi_order.product_inventory.update_column(:quantity, 1_000)
+  end
+
+  def date_params
+    {
+      shipping_date: @oroshi_order.shipping_date.strftime("%Y\u5E74%m\u6708%d\u65E5"),
+      arrival_date: @oroshi_order.arrival_date.strftime("%Y\u5E74%m\u6708%d\u65E5")
+    }
+  end
 
   def build_order_attributes
     attributes = attributes_for(:oroshi_order).dup

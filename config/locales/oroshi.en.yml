@@ -481,6 +481,16 @@ en:
       oroshi/payment_receipt_adjustment_type: "Payment Receipt Adjustment Type"
       oroshi/product_inventory: "Product Inventory"
       oroshi/production_request: "Production Request"
+      oroshi/order_template: "Order Template"
+      oroshi/supply: "Supply"
+      oroshi/supply_date: "Supply Date"
+      oroshi/onboarding_progress: "Onboarding Progress"
+      oroshi/buyer/buyer_category: "Buyer Category Assignment"
+      oroshi/order/order_category: "Order Category Assignment"
+      oroshi/invoice/supplier_organization: "Invoice Supplier Organization"
+      oroshi/invoice/supply_date: "Invoice Supply Date"
+      oroshi/supply_date/supply_type: "Supply Date Supply Type"
+      oroshi/supply_date/supply_type_variation: "Supply Date Supply Type Variation"
   enums:
     oroshi_supplier_organization:
       entity_type:

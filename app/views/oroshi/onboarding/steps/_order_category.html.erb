@@ -17,7 +17,7 @@
           <thead>
             <tr>
               <th></th>
-              <th>名前</th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
               <th></th>
             </tr>
           </thead>
@@ -55,20 +55,20 @@
     <%= f.fields_for :order_category do |oc| %>
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= oc.label :name, '名前 *', class: 'form-label' %>
+          <%= oc.label :name, "#{Oroshi::OrderCategory.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= oc.text_field :name,
-                           placeholder: '例: 通常、急ぎ、予約',
+                           placeholder: t('.placeholders.name'),
                            required: order_categories.empty?,
                            class: 'form-control' %>
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= oc.label :color, '識別カラー *', class: 'form-label' %>
+          <%= oc.label :color, "#{Oroshi::OrderCategory.human_attribute_name(:color)} *", class: 'form-label' %>
           <%= oc.color_field :color,
                             value: '#28a745',
                             required: order_categories.empty?,
                             class: 'form-control form-control-color w-100' %>
-          <div class="form-text">注文一覧での表示に使用</div>
+          <div class="form-text"><%= t('.hints.color') %></div>
         </div>
       </div>
     <% end %>

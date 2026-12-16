@@ -26,7 +26,7 @@ ja:
         delete_confirm: この注文を削除する?
         copy_template_label: テンプレートをコピーして作成
         select_prompt: 選択してください
-        show_all_buyers: すべでの卸先を表示
+        show_all_buyers: すべての卸先を表示
         hide_buyers_without_orders: 注文なし卸先を表示なし
       dashboard:
         menu_button_label: メニュー

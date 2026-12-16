@@ -17,10 +17,10 @@
           <thead>
             <tr>
               <th></th>
-              <th>名前</th>
-              <th>ハンドル</th>
-              <th>形態</th>
-              <th>手数料</th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
+              <th><%= t('oroshi.onboarding.columns.handle') %></th>
+              <th><%= t('oroshi.onboarding.columns.entity_type') %></th>
+              <th><%= t('oroshi.onboarding.columns.commission') %></th>
               <th></th>
             </tr>
           </thead>
@@ -61,24 +61,24 @@
     <%= f.fields_for :buyer do |b| %>
       <div class="row">
         <div class="col-md-4 mb-3">
-          <%= b.label :name, '名前 *', class: 'form-label' %>
+          <%= b.label :name, "#{Oroshi::Buyer.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= b.text_field :name,
-                          placeholder: '例: 東京青果市場',
+                          placeholder: t('.placeholders.name'),
                           required: buyers.empty?,
                           class: 'form-control' %>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= b.label :handle, 'ハンドル *', class: 'form-label' %>
+          <%= b.label :handle, "#{Oroshi::Buyer.human_attribute_name(:handle)} *", class: 'form-label' %>
           <%= b.text_field :handle,
-                          placeholder: '例: tokyo_market',
+                          placeholder: t('.placeholders.handle'),
                           required: buyers.empty?,
                           class: 'form-control' %>
-          <div class="form-text">システム識別子（英数字、アンダースコアのみ）</div>
+          <div class="form-text"><%= t('.hints.handle') %></div>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= b.label :entity_type, '形態 *', class: 'form-label' %>
+          <%= b.label :entity_type, "#{Oroshi::Buyer.human_attribute_name(:entity_type)} *", class: 'form-label' %>
           <%= b.select :entity_type,
                        Oroshi::Buyer.entity_types.keys.map { |type|
                          [I18n.t("enums.oroshi_buyer.entity_type.#{type}", default: type.titleize), type]
@@ -90,42 +90,42 @@
 
       <div class="row">
         <div class="col-md-3 mb-3">
-          <%= b.label :handling_cost, '取扱手数料 *', class: 'form-label' %>
+          <%= b.label :handling_cost, "#{Oroshi::Buyer.human_attribute_name(:handling_cost)} *", class: 'form-label' %>
           <%= b.number_field :handling_cost,
                             min: 0,
                             step: 0.01,
-                            placeholder: '0',
+                            placeholder: t('.placeholders.handling_cost'),
                             required: buyers.empty?,
                             class: 'form-control' %>
         </div>
 
         <div class="col-md-3 mb-3">
-          <%= b.label :daily_cost, '日次コスト *', class: 'form-label' %>
+          <%= b.label :daily_cost, "#{Oroshi::Buyer.human_attribute_name(:daily_cost)} *", class: 'form-label' %>
           <%= b.number_field :daily_cost,
                             min: 0,
                             step: 0.01,
-                            placeholder: '0',
+                            placeholder: t('.placeholders.daily_cost'),
                             required: buyers.empty?,
                             class: 'form-control' %>
         </div>
 
         <div class="col-md-3 mb-3">
-          <%= b.label :optional_cost, 'オプションコスト *', class: 'form-label' %>
+          <%= b.label :optional_cost, "#{Oroshi::Buyer.human_attribute_name(:optional_cost)} *", class: 'form-label' %>
           <%= b.number_field :optional_cost,
                             min: 0,
                             step: 0.01,
-                            placeholder: '0',
+                            placeholder: t('.placeholders.optional_cost'),
                             required: buyers.empty?,
                             class: 'form-control' %>
         </div>
 
         <div class="col-md-3 mb-3">
-          <%= b.label :commission_percentage, '手数料率 (%) *', class: 'form-label' %>
+          <%= b.label :commission_percentage, "#{Oroshi::Buyer.human_attribute_name(:commission_percentage)} (%) *", class: 'form-label' %>
           <%= b.number_field :commission_percentage,
                             min: 0,
                             max: 100,
                             step: 0.1,
-                            placeholder: '例: 8.5',
+                            placeholder: t('.placeholders.commission_percentage'),
                             required: buyers.empty?,
                             class: 'form-control' %>
         </div>
@@ -133,12 +133,12 @@
 
       <div class="row">
         <div class="col-md-4 mb-3">
-          <%= b.label :color, '識別カラー *', class: 'form-label' %>
+          <%= b.label :color, "#{Oroshi::Buyer.human_attribute_name(:color)} *", class: 'form-label' %>
           <%= b.color_field :color,
                            value: '#3498db',
                            required: buyers.empty?,
                            class: 'form-control form-control-color w-100' %>
-          <div class="form-text">ダッシュボードでの表示に使用</div>
+          <div class="form-text"><%= t('.hints.color') %></div>
         </div>
       </div>
     <% end %>

@@ -41,7 +41,8 @@ module Oroshi
               :sale_price_per_item, :adjustment, :note, :is_order_template, :shipping_date,
               :arrival_date, :bundled_with_order_id, :bundled_shipping_receptacle,
               :add_buyer_optional_cost, :manufacture_date, :expiration_date,
-              :copy_template, order_category_ids: [])
+              :copy_template, :status, order_category_ids: [])
+      .tap { |permitted| permitted.delete(:status) unless Oroshi::Order.statuses.key?(permitted[:status].to_s) }
   end
 
   def params_with_date

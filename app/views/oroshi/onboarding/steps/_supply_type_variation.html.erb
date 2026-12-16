@@ -25,10 +25,10 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>材料タイプ</th>
-              <th>品種名</th>
-              <th>既定容器数</th>
-              <th>仕入先</th>
+              <th><%= t('oroshi.onboarding.columns.supply_type') %></th>
+              <th><%= t('oroshi.onboarding.columns.variation_name') %></th>
+              <th><%= t('oroshi.onboarding.columns.default_container_count') %></th>
+              <th><%= t('oroshi.onboarding.columns.supplier') %></th>
               <th></th>
             </tr>
           </thead>
@@ -68,7 +68,7 @@
     <%= f.fields_for :supply_type_variation do |stv| %>
       <div class="row">
         <div class="col-md-4 mb-3">
-          <%= stv.label :supply_type_id, '材料タイプ *', class: 'form-label' %>
+          <%= stv.label :supply_type_id, "#{Oroshi::SupplyTypeVariation.human_attribute_name(:supply_type_id)} *", class: 'form-label' %>
           <%= stv.select :supply_type_id,
                          Oroshi::SupplyType.all.map { |st| [st.name, st.id] },
                          { selected: supply_type&.id },
@@ -76,27 +76,27 @@
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= stv.label :name, '品種名 *', class: 'form-label' %>
+          <%= stv.label :name, "#{Oroshi::SupplyTypeVariation.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= stv.text_field :name,
-                            placeholder: '例: 早生、青島',
+                            placeholder: t('.placeholders.name'),
                             required: supply_type_variations.empty?,
                             class: 'form-control' %>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= stv.label :default_container_count, '既定容器数 *', class: 'form-label' %>
+          <%= stv.label :default_container_count, "#{Oroshi::SupplyTypeVariation.human_attribute_name(:default_container_count)} *", class: 'form-label' %>
           <%= stv.number_field :default_container_count,
                               min: 1,
-                              placeholder: '例: 1',
+                              placeholder: t('.placeholders.default_container_count'),
                               required: supply_type_variations.empty?,
                               class: 'form-control' %>
-          <div class="form-text">1回の入荷に含まれる標準的な容器数</div>
+          <div class="form-text"><%= t('.hints.default_container_count') %></div>
         </div>
       </div>
 
       <% if suppliers.any? %>
         <div class="mb-3">
-          <%= stv.label :supplier_ids, '仕入先との紐付け', class: 'form-label' %>
+          <%= stv.label :supplier_ids, "#{Oroshi::Supplier.model_name.human}", class: 'form-label' %>
           <div class="row">
             <% suppliers.each do |supplier| %>
               <div class="col-md-4">
@@ -113,7 +113,7 @@
               </div>
             <% end %>
           </div>
-          <div class="form-text">この品種を取り扱う仕入先を選択してください。</div>
+          <div class="form-text"><%= t('.hints.supplier_ids') %></div>
         </div>
       <% else %>
         <div class="form-text text-muted mb-3">

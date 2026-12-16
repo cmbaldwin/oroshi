@@ -17,10 +17,10 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>組織名</th>
-              <th>形態</th>
-              <th>地域</th>
-              <th>入荷時間帯</th>
+              <th><%= t('oroshi.onboarding.columns.organization_name') %></th>
+              <th><%= t('oroshi.onboarding.columns.entity_type') %></th>
+              <th><%= t('oroshi.onboarding.columns.region') %></th>
+              <th><%= t('oroshi.onboarding.columns.reception_times') %></th>
               <th></th>
             </tr>
           </thead>
@@ -60,15 +60,15 @@
     <%= f.fields_for :supplier_organization do |org| %>
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= org.label :entity_name, '組織名 *', class: 'form-label' %>
+          <%= org.label :entity_name, "#{Oroshi::SupplierOrganization.human_attribute_name(:entity_name)} *", class: 'form-label' %>
           <%= org.text_field :entity_name,
-                             placeholder: '例: ○○組合、△△株式会社',
+                             placeholder: t('.placeholders.entity_name'),
                              required: supplier_organizations.empty?,
                              class: 'form-control' %>
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= org.label :entity_type, '形態 *', class: 'form-label' %>
+          <%= org.label :entity_type, "#{Oroshi::SupplierOrganization.human_attribute_name(:entity_type)} *", class: 'form-label' %>
           <%= org.select :entity_type,
                          Oroshi::SupplierOrganization.entity_types.keys.map { |type|
                            [I18n.t("enums.oroshi_supplier_organization.entity_type.#{type}"), type]
@@ -80,7 +80,7 @@
 
       <div class="row country-subregion-select">
         <div class="col-md-4 mb-3">
-          <%= org.label :country_id, '国 *', class: 'form-label' %>
+          <%= org.label :country_id, "#{Oroshi::SupplierOrganization.human_attribute_name(:country_id)} *", class: 'form-label' %>
           <%= org.select :country_id,
                          Carmen::Country.all.map { |c| [c.name, c.numeric_code] },
                          { selected: '392' },
@@ -90,7 +90,7 @@
         </div>
 
         <div class="col-md-4 mb-3 subregion-select">
-          <%= org.label :subregion_id, '都道府県 *', class: 'form-label' %>
+          <%= org.label :subregion_id, "#{Oroshi::SupplierOrganization.human_attribute_name(:subregion_id)} *", class: 'form-label' %>
           <%= org.select :subregion_id,
                          Carmen::Country.coded('JP').subregions.map { |s| [s.name, s.code] },
                          { prompt: t('oroshi.onboarding.select_prompt') },
@@ -98,33 +98,33 @@
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= org.label :micro_region, '市区町村', class: 'form-label' %>
+          <%= org.label :micro_region, "#{Oroshi::SupplierOrganization.human_attribute_name(:micro_region)}", class: 'form-label' %>
           <%= org.text_field :micro_region,
-                             placeholder: '例: 浜松市',
+                             placeholder: t('.placeholders.micro_region'),
                              class: 'form-control' %>
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-4 mb-3">
-          <%= org.label :invoice_number, '請求書番号 *', class: 'form-label' %>
+          <%= org.label :invoice_number, "#{Oroshi::SupplierOrganization.human_attribute_name(:invoice_number)} *", class: 'form-label' %>
           <%= org.text_field :invoice_number,
-                             placeholder: '例: T1234567890123',
+                             placeholder: t('.placeholders.invoice_number'),
                              required: supplier_organizations.empty?,
                              class: 'form-control' %>
-          <div class="form-text">インボイス登録番号（適格請求書発行事業者登録番号）</div>
+          <div class="form-text"><%= t('.hints.invoice_number') %></div>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= org.label :fax, 'FAX *', class: 'form-label' %>
+          <%= org.label :fax, "#{Oroshi::SupplierOrganization.human_attribute_name(:fax)} *", class: 'form-label' %>
           <%= org.text_field :fax,
-                             placeholder: '例: 053-XXX-XXXX',
+                             placeholder: t('.placeholders.fax'),
                              required: supplier_organizations.empty?,
                              class: 'form-control' %>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= org.label :free_entry, '自由入場', class: 'form-label' %>
+          <%= org.label :free_entry, "#{Oroshi::SupplierOrganization.human_attribute_name(:free_entry)}", class: 'form-label' %>
           <div class="form-check form-switch mt-2">
             <%= org.check_box :free_entry, class: 'form-check-input' %>
             <label class="form-check-label text-muted">市場への自由入場を許可</label>
@@ -134,7 +134,7 @@
 
       <% if supply_reception_times.any? %>
         <div class="mb-3">
-          <%= org.label :supply_reception_time_ids, '入荷時間帯', class: 'form-label' %>
+          <%= org.label :supply_reception_time_ids, "#{Oroshi::SupplyReceptionTime.model_name.human}", class: 'form-label' %>
           <div class="row">
             <% supply_reception_times.each do |srt| %>
               <div class="col-md-4">
@@ -150,7 +150,7 @@
               </div>
             <% end %>
           </div>
-          <div class="form-text">この仕入先組織が利用する入荷時間帯を選択してください。</div>
+          <div class="form-text"><%= t('.hints.supply_reception_time_ids') %></div>
         </div>
       <% end %>
     <% end %>

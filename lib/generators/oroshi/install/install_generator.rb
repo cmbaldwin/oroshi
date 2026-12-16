@@ -324,7 +324,7 @@ module Oroshi
 
           # Write the code to a temp file and execute it
           require "tempfile"
-          Tempfile.create(["admin_user", ".rb"]) do |f|
+          Tempfile.create([ "admin_user", ".rb" ]) do |f|
             f.write(user_creation_code)
             f.flush
             system(env_vars, "rails", "runner", f.path)

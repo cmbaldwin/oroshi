@@ -90,8 +90,9 @@ class Oroshi::OnboardingController < Oroshi::ApplicationController
   end
 
   def set_step
-    @step = params[:id]
-    redirect_to oroshi_onboarding_index_path, alert: t("oroshi.onboarding.messages.invalid_step") unless ALL_STEPS.include?(@step)
+    # Take the value from the whitelist, never from params, so it can be rendered as a partial name
+    @step = ALL_STEPS.find { |step| step == params[:id] }
+    redirect_to oroshi_onboarding_index_path, alert: t("oroshi.onboarding.messages.invalid_step") unless @step
   end
 
   def next_step

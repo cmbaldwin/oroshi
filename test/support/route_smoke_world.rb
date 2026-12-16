@@ -4,7 +4,7 @@
 module RouteSmokeWorld
   # Routes that cannot be smoke-tested here, with the reason.
   SKIP = {
-    "oroshi/invoices#send_mail_now" => "GET with side effects: delivers the invoice email via the mail service",
+    "oroshi/invoices#send_mail_now" => "GET with side effects: delivers the invoice email via the mail service"
   }.freeze
 
   # Extra query params some actions need to do real work (still fine without).

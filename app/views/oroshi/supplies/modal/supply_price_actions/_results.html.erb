@@ -1,9 +1,13 @@
+<% result_organizations = @supplier_organizations.select { |org| @results[org.id.to_s] } %>
 <div id="price_actions_container" class="container">
+  <% if @skipped_locked_supplies.to_i.positive? %>
+  <div class="alert alert-warning small" role="alert">
+    <%= t('oroshi.master_data.skipped_locked_supplies', count: @skipped_locked_supplies) %>
+  </div>
+  <% end %>
   <nav>
     <div class="nav nav-tabs" id="nav-tab" role="tablist">
-      <% @supplier_organizations.each_with_index do |supplier_organization, index| %>
-        <% next unless @results[supplier_organization.id.to_s] %>
-
+      <% result_organizations.each_with_index do |supplier_organization, index| %>
         <button class="nav-link <%= 'active' if index.zero? %>" id="nav-org-<%= supplier_organization.id %>-tab" data-bs-toggle="tab" data-bs-target="#nav-org-<%= supplier_organization.id %>" type="button" role="tab" aria-controls="nav-org-<%= supplier_organization.id %>" aria-selected="<%= index.zero? %>">
           <%= supplier_organization.entity_name %>
         </button>
@@ -11,24 +15,24 @@
     </div>
   </nav>
   <div class="tab-content" id="nav-tabContent">
-    <% @supplier_organizations.each_with_index do |supplier_organization, index| %>
+    <% result_organizations.each_with_index do |supplier_organization, index| %>
       <%# @results[supplier_organization_id][supply_date][supplier][supply_type_variation][0] += supply.quantity %>
       <% org_results = @results[supplier_organization.id.to_s] %>
-      <% next unless org_results %>
-      
+      <% pill_prefix = "v-pills-org-#{supplier_organization.id}-date" %>
+
       <div class="tab-pane fade show border-bottom mb-3 pt-3 <%= 'active' if index.zero? %>" id="nav-org-<%= supplier_organization.id %>" role="tabpanel" aria-labelledby="nav-org-<%= supplier_organization.id %>-tab" tabindex="0">
         <div class="d-flex align-items-start">
-          <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+          <div class="nav flex-column nav-pills me-3" id="<%= pill_prefix %>-tab" role="tablist" aria-orientation="vertical">
             <% org_results.keys.each_with_index do |supply_date, index| %>
-              <button class="nav-link<%= ' active' if index.zero? %>" id="v-pills-i-<%= index %>-tab" data-bs-toggle="pill" data-bs-target="#v-pills-i-<%= index %>" type="button" role="tab" aria-controls="v-pills-i-<%= index %>" aria-selected="true">
+              <button class="nav-link<%= ' active' if index.zero? %>" id="<%= pill_prefix %>-<%= index %>-tab" data-bs-toggle="pill" data-bs-target="#<%= pill_prefix %>-<%= index %>" type="button" role="tab" aria-controls="<%= pill_prefix %>-<%= index %>" aria-selected="<%= index.zero? %>">
                 <%= supply_date %>
               </button>
             <% end %>
           </div>
 
-          <div class="tab-content flex-fill" id="v-pills-tabContent">
+          <div class="tab-content flex-fill" id="<%= pill_prefix %>-content">
             <% org_results.each_with_index do |(supply_date, supply_date_results), index| %>
-              <div class="tab-pane fade<%= ' show active' if index.zero? %>" id="v-pills-i-<%= index %>" role="tabpanel" aria-labelledby="v-pills-i-<%= index %>-tab" tabindex="0">
+              <div class="tab-pane fade<%= ' show active' if index.zero? %>" id="<%= pill_prefix %>-<%= index %>" role="tabpanel" aria-labelledby="<%= pill_prefix %>-<%= index %>-tab" tabindex="0">
                 <% supply_date_results.each do |supplier, supply_type_variation_results| %>
                   <div class="card mb-2">
                     <div class="card-body">

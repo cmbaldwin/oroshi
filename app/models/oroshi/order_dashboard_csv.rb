@@ -5,15 +5,8 @@ require "csv"
 # Builds the CSV exports for the orders dashboard tabs (shipping, sales, revenue).
 module Oroshi
   class OrderDashboardCsv
-    FILENAME_PREFIXES = {
-      "shipping" => "出荷表",
-      "sales" => "単価記載",
-      "revenue" => "収入・計算"
-    }.freeze
-
-    SHIPPING_HEADER = %w[出荷先 卸先 商品 規格 出荷方法 個数 箱数].freeze
-    SALES_HEADER = %w[卸先 商品 規格 個数 単価 小計].freeze
-    REVENUE_HEADER = %w[卸先 商品 規格 個数 単価 売上 材料費 送料 調整 経費 利益].freeze
+    # Headers and filenames follow I18n.locale; callers prepend the UTF-8 BOM.
+    VIEWS = %w[shipping sales revenue].freeze
 
     class << self
       def shipping(orders)
@@ -23,7 +16,7 @@ module Oroshi
             order.product_variation.handle, order.shipping_method.name,
             order.item_quantity, order.freight_quantity ]
         end
-        to_csv(SHIPPING_HEADER, rows)
+        to_csv(header(:shipping), rows)
       end
 
       def sales(orders)
@@ -32,7 +25,7 @@ module Oroshi
           [ order.buyer.handle, order.product.name, order.product_variation.handle,
             order.item_quantity, amount(order.sale_price_per_item), amount(order.revenue) ]
         end
-        to_csv(SALES_HEADER, rows)
+        to_csv(header(:sales), rows)
       end
 
       def revenue(orders)
@@ -44,11 +37,17 @@ module Oroshi
             amount(order.expenses), amount(order.total) ]
         end
         rows << revenue_totals(orders)
-        to_csv(REVENUE_HEADER, rows)
+        to_csv(header(:revenue), rows)
       end
 
       def filename(view, date)
-        "#{FILENAME_PREFIXES.fetch(view)}_#{date}.csv"
+        raise KeyError, "Unknown dashboard CSV: #{view}" unless VIEWS.include?(view.to_s)
+
+        "#{I18n.t("oroshi.orders.dashboard.shared.order_view_nav.#{view}")}_#{date}.csv"
+      end
+
+      def header(key)
+        I18n.t("oroshi.documents.csv_headers.#{key}").dup # copy: callers may insert columns
       end
 
       private
@@ -65,7 +64,7 @@ module Oroshi
       end
 
       def revenue_totals(orders)
-        [ "合計", nil, nil, orders.sum(&:item_quantity), nil,
+        [ I18n.t("oroshi.documents.common.total"), nil, nil, orders.sum(&:item_quantity), nil,
           amount(orders.sum(&:revenue)), amount(orders.sum(&:materials_cost)),
           amount(orders.sum(&:shipping_cost)), amount(orders.sum(&:adjustment)),
           amount(orders.sum(&:expenses)), amount(orders.sum(&:total)) ]

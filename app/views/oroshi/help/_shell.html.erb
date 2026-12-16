@@ -1,0 +1,45 @@
+<%# Three-column docs shell: guide navigation | content | "On this page" (xl+). %>
+<% toc = local_assigns.fetch(:toc, []) %>
+<% content_for(:title) { [ local_assigns[:title], t("oroshi.help.title") ].compact.join(" | ") } %>
+<div class="oroshi-help">
+  <div class="oroshi-help-mobilebar d-lg-none">
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#oroshi-help-sidebar" aria-controls="oroshi-help-sidebar">
+      <i class="bi bi-list" aria-hidden="true"></i> <%= t("oroshi.help.sidebar.toggle") %>
+    </button>
+  </div>
+  <div class="oroshi-help-shell<%= ' has-toc' if toc.any? %>">
+    <aside class="oroshi-help-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="oroshi-help-sidebar"
+           aria-labelledby="oroshi-help-sidebar-title">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title h6" id="oroshi-help-sidebar-title"><%= t("oroshi.help.sidebar.title") %></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#oroshi-help-sidebar"
+                aria-label="<%= t('oroshi.help.sidebar.close') %>"></button>
+      </div>
+      <div class="offcanvas-body flex-column">
+        <%= render "oroshi/help/search_box" %>
+        <%= render "oroshi/help/nav", current_slug: local_assigns[:current_slug] %>
+      </div>
+    </aside>
+
+    <div class="oroshi-help-main">
+      <%= yield %>
+    </div>
+
+    <% if toc.any? %>
+    <nav class="oroshi-help-toc d-none d-xl-block" aria-labelledby="oroshi-help-toc-title"
+         data-controller="oroshi--help--toc">
+      <div class="oroshi-help-toc-inner">
+        <h2 class="oroshi-help-toc-title" id="oroshi-help-toc-title"><%= t("oroshi.help.toc.title") %></h2>
+        <ul class="list-unstyled">
+          <% toc.each do |item| %>
+          <li class="level-<%= item[:level] %>">
+            <a href="#<%= item[:id] %>" data-oroshi--help--toc-target="link"><%= item[:text] %></a>
+          </li>
+          <% end %>
+        </ul>
+      </div>
+    </nav>
+    <% end %>
+  </div>
+</div>

@@ -27,10 +27,29 @@ module Oroshi::OrdersHelper
   end
 
   # Order Form (modal)
+  # URL templates for order_form_controller.js; __key__ segments are filled in client side.
+  # Built from the engine's routes so they follow wherever the engine is mounted.
+  def order_form_estimate_url_template
+    oroshi.url_for(controller: "oroshi/shipping_receptacles", action: "estimate_per_box_quantity",
+                   id: "__shipping_receptacle_id__", product_variation_id: "__product_variation_id__",
+                   only_path: true)
+  end
+
+  def order_form_material_cost_url_template
+    oroshi.url_for(controller: "oroshi/products", action: "material_cost", id: "__product_id__",
+                   shipping_receptacle_id: "__shipping_receptacle_id__", item_quantity: "__item_quantity__",
+                   receptacle_quantity: "__receptacle_quantity__", freight_quantity: "__freight_quantity__",
+                   only_path: true)
+  end
+
+  def order_form_bundlable_orders_url_template
+    oroshi.bundlable_orders_buyer_path("__buyer_id__", date: "__date__")
+  end
+
   def buyer_select_options
     options = @buyers.map do |buyer|
       name = buyer.handle
-      name += " (\u767A\u9001\u65B9\u6CD5\u306F\u306A\u3044)" if buyer.shipping_methods.empty?
+      name = t("oroshi.orders.helper.buyer_without_shipping_methods", name:) if buyer.shipping_methods.empty?
       [ name, buyer.id, buyer_option_attributes(buyer) ]
     end
     options_for_select options, @order.buyer_id
@@ -50,7 +69,7 @@ module Oroshi::OrdersHelper
     options = @products.map do |product|
       no_variations = product.product_variations.empty?
       name = product.to_s
-      name += " (\u5546\u54C1\u5909\u7A2E\u306F\u306A\u3044)" if no_variations
+      name = t("oroshi.orders.helper.product_without_variations", name:) if no_variations
       option_attributes = no_variations ? { disabled: "disabled" } : {}
       [ name, product.id, option_attributes ]
     end
@@ -124,6 +143,7 @@ module Oroshi::OrdersHelper
                       style: ("background-color: #e0e0e0;" if args[:readonly]).to_s,
                       data: {
                         oroshi__orders__order_target: "quantityInput",
+                        quantity_field: field_name,
                         action: "click->oroshi--orders--order#toggleQuantityInput change->oroshi--orders--order#updateQuantityInputs"
                       },
                       **args
@@ -134,7 +154,7 @@ module Oroshi::OrdersHelper
                 class: "active-order-overlay position-absolute w-100 h-100 d-flex justify-content-center align-items-center cursor-pointer",
                 data: {
                   controller: "tippy",
-                  tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u6CE8\u6587\u3092\u4F5C\u6210\u3059\u308B",
+                  tippy_content: t("oroshi.orders.helper.click_to_create_order"),
                   oroshi__orders__order_target: "activeOrderOverlay",
                   action: "click->oroshi--orders--order#toggleOrderOverlay"
                 } do
@@ -149,7 +169,7 @@ module Oroshi::OrdersHelper
               turbo_prefetch: "false",
               controller: "tippy",
               action: "click->oroshi--orders--order-dashboard#showModal:passive",
-              tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u5546\u54C1\u3092\u8868\u793A\u30FB\u7DE8\u96C6\u3059\u308B"
+              tippy_content: t("oroshi.orders.helper.click_to_show_product")
             } do
       concat(product.name)
     end
@@ -162,7 +182,7 @@ module Oroshi::OrdersHelper
               turbo_prefetch: "false",
               controller: "tippy",
               action: "click->oroshi--orders--order-dashboard#showModal:passive",
-              tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u5546\u54C1\u5909\u7A2E\u3092\u8868\u793A\u30FB\u7DE8\u96C6\u3059\u308B"
+              tippy_content: t("oroshi.orders.helper.click_to_show_product_variation")
             } do
       concat(product_variation.order_header_name)
     end
@@ -195,7 +215,7 @@ module Oroshi::OrdersHelper
               turbo_prefetch: false,
               action: "click->oroshi--orders--order-dashboard#showModal:passive",
               controller: "tippy oroshi--orders--order-buyer-handle-ticker",
-              tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u6CE8\u6587\u3092\u8868\u793A\u30FB\u7DE8\u96C6\u3059\u308B"
+              tippy_content: t("oroshi.orders.helper.click_to_show_order")
             } do
       buyer_color_and_handle(order.buyer).html_safe
     end
@@ -207,7 +227,7 @@ module Oroshi::OrdersHelper
               flex-grow-1 d-flex gap-1 cursor-pointer overflow-hidden',
             data: {
               action: "click->oroshi--orders--order-dashboard#showModal:passive",
-              tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u6CE8\u6587\u3092\u8868\u793A\u30FB\u7DE8\u96C6\u3059\u308B"
+              tippy_content: t("oroshi.orders.helper.click_to_show_order")
             } do
       content = render("oroshi/shared/color_circle", color: order.buyer.color)
       content << content_tag(:div, order.buyer.handle).html_safe
@@ -240,7 +260,7 @@ module Oroshi::OrdersHelper
             data: {
               action: "click->oroshi--orders--order-dashboard#showModal:passive",
               controller: "tippy",
-              tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u6CE8\u6587\u3092\u8868\u793A\u30FB\u7DE8\u96C6\u3059\u308B"
+              tippy_content: t("oroshi.orders.helper.click_to_show_order")
             } do
       concat(@order.product_variation)
     end

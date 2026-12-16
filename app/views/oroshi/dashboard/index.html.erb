@@ -1,6 +1,6 @@
 <%= turbo_frame_tag 'app' do %>
 <% title "Oroshi - #{t('.dashboard')}" %>
-<div data-controller="oroshi--dashboard">
+<div data-controller="oroshi--dashboard" data-oroshi--dashboard-subregions-url-value="<%= oroshi_dashboard_subregions_path %>">
 
     <%= render 'oroshi_modal' %>
 

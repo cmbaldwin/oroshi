@@ -1,0 +1,15 @@
+en:
+  oroshi:
+    supplies:
+      helper:
+        quantity_placeholder: "Qty"
+        price_placeholder: "Price"
+        copy_price_tooltip: "Click to copy the unit price of the same type from the first column"
+        preview_tooltip: "Create a %{invoice_format} invoice preview<br>for %{name}<br>(%{layout})"
+        click_to_copy: "Click to copy"
+        invoice_formats:
+          organization: "organization"
+          supplier: "per-supplier"
+        invoice_layouts:
+          standard: "Standard"
+          simple: "Simple"

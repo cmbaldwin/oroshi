@@ -1,0 +1,11 @@
+en:
+  oroshi:
+    product_inventories:
+      management_title: "%{model} management"
+      manufacture_date: Manufacture date
+      expiration_date: Best-before / use-by date
+      inventory_quantity: Inventory quantity
+      production_requests: Production requests
+      related_orders: Related orders
+      total: Total
+      no_expiration_date: Not set

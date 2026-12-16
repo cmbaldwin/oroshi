@@ -1,0 +1,15 @@
+ja:
+  oroshi:
+    addresses:
+      edit:
+        address_number: "住所%{number}"
+        country_prompt: "国を選択してください"
+        subregion_prompt: "都道府県を選択してください"
+        placeholders:
+          name: "名前"
+          company: "株式会社〇〇"
+          phone: "000-0000-0000"
+          postal_code: "〒000-0000"
+          city: "〇〇市"
+          address1: "〇〇町〇〇-〇〇-〇〇"
+          address2: "〇〇ビル 101号室"

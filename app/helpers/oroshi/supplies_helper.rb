@@ -47,8 +47,31 @@ module Oroshi::SuppliesHelper
     end
   end
 
+  # Users the SupplyPolicy does not let save this supply (e.g. employees, read-only) get
+  # disabled inputs instead of fields that look saved but are rejected by the server.
+  def supply_editable?(supply)
+    return true unless respond_to?(:policy) && respond_to?(:current_user)
+    # A pre-rendered broadcast (or any render outside a request) has no Warden, so
+    # there is no signed-in user to check; the controller still enforces the rules.
+    return true unless request.respond_to?(:env) && request.env["warden"]
+
+    user = current_user
+    return true if user.nil?
+
+    if supply.persisted?
+      policy(supply).update?
+    else
+      policy(supply).create?
+    end
+  end
+
+  def supply_input_disabled?(supply)
+    !supply.supplier.supply_type_variations.include?(supply.supply_type_variation) ||
+      supply.locked || !supply_editable?(supply)
+  end
+
   def supply_quantity_field(form, supply)
-    disable = !supply.supplier.supply_type_variations.include?(supply.supply_type_variation) || supply.locked
+    disable = supply_input_disabled?(supply)
     disabled = disable ? { disabled: true } : {}
     input_class = "quantity form-control small text-center focus-ring focus-ring-light #{'disabled' if disable}"
 
@@ -57,7 +80,7 @@ module Oroshi::SuppliesHelper
                       class: input_class,
                       style: "width: 3rem;",
                       value: format_number(supply.quantity),
-                      placeholder: "\u6570\u91CF",
+                      placeholder: t("oroshi.supplies.helper.quantity_placeholder"),
                       data: {
                         controller: "oroshi--supplies--supply-date-input",
                         action: "focus->oroshi--supplies--supply-date#selectText",
@@ -68,7 +91,7 @@ module Oroshi::SuppliesHelper
   end
 
   def supply_price_field(form, supply)
-    disable = !supply.supplier.supply_type_variations.include?(supply.supply_type_variation) || supply.locked
+    disable = supply_input_disabled?(supply)
     disabled = disable ? { disabled: true } : {}
     input_class = "price d-none form-control small text-center focus-ring focus-ring-light #{'disabled' if disable}"
 
@@ -77,7 +100,7 @@ module Oroshi::SuppliesHelper
                       class: input_class,
                       style: "width: 3.4rem;",
                       value: format_number(supply.price),
-                      placeholder: "\u5024\u6BB5",
+                      placeholder: t("oroshi.supplies.helper.price_placeholder"),
                       data: {
                         action: "focus->oroshi--supplies--supply-date#selectText",
                         oroshi__supplies__supply_date_target: "price",
@@ -126,7 +149,7 @@ module Oroshi::SuppliesHelper
     data_action = if index.positive?
                     { action: "click->oroshi--supplies--supply-price-actions#copyPrice",
                       controller: "tippy",
-                      tippy_content: "<center>\u30AF\u30EA\u30C3\u30AF\u3057\u305F\u3089\u4E00\u756A\u524D\u306E\u540C\u3058\u7A2E\u985E\u306E\u5358\u4FA1\u3092\u3053\u3053\u306B\u30B3\u30D4\u30FC\u3057\u307E\u3059</center>" }
+                      tippy_content: "<center>#{ERB::Util.html_escape(t('oroshi.supplies.helper.copy_price_tooltip'))}</center>" }
     else
                     {}
     end
@@ -162,12 +185,13 @@ module Oroshi::SuppliesHelper
   end
 
   def oroshi_invoice_preview_tippy_content(invoice_format, layout, supplier_organization)
-    [ "<center>",
-     supplier_organization.entity_name,
-     "の#{invoice_format == 'organization' ? '組織版' : '生産者版'}",
-     "\u306E<br>\u4ED5\u5207\u308A\u30D7\u30EC\u30D3\u30E5\u30FC\u3092\u4F5C\u6210<br>(",
-     layout == "simple" ? "\u7C21\u6613\u7248)" : "\u6A19\u6E96\u7248)",
-     "</center>" ].join
+    format_key = invoice_format == "organization" ? "organization" : "supplier"
+    layout_key = layout == "simple" ? "simple" : "standard"
+    text = t("oroshi.supplies.helper.preview_tooltip",
+             name: ERB::Util.html_escape(supplier_organization.entity_name),
+             invoice_format: t("oroshi.supplies.helper.invoice_formats.#{format_key}"),
+             layout: t("oroshi.supplies.helper.invoice_layouts.#{layout_key}"))
+    "<center>#{text}</center>"
   end
 
   def oroshi_supply_completion_span(supply)
@@ -186,7 +210,7 @@ module Oroshi::SuppliesHelper
                 class: "cursor-pointer tippy",
                 data: {
                   controller: "tippy",
-                  tippy_content: "\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u30B3\u30D4\u30FC"
+                  tippy_content: t("oroshi.supplies.helper.click_to_copy")
                 } do
       content_tag :samp,
                   join.passwords[invoice.id.to_s],

@@ -1,0 +1,47 @@
+ja:
+  oroshi:
+    invoices:
+      form:
+        supplier_organizations_tooltip: "組織にEメールが設定されている場合、仕切り書は自動的にこのEメールに送信されます。選択された組織のEメールは右のリストで確認できます。"
+        multi_select_tooltip: "クリックしてドラッグするか、Shift（MacではCommand）を押したままでクリックすると複数の仕入先を選択する"
+        recipients: "送信先"
+        no_email: "（メールアドレスなし）"
+        company_email: "設定された当社Eメール:"
+        send_email_tooltip: "このチェックボックスをオフにすると、送信を行わずにPDFのみを作成します。"
+        send_at_tooltip: "右側で選択した時間から10分以内に、各生産者の仕切り書PDFと組織が収集した仕切り書へのリンクを含むメールを送信します。"
+        layout_tooltip: "選択したテンプレートを使用してPDFを生成します。各テンプレートのプレビューを見るには、上のプレビューボタンをお試しください。"
+        submit_tooltip: "このボタンをクリックすると、選択した日付の仕切り書PDFが即座に作成されます。PDFはメール送信前にいつでも変更できますが、送信後は変更できません。"
+        sent_tooltip: "この仕切り書は既に送信されましたので、受信者、フォーマット、ドキュメント、および関連する供給はこれ以上編集できません。"
+        mail_preview: "メールのプレビュー"
+        mail_preview_after_create: "仕切り書を作成後、ここでメールのプレビューを表示できます。"
+        sent: "に送信済み"
+        submit: "%{action}・送信予約"
+      invoice:
+        send_now: "メールを今すぐ送信"
+        resend: "再送"
+        send_confirm: "仕切り書のメールを送信しますか？"
+        send_now_tooltip_html: "メールのトラブルが発生した場合、<br>送信済みの設定を無視して<br>今すぐメールを送信します。"
+        delete: "削除"
+        delete_confirm: "削除しますか？"
+        cannot_delete_sent: "削除できません。送信済みのため、受信者がファイルを開けなくなり、取引データが失われます。"
+      documents:
+        title: "仕切り書"
+        location: "場所"
+        file: "ファイル"
+        password: "パスワード"
+      preview_area:
+        title: "仕切りプレビュー"
+        format: "フォーマット"
+        create_with_template: "テンプレートで作成"
+        no_supplies: "選択した範囲では、この組織からの供給はありませんでした。"
+        missing_prices: "価格が設定されていない供給があります。"
+        show_list: "一覧を表示"
+      messages:
+        sending_now: "今すぐ仕切り書のメールを送信中…"
+        creating: "供給仕切り作成処理中…"
+        created: "供給料仕切り書作成完了"
+        mail_sent: "メールを送信しました。"
+        mail_failed: "メールの送信に失敗しました。"
+        filename_formats:
+          organization: "組織"
+          supplier: "供給者"

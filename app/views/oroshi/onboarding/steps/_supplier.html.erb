@@ -24,10 +24,10 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>番号</th>
-              <th>会社名</th>
-              <th>代表者</th>
-              <th>組織</th>
+              <th><%= t('oroshi.onboarding.columns.number') %></th>
+              <th><%= t('oroshi.onboarding.columns.company_name') %></th>
+              <th><%= t('oroshi.onboarding.columns.representative') %></th>
+              <th><%= t('oroshi.onboarding.columns.organization') %></th>
               <th></th>
             </tr>
           </thead>
@@ -67,7 +67,7 @@
     <%= f.fields_for :supplier do |s| %>
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= s.label :supplier_organization_id, '仕入先組織 *', class: 'form-label' %>
+          <%= s.label :supplier_organization_id, "#{Oroshi::Supplier.human_attribute_name(:supplier_organization_id)} *", class: 'form-label' %>
           <%= s.select :supplier_organization_id,
                        Oroshi::SupplierOrganization.all.map { |org| [org.entity_name, org.id] },
                        { selected: supplier_organization&.id },
@@ -75,30 +75,30 @@
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= s.label :supplier_number, '仕入先番号 *', class: 'form-label' %>
+          <%= s.label :supplier_number, "#{Oroshi::Supplier.human_attribute_name(:supplier_number)} *", class: 'form-label' %>
           <%= s.number_field :supplier_number,
                              min: 1,
                              max: 19,
-                             placeholder: '例: 1',
+                             placeholder: t('.placeholders.supplier_number'),
                              required: suppliers.empty?,
                              class: 'form-control' %>
-          <div class="form-text">1〜19の番号。丸付き数字として表示されます。</div>
+          <div class="form-text"><%= t('.hints.supplier_number') %></div>
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= s.label :company_name, '会社名 *', class: 'form-label' %>
+          <%= s.label :company_name, "#{Oroshi::Supplier.human_attribute_name(:company_name)} *", class: 'form-label' %>
           <%= s.text_field :company_name,
-                           placeholder: '例: 山田農園',
+                           placeholder: t('.placeholders.company_name'),
                            required: suppliers.empty?,
                            class: 'form-control' %>
         </div>
 
         <div class="col-md-6 mb-3">
-          <%= s.label :representatives, '代表者名 *', class: 'form-label' %>
+          <%= s.label :representatives, "#{Oroshi::Supplier.human_attribute_name(:representatives)} *", class: 'form-label' %>
           <%= s.text_field :representatives,
-                           placeholder: '例: 山田太郎',
+                           placeholder: t('.placeholders.representatives'),
                            required: suppliers.empty?,
                            class: 'form-control' %>
         </div>
@@ -106,12 +106,12 @@
 
       <div class="row">
         <div class="col-md-6 mb-3">
-          <%= s.label :invoice_number, '請求書番号 *', class: 'form-label' %>
+          <%= s.label :invoice_number, "#{Oroshi::Supplier.human_attribute_name(:invoice_number)} *", class: 'form-label' %>
           <%= s.text_field :invoice_number,
-                           placeholder: '例: T1234567890123',
+                           placeholder: t('.placeholders.invoice_number'),
                            required: suppliers.empty?,
                            class: 'form-control' %>
-          <div class="form-text">インボイス登録番号（適格請求書発行事業者登録番号）</div>
+          <div class="form-text"><%= t('.hints.invoice_number') %></div>
         </div>
 
         <div class="col-md-6 mb-3">

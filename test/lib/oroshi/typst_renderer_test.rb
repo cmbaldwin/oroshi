@@ -27,7 +27,7 @@ class Oroshi::TypstRendererTest < ActiveSupport::TestCase
   end
 
   test "treats user data as text, never as Typst code" do
-    hostile = %(#panic("injected") ] ) #{"{"} \\ *bold* $x$ <label> @ref)
+    hostile = %(#panic("injected") ] ) # {"{"} \\ *bold* $x$ <label> @ref)
 
     pdf = Oroshi::TypstRenderer.render("shipping_slips", data: slips_data(name: hostile))
 

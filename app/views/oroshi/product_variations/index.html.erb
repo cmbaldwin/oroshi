@@ -4,7 +4,7 @@
     <div class="card product-variations-card">
         <div class="card-body overflow-auto product-variations-body">
             <div class="card-title d-flex justify-content-between align-items-center align-middle">
-                <h5 class="mb-0"><%= "#{@product.name}の" if @product %><%= Oroshi::ProductVariation.model_name.human %></h5>
+                <h5 class="mb-0"><%= @product ? t('oroshi.product_variations.index.title_for_product', product: @product.name, model_name: Oroshi::ProductVariation.model_name.human) : Oroshi::ProductVariation.model_name.human %></h5>
                 <%= link_to icon('arrow-clockwise'), oroshi_product_product_variations_path(@product), class: 'btn btn-sm btn-light', data: { turbo_frame: 'product_variations' } %>
             </div>
             <% if @product_variations %>
@@ -36,16 +36,16 @@
                             nil, 
                             class: 'form-check-input me-2', 
                             type: 'checkbox', 
-                            id: 'activeToggle', 
-                            data: { 
+                            id: 'productVariationsActiveToggle',
+                            data: {
                               action: 'change->oroshi--dashboard#toggleShowInactive',
-                              target: 'products'
-                            }, 
+                              target: 'product_variations'
+                            },
                             checked: @show_inactive %>
-                <%= label_tag 'activeToggle', t('oroshi.dashboard.display_all'), class: 'form-check-label' %>
+                <%= label_tag 'productVariationsActiveToggle', t('oroshi.dashboard.display_all'), class: 'form-check-label' %>
                 <% end %>
                 <%= link_to t('oroshi.dashboard.add_record'),
-                      new_oroshi_product_variation_path,
+                      (@product ? new_oroshi_product_product_variation_path(@product) : new_oroshi_product_variation_path),
                       class: 'btn btn-sm btn-success',
                       data: {
                         turbo_frame: 'oroshi_modal_content',

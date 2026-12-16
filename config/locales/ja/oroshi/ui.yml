@@ -3,6 +3,7 @@ ja:
     supplies:
       index:
         calendar:
+          loading: "読み込み中..."
           more_link: "%{count}供給件を表示"
           reload_hint: "カレンダーを更新します。"
           invoice_list: "仕切り表"

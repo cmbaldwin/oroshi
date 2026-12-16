@@ -1,0 +1,10 @@
+<%= render layout: "oroshi/help/shell", locals: { title: t("oroshi.help.not_found.title") } do %>
+  <div class="oroshi-help-not-found">
+    <i class="bi bi-signpost-2" aria-hidden="true"></i>
+    <h1 class="oroshi-guide-title"><%= t("oroshi.help.not_found.title") %></h1>
+    <p><%= t("oroshi.help.not_found.message") %></p>
+    <%= link_to help_url_for("index"), class: "btn btn-primary" do %>
+      <i class="bi bi-house-door" aria-hidden="true"></i> <%= t("oroshi.help.not_found.back") %>
+    <% end %>
+  </div>
+<% end %>

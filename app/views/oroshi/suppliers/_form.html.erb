@@ -36,7 +36,7 @@
         <%= form.collection_select :supplier_organization_id, 
                             @supplier_organizations, :id, 
                             :entity_name, 
-                            { selected: @supplier.supplier_organization ? @supplier.supplier_organization.id : @supplier_organizations.first&.id },
+                            { selected: @supplier.supplier_organization_id || params[:supplier_organization_id].presence&.to_i || @supplier_organizations.first&.id },
                             { class: 'form-select form-select-sm' } %>
     </div>
 
@@ -123,7 +123,7 @@
                         action: 'click->oroshi--dashboard#toggleActive',
                         refresh_targets: 'supplier_organizations'
                       } } %>
-            <%= form.label :active, class: 'form-check-label', for: 'activeSwitch' %>
+            <%= form.label :active, class: 'form-check-label' %>
         </div>
     </div>
     <% end %>

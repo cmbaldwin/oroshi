@@ -3,6 +3,7 @@ en:
     supplies:
       index:
         calendar:
+          loading: "Loading..."
           more_link: "Show %{count} more"
           reload_hint: "Reload the calendar."
           invoice_list: "Supplier invoices"

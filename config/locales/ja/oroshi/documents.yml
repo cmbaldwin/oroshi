@@ -115,7 +115,7 @@ ja:
         variation: "規格"
         shipping_method: "出荷方法"
         item_quantity: "個数"
-        freight_quantity: "箱数"
+        freight_quantity: "荷物数"
         note: "備考"
         count: "%{count} 件"
       shipping_slips:
@@ -129,7 +129,7 @@ ja:
         product: "商品"
         variation: "規格"
         item_quantity: "個数"
-        freight_quantity: "箱数"
+        freight_quantity: "荷物数"
         closing: "上記の通り出荷いたしました。ご確認をお願いいたします。"
         shipped: "出荷"
         inspected: "検品"
@@ -190,7 +190,7 @@ ja:
         manufacture_date: "製造日"
         expiration_date: "賞味期限"
         quantity: "在庫数"
-        freight_quantity: "箱数"
+        freight_quantity: "荷物数"
         ordered: "注文数"
         balance: "差"
         open_requests: "依頼残"
@@ -208,3 +208,12 @@ ja:
         ordered: "注文数"
         stock: "在庫数"
         balance: "差"
+      csv_headers:
+        shipping: [出荷先, 卸先, 商品, 規格, 出荷方法, 個数, 荷物数]
+        sales: [卸先, 商品, 規格, 個数, 単価, 小計]
+        revenue: [卸先, 商品, 規格, 個数, 単価, 売上, 材料費, 送料, 調整, 経費, 利益]
+        supply_volumes: [地域, 商品, 供給種類, 商品変種, 供給変種, 供給量, 単位]
+        supply_stock: [商品, 商品変種, 注文数, 在庫数, 差, 単位]
+        production_inventory: [ゾーン, 商品, 商品変種, 製造日, 賞味期限, 在庫数, 荷物数, 注文数, 差, 依頼残, 単位]
+        production_requests: [ゾーン, 商品, 商品変種, 在庫, 依頼数, 完了数, 残数, 状態, 製造ゾーン, 容器]
+        production_matrix: [ゾーン, 商品, 商品変種, 名称, 在庫, 荷物数, 在庫荷物数, 必要荷物数]

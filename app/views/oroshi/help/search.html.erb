@@ -1,0 +1,28 @@
+<%= render layout: "oroshi/help/shell", locals: { title: t("oroshi.help.search.title") } do %>
+  <nav aria-label="<%= t('oroshi.help.page.breadcrumb') %>">
+    <ol class="breadcrumb oroshi-help-breadcrumb">
+      <li class="breadcrumb-item"><%= link_to t("oroshi.help.home"), help_url_for("index") %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= t("oroshi.help.search.title") %></li>
+    </ol>
+  </nav>
+  <h1 class="oroshi-guide-title"><%= t("oroshi.help.search.title") %></h1>
+  <% if @query.blank? %>
+    <p class="text-muted"><%= t("oroshi.help.search.prompt") %></p>
+  <% elsif @results.empty? %>
+    <p class="oroshi-help-search-empty"><%= t("oroshi.help.search.empty", query: @query) %></p>
+  <% else %>
+    <p class="text-muted"><%= t("oroshi.help.search.summary", query: @query, count: @results.size) %></p>
+    <ol class="list-unstyled oroshi-help-search-list">
+      <% @results.each do |result| %>
+      <li>
+        <small class="text-muted"><%= result.section_title %></small>
+        <%= link_to help_url_for(result.slug, result.anchor), class: "oroshi-help-search-hit" do %>
+          <span class="title"><%= raw result.title_html %></span>
+          <% if result.heading_html %><span class="heading"> › <%= raw result.heading_html %></span><% end %>
+        <% end %>
+        <p class="snippet"><%= raw result.snippet_html %></p>
+      </li>
+      <% end %>
+    </ol>
+  <% end %>
+<% end %>

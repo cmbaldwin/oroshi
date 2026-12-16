@@ -1,0 +1,6 @@
+node_modules/
+# Raw captures, frame dumps, login state and scratch output
+raw/
+tmp/
+.auth/
+*.log

@@ -23,6 +23,7 @@ module SupplyPriceAssignment
   def process_price_assignments
     clean_supply_dates
     @results = {}
+    @skipped_locked_supplies = 0
     # Accept legacy "[prices]" keys (form_with without a scope) as well as "prices".
     prices = supply_prices_params["prices"] || supply_prices_params["[prices]"] || {}
     prices.each do |supplier_organization_id, baskets|
@@ -87,6 +88,11 @@ module SupplyPriceAssignment
         supply.supply_type_variation_id.to_s == supply_type_variation_id
     end
     supplies.each do |supply|
+      # Locked supplies are on a created/sent supplier invoice: their price must not change.
+      if supply.locked?
+        @skipped_locked_supplies += 1
+        next
+      end
       record_result(supply, price) if supply.update_column(:price, price.to_f)
     end
   end

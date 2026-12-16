@@ -80,7 +80,10 @@
         <div class="d-flex gap-1 justify-content-start place-items-start align-middle" data-controller="tippy" data-tippy-content="<%= t('oroshi.buyer.commission_percentage_explanation') %>">
             <%= label_with_validation_warning(form, :commission_percentage, @buyer) %>
         </div>
-        <%= form.number_field :commission_percentage, class: 'form-control form-control-sm' %>
+        <div class="input-group input-group-sm">
+          <%= form.number_field :commission_percentage, min: 0, max: 100, step: 0.1, class: 'form-control form-control-sm' %>
+          <span class="input-group-text">%</span>
+        </div>
     </div>
 
     <%= render partial: 'oroshi/addresses/edit', 

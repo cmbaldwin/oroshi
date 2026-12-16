@@ -104,6 +104,10 @@ module Oroshi
           end.join(" / ")
       end
 
+      def csv_header(key)
+        Oroshi::OrderDashboardCsv.header(key)
+      end
+
       def yen(value)
         value.to_f.round
       end

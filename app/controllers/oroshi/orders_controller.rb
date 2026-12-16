@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class Oroshi::OrdersController < Oroshi::ApplicationController
+  # Dashboard tabs, their sub-frames and document exports (read-only views)
+  DASHBOARD_ACTIONS = %i[orders templates supply_usage production shipping sales revenue
+                         shipping_chart shipping_list shipping_slips dashboard_document
+                         supply_volumes product_inventories production_view buyer_sales].freeze
+
   include Oroshi::CalendarHelpers
   include Oroshi::OrdersDashboard::Shared
   include Oroshi::OrdersDashboard::Ransack
@@ -14,16 +19,19 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   include Oroshi::OrdersDashboard::Documents
 
   # Authorization callbacks
-  before_action :authorize_order, only: %i[show edit update destroy]
+  before_action :authorize_order, only: %i[show update destroy]
+  # 注文表 rows load through edit; employees (read-only) get a read-only row
+  before_action :authorize_order_show, only: %i[edit]
+  before_action :authorize_order_update, only: %i[quantity_update price_update]
   before_action :authorize_order_create, only: %i[new create new_order_from_template destroy_template]
-  before_action :authorize_order_index, only: %i[index search calendar calendar_orders]
+  before_action :authorize_order_index, only: %i[index search calendar calendar_orders] + DASHBOARD_ACTIONS
 
   # GET /oroshi/orders/:date
   def index; end
 
   # GET /oroshi/orders/search
   def search
-    @q = policy_scope(Oroshi::Order).ransack(params[:q])
+    @q = search_scope.ransack(ransack_search_params)
     @orders = @q.result(distinct: true).includes(:buyer, :product_variation, :product,
                                                  :shipping_method, :shipping_organization,
                                                  :shipping_receptacle).group_by(&:buyer)
@@ -72,7 +80,13 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
       @order.update(order_categories: @order_template.order_categories)
       respond_to(&:turbo_stream)
     else
-      show_orders_modal(status: :unprocessable_entity)
+      # Re-render the template row with the validation errors (the row lives in the 注文表, not the modal)
+      @date = @order.shipping_date || Time.zone.today
+      render turbo_stream: turbo_stream.replace(view_context.dom_id(@order_template),
+                                                partial: "oroshi/orders/dashboard/orders/template",
+                                                locals: { order_template: @order_template,
+                                                          errors: @order.errors.full_messages }),
+             status: :unprocessable_entity
     end
   end
 
@@ -95,7 +109,7 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   # PATCH/PUT /oroshi/orders/1
   def update
     if order_params.delete(:copy_template) == "1"
-      new_template_from_order
+      show_orders_modal(status: :unprocessable_entity) unless new_template_from_order
     elsif @order.update(order_params)
       turbo_stream.replace("oroshi_order_#{@order.id}",
                            partial: "oroshi/orders/order",
@@ -106,12 +120,20 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   end
 
   def new_template_from_order
-    order_template = @order.dup
-    order_template.assign_attributes(order_params_without_order_catergory_ids) # remove order category ids
-    order_template.is_order_template = true # set as template to trigger template creation callback
-    order_template.order_template = nil # remove association to original order
-    order_template.save # save the template
-    resave_with_order_categories if order_template.persisted?
+    template_order = @order.dup
+    template_order.assign_attributes(order_params_without_order_catergory_ids.except(:copy_template))
+    template_order.status = :estimate
+    template_order.payment_receipt_id = nil
+    template_order.is_order_template = true # set as template to trigger template creation callback
+    template_order.order_template = nil # remove association to original order
+    unless template_order.save
+      @order = template_order
+      return false
+    end
+
+    # Categories go on the copy (they can only be saved once it has an id), never on the original
+    template_order.update(order_categories: Oroshi::OrderCategory.where(id: order_params[:order_category_ids]))
+    true
   end
 
   # DELETE /oroshi/orders/1
@@ -126,7 +148,7 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
     order_template = Oroshi::OrderTemplate.find(params[:template_id])
     order_template.destroy
     render turbo_stream: [
-      turbo_stream.remove("oroshi_order_template_#{params[:template_id]}")
+      turbo_stream.remove(order_template)
     ]
   end
 
@@ -148,21 +170,25 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   end
 
   def new_order_from_template_params
-    params.require("oroshi_order").permit(:shipping_date, :item_quantity, :receptacle_quantity, :freight_quantity)
+    oroshi_params(:order).permit(:shipping_date, :item_quantity, :receptacle_quantity, :freight_quantity)
   end
 
   def create_new_order_from_template
     @order_template = Oroshi::OrderTemplate.find(params[:template_id])
     @order = @order_template.order.dup
     @order.assign_attributes(new_order_from_template_params)
-    @order.arrival_date = @order.shipping_date + @order_template.shipping_arrival_difference
     @order.product_inventory = nil # reset product inventory or else manufacure date set through association will fail
-    set_production_dates
     reset_switches
+    return if @order.shipping_date.blank? # fails validation; the row is re-rendered with the error
+
+    @order.arrival_date = @order.shipping_date + @order_template.shipping_arrival_difference
+    set_production_dates
   end
 
   def set_production_dates
     template_order = @order_template.order
+    return if template_order.manufacture_date.blank? || template_order.expiration_date.blank?
+
     manufacture_date_distance = (template_order.manufacture_date - template_order.shipping_date).to_i
     expiration_date_distance = (template_order.expiration_date - template_order.manufacture_date).to_i
     @order.manufacture_date = @order.shipping_date + manufacture_date_distance
@@ -173,6 +199,8 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
     # remove the order template association and make sure the order is not saved as a template
     @order.is_order_template = false
     @order.order_template = nil
+    @order.status = :estimate
+    @order.payment_receipt_id = nil
     # templates cannot be bundled by default
     @order.bundled_with_order_id = nil
     @order.bundled_shipping_receptacle = false
@@ -181,6 +209,14 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   # Pundit authorization methods
   def authorize_order
     authorize @order
+  end
+
+  def authorize_order_show
+    authorize @order, :show?
+  end
+
+  def authorize_order_update
+    authorize @order, :update?
   end
 
   def authorize_order_create

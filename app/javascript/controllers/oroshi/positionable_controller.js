@@ -52,7 +52,7 @@ export default class extends Controller {
   postPositionUpdate(items) {
     const new_positions = items.map((item, index) => ({
       id: item.getElement().getAttribute('data-id'),
-      position: index
+      position: index + 1 // 1-based, like Oroshi::Positionable
     }));
     const url = this.element.getAttribute('data-position-update-url');
     fetch(url, {

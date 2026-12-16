@@ -1,0 +1,28 @@
+<nav class="oroshi-help-nav" aria-label="<%= t('oroshi.help.page.sections') %>">
+  <% Oroshi::Guide.sections.each do |section| %>
+  <% entries = section.entries.select { |entry| Oroshi::Guide.available?(entry.slug) } %>
+  <% next if entries.empty? %>
+  <div class="oroshi-help-nav-section<%= ' is-current' if entries.any? { |e| e.slug == current_slug } %>">
+    <h3 class="oroshi-help-nav-title">
+      <i class="bi bi-<%= section.icon %>" aria-hidden="true"></i> <%= section.title(I18n.locale) %>
+    </h3>
+    <ul class="list-unstyled">
+      <% entries.each do |entry| %>
+      <% current = entry.slug == current_slug %>
+      <li>
+        <%= link_to help_url_for(entry.slug), class: "oroshi-help-nav-link#{' active' if current}",
+                    aria: { current: (current ? "page" : nil) } do %>
+          <i class="bi bi-<%= entry.icon %>" aria-hidden="true"></i>
+          <span class="flex-grow-1"><%= help_page_title(entry) %></span>
+          <% if entry.video %>
+          <span class="oroshi-help-video-badge" title="<%= t('oroshi.help.sidebar.video_badge') %>">
+            <i class="bi bi-play-fill" aria-hidden="true"></i><span class="visually-hidden"><%= t("oroshi.help.sidebar.video_badge") %></span>
+          </span>
+          <% end %>
+        <% end %>
+      </li>
+      <% end %>
+    </ul>
+  </div>
+  <% end %>
+</nav>

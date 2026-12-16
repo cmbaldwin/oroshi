@@ -29,7 +29,7 @@
   head: (
     table.cell(colspan: 2, align: left + horizon, fill: accent-tint, text(size: size-sm, weight: "bold", lbl("buyer", "卸先"))),
     lbl("product", "商品"), lbl("variation", "規格"), lbl("shipping_method", "出荷方法"),
-    lbl("item_quantity", "個数"), lbl("freight_quantity", "箱数"), lbl("note", "備考"),
+    lbl("item_quantity", "個数"), lbl("freight_quantity", "荷物数"), lbl("note", "備考"),
   ),
   rows: rows,
   group-rules: group-rules,

@@ -50,7 +50,7 @@ module Oroshi
               end
             end
           end
-          [ [ %w[ゾーン 商品 商品変種 在庫 依頼数 完了数 残数 状態 製造ゾーン 容器], rows ] ]
+          [ [ csv_header(:production_requests), rows ] ]
         end
       end
     end

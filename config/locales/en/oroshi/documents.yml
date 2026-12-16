@@ -115,7 +115,7 @@ en:
         variation: "Variation"
         shipping_method: "Shipping method"
         item_quantity: "Qty"
-        freight_quantity: "Boxes"
+        freight_quantity: "Freight Quantity"
         note: "Notes"
         count: "%{count} orders"
       shipping_slips:
@@ -129,7 +129,7 @@ en:
         product: "Product"
         variation: "Variation"
         item_quantity: "Qty"
-        freight_quantity: "Boxes"
+        freight_quantity: "Freight Quantity"
         closing: "The items above have been shipped. Please check them on arrival."
         shipped: "Shipped"
         inspected: "Inspected"
@@ -190,7 +190,7 @@ en:
         manufacture_date: "Mfg. date"
         expiration_date: "Best before"
         quantity: "Stock"
-        freight_quantity: "Boxes"
+        freight_quantity: "Freight Quantity"
         ordered: "Ordered"
         balance: "Balance"
         open_requests: "Open req."
@@ -208,3 +208,12 @@ en:
         ordered: "Ordered"
         stock: "Stock"
         balance: "Balance"
+      csv_headers:
+        shipping: [Shipping organization, Buyer, Product, Variation, Shipping method, Quantity, Freight quantity]
+        sales: [Buyer, Product, Variation, Quantity, Unit price, Subtotal]
+        revenue: [Buyer, Product, Variation, Quantity, Unit price, Sales, Materials, Shipping, Adjustment, Expenses, Profit]
+        supply_volumes: [Region, Product, Supply type, Product variation, Supply variation, Supply volume, Unit]
+        supply_stock: [Product, Product variation, Ordered, Stock, Balance, Unit]
+        production_inventory: [Zone, Product, Product variation, Manufacture date, Expiration date, Stock, Freight quantity, Ordered, Balance, Open requests, Unit]
+        production_requests: [Zone, Product, Product variation, Stock, Requested, Fulfilled, Remaining, Status, Production zone, Receptacle]
+        production_matrix: [Zone, Product, Product variation, Name, Stock, Freight quantity, Freight in stock, Freight needed]

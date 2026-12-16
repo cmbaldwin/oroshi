@@ -65,6 +65,8 @@ ja:
       create_first: "最初の%{model}を作成してください"
 
     labels:
+      new_model_title: "新規%{model}"
+      required_field: "必須"
       name: "名前"
       email: "メールアドレス"
       password: "パスワード"

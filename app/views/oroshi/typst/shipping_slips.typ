@@ -35,7 +35,7 @@
     aligns: (right, left, left, right, right),
     inset: (x: 6pt, y: 4.5pt),
     head: (lbl("number", "No."), lbl("product", "商品"), lbl("variation", "規格"), lbl("item_quantity", "個数"),
-           lbl("freight_quantity", "箱数")),
+           lbl("freight_quantity", "荷物数")),
     rows: s.rows.enumerate().map(((j, r)) => (
       text(fill: faint, size: size-sm, str(j + 1)),
       text(weight: "bold", r.product),

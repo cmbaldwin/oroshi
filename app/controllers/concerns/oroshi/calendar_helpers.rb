@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require 'holiday_jp'
-require 'csv'
-require 'net/http'
-require 'openssl'
+require "holiday_jp"
+require "csv"
+require "net/http"
+require "openssl"
 
 module Oroshi
   module CalendarHelpers

@@ -18,10 +18,12 @@ class Oroshi::ProductInventory < ApplicationRecord
   scope :by_manufacture_date, ->(query_dates) { where(manufacture_date: query_dates) }
 
   def to_s
-    "#{manufacture_date.strftime('%m月%d日')} +#{(expiration_date - manufacture_date).to_i}日"
+    [ manufacture_date&.strftime("%m月%d日"), (to_short_s if expiration_date) ].compact.join(" ")
   end
 
   def to_short_s
+    return "" unless manufacture_date && expiration_date
+
     "+#{(expiration_date - manufacture_date).to_i}日"
   end
 
@@ -32,17 +34,22 @@ class Oroshi::ProductInventory < ApplicationRecord
       product_variation.default_shipping_receptacle.default_freight_bundle_quantity
   end
 
+  # Requests production for whatever the unshipped orders need beyond the stock on hand and
+  # the still-unfulfilled part of open requests. Fulfilled quantities are already in stock.
   def convert_outstanding_orders_to_requests
-    order_item_sum = orders.reject(&:shipped?).sum { |order| order.item_quantity.to_i }
-
-    request_item_sum = production_requests.reject(&:completed?).sum do |production_request|
-      [ production_request.request_quantity.to_i, production_request.fulfilled_quantity.to_i ].max
-    end
-
-    request_amount = order_item_sum - request_item_sum
-    return if request_amount.zero?
+    request_amount = missing_quantity
+    return unless request_amount.positive?
 
     production_requests.create!(product_inventory: self, request_quantity: request_amount)
+  end
+
+  def missing_quantity
+    order_item_sum = orders.reject(&:shipped?).sum { |order| order.item_quantity.to_i }
+    open_request_sum = production_requests.reject(&:completed?).sum do |production_request|
+      [ production_request.request_quantity.to_i - production_request.fulfilled_quantity.to_i, 0 ].max
+    end
+
+    [ order_item_sum - quantity.to_i - open_request_sum, 0 ].max
   end
 
   private

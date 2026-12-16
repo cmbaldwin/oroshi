@@ -1,0 +1,137 @@
+en:
+  oroshi:
+    onboarding:
+      # Column headings shared by the record tables of every step.
+      columns:
+        name: "Name"
+        handle: "Handle"
+        entity_type: "Type"
+        commission: "Commission"
+        units: "Units"
+        supply_type: "Supply type"
+        dimensions: "Dimensions"
+        product: "Product"
+        content_volume: "Content volume"
+        origin: "Origin"
+        organization: "Organization"
+        organization_name: "Organization"
+        number: "No."
+        company_name: "Company name"
+        representative: "Representative"
+        region: "Region"
+        reception_times: "Reception times"
+        daily_cost: "Daily cost"
+        receptacle_cost: "Container cost"
+        cost: "Cost"
+        bundle_quantity: "Bundle quantity"
+        interior_dimensions: "Interior size"
+        liquid: "Liquid"
+        variation_name: "Variation"
+        default_container_count: "Default containers"
+        supplier: "Suppliers"
+      # Placeholders and help text for each step's form fields.
+      steps:
+        company_info:
+          placeholders:
+            postal_code: "000-0000"
+            address: "1-2-3 Example, Example City, Example Prefecture"
+            phone: "000-000-0000"
+            fax: "000-000-0000"
+            mail: "info@example.com"
+            web: "www.example.com"
+            invoice_number: "T1234567890123"
+        supply_reception_time:
+          placeholders:
+            time_qualifier: "e.g. First thing, Morning, Afternoon"
+            hour: "8"
+        supplier_organization:
+          placeholders:
+            entity_name: "e.g. Example Cooperative, Example Co., Ltd."
+            micro_region: "e.g. Hamamatsu"
+            invoice_number: "e.g. T1234567890123"
+            fax: "e.g. 053-000-0000"
+          hints:
+            invoice_number: "Qualified invoice issuer registration number"
+            supply_reception_time_ids: "Select the reception times this supplier organization uses."
+        supplier:
+          placeholders:
+            supplier_number: "e.g. 1"
+            company_name: "e.g. Yamada Farm"
+            representatives: "e.g. Taro Yamada"
+            invoice_number: "e.g. T1234567890123"
+          hints:
+            supplier_number: "A number from 1 to 19, shown as a circled number."
+            invoice_number: "Qualified invoice issuer registration number"
+        supply_type:
+          placeholders:
+            name: "e.g. Oranges, Lemons, Seaweed"
+            units: "e.g. kg, piece, sheet"
+            handle: "e.g. oranges, lemons, seaweed"
+          hints:
+            units: "The unit you measure quantity in (kg, piece, …)"
+            handle: "System identifier (letters, numbers and underscores only)"
+        supply_type_variation:
+          placeholders:
+            name: "e.g. Early, Aoshima"
+            default_container_count: "e.g. 1"
+          hints:
+            default_container_count: "Standard number of containers in one delivery"
+            supplier_ids: "Select the suppliers that handle this variation."
+        buyer:
+          placeholders:
+            name: "e.g. Tokyo Produce Market"
+            handle: "e.g. tokyo_market"
+            handling_cost: "0"
+            daily_cost: "0"
+            optional_cost: "0"
+            commission_percentage: "e.g. 8.5"
+          hints:
+            handle: "System identifier (letters, numbers and underscores only)"
+            color: "Used to identify this buyer on the dashboard"
+        product:
+          placeholders:
+            name: "e.g. Oranges M (5 kg)"
+            units: "e.g. box, bag, pack"
+          hints:
+            units: "The unit you sell in (box, bag, …)"
+            no_supply_types: "No supply types registered yet"
+        product_variation:
+          placeholders:
+            name: "e.g. 5 kg box (Shizuoka)"
+            handle: "e.g. mikan_5kg_shizuoka"
+            primary_content_volume: "e.g. 5"
+            shelf_life: "e.g. 14"
+          hints:
+            primary_content_volume: "Supply used per product, in the supply type's unit"
+            production_zone_ids: "Select the regions where this product is produced (required)"
+        shipping_organization:
+          placeholders:
+            name: "e.g. Yamato, Sagawa"
+            handle: "e.g. yamato, sagawa"
+          hints:
+            handle: "System identifier (letters, numbers and underscores only)"
+        shipping_method:
+          placeholders:
+            name: "e.g. Parcel, Refrigerated"
+            handle: "e.g. parcel, chilled"
+            daily_cost: "0"
+            per_shipping_receptacle_cost: "0"
+            per_freight_unit_cost: "0"
+          hints:
+            daily_cost: "Fixed cost per day"
+            per_shipping_receptacle_cost: "Cost per shipping container"
+            per_freight_unit_cost: "Cost per freight unit"
+            buyer_ids: "Select the buyers that can use this shipping method."
+        shipping_receptacle:
+          placeholders:
+            name: "e.g. Small box, Orange box"
+            handle: "e.g. box_s, orange_box"
+            cost: "0"
+            default_freight_bundle_quantity: "e.g. 10"
+          hints:
+            default_freight_bundle_quantity: "Standard number of containers per bundle (e.g. per pallet)"
+        order_category:
+          placeholders:
+            name: "e.g. Standard, Rush, Reserved"
+          hints:
+            color: "Used to identify this category in order lists"

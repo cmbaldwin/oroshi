@@ -43,6 +43,13 @@ en:
       header:
         one: 1 error occurred
         other: "%{count} errors occurred"
+  number:
+    currency:
+      format:
+        unit: "¥"
+        format: "%u%n"
+        negative_format: "-%u%n"
+        precision: 0
   date:
     formats:
       medium: "%b %d, %Y"

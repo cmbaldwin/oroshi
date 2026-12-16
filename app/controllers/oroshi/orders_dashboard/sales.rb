@@ -51,7 +51,8 @@ module Oroshi
   def set_order_buyers
     @date ||= @order.shipping_date
     buyer_ids = Oroshi::Order.non_template.where(shipping_date: @date).pluck(:buyer_id).uniq
-    @buyers = Oroshi::Buyer.active.order_by_associated_system_id.where(id: buyer_ids)
+    # Inactive buyers' orders still need prices, so they are listed too.
+    @buyers = Oroshi::Buyer.order_by_associated_system_id.where(id: buyer_ids)
   end
 
   def price_update_order_params

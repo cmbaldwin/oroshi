@@ -6,21 +6,21 @@
     <span class="input-group-text p-1">
       <%= order.shipping_date %>
     </span>
-    <span class="input-group-text p-1" alt="数"
+    <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.quantity_short') %>"
           data-controller="tippy"
-          data-tippy-content="商品数">
+          data-tippy-content="<%= t('oroshi.orders.dashboard.labels.item_quantity') %>">
           <%= order.item_quantity %>
           <%= icon('tag', class: 'mx-2') %>
     </span>
-    <span class="input-group-text p-1" alt="箱"
+    <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.box_short') %>"
           data-controller="tippy"
-          data-tippy-content="箱数">
+          data-tippy-content="<%= t('oroshi.orders.dashboard.labels.box_quantity') %>">
           <%= order.receptacle_quantity %>
           <%= icon('box-seam', class: 'ms-2') %>
     </span>
-    <span class="input-group-text p-1" alt="荷"
+    <span class="input-group-text p-1" alt="<%= t('oroshi.orders.dashboard.labels.freight_short') %>"
           data-controller="tippy"
-          data-tippy-content="荷物数">
+          data-tippy-content="<%= t('oroshi.orders.dashboard.labels.freight_quantity') %>">
           <%= order.freight_quantity %>
           <%= icon('truck-front', class: 'ms-2') %>
     </span>

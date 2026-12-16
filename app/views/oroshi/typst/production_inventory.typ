@@ -45,7 +45,7 @@
         columns: (1.7fr, 1fr, 1.3fr, 14mm, 12mm, 14mm, 14mm, 14mm),
         aligns: (left, left, left, right, right, right, right, right),
         head: (lbl("variation", "商品変種"), lbl("manufacture_date", "製造日"), lbl("expiration_date", "賞味期限"),
-               lbl("quantity", "在庫数"), lbl("freight_quantity", "箱数"), lbl("ordered", "注文数"), lbl("balance", "差"),
+               lbl("quantity", "在庫数"), lbl("freight_quantity", "荷物数"), lbl("ordered", "注文数"), lbl("balance", "差"),
                lbl("open_requests", "依頼残")),
         rows: rows,
         zebra: false,

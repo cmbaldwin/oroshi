@@ -17,6 +17,8 @@ en:
       updated_at: Updated
       no_records: No records
     labels:
+      new_model_title: "New %{model}"
+      required_field: Required
       name: Name
       email: Email
       password: Password

@@ -406,6 +406,18 @@ test_order.color = "#9b59b6"
 test_order.save!
 
 # ============================================================================
+# PAYMENT RECEIPT ADJUSTMENT TYPES
+# ============================================================================
+
+puts "→ Payment receipt adjustment types..."
+Oroshi::PaymentReceiptAdjustmentType.find_or_initialize_by(name: "値引き").tap { |t| t.active = true; t.save! }
+Oroshi::PaymentReceiptAdjustmentType.find_or_initialize_by(name: "振込手数料").tap { |t| t.active = true; t.save! }
+Oroshi::PaymentReceiptAdjustmentType.find_or_initialize_by(name: "相殺").tap { |t| t.active = true; t.save! }
+Oroshi::PaymentReceiptAdjustmentType.find_or_initialize_by(name: "返品").tap { |t| t.active = true; t.save! }
+Oroshi::PaymentReceiptAdjustmentType.find_or_initialize_by(name: "クレーム調整").tap { |t| t.active = true; t.save! }
+Oroshi::PaymentReceiptAdjustmentType.find_or_initialize_by(name: "その他").tap { |t| t.active = true; t.save! }
+
+# ============================================================================
 # ORDERS & ORDER TEMPLATES
 # ============================================================================
 
@@ -628,6 +640,7 @@ puts "  - Shipping organizations: #{Oroshi::ShippingOrganization.count}"
 puts "  - Shipping methods: #{Oroshi::ShippingMethod.count}"
 puts "  - Production zones: #{Oroshi::ProductionZone.count}"
 puts "  - Order categories: #{Oroshi::OrderCategory.count}"
+puts "  - Payment receipt adjustment types: #{Oroshi::PaymentReceiptAdjustmentType.count}"
 puts "  - Order templates: #{Oroshi::OrderTemplate.count}"
 puts "  - Orders: #{Oroshi::Order.count}"
 puts "  - Users with onboarding: #{Oroshi::OnboardingProgress.count}"

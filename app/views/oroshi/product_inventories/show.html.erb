@@ -1,14 +1,14 @@
 <%= turbo_frame_tag 'orders_modal_content', class: 'modal-content overflow-hidden' do  %>
   <div class="modal-header">
     <div class="modal-title w-100 d-flex flex-column gap-1 justify-content-center align-items-center align-middle" id="supplyActionModalLabel">
-      <div class="fs-5"><%= Oroshi::ProductInventory.model_name.human %>管理</div>
+      <div class="fs-5"><%= t('oroshi.product_inventories.management_title', model: Oroshi::ProductInventory.model_name.human) %></div>
     </div>
     <button type="button" class="btn-close" data-action="oroshi--orders--order-dialog#close" aria-label="<%= t('common.buttons.close') %>"></button>
   </div>
   
   <div class="modal-header text-center d-flex flex-column gap-1">
     <div class="fw-bold"><%= @product_inventory.product_variation %> - <%= @product_inventory %></div>
-    <div class="fst-italic">製造日: <%= @product_inventory.manufacture_date %>  ~  賞味・消費期限: <%= @product_inventory.expiration_date %></div>
+    <div class="fst-italic"><%= t('oroshi.product_inventories.manufacture_date') %>: <%= @product_inventory.manufacture_date %>  ~  <%= t('oroshi.product_inventories.expiration_date') %>: <%= @product_inventory.expiration_date || t('oroshi.product_inventories.no_expiration_date') %></div>
   </div>
 
   <div class="modal-header text-center d-flex flex-column gap-1">
@@ -27,6 +27,6 @@
 
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-secondary" data-action="oroshi--orders--order-dialog#close">閉じる</button>
+    <button type="button" class="btn btn-secondary" data-action="oroshi--orders--order-dialog#close"><%= t('common.buttons.close') %></button>
   </div>
 <% end %>

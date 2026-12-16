@@ -1,0 +1,6 @@
+en:
+  oroshi:
+    authorization:
+      denied: "You are not allowed to do that."
+      read_only: "This account is read-only. Ask an administrator to make changes."
+      awaiting_approval: "Your account is waiting for administrator approval. You can read the Help Center until then."

@@ -1,0 +1,36 @@
+<%# Breadcrumbs, language switch, "open this screen" buttons and the fallback notice. %>
+<nav aria-label="<%= t('oroshi.help.page.breadcrumb') %>">
+  <ol class="breadcrumb oroshi-help-breadcrumb">
+    <li class="breadcrumb-item"><%= link_to t("oroshi.help.home"), help_url_for("index") %></li>
+    <% if page.slug != "index" && page.section %>
+    <li class="breadcrumb-item"><%= page.section.title(I18n.locale) %></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= page.title %></li>
+    <% end %>
+  </ol>
+</nav>
+<div class="oroshi-help-actions">
+  <div class="btn-group btn-group-sm" role="group" aria-label="<%= t('oroshi.help.language.label') %>">
+    <% Oroshi::Guide.locales.each do |locale| %>
+    <%= link_to help_language_name(locale), current_url_with_locale(locale),
+                class: "btn btn-outline-secondary#{' active' if I18n.locale.to_s == locale}",
+                lang: locale, hreflang: locale, data: { turbo: false },
+                aria: { current: (I18n.locale.to_s == locale ? "true" : nil) } %>
+    <% end %>
+  </div>
+  <% help_open_screen_links(page).each do |label, path| %>
+  <%= link_to path, class: "btn btn-sm btn-primary oroshi-help-open-screen" do %>
+    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> <%= t("oroshi.help.page.open_screen", screen: label) %>
+  <% end %>
+  <% end %>
+  <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" data-controller="oroshi--help--toc"
+          data-action="oroshi--help--toc#print">
+    <i class="bi bi-printer" aria-hidden="true"></i> <%= t("oroshi.help.page.print") %>
+  </button>
+</div>
+<% if page.fallback? %>
+<div class="alert alert-light border oroshi-help-fallback" role="status">
+  <i class="bi bi-translate" aria-hidden="true"></i>
+  <%= t("oroshi.help.page.fallback_notice", requested: help_language_name(page.locale),
+                                            shown: help_language_name(page.content_locale)) %>
+</div>
+<% end %>

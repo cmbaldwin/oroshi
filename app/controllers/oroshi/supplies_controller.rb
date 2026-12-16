@@ -31,6 +31,8 @@ class Oroshi::SuppliesController < Oroshi::ApplicationController
 
   # PATCH/PUT /oroshi/supplies/1
   def update
+    return deny_access if @supply.locked? && current_user&.supplier?
+
     @supply.update(supply_params)
     head :ok
   end
@@ -68,9 +70,10 @@ class Oroshi::SuppliesController < Oroshi::ApplicationController
   # Only allow a list of trusted parameters through.
   # Forms post `supply` (engine param_key); older callers post `oroshi_supply`.
   def supply_params
-    oroshi_params(:supply)
-          .permit(:supply_date_id, :supply_type_variation_id, :supply_reception_time_id,
-                  :supplier_id, :quantity, :price, :entry_index)
+    permitted = %i[supply_date_id supply_type_variation_id supply_reception_time_id
+                   supplier_id quantity entry_index]
+    permitted << :price unless current_user&.supplier?
+    oroshi_params(:supply).permit(*permitted)
   end
 
   # Pundit authorization methods

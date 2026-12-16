@@ -10,13 +10,22 @@ export default class extends Controller {
     'quantityLinkToggle', 'quantityInput', 'shippingCostInput', 'materialsCostInput',
     'bundledOrderSwitch', 'bundledWithOrderSelectContainer', 'bundledOrderSelectContainer', 'bundledOrderSelect',
     'bundledShippingReceptacleSwitch', 'bundledShippingReceptacleSwitchContainer', 'buyerOptionalCostSwitch',
-    'quantitiesInputSection', 'salesCostsSection', 'templateWarning'
+    'quantitiesInputSection', 'salesCostsSection', 'templateWarning',
+    'itemQuantity', 'receptacleQuantity', 'freightQuantity'
   ];
 
+  // Endpoint URLs come from Rails route helpers (the engine can be mounted anywhere),
+  // with __placeholder__ segments filled in here.
+  static values = {
+    estimateUrl: String,
+    materialCostUrl: String,
+    bundlableOrdersUrl: String
+  };
+
   connect() {
-    this.itemQuantityInput = this.quantityInputTargets.find(input => input.id === 'oroshi_order_item_quantity');
-    this.receptacleQuantityInput = this.quantityInputTargets.find(input => input.id === 'oroshi_order_receptacle_quantity');
-    this.freightQuantityInput = this.quantityInputTargets.find(input => input.id === 'oroshi_order_freight_quantity');
+    this.itemQuantityInput = this.itemQuantityTarget;
+    this.receptacleQuantityInput = this.receptacleQuantityTarget;
+    this.freightQuantityInput = this.freightQuantityTarget;
     this.updateBuyerColor({ target: this.buyerSelectTarget });
     this.toggleProductVariations(true);
     this.toggleShippingMethods();
@@ -66,9 +75,10 @@ export default class extends Controller {
     if (!buyerId) { return }
 
     // get the buyer orders from the endpoint
-    const date = this.shippingDateTarget.dataset.date;
+    const date = this.shippingDateTarget.value;
+    if (!date) { return }
     const orderId = this.element.dataset.orderId;
-    fetch(`/oroshi/buyers/${buyerId}/orders/${date}`)
+    fetch(this.fillUrl(this.bundlableOrdersUrlValue, { buyer_id: buyerId, date: date }))
       .then(response => response.json())
       // for each order, create an option and append it to this.bundledShippingReceptacleSwitchTarget
       .then(data => {
@@ -117,10 +127,10 @@ export default class extends Controller {
     if (hasOptions && !init) {
       this.productVariationSelectTarget.value = this.productVariationOptionTargets[0].value;
     };
-    this.toggleShippingReceptacle();
+    this.toggleShippingReceptacle(init);
   }
 
-  toggleShippingReceptacle() {
+  toggleShippingReceptacle(init = false) {
     // get default_shipping_receptacle_id from this.productVariationSelectTarget selected option
     const select = this.shippingReceptacleSelectTarget;
     const selectedOption = this.productVariationOptionTargets.find(option => option.selected);
@@ -128,8 +138,8 @@ export default class extends Controller {
     if (selectedOption) {
       select.disabled = false;
       const defaultShippingReceptacle = selectedOption.dataset.defaultShippingReceptacle;
-      // select the default_shipping_receptacle_id from the options
-      select.value = defaultShippingReceptacle;
+      // select the default_shipping_receptacle_id from the options (keep an existing order's receptacle on load)
+      if (init !== true || !select.value) { select.value = defaultShippingReceptacle; }
     } else {
       select.disabled = true;
       select.value = '';
@@ -148,8 +158,8 @@ export default class extends Controller {
     const productVariationId = this.productVariationSelectTarget.value;
 
     this.loading(true);
-    fetch(
-      `/oroshi/shipping_receptacles/${selectedOption.value}/estimate_per_box_quantity/${productVariationId}`)
+    fetch(this.fillUrl(this.estimateUrlValue,
+      { shipping_receptacle_id: selectedOption.value, product_variation_id: productVariationId }))
       .then(response => response.json())
       // set the value of this.shippingReceptacleEstimateItemCountTarget to the estimate_item_count
       .then(data => {
@@ -231,22 +241,21 @@ export default class extends Controller {
     const estimatePerBoxQuantity = parseInt(this.shippingReceptacleEstimatePerBoxQuantityTarget.innerHTML);
     // get the value of the target input
     // iterate through quantity input types to determine calculate that needs to be made
-    switch (target.id) {
-      case 'oroshi_order_item_quantity':
-        const itemQuantity = parseInt(target.value);
-        this.setContainerCount(estimatePerBoxQuantity, defaultFreightCount, itemQuantity);
-        this.setFreightCount(estimatePerBoxQuantity, defaultFreightCount, itemQuantity);
-        break;
-      case 'oroshi_order_receptacle_quantity':
-        const containerQuantity = parseInt(target.value);
-        this.setItemCount(estimatePerBoxQuantity, defaultFreightCount, containerQuantity);
-        this.setFreightCount(estimatePerBoxQuantity, defaultFreightCount, null, containerQuantity);
-        break;
-      case 'oroshi_order_freight_quantity':
-        const freightQuantity = parseInt(target.value);
-        this.setItemCount(estimatePerBoxQuantity, defaultFreightCount, null, freightQuantity);
-        this.setContainerCount(estimatePerBoxQuantity, defaultFreightCount, null, freightQuantity);
-        break;
+    // Without per-box / per-freight defaults there is nothing to link to
+    if (!(estimatePerBoxQuantity > 0) || !(defaultFreightCount > 0)) { return this.updateShippingCost() };
+
+    const value = parseInt(target.value);
+    if (Number.isNaN(value)) { return this.updateShippingCost() };
+
+    if (target === this.itemQuantityInput) {
+      this.setContainerCount(estimatePerBoxQuantity, defaultFreightCount, value);
+      this.setFreightCount(estimatePerBoxQuantity, defaultFreightCount, value);
+    } else if (target === this.receptacleQuantityInput) {
+      this.setItemCount(estimatePerBoxQuantity, defaultFreightCount, value);
+      this.setFreightCount(estimatePerBoxQuantity, defaultFreightCount, null, value);
+    } else if (target === this.freightQuantityInput) {
+      this.setItemCount(estimatePerBoxQuantity, defaultFreightCount, null, value);
+      this.setContainerCount(estimatePerBoxQuantity, defaultFreightCount, null, value);
     }
     this.updateShippingCost();
   }
@@ -261,7 +270,7 @@ export default class extends Controller {
 
   setFreightCount(estimatePerBoxQuantity, defaultFreightCount, itemQuantity = null, containerQuantity = null) {
     if (itemQuantity !== null) {
-      this.freightQuantityInput.value = Math.ceil(itemQuantity / estimatePerBoxQuantity) / defaultFreightCount;
+      this.freightQuantityInput.value = Math.ceil(Math.ceil(itemQuantity / estimatePerBoxQuantity) / defaultFreightCount);
     } else if (containerQuantity !== null) {
       this.freightQuantityInput.value = Math.ceil(containerQuantity / defaultFreightCount);
     }
@@ -290,7 +299,7 @@ export default class extends Controller {
   updateShippingCost() {
     // If there is no shippingReceptacleQuantity, or it's 0, return
     const shippingReceptacleQuantity = parseInt(this.receptacleQuantityInput.value);
-    const freightQuantity = parseInt(this.freightQuantityInput.value);
+    const freightQuantity = parseInt(this.freightQuantityInput.value) || 0;
     if (!shippingReceptacleQuantity) { return };
 
     // If the bundledOrderSwitch is checked set shippingCostInputTarget.value to 0 and return
@@ -330,12 +339,15 @@ export default class extends Controller {
     }
     // Get the product_variation packaging cost from the selected option
     const productVariationData = this.productVariationSelectTarget.selectedOptions[0].dataset;
-    const packagingCost = parseFloat(productVariationData.packagingCost);
+    const packagingCost = parseFloat(productVariationData.packagingCost) || 0;
     const packagingCostSubtotal = packagingCost * itemQuantity;
-    // Endpoint: '/oroshi/products/:id/material_cost/:shipping_receptacle_id/:item_quantity/:receptacle_quantity/:freight_quantity'
+    // Endpoint: products#material_cost (:id/material_cost/:shipping_receptacle_id/:item_quantity/:receptacle_quantity/:freight_quantity)
     const productId = this.productSelectTarget.value;
     const shippingReceptacleId = this.shippingReceptacleSelectTarget.value;
-    const url = `/oroshi/products/${productId}/material_cost/${shippingReceptacleId}/${itemQuantity}/${shippingReceptacleQuantity}/${freightQuantity}`;
+    const url = this.fillUrl(this.materialCostUrlValue, {
+      product_id: productId, shipping_receptacle_id: shippingReceptacleId, item_quantity: itemQuantity,
+      receptacle_quantity: shippingReceptacleQuantity, freight_quantity: freightQuantity
+    });
     this.loading(true);
     fetch(url)
       .then(response => response.json())
@@ -347,6 +359,12 @@ export default class extends Controller {
         console.error('Error:', error);
         this.loading(false);
       });
+  }
+
+  // Replace __key__ placeholders in a Rails-generated URL template
+  fillUrl(template, params) {
+    return Object.entries(params).reduce(
+      (url, [key, value]) => url.replace(`__${key}__`, encodeURIComponent(value)), template);
   }
 
   loading(loading) {

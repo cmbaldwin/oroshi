@@ -5,11 +5,24 @@ export default class extends Controller {
   static targets = ['quantityInput', 'activeOrderOverlay', 'orderTitleModalLink', 'orderFormSubmit']
 
   connect() {
-    this.itemQuantityInput = this.quantityInputTargets.find(input => input.id.includes('item_quantity'));
-    this.receptacleQuantityInput = this.quantityInputTargets.find(input => input.id.includes('receptacle_quantity'));
-    this.freightQuantityInput = this.quantityInputTargets.find(input => input.id.includes('freight_quantity'));
+    this.fillShippingDate();
+    // Inputs are tagged with data-quantity-field by OrdersHelper#order_number_field (ids differ
+    // between the order row (order_*) and the template row (oroshi_order_*) forms)
+    const field = name => this.quantityInputTargets.find(input => input.dataset.quantityField === name);
+    this.itemQuantityInput = field('item_quantity');
+    this.receptacleQuantityInput = field('receptacle_quantity');
+    this.freightQuantityInput = field('freight_quantity');
     this.orderModal = document.getElementById('orderModal');
     this.warnIfQuantityIsZero();
+  }
+
+  // Template rows re-rendered by a broadcast have no date of their own; take the dashboard's
+  fillShippingDate() {
+    const input = this.element.querySelector("input[type='hidden'][name$='[shipping_date]']");
+    if (!input || input.value) { return }
+
+    const date = this.element.closest('[data-date]')?.dataset.date;
+    if (date) { input.value = date; }
   }
 
   toggleOrderOverlay() {
@@ -46,24 +59,24 @@ export default class extends Controller {
     const defaultFreightBundleQuantity = parseInt(dataset.defaultFreightBundleQuantity)
     const estimatePerBoxQuantity = parseInt(dataset.estimatePerBoxQuantity)
     const target = event.target;
-    console.log(target.id);
+    const value = parseInt(target.value);
+    const linkable = estimatePerBoxQuantity > 0 && defaultFreightBundleQuantity > 0 && !Number.isNaN(value);
 
-    switch (target.id) {
-      case 'oroshi_order_item_quantity':
-        const itemQuantity = parseInt(target.value);
-        this.setContainerCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, itemQuantity);
-        this.setFreightCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, itemQuantity);
-        break;
-      case 'oroshi_order_receptacle_quantity':
-        const containerQuantity = parseInt(target.value);
-        this.setItemCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, containerQuantity);
-        this.setFreightCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, null, containerQuantity);
-        break;
-      case 'oroshi_order_freight_quantity':
-        const freightQuantity = parseInt(target.value);
-        this.setItemCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, null, freightQuantity);
-        this.setContainerCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, null, freightQuantity);
-        break;
+    if (linkable) {
+      switch (target.dataset.quantityField) {
+        case 'item_quantity':
+          this.setContainerCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, value);
+          this.setFreightCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, value);
+          break;
+        case 'receptacle_quantity':
+          this.setItemCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, value);
+          this.setFreightCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, null, value);
+          break;
+        case 'freight_quantity':
+          this.setItemCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, null, value);
+          this.setContainerCount(estimatePerBoxQuantity, defaultFreightBundleQuantity, null, value);
+          break;
+      }
     }
     this.warnIfQuantityIsZero();
   }
@@ -88,7 +101,7 @@ export default class extends Controller {
 
   setFreightCount(estimatePerBoxQuantity, defaultFreightCount, itemQuantity = null, containerQuantity = null) {
     if (itemQuantity !== null) {
-      this.freightQuantityInput.value = Math.ceil(itemQuantity / estimatePerBoxQuantity) / defaultFreightCount;
+      this.freightQuantityInput.value = Math.ceil(Math.ceil(itemQuantity / estimatePerBoxQuantity) / defaultFreightCount);
     } else if (containerQuantity !== null) {
       this.freightQuantityInput.value = Math.ceil(containerQuantity / defaultFreightCount);
     }
@@ -151,7 +164,7 @@ export default class extends Controller {
       } else {
         // should have json errors in the response, alert them
         response.json().then(data => {
-          alert(data.errors);
+          alert([].concat(data.errors).join('\n'));
         });
         submitButton.classList.add('btn-warning');
       }

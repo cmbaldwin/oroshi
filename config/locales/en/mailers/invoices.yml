@@ -9,3 +9,7 @@ en:
       file_label: File
       password_label: Password
       browser_notice: 'Note: The display may vary slightly depending on the recipient''s browser or email client.'
+      subject: "%{micro_region} payment statement (%{date_range})"
+      header: "Payment statement for %{date_range}"
+      postal_code: "%{postal_code}"
+      mail: "Email: %{mail}"

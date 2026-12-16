@@ -41,7 +41,8 @@ module Oroshi
               :sale_price_per_item, :adjustment, :note, :is_order_template, :shipping_date,
               :arrival_date, :bundled_with_order_id, :bundled_shipping_receptacle,
               :add_buyer_optional_cost, :manufacture_date, :expiration_date,
-              :copy_template, order_category_ids: [])
+              :copy_template, :status, order_category_ids: [])
+      .tap { |permitted| permitted.delete(:status) unless Oroshi::Order.statuses.key?(permitted[:status].to_s) }
   end
 
   def params_with_date
@@ -61,7 +62,6 @@ module Oroshi
     Date.strptime(date_str, "%Y\u5E74%m\u6708%d\u65E5")
   rescue Date::Error
     Date.parse(date_str) # ISO dates from <input type="date"> / API callers
-  
   end
 
   # All dashboard views use this method to render the view
@@ -76,7 +76,7 @@ module Oroshi
 
   # Downloads the dashboard's orders as an Excel friendly (BOM prefixed) CSV
   def send_dashboard_csv(view)
-    csv = Oroshi::OrderDashboardCsv.public_send(view, @orders)
+    csv = Oroshi::OrderDashboardCsv.public_send(view, @dashboard_csv_orders || @orders)
     send_data("\uFEFF#{csv}",
               filename: Oroshi::OrderDashboardCsv.filename(view, @date),
               type: "text/csv; charset=utf-8")
@@ -102,7 +102,7 @@ module Oroshi
 
   def merge_and_sort_buyers
     merge_collections(@order_templates, @orders, :buyer)
-      .sort_by(&:associated_system_id)
+      .sort_by { |buyer| buyer.associated_system_id.to_s } # "" and nil both occur
   end
 
   def merge_and_sort_shipping_methods

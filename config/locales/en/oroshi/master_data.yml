@@ -1,0 +1,11 @@
+en:
+  oroshi:
+    master_data:
+      no_records_warning: "No %{model_name} registered yet. Please register a %{model_name} first."
+      skipped_locked_supplies: "%{count} locked supplies were skipped (already on an invoice that was created or sent)."
+      packagings:
+        all_products: "All products"
+  activerecord:
+    attributes:
+      oroshi/packaging:
+        product_id: "Product"

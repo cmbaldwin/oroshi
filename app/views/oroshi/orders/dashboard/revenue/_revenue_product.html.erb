@@ -41,7 +41,7 @@
                 <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
                       data-controller="tippy"
                       data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
-                      <%= yenify(product_variation_revenue_minus_handling) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                      <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(product_variation_revenue_minus_handling)) %>
                 </span>
               </div>
               <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
@@ -53,7 +53,7 @@
                 <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
                       data-controller="tippy"
                       data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
-                      - <%= yenify(product_variation_expense_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                      - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(product_variation_expense_total)) %>
                 </span>
               </div>
               <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
@@ -65,7 +65,7 @@
                 <span class="input-group-text bg-light px-2 py-1 fw-bold fs-5" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
                       data-controller="tippy"
                       data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
-                      <%= yenify(product_variation_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                      <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(product_variation_total)) %>
                 </span>
               </div>
             </div>
@@ -89,7 +89,7 @@
       <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
             data-controller="tippy"
             data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
-            <%= yenify(product_revenue_minus_handling_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+            <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(product_revenue_minus_handling_total)) %>
       </span>
     </div>
 
@@ -102,20 +102,20 @@
       <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
             data-controller="tippy"
             data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
-            - <%= yenify(product_expense_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+            - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(product_expense_total)) %>
       </span>
     </div>
 
     <div class="input-group input-group-sm justify-content-end align-middle place-items-end flex-nowrap">
-      <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.product_revenue_subtotal_tooltip', product: product) %>"
+      <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.product_total_tooltip', product: product) %>"
             data-controller="tippy"
-            data-tippy-content="<%= t('oroshi.orders.dashboard.financials.product_revenue_subtotal_tooltip', product: product) %>">
-            <%= t('oroshi.orders.dashboard.financials.product_revenue_subtotal', product: product) %>
+            data-tippy-content="<%= t('oroshi.orders.dashboard.financials.product_total_tooltip', product: product) %>">
+            <%= t('oroshi.orders.dashboard.financials.product_total', product: product) %>
       </span>
       <span class="input-group-text px-2 py-1 fw-bold fs-5 bg-secondary" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
             data-controller="tippy"
             data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_total_tooltip') %>">
-            <%= yenify(product_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+            <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(product_total)) %>
       </span>
     </div>
 

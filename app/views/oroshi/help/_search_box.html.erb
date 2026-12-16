@@ -1,0 +1,22 @@
+<div class="oroshi-help-search" data-controller="oroshi--help--search"
+     data-oroshi--help--search-url-value="<%= oroshi.help_search_path(help_locale_params.merge(format: :json)) %>"
+     data-oroshi--help--search-empty-value="<%= t('oroshi.help.search.no_results') %>"
+     data-oroshi--help--search-all-value="<%= t('oroshi.help.search.all_results') %>">
+  <%= form_with url: oroshi.help_search_path, method: :get, local: true, role: "search",
+                data: { turbo: false, action: "submit->oroshi--help--search#submit" } do %>
+    <%= hidden_field_tag :locale, I18n.locale if help_locale_params.any? %>
+    <label class="visually-hidden" for="oroshi-help-q"><%= t("oroshi.help.search.label") %></label>
+    <div class="oroshi-help-search-field">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input type="search" name="q" id="oroshi-help-q" class="form-control" autocomplete="off"
+             value="<%= params[:q] if action_name == 'search' %>"
+             placeholder="<%= t('oroshi.help.search.placeholder') %>" aria-autocomplete="list"
+             aria-controls="oroshi-help-search-results"
+             data-oroshi--help--search-target="input"
+             data-action="input->oroshi--help--search#query keydown->oroshi--help--search#navigate">
+      <kbd class="oroshi-help-search-key" aria-hidden="true">/</kbd>
+    </div>
+  <% end %>
+  <div class="oroshi-help-search-results" id="oroshi-help-search-results" role="listbox" hidden
+       data-oroshi--help--search-target="results"></div>
+</div>

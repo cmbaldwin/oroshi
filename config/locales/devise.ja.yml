@@ -74,8 +74,8 @@ ja:
         user:
           attributes:
             password:
-              confirmation: "パースワードが異なります"
-              too_short: "パースワードが短い (%{count}文字以上を入力してください)"
+              confirmation: "パスワードが異なります"
+              too_short: "パスワードが短い (%{count}文字以上を入力してください)"
               invalid: "必要な文字を使って作ってください"
               present: "そのメールでユーザー登録ございません"
     attributes:

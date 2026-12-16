@@ -12,7 +12,7 @@
     <% else %>
     <%= turbo_stream_from [@date, :oroshi_orders_list] %>
     <%= turbo_stream_from :oroshi_order_templates_list %>
-    <div class="order-grid w-100 position-relative" data-controller="oroshi--orders--order-template-view" data-position-update-url="<%= update_positions_oroshi_products_path %>">
+    <div class="order-grid w-100 position-relative" data-date="<%= @date %>" data-controller="oroshi--orders--order-template-view" data-position-update-url="<%= update_positions_oroshi_products_path %>">
         <% (@grouped_orders.keys + @grouped_templates.keys).uniq.sort_by(&:name).each do |product| %>
         <%= render 'oroshi/orders/dashboard/orders/by_product', 
                       product: product,

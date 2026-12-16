@@ -48,7 +48,7 @@ module Oroshi
               end
             end
           end
-          [ [ %w[ゾーン 商品 商品変種 製造日 賞味期限 在庫数 箱数 注文数 差 依頼残 単位], rows ] ]
+          [ [ csv_header(:production_inventory), rows ] ]
         end
       end
     end

@@ -7,6 +7,17 @@ class Oroshi::OrderTest < ActiveSupport::TestCase
     @order = build(:oroshi_order)
   end
 
+  test "revenue_minus_handling deducts the buyer's commission percent" do
+    @order.buyer.commission_percentage = 5
+    @order.sale_price_per_item = 1000
+    @order.item_quantity = 10
+    assert_equal 10_000, @order.revenue
+    assert_equal 9_500, @order.revenue_minus_handling
+
+    @order.buyer.commission_percentage = 0
+    assert_equal 10_000, @order.revenue_minus_handling
+  end
+
   test "is valid with valid attributes" do
     assert @order.valid?
   end

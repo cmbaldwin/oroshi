@@ -1,0 +1,47 @@
+en:
+  oroshi:
+    invoices:
+      form:
+        supplier_organizations_tooltip: "If an organization has an email address, its supplier invoice is sent to it automatically. Check the selected organizations' addresses in the list on the right."
+        multi_select_tooltip: "Click and drag, or hold Shift (Command on Mac) while clicking, to select several organizations"
+        recipients: "Recipients"
+        no_email: "(no email address)"
+        company_email: "Our company email:"
+        send_email_tooltip: "Turn this off to create the PDFs only, without sending email."
+        send_at_tooltip: "Within 10 minutes of the time selected on the right, an email is sent with each supplier's invoice PDF and a link to the organization's invoices."
+        layout_tooltip: "The PDFs are generated with the selected template. Use the preview buttons above to see each template."
+        submit_tooltip: "Click to create the supplier invoice PDFs for the selected dates right away. They can be changed any time before the email is sent, but not after."
+        sent_tooltip: "This supplier invoice has been sent: recipients, format, documents and the related supplies can no longer be edited."
+        mail_preview: "Preview email"
+        mail_preview_after_create: "Once the supplier invoice is created, you can preview the email here."
+        sent: "sent"
+        submit: "%{action} & schedule"
+      invoice:
+        send_now: "Send email now"
+        resend: "Resend"
+        send_confirm: "Send the supplier invoice email?"
+        send_now_tooltip_html: "If there was a problem with the email,<br>ignore the sent status<br>and send it right now."
+        delete: "Delete"
+        delete_confirm: "Delete this?"
+        cannot_delete_sent: "Cannot delete: it has been sent, so recipients could no longer open the files and the transaction data would be lost."
+      documents:
+        title: "Supplier invoices"
+        location: "Location"
+        file: "File"
+        password: "Password"
+      preview_area:
+        title: "Supplier invoice preview"
+        format: "Format"
+        create_with_template: "Create with template"
+        no_supplies: "There were no supplies from this organization in the selected range."
+        missing_prices: "Some supplies have no price."
+        show_list: "Show list"
+      messages:
+        sending_now: "Sending supplier invoice email now…"
+        creating: "Creating supplier invoices…"
+        created: "Supplier invoices created"
+        mail_sent: "Email sent."
+        mail_failed: "Email could not be sent."
+        filename_formats:
+          organization: "Organization"
+          supplier: "Supplier"

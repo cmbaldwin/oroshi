@@ -38,11 +38,12 @@ class Oroshi::ProductVariation < ApplicationRecord
   delegate :units, to: :product
 
   def country
-    Carmen::Country.coded(primary_content_country_id.to_s)
+    Oroshi::Address.find_country(primary_content_country_id)
   end
 
+  # Prefectures are stored as integers (1 = 北海道, Carmen code "01")
   def region
-    country.subregions.coded(primary_content_subregion_id.to_s)
+    Oroshi::Address.find_subregion(country, primary_content_subregion_id)
   end
 
   def to_s
@@ -63,7 +64,7 @@ class Oroshi::ProductVariation < ApplicationRecord
 
   def production_cost_estimate(shipping_receptacle: default_shipping_receptacle, quantity: nil)
     @shipping_receptacle = shipping_receptacle
-    per_box = find_per_box_quantity
+    per_box = find_per_box_quantity(@shipping_receptacle)
     @quantity = quantity || per_box
     @shown_work = {}
     per_box = 1 if per_box.zero?
@@ -76,16 +77,20 @@ class Oroshi::ProductVariation < ApplicationRecord
       "商品包装（#{packagings.map(&:name).join(', ')}）: #{packaging_cost} * #{@quantity} = #{packaging_cost * @quantity}"
     @shown_work["materials"] = {}
     final_value = product.material_cost(@shipping_receptacle, item_quantity: @quantity, init_value: value,
-                                                              shown_work: @shown_work)
+                                                              shown_work: @shown_work, product_variation: self)
     [ final_value, @shown_work ]
   end
 
-  def find_per_box_quantity
-    default = default_per_box
-    return default if default&.positive?
+  # Items per shipping receptacle. default_per_box belongs to the default receptacle; any other
+  # receptacle gets a volume-based estimate.
+  def find_per_box_quantity(shipping_receptacle = nil)
+    receptacle = shipping_receptacle || default_shipping_receptacle
+    if receptacle.id == default_shipping_receptacle_id
+      default = default_per_box
+      return default if default&.positive?
+    end
 
-    spacing_volume_adjustment = self.spacing_volume_adjustment || 0.90
-    default_shipping_receptacle.estimate_per_box_quantity(product, adjustment: spacing_volume_adjustment || 0.90)
+    receptacle.estimate_per_box_quantity(product, adjustment: spacing_volume_adjustment || 0.90)
   end
 
   def packaging_cost

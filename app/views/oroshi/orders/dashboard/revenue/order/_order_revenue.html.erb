@@ -21,23 +21,24 @@
   <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.labels.unit_price') %>"
         data-controller="tippy"
         data-tippy-content="<%= t('oroshi.orders.dashboard.labels.unit_price_label') %>">
-        <%= order.sale_price_per_item %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+        <%= t("oroshi.orders.dashboard.yen_amount", amount: order.sale_price_per_item) %>
   </span>
 </div>
 <div class="input-group input-group-sm justify-content-center align-middle place-items-center flex-nowrap">
   <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.financials.subtotal') %>"
         data-controller="tippy"
         data-tippy-content="<%= t('oroshi.orders.dashboard.financials.order_revenue_subtotal_tooltip') %>">
-        = <%= yenify(order.revenue) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+        = <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(order.revenue)) %>
   </span>
   <span class="input-group-text px-2 py-1" alt="<%= t('oroshi.orders.dashboard.labels.commission_rate') %>"
         data-controller="tippy"
         data-tippy-content="<%= t('oroshi.orders.dashboard.labels.commission_rate_tooltip', handle: buyer.handle) %>">
-        x <%= buyer.commission_percentage %> =
+        − <%= number_to_percentage(buyer.commission_percentage, precision: 2, strip_insignificant_zeros: true) %> =
   </span>
   <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.total_before_expenses') %>"
         data-controller="tippy"
         data-tippy-content="<%= t('oroshi.orders.dashboard.financials.total_before_expenses_tooltip') %>">
-        <%= yenify(order.revenue_minus_handling) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+        <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(order.revenue_minus_handling)) %>
   </span>
+</div>
 </div>

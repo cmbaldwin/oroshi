@@ -9,3 +9,7 @@ ja:
       file_label: "ファイル"
       password_label: "パスワード"
       browser_notice: "注意: 受信者のブラウザやメールアプリケーションにより、表示が若干異なる場合があります。"
+      subject: "%{micro_region} 支払い明細書（%{date_range}）"
+      header: "【 %{date_range} 】の 支払い明細書"
+      postal_code: "〒%{postal_code}"
+      mail: "メール: %{mail}"

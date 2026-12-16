@@ -38,7 +38,7 @@
             class: "form-control form-control-sm",
             data: {
                 controller: "flatpickr",
-                init_date_time: params[:deposit_date] || Time.zone.today
+                init_date_time: @payment_receipt.deposit_date || Time.zone.today
               } %>
 </div>
 
@@ -48,7 +48,7 @@
             class: "form-control form-control-sm",
             data: {
                 controller: "flatpickr",
-                init_date_time: params[:issue_date] || Time.zone.today
+                init_date_time: @payment_receipt.issue_date || Time.zone.today
               } %>
 </div>
 
@@ -58,7 +58,7 @@
     <%= form.text_field :deadline_date,
                         class: 'form-control form-control-sm', 
                         data: { controller: 'flatpickr', 
-                        init_date_time: params[:deadline_date] || nil,
+                        init_date_time: @payment_receipt.deadline_date,
                         oroshi__payment_receipts__dashboard_target: 'orderSelectDatePicker', 
                         action: 'change->oroshi--payment-receipts--dashboard#filterOrdersByEndDate:prevent' } %>
 </div>
@@ -68,9 +68,12 @@
         <%= label_with_validation_warning(form, :order_ids, @payment_receipt, false) %>
     </div>
     <div>
-        <%= form.collection_select :order_ids, 
-                                    @payment_receipt.buyer&.outstanding_payment_orders&.sort_by(&:shipping_date) || [], 
-                                    :id, :to_s, {}, multiple: true, class: 'form-select p-1', 
+        <%# Unpaid orders plus the ones already on this receipt, so editing keeps them. %>
+        <% order_options = ((@payment_receipt.persisted? ? @payment_receipt.orders.to_a : []) +
+                            Array(@payment_receipt.buyer&.outstanding_payment_orders)).uniq.sort_by { |o| [ o.shipping_date, o.id ] } %>
+        <%= form.collection_select :order_ids, order_options, :id, :to_s,
+                                    { selected: @selected_order_ids || @payment_receipt.order_ids },
+                                    multiple: true, size: 8, class: 'form-select p-1',
                                     data: { oroshi__payment_receipts__dashboard_target: "orderIdsSelect" } %>
     </div>
 </div>
@@ -80,13 +83,13 @@
     <div class="d-flex gap-2 justify-content-start justify-items-center align-middle mb-2">
         <%= label_with_validation_warning(form, :total, @payment_receipt, false) %>
         <%= form.number_field :total, class: 'form-control p-1 text-end',
-                            value: @payment_receipt.total.zero? ? 0 : @payment_receipt.total,
+                            value: @payment_receipt.total.to_d.zero? ? 0 : @payment_receipt.total,
                             data: { oroshi__payment_receipts__dashboard_target: 'total',
                                     action: "oroshi--payment-receipts--dashboard#depositChange" }  %>
     </div>
 
     <div class="d-flex flex-column gap-2 justify-content-end justify-items-end align-middle text-right mb-2" data-oroshi--payment-receipts--dashboard-target="adjustments">
-        <div class="adjustments d-flex flex-column gap-2 justify-content-end justify-items-end align-middle text-right mb-2" data-oroshi--payment-receipts--dashboard-target="adjustments">
+        <div class="adjustments d-flex flex-column gap-2 justify-content-end justify-items-end align-middle text-right mb-2">
             <% if @payment_receipt.payment_receipt_adjustments.any? %>
             <%= form.fields_for :payment_receipt_adjustments do |adjustment_form| %>
             <%= render 'payment_receipt_adjustment_fields', form: adjustment_form %>
@@ -106,7 +109,7 @@
     <div class="d-flex gap-2 justify-content-start justify-items-center align-middle mb-2">
         <%= label_with_validation_warning(form, :deposit_total, @payment_receipt, false) %>
         <%= form.number_field :deposit_total, class: 'form-control p-1 text-end',
-                            value: @payment_receipt.deposit_total.zero? ? 0 : @payment_receipt.deposit_total,
+                            value: @payment_receipt.deposit_total.to_d.zero? ? 0 : @payment_receipt.deposit_total,
                             data: { oroshi__payment_receipts__dashboard_target: 'depositTotal' }, readonly: true %>
     </div>
 

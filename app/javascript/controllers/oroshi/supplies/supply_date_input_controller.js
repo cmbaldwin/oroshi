@@ -38,7 +38,8 @@ export default class extends Controller {
     if (!this.supplierColumn || !this.targetFrame) return;
 
     // get index of self as inputs from closest .supplier-column, and find that same index within all supplier columns, add them together and put it in the same index on .subtotal-column
-    const index = Array.from(this.supplierColumn.querySelectorAll("form")).indexOf(this.inputTarget.form);
+    // Count quantity inputs, not forms: disabled "／" placeholders have no form but still take a row.
+    const index = Array.from(this.supplierColumn.querySelectorAll("input.quantity.form-control")).indexOf(this.inputTarget);
     if (index < 0) return;
 
     const supplierColumns = Array.from(this.targetFrame.querySelectorAll(".supplier-column"));

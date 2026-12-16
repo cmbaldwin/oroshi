@@ -1,0 +1,137 @@
+ja:
+  oroshi:
+    onboarding:
+      # Column headings shared by the record tables of every step.
+      columns:
+        name: "名前"
+        handle: "ハンドル"
+        entity_type: "形態"
+        commission: "手数料"
+        units: "単位"
+        supply_type: "材料タイプ"
+        dimensions: "寸法"
+        product: "商品"
+        content_volume: "内容量"
+        origin: "産地"
+        organization: "組織"
+        organization_name: "組織名"
+        number: "番号"
+        company_name: "会社名"
+        representative: "代表者"
+        region: "地域"
+        reception_times: "入荷時間帯"
+        daily_cost: "日次コスト"
+        receptacle_cost: "容器単価"
+        cost: "コスト"
+        bundle_quantity: "括り数"
+        interior_dimensions: "内寸"
+        liquid: "液体"
+        variation_name: "品種名"
+        default_container_count: "既定容器数"
+        supplier: "仕入先"
+      # Placeholders and help text for each step's form fields.
+      steps:
+        company_info:
+          placeholders:
+            postal_code: "〇〇〇-〇〇〇〇"
+            address: "〇〇県〇〇市〇〇町〇〇-〇〇-〇〇"
+            phone: "〇〇〇-〇〇〇-〇〇〇〇"
+            fax: "〇〇〇-〇〇〇-〇〇〇〇"
+            mail: "info@domain.com"
+            web: "www.domain.com"
+            invoice_number: "T1234567890123"
+        supply_reception_time:
+          placeholders:
+            time_qualifier: "例: 朝一、午前中、午後"
+            hour: "8"
+        supplier_organization:
+          placeholders:
+            entity_name: "例: ○○組合、△△株式会社"
+            micro_region: "例: 浜松市"
+            invoice_number: "例: T1234567890123"
+            fax: "例: 053-XXX-XXXX"
+          hints:
+            invoice_number: "インボイス登録番号（適格請求書発行事業者登録番号）"
+            supply_reception_time_ids: "この仕入先組織が利用する入荷時間帯を選択してください。"
+        supplier:
+          placeholders:
+            supplier_number: "例: 1"
+            company_name: "例: 山田農園"
+            representatives: "例: 山田太郎"
+            invoice_number: "例: T1234567890123"
+          hints:
+            supplier_number: "1〜19の番号。丸付き数字として表示されます。"
+            invoice_number: "インボイス登録番号（適格請求書発行事業者登録番号）"
+        supply_type:
+          placeholders:
+            name: "例: みかん、レモン、海苔"
+            units: "例: kg、個、枚"
+            handle: "例: mikan、lemon、nori"
+          hints:
+            units: "数量を計る単位（kg、個、本など）"
+            handle: "システム識別子（英数字、アンダースコアのみ）"
+        supply_type_variation:
+          placeholders:
+            name: "例: 早生、青島"
+            default_container_count: "例: 1"
+          hints:
+            default_container_count: "1回の入荷に含まれる標準的な容器数"
+            supplier_ids: "この品種を取り扱う仕入先を選択してください。"
+        buyer:
+          placeholders:
+            name: "例: 東京青果市場"
+            handle: "例: tokyo_market"
+            handling_cost: "0"
+            daily_cost: "0"
+            optional_cost: "0"
+            commission_percentage: "例: 8.5"
+          hints:
+            handle: "システム識別子（英数字、アンダースコアのみ）"
+            color: "ダッシュボードでの表示に使用"
+        product:
+          placeholders:
+            name: "例: みかんM（5kg）"
+            units: "例: 箱、袋、パック"
+          hints:
+            units: "販売時の単位（箱、袋など）"
+            no_supply_types: "材料タイプが登録されていません"
+        product_variation:
+          placeholders:
+            name: "例: 5kg箱（静岡産）"
+            handle: "例: mikan_5kg_shizuoka"
+            primary_content_volume: "例: 5"
+            shelf_life: "例: 14"
+          hints:
+            primary_content_volume: "商品1つあたりの材料量（材料タイプの単位で）"
+            production_zone_ids: "この商品が生産される地域を選択してください（必須）"
+        shipping_organization:
+          placeholders:
+            name: "例: ヤマト運輸、佐川急便"
+            handle: "例: yamato、sagawa"
+          hints:
+            handle: "システム識別子（英数字、アンダースコアのみ）"
+        shipping_method:
+          placeholders:
+            name: "例: 宅配便、クール便"
+            handle: "例: takuhai、cool"
+            daily_cost: "0"
+            per_shipping_receptacle_cost: "0"
+            per_freight_unit_cost: "0"
+          hints:
+            daily_cost: "1日あたりの固定コスト"
+            per_shipping_receptacle_cost: "発送容器1個あたりのコスト"
+            per_freight_unit_cost: "貨物1単位あたりのコスト"
+            buyer_ids: "この配送方法を利用できる販売先を選択してください。"
+        shipping_receptacle:
+          placeholders:
+            name: "例: Sサイズ箱、みかん専用箱"
+            handle: "例: box_s、mikan_box"
+            cost: "0"
+            default_freight_bundle_quantity: "例: 10"
+          hints:
+            default_freight_bundle_quantity: "1括り（パレットなど）に含まれる標準的な容器数"
+        order_category:
+          placeholders:
+            name: "例: 通常、急ぎ、予約"
+          hints:
+            color: "注文一覧での表示に使用"

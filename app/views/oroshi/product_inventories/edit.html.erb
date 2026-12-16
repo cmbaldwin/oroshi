@@ -22,7 +22,7 @@
     <% end %>
 
     <div class="input-group input-group-sm">
-      <span class="input-group-text">在庫数量</span>
+      <span class="input-group-text"><%= t('oroshi.product_inventories.inventory_quantity') %></span>
       <%= form.number_field :quantity, class: 'form-control text-end' %>
       <span class="input-group-text"><%= @product_inventory.product_variation.product.units %></span>
       <%= form.submit t('common.buttons.update'), class: 'btn btn-sm btn-secondary border' %>

@@ -61,6 +61,41 @@ class Oroshi::Documents::OrderDocumentTest < ActiveSupport::TestCase
     assert_operator data[:rows].size, :>=, 1
   end
 
+  test "buyer category select adds that category's buyers of the organization and keeps buyers with orders" do
+    category = create(:oroshi_buyer_category)
+    organization_method = @order.shipping_method
+    empty_in_category = categorized_buyer_for(organization_method, category)
+    empty_outside = create(:oroshi_buyer, shipping_methods: [ organization_method ])
+    other_method = create(:oroshi_shipping_method, shipping_organization: create(:oroshi_shipping_organization))
+    other_organization_buyer = categorized_buyer_for(other_method, category)
+
+    handles = document("shipping_chart", print_empty_buyers: category.id.to_s).data[:rows].map { |row| row[:handle] }
+
+    assert_includes handles, @order.buyer.handle
+    assert_includes handles, empty_in_category.handle
+    assert_not_includes handles, empty_outside.handle
+    assert_not_includes handles, other_organization_buyer.handle
+  end
+
+  test "buyer_category_ids option narrows the orders like the dashboard filter" do
+    category = create(:oroshi_buyer_category)
+    categorized_buyer = categorized_buyer_for(@order.shipping_method, category)
+    categorized_order = create(:oroshi_order, shipping_date: @date, buyer: categorized_buyer,
+                                              shipping_method: @order.shipping_method)
+
+    data = Oroshi::Documents::OrderDocument.new(@date.to_s, "shipping_list", @shipping_organization.id, nil,
+                                                { "buyer_category_ids" => [ category.id.to_s ] }).data
+    handles = data[:rows].map { |row| row[:buyer] }.uniq
+
+    assert_not_equal @order.buyer_id, categorized_order.buyer_id
+    assert_equal [ categorized_buyer.handle ], handles
+    assert_includes data[:meta][:subtitle].to_s, category.name
+  end
+
+  def categorized_buyer_for(shipping_method, category)
+    create(:oroshi_buyer, shipping_methods: [ shipping_method ]).tap { |buyer| buyer.buyer_categories << category }
+  end
+
   test "rejects unknown document types" do
     assert_raises(ArgumentError) { document("receipt") }
   end

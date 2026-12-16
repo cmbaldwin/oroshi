@@ -1,0 +1,18 @@
+<%= render layout: "oroshi/help/shell", locals: { current_slug: @page.slug, toc: @page.toc, title: @page.title } do %>
+  <%= render "oroshi/help/article_header", page: @page %>
+  <%= render "oroshi/help/article", page: @page %>
+  <nav class="oroshi-help-pager" aria-label="<%= t('oroshi.help.page.sections') %>">
+    <% if @previous %>
+    <%= link_to help_url_for(@previous.slug), class: "oroshi-help-pager-link prev", rel: "prev" do %>
+      <small><i class="bi bi-arrow-left" aria-hidden="true"></i> <%= t("oroshi.help.page.previous") %></small>
+      <span><%= @previous.title %></span>
+    <% end %>
+    <% end %>
+    <% if @next %>
+    <%= link_to help_url_for(@next.slug), class: "oroshi-help-pager-link next", rel: "next" do %>
+      <small><%= t("oroshi.help.page.next") %> <i class="bi bi-arrow-right" aria-hidden="true"></i></small>
+      <span><%= @next.title %></span>
+    <% end %>
+    <% end %>
+  </nav>
+<% end %>

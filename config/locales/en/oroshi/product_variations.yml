@@ -12,4 +12,5 @@ en:
         title: Edit product variation of %{name}
         no_variations_warning: No product variations yet. Please add one first.
       index:
+        title_for_product: "%{model_name} of %{product}"
         no_variations_warning: No product variations yet. Please add one first.

@@ -11,14 +11,15 @@
         </div>
         <% if @unique_buyers_with_outstanding_payments.any? %>
         <div class="list-group mb-3 overflow-auto border" style="max-height: 70vh;">
+            <% active_buyer_id = local_assigns[:active_buyer_id] || @unique_buyers_with_outstanding_payments.first&.id %>
             <% @unique_buyers_with_outstanding_payments.each do |buyer| %>
             <% link_class = 'list-group-item list-group-item-action d-flex justify-content-between align-items-start' %>
-            <% link_class += ' active' if @unique_buyers_with_outstanding_payments.first == buyer %>
+            <% link_class += ' active' if buyer.id == active_buyer_id %>
             <%= link_to oroshi_payment_receipts_buyer_outstanding_path(buyer),
                       class: link_class,
                       data: {
                         turbo_frame: 'buyer_payment_entry',
-                        action: 'oroshi--orders--payment-receipts-dashboard#toggleActiveListItem:passive'
+                        action: 'oroshi--payment-receipts--dashboard#toggleActiveListItem:passive'
                       } do %>
             <div class="me-auto d-flex align-middle align-items-center">
                 <%= render 'oroshi/shared/color_circle', color: buyer.color %>

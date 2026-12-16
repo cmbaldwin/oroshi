@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_04_062157) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -150,6 +150,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_04_062157) do
     t.datetime "created_at", null: false
     t.date "end_date"
     t.integer "invoice_layout"
+    t.string "paper"
     t.datetime "send_at"
     t.boolean "send_email"
     t.datetime "sent_at"

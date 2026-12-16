@@ -1,5 +1,5 @@
 <!doctype html>
-<html dir="ltr" lang="ja" class="h-100">
+<html dir="ltr" lang="<%= I18n.locale %>" class="h-100">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="description" content="<%= t('layouts.application.description') %>">
 <meta name="author" content="Cody Baldwin">
@@ -42,7 +42,7 @@
     <%= yield :head %>
 </head>
 
-<body data-spy="scroll" class="d-flex flex-column h-100" data-oroshi-mount-path="<%= oroshi_mount_path %>">
+<body data-spy="scroll" class="d-flex flex-column h-100" data-oroshi-mount-path="<%= oroshi_mount_path %>" data-oroshi-help-url="<%= help_url_for_screen %>">
     <%= render partial: 'layouts/shared/navbar' %>
 
     <%# Demo account indicator banner %>
@@ -91,10 +91,13 @@
     <% end %>
 
     <main class="flex-shrink-0">
+        <%# Job progress messages: only for hosts that ship a ::Message model (and their messages controller) %>
+        <% if Oroshi::JobMessage.available? %>
         <div id="messages-container" data-controller="messages" data-user-id="<%= current_user.id if user_signed_in? %>" class="d-flex overflow-x-auto overflow-y-visible bg-light mb-3 p-1" data-turbo-permanent>
             <%= turbo_frame_tag 'messages', class: 'd-flex flex-nowrap', data: { messages_target: 'messagesList' } do %>
             <% end %>
         </div>
+        <% end %>
 
         <%= yield %>
 
@@ -110,8 +113,10 @@
         </div>
         <% end %>
 
-        <% if user_signed_in? %>
-        <div id="notifications" data-turbo-permanent>
+        <%# Shown to signed-out visitors too (sign-in errors, access notices). Not
+            turbo-permanent: a permanent element keeps the previous page's copy, so a
+            flash set by a redirect (e.g. an access denial) would never appear. %>
+        <div id="notifications">
             <!-- Alerts -->
             <% if notice %>
             <div class="container notice_container mt-2" data-controller="notification" data-notification-delay-value="3000">
@@ -130,7 +135,6 @@
             </div>
             <% end %>
         </div>
-        <% end %>
     </main>
 
     <%= render 'layouts/shared/footer' %>

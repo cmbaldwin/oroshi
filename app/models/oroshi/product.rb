@@ -38,12 +38,14 @@ class Oroshi::Product < ApplicationRecord
   end
 
   def material_cost(shipping_receptacle, item_quantity: 1, receptacle_quantity: @receptacle_quantity,
-                    freight_quantity: nil, init_value: 0, shown_work: nil)
+                    freight_quantity: nil, init_value: 0, shown_work: nil, product_variation: nil)
     @quantity = item_quantity
+    @product_variation = product_variation
     @shown_work = shown_work
     @receptacle_quantity = receptacle_quantity
     @per_box = @quantity / @receptacle_quantity if receptacle_quantity&.positive?
-    @per_box ||= shipping_receptacle.estimate_per_box_quantity(self)
+    @per_box ||= product_variation&.find_per_box_quantity(shipping_receptacle) ||
+                 shipping_receptacle.estimate_per_box_quantity(self)
     @per_box = 1 if @per_box&.zero?
     @per_freight = shipping_receptacle.default_freight_bundle_quantity
     @freight_quantity = freight_quantity
@@ -77,7 +79,7 @@ class Oroshi::Product < ApplicationRecord
     when "freight"
       calculate_freight_cost(material, sum)
     when "supply_type_unit"
-      calculate_supply_type_unit_cost(material, sum, primary_content_volume)
+      calculate_supply_type_unit_cost(material, sum)
     end
   end
 
@@ -106,11 +108,14 @@ class Oroshi::Product < ApplicationRecord
     sum + change
   end
 
-  def calculate_supply_type_unit_cost(material, sum, primary_content_volume)
-    change = material.cost / primary_content_volume * @quantity
+  # Cost per supply type unit (e.g. per kg): each item holds the variation's primary content
+  # volume, in those units. Without a variation there is no volume to price, so it adds nothing.
+  def calculate_supply_type_unit_cost(material, sum)
+    volume = @product_variation&.primary_content_volume.to_f
+    change = material.cost * volume * @quantity
     update_shown_work(material,
                       "商品供給種類単位のコスト: #{change}",
-                      "#{material.cost} / #{primary_content_volume} * #{@quantity}")
+                      "#{material.cost} * #{volume} * #{@quantity}")
     sum + change
   end
 

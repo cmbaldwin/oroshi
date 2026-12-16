@@ -1,7 +1,11 @@
 <div class="d-flex gap-2 justify-content-end justify-items-end align-middle mb-2" data-oroshi--payment-receipts--dashboard-target="adjustment">
     <div class="d-flex gap-2 justify-content-end justify-items-center align-middle">
         <%= label_with_validation_warning(form, :payment_receipt_adjustment_type_id, @payment_receipt, false) %>
-        <%= form.collection_select :payment_receipt_adjustment_type_id, Oroshi::PaymentReceiptAdjustmentType.all, :id, :name, class: 'form-select p-1' %>
+        <%# Active types only, plus the type already chosen on a saved adjustment. %>
+        <% adjustment_types = Oroshi::PaymentReceiptAdjustmentType.active
+                                .or(Oroshi::PaymentReceiptAdjustmentType.where(id: form.object.payment_receipt_adjustment_type_id))
+                                .order(:id) %>
+        <%= form.collection_select :payment_receipt_adjustment_type_id, adjustment_types, :id, :name, {}, { class: 'form-select p-1' } %>
     </div>
 
     <div class="d-flex gap-2 justify-content-end justify-items-center align-middle">

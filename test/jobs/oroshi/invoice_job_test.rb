@@ -34,6 +34,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:purge)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
+    invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).with(1).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
@@ -71,6 +72,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:purge)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
+    invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
@@ -104,6 +106,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.expects(:purge)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
+    invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
@@ -137,6 +140,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:purge)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
+    invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.expects(:new).twice.returns(oroshi_invoice)
 
@@ -170,6 +174,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:purge)
     invoices_attachment.expects(:attach).twice.returns([ invoice_record ])
 
+    invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 
@@ -204,6 +209,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoices_attachment.stubs(:purge)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
+    invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
 

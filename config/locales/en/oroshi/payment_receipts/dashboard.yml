@@ -1,5 +1,27 @@
 en:
+  activerecord:
+    attributes:
+      oroshi/payment_receipt_adjustment_type:
+        active: "Use in payment entry"
   oroshi:
     payment_receipts:
       dashboard:
         no_outstanding_buyers: No payment receipt records
+      index:
+        page_title: "Oroshi - Payments"
+      entry:
+        title: "Payment Entry"
+        receipt_number: "Payment Receipt No. %{id}"
+        back_to_search: "Back to search results"
+        linked_orders:
+          one: "%{count} linked order"
+          other: "%{count} linked orders"
+      create:
+        success: "Payment receipt (No. %{id}) recorded."
+      update:
+        success: "Payment receipt (No. %{id}) updated."
+      destroy:
+        success: "Payment receipt (No. %{id}) deleted. Its orders are unpaid again."
+      messages:
+        save_failed: "The payment receipt could not be saved. Please check the form."
+        delete_confirm: "Delete this payment receipt? Its orders will be marked unpaid again."

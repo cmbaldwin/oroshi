@@ -8,7 +8,7 @@
 
     <ul>
         <% @product_variation.errors.full_messages.each do |message| %>
-        <li><%= message %></li>x
+        <li><%= message %></li>
         <% end %>
     </ul>
 </div>
@@ -30,7 +30,7 @@
         <%= label_with_validation_warning(form, :product_id, @product_variation) %>
         <%= form.select :product_id, 
                   @products.map { |p| [p.name, p.id] }, 
-                  { selected: @product_variation.product_id || '1', prompt: t('oroshi.product_variations.form.select_prompt') },
+                  { selected: @product_variation.product_id || @product&.id, prompt: t('oroshi.product_variations.form.select_prompt') },
                   { class: 'form-select form-select-sm',
                     data: {
                       action: 'change->oroshi--product-variations--form#updatePackagings'
@@ -70,20 +70,21 @@
     <div class="country-subregion-select d-flex flex-fill place-items-center justify-content-around align-middle gap-2">
         <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
             <%= label_with_validation_warning(form, :primary_content_country_id, @product_variation) %>
-            <%= form.select :primary_content_country_id, 
-                    Carmen::Country.all.map { |c| [c.name, c.numeric_code] }, 
-                    { selected: '392', prompt: t('oroshi.product_variations.form.select_prompt') },
+            <%= form.select :primary_content_country_id,
+                    Oroshi::Address.country_options,
+                    { selected: @product_variation.primary_content_country_id || Oroshi::Address::DEFAULT_COUNTRY_ID,
+                      prompt: t('oroshi.product_variations.form.select_prompt') },
                     { class: 'form-select form-select-sm',
                       data: {
-                        action: 'change->oroshi--dashboard#updateSubregions'
+                        action: 'change->oroshi--dashboard#updateSubregions',
+                        subregions_url: oroshi_dashboard_subregions_path
                       } } %>
         </div>
 
         <div class="subregion-select d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
             <%= label_with_validation_warning(form, :primary_content_subregion_id, @product_variation) %>
-            <%= form.select :primary_content_subregion_id, 
-                    Carmen::Country.coded('JP').subregions
-                      .map{ |s| [s.name, s.code] }, 
+            <%= form.select :primary_content_subregion_id,
+                    Oroshi::Address.subregion_options(@product_variation.primary_content_country_id || Oroshi::Address::DEFAULT_COUNTRY_ID),
                     { prompt: t('oroshi.product_variations.form.select_prompt') },
                     { class: 'form-select form-select-sm' } %>
         </div>

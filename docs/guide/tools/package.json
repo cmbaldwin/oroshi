@@ -1,0 +1,18 @@
+{
+  "name": "oroshi-guide-recorder",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Records the Oroshi user-guide tutorial videos (Playwright + ffmpeg).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "record": "node record.mjs",
+    "transcode": "node transcode.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

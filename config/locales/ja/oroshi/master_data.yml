@@ -1,0 +1,11 @@
+ja:
+  oroshi:
+    master_data:
+      no_records_warning: "%{model_name}が登録されていません。まずは%{model_name}を登録してください。"
+      skipped_locked_supplies: "ロックされた供給%{count}件はスキップされました（仕切り書が作成・送信済みのため）。"
+      packagings:
+        all_products: "全ての商品"
+  activerecord:
+    attributes:
+      oroshi/packaging:
+        product_id: "対象商品"

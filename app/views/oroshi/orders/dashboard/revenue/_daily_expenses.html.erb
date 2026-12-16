@@ -33,7 +33,7 @@
                     <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>"
                           data-controller="tippy"
                           data-tippy-content="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>">
-                          - <%= yenify(buyer.daily_cost) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                          - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(buyer.daily_cost)) %>
                     </span>
                   </div>
                 </div>
@@ -52,7 +52,7 @@
             <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>"
                   data-controller="tippy"
                   data-tippy-content="<%= t('oroshi.orders.dashboard.financials.buyer_daily_cost_subtotal') %>">
-                  - <%= yenify(@buyer_daily_cost_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                  - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(@buyer_daily_cost_total)) %>
             </span>
           </div>
         </div>
@@ -88,7 +88,7 @@
                       <span class="input-group-text px-2 py-1 fw-bold" alt="<%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>"
                             data-controller="tippy"
                             data-tippy-content="<%= t('oroshi.orders.dashboard.financials.daily_cost_subtotal') %>">
-                            - <%= yenify(shipping_method.daily_cost) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                            - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(shipping_method.daily_cost)) %>
                       </span>
                     </div>
                   </div>
@@ -107,7 +107,7 @@
               <span class="input-group-text px-2 py-1 fw-bold fs-6" alt="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>"
                     data-controller="tippy"
                     data-tippy-content="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>">
-                    - <%= yenify(@shipping_method_costs_total) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+                    - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(@shipping_method_costs_total)) %>
               </span>
             </div>
           </div>
@@ -130,7 +130,7 @@
               data-controller="tippy"
               data-tippy-content="<%= t('oroshi.orders.dashboard.financials.shipping_method_daily_cost_subtotal') %>">
               <% total_extra_costs = @buyer_daily_cost_total + @shipping_method_costs_total %>
-              - <%= yenify(total_extra_costs) %> <%= t('oroshi.orders.dashboard.yen_suffix') %>
+              - <%= t("oroshi.orders.dashboard.yen_amount", amount: yenify(total_extra_costs)) %>
         </span>
       </div>
     </div>

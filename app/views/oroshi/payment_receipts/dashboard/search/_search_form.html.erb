@@ -1,41 +1,44 @@
-<div class="card m-3">
-    <div class="card-header bg-info text-white">
-        <%= t('.payment_receipt_search') %>
+<div class="mx-3 mt-3 rounded-3 border border-2 overflow-hidden" style="border-color: #4ecdc4 !important; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
+    <div class="px-3 py-2 text-white" style="background: linear-gradient(135deg, #4ecdc4 0%, #6ba3d4 100%);">
+        <span class="fw-semibold"><%= t('.payment_receipt_search') %></span>
     </div>
-    <%= search_form_for @q, url:  oroshi_payment_receipts_search_path, method: :get do |f| %>
-    <div class="card-body d-flex flex-column">
-        <div class="d-flex flex-wrap mb-3">
-            <div class="p-2">
-                <%= f.label :deposit_date_gteq, t('.deposit_date_gteq'), class: 'form-label' %>
-                <%= f.text_field :deposit_date_gteq, 
+    <%= search_form_for @q, url: oroshi_payment_receipts_search_path, method: :get do |f| %>
+    <div class="p-3">
+        <div class="row g-3 mb-3">
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label small fw-semibold text-muted mb-1"><%= t('.deposit_date_gteq') %></label>
+                <%= f.text_field :deposit_date_gteq,
                         class: "form-control form-control-sm text-center",
                         data: {
                             controller: "flatpickr",
                             init_date_time: params[:deposit_date_gteq]
                           } %>
-
-                <%= f.label :deposit_date_lteq, t('.deposit_date_lteq'), class: 'form-label' %>
-                <%= f.text_field :deposit_date_lteq, 
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label small fw-semibold text-muted mb-1"><%= t('.deposit_date_lteq') %></label>
+                <%= f.text_field :deposit_date_lteq,
                         class: "form-control form-control-sm text-center",
                         data: {
                             controller: "flatpickr",
                             init_date_time: params[:deposit_date_lteq]
                           } %>
             </div>
-            <div class="p-2">
-                <%= f.label :buyer_id_in, Oroshi::Buyer.model_name.human, class: 'form-label' %>
-                <%= f.select :buyer_id_in, 
-                    @buyers.map { |buyer| [buyer.name, buyer.id] }, 
-                    { }, 
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::Buyer.model_name.human %></label>
+                <%= f.select :buyer_id_in,
+                    @buyers.map { |buyer| [buyer.name, buyer.id] },
+                    { },
                     { multiple: true, class: 'form-select form-select-sm' } %>
             </div>
-            <div class="p-2">
-                <%= f.label :id_eq, Oroshi::PaymentReceipt.human_attribute_name(:id), class: 'form-label' %>
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label small fw-semibold text-muted mb-1"><%= Oroshi::PaymentReceipt.human_attribute_name(:id) %></label>
                 <%= f.text_field :id_eq, class: 'form-control form-control-sm' %>
             </div>
         </div>
-        <div class="d-flex justify-content-start">
-            <%= f.submit class: 'btn btn-secondary' %>
+
+        <%# Submit %>
+        <div class="d-flex gap-2 pt-2 border-top border-opacity-25">
+            <%= f.submit class: 'btn btn-primary btn-sm px-4' %>
         </div>
     </div>
     <% end %>

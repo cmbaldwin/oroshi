@@ -36,11 +36,11 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>商品</th>
-              <th>名前</th>
-              <th>ハンドル</th>
-              <th>内容量</th>
-              <th>産地</th>
+              <th><%= t('oroshi.onboarding.columns.product') %></th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
+              <th><%= t('oroshi.onboarding.columns.handle') %></th>
+              <th><%= t('oroshi.onboarding.columns.content_volume') %></th>
+              <th><%= t('oroshi.onboarding.columns.origin') %></th>
               <th></th>
             </tr>
           </thead>
@@ -78,11 +78,11 @@
     <div class="card-header">
       <h5 class="mb-0"><%= t('oroshi.onboarding.messages.add_new_product_variation') %></h5>
     </div>
-    <div class="card-body" data-controller="oroshi--dashboard">
+    <div class="card-body" data-controller="oroshi--dashboard" data-oroshi--dashboard-subregions-url-value="<%= oroshi_dashboard_subregions_path %>">
       <%= f.fields_for :product_variation do |pv| %>
         <div class="row">
           <div class="col-md-4 mb-3">
-            <%= pv.label :product_id, '商品 *', class: 'form-label' %>
+            <%= pv.label :product_id, "#{Oroshi::ProductVariation.human_attribute_name(:product_id)} *", class: 'form-label' %>
             <%= pv.select :product_id,
                          products.map { |p| [p.name, p.id] },
                          { selected: product&.id },
@@ -90,17 +90,17 @@
           </div>
 
           <div class="col-md-4 mb-3">
-            <%= pv.label :name, '名前 *', class: 'form-label' %>
+            <%= pv.label :name, "#{Oroshi::ProductVariation.human_attribute_name(:name)} *", class: 'form-label' %>
             <%= pv.text_field :name,
-                             placeholder: '例: 5kg箱（静岡産）',
+                             placeholder: t('.placeholders.name'),
                              required: product_variations.empty?,
                              class: 'form-control' %>
           </div>
 
           <div class="col-md-4 mb-3">
-            <%= pv.label :handle, 'ハンドル *', class: 'form-label' %>
+            <%= pv.label :handle, "#{Oroshi::ProductVariation.human_attribute_name(:handle)} *", class: 'form-label' %>
             <%= pv.text_field :handle,
-                             placeholder: '例: mikan_5kg_shizuoka',
+                             placeholder: t('.placeholders.handle'),
                              required: product_variations.empty?,
                              class: 'form-control' %>
           </div>
@@ -108,18 +108,18 @@
 
         <div class="row">
           <div class="col-md-4 mb-3">
-            <%= pv.label :primary_content_volume, '内容量 *', class: 'form-label' %>
+            <%= pv.label :primary_content_volume, "#{Oroshi::ProductVariation.human_attribute_name(:primary_content_volume)} *", class: 'form-label' %>
             <%= pv.number_field :primary_content_volume,
                                min: 0.01,
                                step: 0.01,
-                               placeholder: '例: 5',
+                               placeholder: t('.placeholders.primary_content_volume'),
                                required: product_variations.empty?,
                                class: 'form-control' %>
-            <div class="form-text">商品1つあたりの材料量（材料タイプの単位で）</div>
+            <div class="form-text"><%= t('.hints.primary_content_volume') %></div>
           </div>
 
           <div class="col-md-4 mb-3">
-            <%= pv.label :default_shipping_receptacle_id, '発送容器 *', class: 'form-label' %>
+            <%= pv.label :default_shipping_receptacle_id, "#{Oroshi::ProductVariation.human_attribute_name(:default_shipping_receptacle_id)} *", class: 'form-label' %>
             <%= pv.select :default_shipping_receptacle_id,
                          shipping_receptacles.map { |sr| [sr.name, sr.id] },
                          { prompt: t('oroshi.onboarding.select_prompt') },
@@ -127,29 +127,30 @@
           </div>
 
           <div class="col-md-4 mb-3">
-            <%= pv.label :shelf_life, '賞味期限（日）', class: 'form-label' %>
+            <%= pv.label :shelf_life, "#{Oroshi::ProductVariation.human_attribute_name(:shelf_life)}", class: 'form-label' %>
             <%= pv.number_field :shelf_life,
                                min: 1,
-                               placeholder: '例: 14',
+                               placeholder: t('.placeholders.shelf_life'),
                                class: 'form-control' %>
           </div>
         </div>
 
         <div class="row country-subregion-select">
           <div class="col-md-6 mb-3">
-            <%= pv.label :primary_content_country_id, '産地（国） *', class: 'form-label' %>
+            <%= pv.label :primary_content_country_id, "#{Oroshi::ProductVariation.human_attribute_name(:primary_content_country_id)} *", class: 'form-label' %>
             <%= pv.select :primary_content_country_id,
-                         Carmen::Country.all.map { |c| [c.name, c.numeric_code] },
-                         { selected: '392' },
+                         Oroshi::Address.country_options,
+                         { selected: Oroshi::Address::DEFAULT_COUNTRY_ID },
                          { class: 'form-select',
                            required: product_variations.empty?,
-                           data: { action: 'change->oroshi--dashboard#updateSubregions' } } %>
+                           data: { action: 'change->oroshi--dashboard#updateSubregions',
+                                   subregions_url: oroshi_dashboard_subregions_path } } %>
           </div>
 
           <div class="col-md-6 mb-3 subregion-select">
-            <%= pv.label :primary_content_subregion_id, '産地（都道府県） *', class: 'form-label' %>
+            <%= pv.label :primary_content_subregion_id, "#{Oroshi::ProductVariation.human_attribute_name(:primary_content_subregion_id)} *", class: 'form-label' %>
             <%= pv.select :primary_content_subregion_id,
-                         Carmen::Country.coded('JP').subregions.map { |s| [s.name, s.code] },
+                         Oroshi::Address.subregion_options(Oroshi::Address::DEFAULT_COUNTRY_ID),
                          { prompt: t('oroshi.onboarding.select_prompt') },
                          { class: 'form-select', required: product_variations.empty? } %>
           </div>
@@ -157,7 +158,7 @@
 
         <% if production_zones.any? %>
           <div class="mb-3">
-            <%= pv.label :production_zone_ids, '生産地域 *', class: 'form-label' %>
+            <%= pv.label :production_zone_ids, "#{Oroshi::ProductVariation.human_attribute_name(:production_zone_ids)} *", class: 'form-label' %>
             <div class="row">
               <% production_zones.each do |zone| %>
                 <div class="col-md-4">
@@ -171,13 +172,13 @@
                 </div>
               <% end %>
             </div>
-            <div class="form-text">この商品が生産される地域を選択してください（必須）</div>
+            <div class="form-text"><%= t('.hints.production_zone_ids') %></div>
           </div>
         <% end %>
 
         <% if supply_type_variations.any? %>
           <div class="mb-3">
-            <%= pv.label :supply_type_variation_ids, '材料品種との紐付け', class: 'form-label' %>
+            <%= pv.label :supply_type_variation_ids, "#{Oroshi::ProductVariation.human_attribute_name(:supply_type_variation_ids)}", class: 'form-label' %>
             <div class="row">
               <% supply_type_variations.each do |stv| %>
                 <div class="col-md-4">

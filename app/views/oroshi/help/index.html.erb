@@ -1,0 +1,31 @@
+<%= render layout: "oroshi/help/shell", locals: { current_slug: "index", toc: @page&.toc || [], title: @page&.title } do %>
+  <% if @page %>
+    <%= render "oroshi/help/article_header", page: @page %>
+    <%= render "oroshi/help/article", page: @page %>
+  <% else %>
+    <h1 class="oroshi-guide-title"><%= t("oroshi.help.title") %></h1>
+    <p class="text-muted"><%= t("oroshi.help.page.empty") %></p>
+  <% end %>
+
+  <section class="oroshi-help-section-grid" aria-label="<%= t('oroshi.help.page.sections') %>">
+    <% Oroshi::Guide.sections.each do |section| %>
+    <% entries = section.entries.reject { |e| e.slug == "index" }.select { |e| Oroshi::Guide.available?(e.slug) } %>
+    <% next if entries.empty? %>
+    <div class="card oroshi-help-section-card">
+      <div class="card-body">
+        <h2 class="h6 card-title"><i class="bi bi-<%= section.icon %>" aria-hidden="true"></i> <%= section.title(I18n.locale) %></h2>
+        <ul class="list-unstyled mb-0">
+          <% entries.each do |entry| %>
+          <li>
+            <%= link_to help_url_for(entry.slug) do %>
+              <i class="bi bi-<%= entry.icon %>" aria-hidden="true"></i> <%= help_page_title(entry) %>
+              <% if entry.video %><i class="bi bi-play-circle-fill oroshi-help-video-icon" title="<%= t('oroshi.help.sidebar.video_badge') %>"></i><% end %>
+            <% end %>
+          </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+    <% end %>
+  </section>
+<% end %>

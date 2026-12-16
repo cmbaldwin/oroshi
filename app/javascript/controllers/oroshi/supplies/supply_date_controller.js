@@ -16,6 +16,10 @@ export default class extends Controller {
   }
 
   disconnect() {
+    if (this.boundKeydown) {
+      document.removeEventListener('keydown', this.boundKeydown);
+      this.boundKeydown = null;
+    }
     if (this.boundHistoryStateChanged) {
       window.removeEventListener('popstate', this.boundHistoryStateChanged);
     }
@@ -73,7 +77,8 @@ export default class extends Controller {
   }
 
   keyBindings() {
-    document.addEventListener('keydown', (event) => {
+    // Keep a reference so disconnect() can remove it (otherwise every visit adds another listener).
+    this.boundKeydown = (event) => {
       const currentInput = document.activeElement;
       if (!currentInput.classList.contains('form-control') && this.hasInputTarget) {
         return this.inputTargets[0].focus();
@@ -98,7 +103,8 @@ export default class extends Controller {
           // code for other keys
           break;
       }
-    });
+    };
+    document.addEventListener('keydown', this.boundKeydown);
   }
 
   changeColumn(event, currentInput, direction) {
@@ -114,7 +120,6 @@ export default class extends Controller {
 
     const targetInput = supplierColumns[targetIndex].querySelectorAll('.quantity.form-control')[currentInputIndex];
     // if target input is disabled try the next supplier column until we find an enabled input
-    console.log(targetInput);
     if (targetInput && targetInput.disabled) {
       this.changeColumn(event, targetInput, direction);
     } else if (targetInput) {

@@ -1,0 +1,54 @@
+en:
+  oroshi:
+    help:
+      title: "Help Center"
+      home: "Help"
+      navbar:
+        button: "Help"
+        tooltip: "Help for this screen"
+      footer:
+        link: "Help"
+      sidebar:
+        title: "User guide"
+        toggle: "Guide contents"
+        close: "Close"
+        video_badge: "Has a video"
+      search:
+        label: "Search the guide"
+        placeholder: "Search the guide…"
+        submit: "Search"
+        title: "Search results"
+        summary: "%{count} results for “%{query}”"
+        empty: "No pages match “%{query}”. Try different or shorter words."
+        prompt: "Type a keyword to search the whole guide."
+        all_results: "See all results"
+        no_results: "No matching pages"
+      toc:
+        title: "On this page"
+      page:
+        breadcrumb: "Breadcrumb"
+        open_screen: "Open %{screen}"
+        print: "Print"
+        view_source: "View this page's source on GitHub"
+        fallback_notice: "This page is not available in %{requested} yet, so the %{shown} version is shown."
+        previous: "Previous"
+        next: "Next"
+        sections: "Guide chapters"
+        empty: "The guide is being written."
+      language:
+        label: "Guide language"
+        ja: "日本語"
+        en: "English"
+      not_found:
+        title: "Page not found"
+        message: "We couldn't find that guide page. It may have moved or been renamed."
+        back: "Back to Help home"
+      video:
+        coming_soon: "Video coming soon"
+        open: "Open the video"
+      alerts:
+        note: "Note"
+        tip: "Tip"
+        important: "Important"
+        warning: "Warning"
+        caution: "Caution"

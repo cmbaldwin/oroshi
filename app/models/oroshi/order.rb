@@ -106,8 +106,10 @@ class Oroshi::Order < ApplicationRecord
     sale_price_per_item * item_quantity
   end
 
+  # Revenue after the buyer's commission. commission_percentage is a percent
+  # (5 = the buyer keeps 5%), so 10,000 with 5 gives 9,500.
   def revenue_minus_handling
-    revenue * buyer.commission_percentage
+    revenue * (1 - (buyer.commission_percentage.to_d / 100))
   end
 
   def expenses
@@ -187,7 +189,8 @@ class Oroshi::Order < ApplicationRecord
     product_cost = product&.material_cost(shipping_receptacle,
                                           item_quantity:,
                                           receptacle_quantity:,
-                                          freight_quantity:) || 0
+                                          freight_quantity:,
+                                          product_variation:) || 0
     packaging_cost = (product_variation&.packaging_cost || 0) * item_quantity
     receptacle_cost + product_cost + packaging_cost
   end
@@ -198,16 +201,19 @@ class Oroshi::Order < ApplicationRecord
   end
 
   def update_product_inventory
-    return unless shipped?
+    was_shipped = status_before_last_save == "shipped"
+    return unless shipped? || was_shipped
 
-    difference = previous_item_quantity - item_quantity
     # Use the order's product_inventory association, not product_variation's
     inventory = product_inventory
+    return if inventory.nil?
 
-    if status_before_last_save == "shipped" # Was already shipped, record difference
-      inventory.quantity += difference
-    else # Was moved to shipped, subtract quantity
-      inventory.quantity -= item_quantity
+    if shipped? && was_shipped # Was already shipped, record difference
+      inventory.quantity = [ inventory.quantity + (previous_item_quantity - item_quantity), 0 ].max
+    elsif shipped? # Was moved to shipped, subtract quantity
+      inventory.quantity = [ inventory.quantity - item_quantity, 0 ].max
+    else # Reverted from shipped back to estimate/confirmed, restore stock
+      inventory.quantity += previous_item_quantity
     end
     self.data = attributes
     inventory.save!

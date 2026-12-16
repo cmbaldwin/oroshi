@@ -94,7 +94,7 @@ class Oroshi::ProductionRequestsController < Oroshi::ApplicationController
                 Oroshi::Order.non_template.where(shipping_date: @date)
                              .includes(:product_inventory)
     end
-    @product_inventories = @orders.map(&:product_inventory).uniq
+    @product_inventories = @orders.map(&:product_inventory).compact.uniq
   end
 
   def product_inventory_params

@@ -17,10 +17,10 @@
         <table class="table table-sm mb-0">
           <thead>
             <tr>
-              <th>名前</th>
-              <th>単位</th>
-              <th>材料タイプ</th>
-              <th>寸法</th>
+              <th><%= t('oroshi.onboarding.columns.name') %></th>
+              <th><%= t('oroshi.onboarding.columns.units') %></th>
+              <th><%= t('oroshi.onboarding.columns.supply_type') %></th>
+              <th><%= t('oroshi.onboarding.columns.dimensions') %></th>
               <th></th>
             </tr>
           </thead>
@@ -66,31 +66,31 @@
     <%= f.fields_for :product do |p| %>
       <div class="row">
         <div class="col-md-4 mb-3">
-          <%= p.label :name, '名前 *', class: 'form-label' %>
+          <%= p.label :name, "#{Oroshi::Product.human_attribute_name(:name)} *", class: 'form-label' %>
           <%= p.text_field :name,
-                          placeholder: '例: みかんM（5kg）',
+                          placeholder: t('.placeholders.name'),
                           required: products.empty?,
                           class: 'form-control' %>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= p.label :units, '単位 *', class: 'form-label' %>
+          <%= p.label :units, "#{Oroshi::Product.human_attribute_name(:units)} *", class: 'form-label' %>
           <%= p.text_field :units,
-                          placeholder: '例: 箱、袋、パック',
+                          placeholder: t('.placeholders.units'),
                           required: products.empty?,
                           class: 'form-control' %>
-          <div class="form-text">販売時の単位（箱、袋など）</div>
+          <div class="form-text"><%= t('.hints.units') %></div>
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= p.label :supply_type_id, '材料タイプ *', class: 'form-label' %>
+          <%= p.label :supply_type_id, "#{Oroshi::Product.human_attribute_name(:supply_type_id)} *", class: 'form-label' %>
           <% if supply_types.any? %>
             <%= p.select :supply_type_id,
                          supply_types.map { |st| ["#{st.name} (#{st.units})", st.id] },
                          { prompt: t('oroshi.onboarding.select_prompt') },
                          { class: 'form-select', required: products.empty? } %>
           <% else %>
-            <div class="form-text text-danger">材料タイプが登録されていません</div>
+            <div class="form-text text-danger"><%= t('.hints.no_supply_types') %></div>
           <% end %>
         </div>
       </div>
@@ -100,11 +100,11 @@
           <label class="form-label">外寸（オプション）</label>
         </div>
         <div class="col-md-4 mb-3">
-          <%= p.label :exterior_height, '高さ (mm)', class: 'form-label visually-hidden' %>
+          <%= p.label :exterior_height, "#{Oroshi::Product.human_attribute_name(:exterior_height)}", class: 'form-label visually-hidden' %>
           <div class="input-group">
             <%= p.number_field :exterior_height,
                               min: 0,
-                              placeholder: '高さ',
+                              placeholder: t('oroshi.onboarding.placeholders.height'),
                               value: 0,
                               class: 'form-control' %>
             <span class="input-group-text">mm</span>
@@ -112,11 +112,11 @@
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= p.label :exterior_width, '幅 (mm)', class: 'form-label visually-hidden' %>
+          <%= p.label :exterior_width, "#{Oroshi::Product.human_attribute_name(:exterior_width)}", class: 'form-label visually-hidden' %>
           <div class="input-group">
             <%= p.number_field :exterior_width,
                               min: 0,
-                              placeholder: '幅',
+                              placeholder: t('oroshi.onboarding.placeholders.width'),
                               value: 0,
                               class: 'form-control' %>
             <span class="input-group-text">mm</span>
@@ -124,11 +124,11 @@
         </div>
 
         <div class="col-md-4 mb-3">
-          <%= p.label :exterior_depth, '奥行 (mm)', class: 'form-label visually-hidden' %>
+          <%= p.label :exterior_depth, "#{Oroshi::Product.human_attribute_name(:exterior_depth)}", class: 'form-label visually-hidden' %>
           <div class="input-group">
             <%= p.number_field :exterior_depth,
                               min: 0,
-                              placeholder: '奥行',
+                              placeholder: t('oroshi.onboarding.placeholders.depth'),
                               value: 0,
                               class: 'form-control' %>
             <span class="input-group-text">mm</span>

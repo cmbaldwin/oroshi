@@ -25,4 +25,28 @@ class Oroshi::InvoiceNotificationMailerTest < ActionMailer::TestCase
 
     assert_match invoice_supplier_organization.supplier_organization.entity_name, mail.body.encoded
   end
+
+  test "invoice_notification never falls back to another company's details" do
+    Setting.where(name: "oroshi_company_settings").delete_all
+    invoice = create(:oroshi_invoice, :with_supply_dates)
+    join = invoice.invoice_supplier_organizations.first
+    body = Oroshi::InvoiceMailer.invoice_notification(join.id).html_part&.body&.decoded ||
+           Oroshi::InvoiceMailer.invoice_notification(join.id).body.decoded
+
+    assert_no_match(/MOAB|678-0215|791-25-4986|moab\.jp/i, body.force_encoding("UTF-8"))
+  end
+
+  test "invoice_notification shows the configured company details" do
+    Setting.find_or_initialize_by(name: "oroshi_company_settings")
+           .update!(settings: { "name" => "テスト水産", "postal_code" => "100-0001", "address" => "東京都千代田区1-1",
+                                "phone" => "03-0000-0000", "mail" => "info@example.com" })
+    invoice = create(:oroshi_invoice, :with_supply_dates)
+    mail = Oroshi::InvoiceMailer.invoice_notification(invoice.invoice_supplier_organizations.first.id)
+    body = (mail.html_part || mail).body.decoded.force_encoding("UTF-8")
+
+    assert_includes body, "テスト水産"
+    assert_includes body, "100-0001"
+    assert_includes body, "info@example.com"
+    assert mail.subject.start_with?("テスト水産")
+  end
 end

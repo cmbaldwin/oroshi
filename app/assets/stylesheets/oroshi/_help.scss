@@ -1,0 +1,595 @@
+// Help Center (/help): calm documentation layout and typography for the user guide.
+// Palette: gunmetal #2d3142, blackcoral #4f5d75, silver #bfc0c0, ochre #ef8354, cyan #4ecdc4, blue #6ba3d4.
+
+$help-ink: #2d3142;
+$help-muted: #4f5d75;
+$help-line: #e3e5e8;
+$help-soft: #f6f8f9;
+$help-accent: #ef8354;
+$help-link: #2b7a8e;
+$help-cyan: #4ecdc4;
+$help-blue: #6ba3d4;
+
+.oroshi-help {
+  color: $help-ink;
+  scroll-padding-top: 1rem;
+}
+
+.oroshi-help-mobilebar {
+  padding: 0 1rem 0.75rem;
+}
+
+.oroshi-help-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    padding: 0 1.5rem 4rem;
+  }
+
+  @include media-breakpoint-up(xl) {
+    &.has-toc { grid-template-columns: 16.5rem minmax(0, 1fr) 14rem; }
+  }
+}
+
+// --- Sidebar ---------------------------------------------------------------------------------
+
+.oroshi-help-sidebar {
+  @include media-breakpoint-up(lg) {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+
+  .offcanvas-body { gap: 1.25rem; }
+}
+
+.oroshi-help-search {
+  position: relative;
+}
+
+.oroshi-help-search-field {
+  position: relative;
+
+  > .bi-search {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $help-muted;
+    pointer-events: none;
+  }
+
+  .form-control {
+    padding-left: 2.25rem;
+    padding-right: 2rem;
+    border-radius: 0.6rem;
+    border-color: $help-line;
+    background: $help-soft;
+
+    &:focus {
+      background: #fff;
+      border-color: $help-cyan;
+      box-shadow: 0 0 0 0.2rem rgba($help-cyan, 0.25);
+    }
+  }
+}
+
+.oroshi-help-search-key {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: $help-muted;
+  background: #fff;
+  border: 1px solid $help-line;
+  box-shadow: none;
+}
+
+.oroshi-help-search-results {
+  position: absolute;
+  z-index: 1060;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  max-height: 70vh;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid $help-line;
+  border-radius: 0.6rem;
+  box-shadow: 0 12px 32px rgba($help-ink, 0.14);
+
+  @include media-breakpoint-up(lg) { width: 26rem; right: auto; }
+}
+
+.oroshi-help-search-option {
+  display: block;
+  padding: 0.6rem 0.85rem;
+  color: $help-ink;
+  text-decoration: none;
+  border-bottom: 1px solid $help-soft;
+
+  &:hover, &.active { background: rgba($help-cyan, 0.1); color: $help-ink; }
+  .title { display: block; font-weight: 600; }
+  .heading { display: block; font-size: 0.8rem; color: $help-link; }
+  .snippet { display: block; font-size: 0.78rem; color: $help-muted; line-height: 1.5; }
+}
+
+.oroshi-help-search-all, .oroshi-help-search-empty {
+  display: block;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.8rem;
+  color: $help-muted;
+}
+
+.oroshi-help-search-all { color: $help-link; font-weight: 600; text-decoration: none; }
+
+.oroshi-help mark, .oroshi-help-search-results mark {
+  padding: 0 0.1em;
+  border-radius: 0.2em;
+  background: rgba($help-accent, 0.22);
+  color: inherit;
+}
+
+.oroshi-help-nav-section {
+  margin-bottom: 1.1rem;
+
+  ul { margin: 0; }
+}
+
+.oroshi-help-nav-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $help-muted;
+
+  .bi { color: $help-blue; margin-right: 0.2rem; }
+}
+
+.oroshi-help-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.6rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 0.4rem 0.4rem 0;
+  font-size: 0.9rem;
+  color: $help-ink;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  > .bi { color: $help-muted; }
+  &:hover { background: $help-soft; color: $help-ink; }
+
+  &.active {
+    border-left-color: $help-accent;
+    background: rgba($help-accent, 0.09);
+    font-weight: 600;
+
+    > .bi { color: $help-accent; }
+  }
+}
+
+.oroshi-help-video-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  background: rgba($help-cyan, 0.18);
+  color: darken($help-cyan, 25%);
+}
+
+// --- Main column -------------------------------------------------------------------------------
+
+.oroshi-help-main {
+  min-width: 0;
+  max-width: 52rem;
+}
+
+.oroshi-help-breadcrumb {
+  font-size: 0.82rem;
+  margin-bottom: 0.75rem;
+
+  a { color: $help-link; text-decoration: none; }
+}
+
+.oroshi-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+
+  .btn-primary { color: #fff; background: $help-link; border-color: $help-link; }
+  .btn-primary:hover { background: darken($help-link, 8%); border-color: darken($help-link, 8%); }
+}
+
+.oroshi-help-fallback { font-size: 0.88rem; color: $help-muted; }
+
+.oroshi-help-source {
+  margin-top: 2.5rem;
+  font-size: 0.82rem;
+
+  a { color: $help-muted; text-decoration: none; }
+  a:hover { color: $help-link; }
+}
+
+.oroshi-help-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $help-line;
+}
+
+.oroshi-help-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid $help-line;
+  border-radius: 0.6rem;
+  color: $help-ink;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  small { color: $help-muted; }
+  span { font-weight: 600; color: $help-link; }
+  &:hover { border-color: $help-cyan; box-shadow: 0 4px 14px rgba($help-ink, 0.08); }
+  &.next { grid-column: 2; text-align: right; }
+}
+
+.oroshi-help-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.oroshi-help-section-card {
+  border-color: $help-line;
+  border-radius: 0.75rem;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover { box-shadow: 0 8px 24px rgba($help-ink, 0.08); transform: translateY(-1px); }
+  .card-title { font-weight: 700; .bi { color: $help-accent; } }
+  li { padding: 0.15rem 0; }
+  a { color: $help-ink; text-decoration: none; font-size: 0.9rem; }
+  a:hover { color: $help-link; }
+  .bi { color: $help-muted; }
+  .oroshi-help-video-icon { color: $help-cyan; margin-left: 0.2rem; }
+}
+
+.oroshi-help-search-list {
+  li { padding: 1rem 0; border-bottom: 1px solid $help-line; }
+  .oroshi-help-search-hit { display: block; font-size: 1.05rem; font-weight: 600; color: $help-link; text-decoration: none; }
+  .heading { color: $help-muted; font-weight: 500; }
+  .snippet { margin: 0.25rem 0 0; color: $help-muted; font-size: 0.9rem; }
+}
+
+.oroshi-help-not-found {
+  padding: 3rem 0;
+  text-align: center;
+
+  > .bi { font-size: 3rem; color: $help-blue; }
+}
+
+// --- "On this page" ---------------------------------------------------------------------------
+
+.oroshi-help-toc-inner {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding-left: 1rem;
+  border-left: 1px solid $help-line;
+}
+
+.oroshi-help-toc-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $help-muted;
+}
+
+.oroshi-help-toc {
+  li { margin: 0.3rem 0; font-size: 0.82rem; line-height: 1.4; }
+  li.level-3 { padding-left: 0.85rem; font-size: 0.78rem; }
+  a { color: $help-muted; text-decoration: none; }
+  a:hover { color: $help-link; }
+  a.active { color: $help-accent; font-weight: 600; }
+}
+
+// --- Article typography -----------------------------------------------------------------------
+
+.oroshi-guide-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: $help-ink;
+}
+
+.oroshi-guide-article {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: $help-ink;
+  word-wrap: break-word;
+  line-break: strict;
+
+  > :first-child { margin-top: 0; }
+  p, ul, ol, dl, table, blockquote, figure, pre { margin-bottom: 1.1rem; }
+
+  h2, h3, h4 {
+    position: relative;
+    scroll-margin-top: 1rem;
+    color: $help-ink;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  h2 { margin: 2.6rem 0 1rem; padding-bottom: 0.45rem; font-size: 1.4rem; border-bottom: 1px solid $help-line; }
+  h3 { margin: 2rem 0 0.75rem; font-size: 1.15rem; }
+  h4 { margin: 1.5rem 0 0.5rem; font-size: 1rem; }
+
+  .oroshi-guide-anchor {
+    margin-left: 0.35rem;
+    font-size: 0.85em;
+    color: $help-cyan;
+    opacity: 0;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+
+  h2:hover .oroshi-guide-anchor, h3:hover .oroshi-guide-anchor, h4:hover .oroshi-guide-anchor { opacity: 1; }
+  :target { animation: oroshi-help-target 1.6s ease-out; }
+
+  a:not(.oroshi-guide-anchor) {
+    color: $help-link;
+    text-decoration: underline;
+    text-decoration-color: rgba($help-link, 0.35);
+    text-underline-offset: 0.2em;
+
+    &:hover { text-decoration-color: $help-link; }
+  }
+
+  a[target="_blank"]::after {
+    content: "\f1c5"; // bi-box-arrow-up-right
+    font-family: "bootstrap-icons";
+    font-size: 0.7em;
+    margin-left: 0.2em;
+    vertical-align: 0.1em;
+  }
+
+  strong { color: darken($help-ink, 5%); }
+
+  ol, ul { padding-left: 1.6rem; }
+  li { margin: 0.25rem 0; }
+  li::marker { color: $help-muted; }
+
+  // Numbered steps read as a calm checklist
+  > ol {
+    counter-reset: oroshi-step;
+    list-style: none;
+    padding-left: 0;
+
+    > li {
+      position: relative;
+      padding-left: 2.4rem;
+      margin: 0.6rem 0;
+      counter-increment: oroshi-step;
+
+      &::before {
+        content: counter(oroshi-step);
+        position: absolute;
+        left: 0;
+        top: 0.2rem;
+        width: 1.65rem;
+        height: 1.65rem;
+        border-radius: 50%;
+        background: rgba($help-cyan, 0.16);
+        color: darken($help-cyan, 30%);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.65rem;
+        text-align: center;
+      }
+    }
+  }
+
+  .contains-task-list { list-style: none; padding-left: 0.25rem; }
+
+  code {
+    padding: 0.12em 0.4em;
+    border-radius: 0.3rem;
+    background: $help-soft;
+    color: darken($help-accent, 22%);
+    font-size: 0.88em;
+  }
+
+  pre {
+    padding: 1rem;
+    border-radius: 0.6rem;
+    background: $help-ink;
+    color: #f1f3f5;
+
+    code { padding: 0; background: none; color: inherit; }
+  }
+
+  kbd {
+    padding: 0.1em 0.45em;
+    border: 1px solid #c9ccd1;
+    border-bottom-width: 2px;
+    border-radius: 0.3rem;
+    background: #fff;
+    color: $help-ink;
+    font-size: 0.85em;
+    box-shadow: none;
+  }
+
+  blockquote:not(.markdown-alert) {
+    padding: 0.25rem 1rem;
+    border-left: 3px solid #bfc0c0;
+    color: $help-muted;
+  }
+
+  hr { margin: 2rem 0; border-color: $help-line; opacity: 1; }
+}
+
+@keyframes oroshi-help-target {
+  from { background-color: rgba($help-accent, 0.18); }
+  to { background-color: transparent; }
+}
+
+// Tables
+.oroshi-guide-table {
+  margin-bottom: 1.25rem;
+  border: 1px solid $help-line;
+  border-radius: 0.6rem;
+
+  table { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+  thead th { background: $help-soft; color: $help-muted; font-weight: 700; white-space: nowrap; border-bottom-width: 1px; }
+  th, td { padding: 0.55rem 0.75rem; vertical-align: top; }
+  tbody tr:last-child td { border-bottom: 0; }
+}
+
+// GitHub alerts: > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]
+.markdown-alert {
+  --alert-color: #{$help-blue};
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--alert-color);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: color-mix(in srgb, var(--alert-color) 8%, #fff);
+
+  > :last-child { margin-bottom: 0; }
+
+  .markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+    color: var(--alert-color);
+  }
+}
+
+.markdown-alert-note { --alert-color: #3f7fb8; }
+.markdown-alert-tip { --alert-color: #1f8a5b; }
+.markdown-alert-important { --alert-color: #7c5cbf; }
+.markdown-alert-warning { --alert-color: #c9622f; }
+.markdown-alert-caution { --alert-color: #cc4b4b; }
+
+// Media
+.oroshi-guide-figure, .oroshi-guide-diagram {
+  margin: 1.5rem 0;
+  text-align: center;
+
+  img { border-radius: 0.6rem; }
+}
+
+.oroshi-guide-diagram {
+  padding: 1rem;
+  border: 1px solid $help-line;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #fff, $help-soft);
+}
+
+.oroshi-guide-video {
+  margin: 1.5rem 0 2rem;
+
+  video, .oroshi-guide-video-pending, .oroshi-guide-video-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.75rem;
+    background: $help-ink;
+    box-shadow: 0 10px 30px rgba($help-ink, 0.18), 0 2px 6px rgba($help-ink, 0.08);
+    object-fit: contain;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: $help-muted;
+    text-align: center;
+
+    .bi { color: $help-cyan; }
+  }
+}
+
+.oroshi-guide-video-pending {
+  position: relative;
+  overflow: hidden;
+
+  img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+}
+
+.oroshi-guide-video-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.45rem 0.9rem;
+  border-radius: 2rem;
+  background: rgba(#fff, 0.92);
+  color: $help-ink;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.oroshi-guide-video-placeholder {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, $help-ink, $help-muted) !important;
+  color: rgba(#fff, 0.85);
+
+  .bi { font-size: 2.4rem; color: $help-cyan; }
+}
+
+.oroshi-guide-missing-media {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed #bfc0c0;
+  border-radius: 0.5rem;
+  color: $help-muted;
+  font-size: 0.85rem;
+}
+
+.footnotes { margin-top: 2.5rem; font-size: 0.85rem; color: $help-muted; border-top: 1px solid $help-line; }
+
+// --- Print -------------------------------------------------------------------------------------
+
+@media print {
+  #top_nav, #site_footer, #messages-container, .oroshi-help-sidebar, .oroshi-help-toc,
+  .oroshi-help-mobilebar, .oroshi-help-actions, .oroshi-help-pager, .oroshi-help-source,
+  .oroshi-help-breadcrumb, .oroshi-help-section-grid, .oroshi-guide-anchor { display: none !important; }
+
+  .oroshi-help-shell { display: block; padding: 0; }
+  .oroshi-help-main { max-width: none; }
+  .oroshi-guide-article { font-size: 10.5pt; line-height: 1.7; }
+  .oroshi-guide-article a[target="_blank"]::after { content: " (" attr(href) ")"; font-family: inherit; }
+  .oroshi-guide-video video, .oroshi-guide-video-placeholder { display: none !important; }
+  .markdown-alert, .oroshi-guide-table, figure { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

@@ -22,6 +22,9 @@ require "ultimate_turbo_modal"
 # Localization & Data
 require "carmen"
 
+# User guide (Help Center) Markdown rendering
+require "commonmarker"
+
 # Email delivery (registers the :resend delivery method the engine configures).
 # Required here because host apps shadow the engine's ApplicationMailer.
 require "action_mailer"
@@ -73,6 +76,9 @@ module Oroshi
         # Add engine's JavaScript directories to asset paths
         app.config.assets.paths << root.join("app/javascript")
         app.config.assets.paths << root.join("vendor/javascript")
+        # User guide media: docs/guide/assets/oroshi-guide/** resolves as "oroshi-guide/..."
+        guide_assets = root.join("docs/guide/assets")
+        app.config.assets.paths << guide_assets if guide_assets.directory?
 
         app.config.assets.precompile += %w[
           application.css
@@ -87,6 +93,7 @@ module Oroshi
     initializer "oroshi.helpers" do
       ActiveSupport.on_load(:action_controller_base) do
         helper Oroshi::ApplicationHelper
+        helper Oroshi::HelpHelper
       end
     end
   end

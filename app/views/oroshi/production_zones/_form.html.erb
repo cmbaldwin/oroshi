@@ -25,7 +25,7 @@
 
 <div class="d-flex justify-content-end align-items-center align-middle">
     <div class="form-check form-switch">
-        <%= form.check_box :active, class: 'form-check-input', id: 'activeSwitch', checked: true  %>
-        <%= form.label :active, t('oroshi.production_zone.active'), class: 'form-check-label', for: 'activeSwitch' %>
+        <%= form.check_box :active, class: 'form-check-input', checked: @production_zone.new_record? || @production_zone.active? %>
+        <%= form.label :active, t('oroshi.production_zone.active'), class: 'form-check-label' %>
     </div>
 </div>

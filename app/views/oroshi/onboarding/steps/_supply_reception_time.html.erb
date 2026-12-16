@@ -57,7 +57,7 @@
         <div class="col-md-6 mb-3">
           <%= srt.label :time_qualifier, "#{t('oroshi.onboarding.labels.time_qualifier')} *", class: 'form-label' %>
           <%= srt.text_field :time_qualifier,
-                             placeholder: '例: 朝一、午前中、午後',
+                             placeholder: t('.placeholders.time_qualifier'),
                              required: supply_reception_times.empty?,
                              class: 'form-control' %>
           <div class="form-text"><%= t('oroshi.onboarding.labels.time_qualifier_help') %></div>
@@ -69,7 +69,7 @@
             <%= srt.number_field :hour,
                                  min: 0,
                                  max: 23,
-                                 placeholder: '8',
+                                 placeholder: t('.placeholders.hour'),
                                  required: supply_reception_times.empty?,
                                  class: 'form-control' %>
             <span class="input-group-text"><%= t('oroshi.onboarding.labels.hour_unit') %></span>

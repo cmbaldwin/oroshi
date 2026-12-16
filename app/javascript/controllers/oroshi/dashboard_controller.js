@@ -3,9 +3,13 @@ import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
   static targets = ['modal', 'supplier', 'supplyTypeVariation'];
+  // URL of DashboardController#subregions, from the route helper (follows the engine mount path)
+  static values = { subregionsUrl: String };
 
   connect() {
-    const dialog = this.modalTarget?.querySelector('dialog[data-dialog-target="dialog"]');
+    if (!this.hasModalTarget) return;
+
+    const dialog = this.modalTarget.querySelector('dialog[data-dialog-target="dialog"]');
     if (dialog) {
       dialog.addEventListener('close', () => {
         const turboFrame = this.modalTarget.querySelector('turbo-frame#oroshi_modal_content');
@@ -32,14 +36,18 @@ export default class extends Controller {
   }
 
   checkToggle(event) {
-    const checkboxes = event.target.parentElement.querySelectorAll('.form-check-input');
+    // toggles every checkbox in the group the clicked label belongs to
+    const group = event.target.closest('[data-check-toggle-group]') || event.target.parentElement;
+    const checkboxes = group.querySelectorAll('.form-check-input');
     checkboxes.forEach((checkbox) => {
       checkbox.checked = !checkbox.checked;
     });
   }
 
   showModal(_event) {
-    const dialog = this.modalTarget?.querySelector('dialog[data-dialog-target="dialog"]');
+    if (!this.hasModalTarget) return;
+
+    const dialog = this.modalTarget.querySelector('dialog[data-dialog-target="dialog"]');
     if (dialog) {
       dialog.showModal();
     }
@@ -109,7 +117,7 @@ export default class extends Controller {
   modalFormSubmit(event) {
     // submit the form referenced by the event target, via fetch
     const form = event.target;
-    const dialog = this.modalTarget?.querySelector('dialog[data-dialog-target="dialog"]');
+    const dialog = this.hasModalTarget ? this.modalTarget.querySelector('dialog[data-dialog-target="dialog"]') : null;
     const url = form.action;
     const method = form.method;
     const refreshTarget = form.dataset.refreshTarget
@@ -172,16 +180,25 @@ export default class extends Controller {
 
   updateSubregions(event) {
     const countryId = event.target.value
+    // the select may carry its own URL (forms rendered outside the dashboard)
+    const baseUrl = event.target.dataset.subregionsUrl || (this.hasSubregionsUrlValue && this.subregionsUrlValue)
+    if (!baseUrl) return
     //get parent closest .country-subregion-select
     const parentDiv = event.target.closest('.country-subregion-select')
     // find the '.subregion select' within the parentDiv
     const subregionSelect = parentDiv.querySelector('.subregion-select select')
-    fetch(`oroshi/dashboard/subregions?country_id=${countryId}`)
+    const url = new URL(baseUrl, window.location.origin)
+    url.searchParams.set('country_id', countryId)
+    fetch(url)
       .then(response => response.json())
       .then(data => {
-        subregionSelect.innerHTML = data.subregions.map(subregion =>
-          `<option value="${subregion.code}">${subregion.name}</option>`
-        ).join('')
+        // subregion columns are integers: numeric codes ("01") are stored as 1
+        subregionSelect.replaceChildren(...data.subregions.map(subregion => {
+          const option = document.createElement('option')
+          option.value = /^\d+$/.test(subregion.code) ? String(parseInt(subregion.code, 10)) : subregion.code
+          option.textContent = subregion.name
+          return option
+        }))
       })
   }
 

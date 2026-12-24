@@ -40,6 +40,10 @@ module Oroshi
         document.document
       rescue ArgumentError => e
         raise Error, "Typst template #{template} failed to compile: #{e.message}"
+      ensure
+        # Typst caches every compile for the life of the process (about 12 MB per
+        # document here) and never evicts on its own. Our data differs each time.
+        ::Typst.clear_cache
       end
 
       # Turns a user-supplied paper value ("a4", "B4", nil) into :a4 or :b4.

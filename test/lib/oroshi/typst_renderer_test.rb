@@ -49,4 +49,22 @@ class Oroshi::TypstRendererTest < ActiveSupport::TestCase
   test "wraps Typst compile errors" do
     assert_raises(Oroshi::TypstRenderer::Error) { Oroshi::TypstRenderer.render("shipping_slips", data: { meta: {} }) }
   end
+
+  # Typst memoizes every compile in a process-wide cache. Left alone, a long-lived
+  # worker grew by about 12 MB per document until the server ran out of memory.
+  test "does not keep memory between renders" do
+    render = ->(i) { Oroshi::TypstRenderer.render("shipping_slips", data: slips_data(name: "卸#{i}")) }
+    5.times(&render)
+    before = resident_megabytes
+    (5...125).each(&render)
+
+    assert_operator resident_megabytes - before, :<, 50
+  end
+
+  private
+
+  def resident_megabytes
+    GC.start
+    `ps -o rss= -p #{Process.pid}`.to_i / 1024
+  end
 end

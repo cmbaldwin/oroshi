@@ -36,6 +36,8 @@ class Oroshi::OrderSheets::GeminiClient
   def call(prompt:, schema:, data: nil, mime_type: nil)
     raise Error.new(:not_configured) if @api_key.blank?
 
+    # A sheet is read in a background job; a text request holds a web request open.
+    @read_timeout = data ? 180 : 45
     body = request_body(prompt, data, mime_type, schema)
     model = @model
     reply = post(model, body)
@@ -70,7 +72,7 @@ class Oroshi::OrderSheets::GeminiClient
   def post(model, body)
     HTTParty.post("#{ENDPOINT}/#{model}:generateContent",
                   headers: { "Content-Type" => "application/json", "x-goog-api-key" => @api_key },
-                  body: body.to_json, open_timeout: 10, read_timeout: 180, write_timeout: 60,
+                  body: body.to_json, open_timeout: 10, read_timeout: @read_timeout, write_timeout: 60,
                   format: :plain, follow_redirects: false)
   rescue Timeout::Error # open, read and write timeouts
     raise Retryable.new(:timeout, model: model), cause: nil

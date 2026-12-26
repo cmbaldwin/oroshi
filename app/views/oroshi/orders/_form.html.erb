@@ -29,7 +29,7 @@
     </div>
 </div>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2 border-bottom pb-2 mb-2">
+<div class="fk-form-grid border-bottom pb-2 mb-2">
 
     <div class="d-flex flex-column place-items-center justify-content-around align-middle text-center">
         <%= label_with_validation_warning(form, :shipping_date, @order) %>
@@ -42,7 +42,7 @@
                   } %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :arrival_date, @order) %>
         <%= form.text_field :arrival_date, 
                 class: "form-control form-control-sm text-center",
@@ -52,7 +52,7 @@
                   } %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :buyer, @order) %>
         <div class="input-group">
             <%= form.select :buyer_id, 
@@ -71,7 +71,7 @@
         </div>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :shipping_method, @order) %>
         <%= form.select :shipping_method_id, 
         shipping_method_select_options,
@@ -83,7 +83,7 @@
         } %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :product, @order) %>
         <%= select_tag :product, 
         product_select_options, 
@@ -95,7 +95,7 @@
         } %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :product_variation, @order) %>
         <%= form.select :product_variation_id, 
         product_variation_select_options,
@@ -108,7 +108,7 @@
         } %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :shipping_receptacle, @order) %>
         <%= form.select :shipping_receptacle_id,
                                   shipping_receptacle_select_options, 
@@ -165,7 +165,7 @@
 
 <div class="<%= @order.shipping_receptacle_id.present? ? '' : 'd-none ' %>d-flex flex-wrap place-items-center justify-content-around align-middle gap-2 border-bottom pb-2 mb-2" data-oroshi--orders--order-form-target="quantitiesInputSection">
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :item_quantity, @order) %>
         <div class="input-group input-group-sm">
             <%= form.number_field :item_quantity, 
@@ -180,7 +180,7 @@
         </div>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :receptacle_quantity, @order) %>
         <div class="input-group input-group-sm">
             <%= form.number_field :receptacle_quantity, 
@@ -193,7 +193,7 @@
         </div>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :freight_quantity, @order) %>
         <div class="input-group input-group-sm">
             <%= form.number_field :freight_quantity, 
@@ -212,7 +212,7 @@
 
 <div class="<%= @order.order_template.present? ? 'd-none ' : '' %>d-flex flex-wrap place-items-center justify-content-around align-middle gap-2 border-bottom pb-2 mb-2" data-oroshi--orders--order-form-target="salesCostsSection">
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :shipping_cost, @order) %>
         <%= form.number_field :shipping_cost,
                           class: "form-control form-control-sm text-center readonly",
@@ -223,7 +223,7 @@
                           readonly: 'readonly' %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :materials_cost, @order) %>
         <%= form.number_field :materials_cost,
                           class: "form-control form-control-sm text-center readonly",
@@ -234,7 +234,7 @@
                           readonly: 'readonly' %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :sale_price_per_item, @order) %>
         <%= form.number_field :sale_price_per_item, class: "form-control form-control-sm text-center" %>
     </div>
@@ -242,7 +242,7 @@
 </div>
 
 <% if @order_categories.any? %>
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2 border-bottom pb-2 mb-2">
+<div class="fk-form-grid border-bottom pb-2 mb-2">
     <%= form.label :order_category_ids, Oroshi::OrderCategory.model_name.human %>
     <%= form.collection_check_boxes :order_category_ids, @order_categories, :id, :name do |b| %>
     <div class="form-check form-check-inline d-flex align-items-center">
@@ -254,19 +254,19 @@
 </div>
 <% end %>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
+<div class="fk-form-grid">
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :adjustment, @order) %>
         <%= form.number_field :adjustment, class: "form-control form-control-sm text-center" %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1">
+    <div class="fk-field text-center mb-1">
         <%= label_with_validation_warning(form, :note, @order) %>
         <%= form.text_area :note, class: "form-control form-control-sm text-center" %>
     </div>
 
-    <div class="d-flex flex-column place-items-center justify-content-center align-middle text-center mb-1 d-none" data-oroshi--orders--order-form-target="bundledOrderSelectContainer">
+    <div class="fk-field text-center mb-1 d-none" data-oroshi--orders--order-form-target="bundledOrderSelectContainer">
         <%= label_with_validation_warning(form, :bundled_with_order, @order) %>
         <%= form.collection_select :bundled_with_order_id, 
                 @order&.buyer&.orders_with_date(form_date) || [], :id, :to_s, 

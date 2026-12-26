@@ -1,8 +1,8 @@
 <%= turbo_frame_tag 'orders_dashboard' do %>
 
-  <div class="card text-center">
+  <div class="fk-card text-center">
    
-    <div class="card-header">
+    <div class="fk-card-header">
       <ul class="nav nav-tabs card-header-tabs">
         <%= production_tab_link(t('oroshi.orders.dashboard.production_tabs.manufacture_date'), 'manufacture_date_production', active: true) %>
         <%= production_tab_link(t('oroshi.orders.dashboard.production_tabs.shipping_date'), 'shipping_date_production') %>
@@ -22,7 +22,7 @@
       </ul>
     </div>
 
-    <div class="card-body">
+    <div class="fk-card-body">
       <div class="tab-content" id="nav-tabContent">
         <%= production_tab_pane('manufacture_date_production', active: true) %>
         <%= production_tab_pane('shipping_date_production') %>

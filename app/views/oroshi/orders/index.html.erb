@@ -2,21 +2,26 @@
 <% title "Oroshi - #{t('oroshi.orders.index.page_title')}" %>
 <div data-controller="oroshi--orders--order-dashboard">
 
-    <%= render partial: 'oroshi/orders/modal/order_modal' %>
+  <%= render partial: 'oroshi/orders/modal/order_modal' %>
 
-    <div class="container-fluid overflow-x-auto">
-        <div class="card text-center">
-            <div class="card-header">
-                <%= render partial: 'oroshi/orders/dashboard/shared/order_view_nav' %>
-            </div>
-            <div class="card-body" style="min-height: 45rem;">
-                <%= turbo_frame_tag 'orders_dashboard',
+  <div class="fk-page fk-page-wide">
+    <%= oroshi_page_header(t('oroshi.orders.index.page_title'), subtitle: t('oroshi.orders.index.subtitle')) %>
+
+    <div class="fk-card">
+      <div class="fk-card-header fk-oroshi-orders-header">
+        <%= render partial: 'oroshi/orders/dashboard/shared/order_view_nav' %>
+      </div>
+      <div class="fk-card-body">
+        <%= turbo_frame_tag 'orders_dashboard',
                             src: oroshi_orders_orders_path(date: @date),
                             loading: 'lazy' do %>
-                <%= render 'oroshi/shared/spinner' %>
-                <% end %>
-            </div>
-        </div>
+          <div class="text-center py-5">
+            <%= render 'oroshi/shared/spinner' %>
+          </div>
+        <% end %>
+      </div>
     </div>
+  </div>
 
-    <% end %>
+</div>
+<% end %>

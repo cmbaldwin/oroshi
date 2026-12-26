@@ -1,0 +1,7 @@
+en:
+  oroshi:
+    orders:
+      index:
+        subtitle: Manage orders, supplies, production, shipping, and revenue by date
+      search:
+        subtitle: Filter orders by date range, buyer, category, and product

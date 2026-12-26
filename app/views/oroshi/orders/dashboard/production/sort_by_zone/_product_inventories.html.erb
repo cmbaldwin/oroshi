@@ -1,8 +1,8 @@
 <% @current_grouped_orders_by_product = @grouped_product_inventories.select { |product_variation, product_inventories| product_variation.product == product } %>
 <% if @current_grouped_orders_by_product.any? %>
-  <div class="card">
-    <div class="card-header">
-      <h5 class="card-title">
+  <div class="fk-card">
+    <div class="fk-card-header">
+      <h5 class="fk-card-title">
         <%= product.to_s %>
       </h5>
     </div>
@@ -10,9 +10,9 @@
       <% product_inventories.each do |product_inventory| %>
         <% @product_variation = product_variation %>
         <% @product_inventory = product_inventory %>
-        <div class="card-body d-flex justify-content-center align-middle place-items-center">
-          <div class="card">
-            <div class="card-body d-flex justify-content-start">
+        <div class="fk-card-body d-flex justify-content-center align-middle place-items-center">
+          <div class="fk-card">
+            <div class="fk-card-body d-flex justify-content-start">
               <div class="d-flex flex-column justify-content-start align-items-stretch align-middle gap-2">
                 <h6 class="fw-bold mt-2 align-self-start">
                   <%= product_variation.to_s %>

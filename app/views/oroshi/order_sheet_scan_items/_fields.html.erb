@@ -13,6 +13,7 @@
       <q><%= [row.buyer_label, row.raw_handwriting].compact_blank.join(' ') %></q>
       <% if row.confidence %><small><%= number_to_percentage(row.confidence * 100, precision: 0) %></small><% end %>
       <% if row.review_note.present? %><br><small><%= row.review_note %></small><% end %>
+      <% order_sheet_learned(row).each do |note| %><br><small><%= icon('mortarboard') %> <%= note %></small><% end %>
     </p>
   <% end %>
   <div class="sheet-quantities">

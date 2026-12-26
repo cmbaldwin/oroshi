@@ -26,6 +26,24 @@ module Oroshi
       end
     end
 
+    # What learning did to a row when it was read: the learned rules that matched it, and
+    # whether its cell was flagged because of earlier corrections.
+    def order_sheet_learned(row)
+      read = order_sheet_read_rows(row.scan)[row.reading_uid] or return []
+      notes = read["rule_ids"].to_a.filter_map { |id| order_sheet_learned_titles[id] }
+                              .map { |rule| t("oroshi.order_sheets.learning.by_rule", rule: rule) }
+      notes << t("oroshi.order_sheets.learning.misread_before") if read["misread_before"]
+      notes
+    end
+
+    def order_sheet_read_rows(scan)
+      (@order_sheet_read_rows ||= {})[scan.id] ||= scan.readings.order(:id).last&.rows.to_a.index_by { |read| read["uid"] }
+    end
+
+    def order_sheet_learned_titles
+      @order_sheet_learned_titles ||= Oroshi::OrderSheetRule.where(origin: "learned").pluck(:id, :title).to_h
+    end
+
     # 3 for 3.0, 1.5 for 1.5.
     def order_sheet_number(number)
       number && (number == number.to_i ? number.to_i : number.to_f)

@@ -19,7 +19,8 @@ class Oroshi::OrderSheetRule < ApplicationRecord
 
   attribute :instruction, default: ""
   attribute :metadata, default: -> { {} }
-  attribute :evidence, default: -> { [] }
+  # Learned rules only: scan_ids (the sheets that taught it), proposed, enabled_at, switched_off_by.
+  attribute :evidence, default: -> { {} }
 
   validates :category, inclusion: { in: METADATA_KEYS.keys }
   validates :title, presence: true, length: { maximum: 80 }
@@ -30,15 +31,22 @@ class Oroshi::OrderSheetRule < ApplicationRecord
   validates :learned_key, uniqueness: true, allow_nil: true
   validate :metadata_fits_category, if: -> { METADATA_KEYS.key?(category) }
 
+  before_save :restart_trial, if: -> { origin == "learned" && (active_changed? || metadata_changed?) }
+
   # Deleting a learned rule only hides it, so it is not learned again.
   scope :visible, -> { where(hidden_at: nil) }
   scope :in_effect, -> { active.visible.order(:priority, :id) }
+
+  # Learned from one sheet only: not in use until a person says yes or a second sheet agrees.
+  def self.proposals = visible.where(origin: "learned", active: false).select(&:proposed?)
 
   # Section key => printed label, from the active layout.
   def self.section_labels
     cells = Oroshi::OrderSheetLayout.current&.grid&.dig("cells") || {}
     cells.values.select { |cell| cell["type"] == "header" }.to_h { |cell| [ cell["key"], cell["label"] ] }
   end
+
+  def proposed? = origin == "learned" && !active && evidence.to_h["proposed"] == true
 
   # True when the buyer or variation the rule points at is gone or switched off; the
   # matcher then ignores the rule.
@@ -52,6 +60,16 @@ class Oroshi::OrderSheetRule < ApplicationRecord
   def title = self[:title]
 
   private
+
+  # Switching or changing a learned rule settles a proposal, and corrections are counted
+  # anew from there.
+  def restart_trial
+    if active
+      self.evidence = evidence.to_h.except("proposed", "switched_off_by").merge("enabled_at" => Time.current.iso8601(6))
+    elsif persisted?
+      self.evidence = evidence.to_h.except("proposed")
+    end
+  end
 
   def metadata_fits_category
     data = metadata.is_a?(Hash) ? metadata.stringify_keys.compact_blank : nil

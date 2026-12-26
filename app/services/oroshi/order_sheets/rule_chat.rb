@@ -107,7 +107,7 @@ class Oroshi::OrderSheets::RuleChat
         next :invalid unless rule
 
         if action["type"] == "toggle"
-          rule.update_columns(active: rule.active, updated_at: Time.current)
+          rule.save!(validate: false)
         else
           rule.created_by ||= user if rule.new_record?
           rule.save!

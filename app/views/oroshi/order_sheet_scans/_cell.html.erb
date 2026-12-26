@@ -8,6 +8,9 @@
       <b><%= order_sheet_number(row.quantity) || '?' %></b><% if row.pack_size %><small>×<%= row.pack_size %></small><% end %>
       <% if row.bundled %><small class="sheet-bundled"><%= t('.bundled') %></small><% end %>
       <small><%= row.product_variation&.handle || row.variant_label %></small>
+      <% if (learned = order_sheet_learned(row)).any? %>
+        <small title="<%= learned.join(' / ') %>"><%= icon('mortarboard') %><span class="visually-hidden"><%= learned.join(' / ') %></span></small>
+      <% end %>
     </span>
   <% end %>
 <% end %>

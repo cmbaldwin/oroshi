@@ -4,6 +4,8 @@
     <%= link_to t('oroshi.order_sheets.nav'), oroshi.order_sheets_path, class: 'btn btn-sm btn-outline-secondary' %>
   <% end %>
 
+  <%= render 'learning' %>
+
   <% active_buyers = Oroshi::Buyer.active.ids.to_set %>
   <% active_variations = Oroshi::ProductVariation.active.ids.to_set %>
   <% Oroshi::OrderSheetRule::METADATA_KEYS.each_key do |category| %>
@@ -30,6 +32,12 @@
                 <% end %>
                 <small><%= order_sheet_rule_conditions(rule.metadata) %></small>
                 <% if rule.instruction.present? %><small><%= rule.instruction %></small><% end %>
+                <% if rule.origin == 'learned' %>
+                  <small><%= t('oroshi.order_sheets.learning.sources') %> <%= order_sheet_links(rule.evidence['scan_ids']) %></small>
+                  <% if rule.evidence['switched_off_by'] %>
+                    <small><%= icon('exclamation-triangle') %> <%= t('oroshi.order_sheets.learning.switched_off') %> <%= order_sheet_links(rule.evidence['switched_off_by']) %></small>
+                  <% end %>
+                <% end %>
               </div>
               <% if oroshi_can_write? %>
                 <div class="order-sheets-rule-actions">

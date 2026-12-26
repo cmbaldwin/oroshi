@@ -178,4 +178,23 @@ class Oroshi::OrderSheets::ConfirmTest < ActiveSupport::TestCase
     assert_equal [ 20, 1, 1 ], figures(existing), "the replaced order went back too"
     assert_match "卸先A / 商品B", error.message
   end
+
+  test "learning runs after the orders are saved and its failure changes nothing" do
+    item = row
+    Oroshi::OrderSheets::RuleLearner.expects(:call).once.with { scan.reload.confirmed? && item.reload.order_id }.raises("卸先A")
+    log = StringIO.new
+    Rails.stubs(:logger).returns(ActiveSupport::Logger.new(log))
+    assert_difference(-> { Oroshi::Order.count }, 1) { assert confirm.confirmed? }
+    assert_includes log.string, "learning failed: RuntimeError"
+    assert_not_includes log.string.force_encoding(Encoding::UTF_8), "learning failed: RuntimeError: "
+  end
+
+  test "a queue problem does not fail a confirm, and a refused confirm teaches nothing" do
+    Oroshi::OrderSheetLearnJob.expects(:perform_later).never
+    row
+    assert_nothing_saved(Confirm::PlanChanged) { confirm(digest: "x") }
+    Oroshi::OrderSheetLearnJob.unstub(:perform_later)
+    Oroshi::OrderSheetLearnJob.stubs(:perform_later).raises(ActiveRecord::ConnectionNotEstablished)
+    assert confirm.confirmed?
+  end
 end

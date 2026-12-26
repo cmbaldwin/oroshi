@@ -38,6 +38,7 @@ class Oroshi::OrderSheets::Confirm
 
       @scan.update!(confirm_snapshot: save(plan))
     end
+    learn
     @scan
   rescue Error
     @scan.reload
@@ -45,6 +46,13 @@ class Oroshi::OrderSheets::Confirm
   end
 
   private
+
+  # The orders are saved by now; a problem here must not look like a failed confirm.
+  def learn
+    Oroshi::OrderSheetLearnJob.perform_later
+  rescue StandardError => error
+    Rails.logger.error("[order_sheets] learning not started: #{error.class}")
+  end
 
   # One request wins, on SQLite too (where row locks do nothing).
   def claim

@@ -208,4 +208,26 @@ class Oroshi::OrderSheetExtractJobTest < ActiveJob::TestCase
     path&.delete if path&.exist?
     task&.reenable
   end
+
+  test "learned rules and misread cells are used, flagged and left on record" do
+    other = create(:oroshi_buyer, handle: "卸先B")
+    rule = create(:oroshi_order_sheet_rule, :buyer_alias, origin: "learned", title: "B店 → 卸先B",
+                  metadata: { "section_key" => "s_test1", "aliases" => [ "B店" ], "buyer_id" => other.id })
+    earlier = create(:oroshi_order_sheet_scan, :confirmed, layout: @layout)
+    create(:oroshi_order_sheet_scan_item, scan: earlier, buyer: @buyer, product_variation: @variation, reading_uid: "r1", quantity: 7)
+    create(:oroshi_order_sheet_reading, scan: earlier, rows: [
+      { "uid" => "r1", "cell" => "2:1", "section_key" => "s_test1", "buyer_id" => @buyer.id, "product_variation_id" => @variation.id,
+        "quantity" => 1.0, "raw_handwriting" => "ノ" }
+    ])
+    stub_reading([ written_row, written_row(cell: "4:1", buyer_label: "B店") ])
+    read!
+
+    assert_requested(:post, MODEL_URL) do |request|
+      prompt = JSON.parse(request.body).dig("contents", 0, "parts", 0, "text")
+      !prompt.include?("B店") && prompt.include?('"handwriting":"ノ"') && !prompt.include?("buyer_id")
+    end
+    assert_equal [ [ @buyer, true ], [ other, false ] ], @scan.items.map { |item| [ item.buyer, item.needs_review ] }
+    assert_equal [ [ [], true ], [ [ rule.id ], false ] ], @scan.readings.sole.rows.map { |row| row.values_at("rule_ids", "misread_before") }
+    assert_equal({ "cells" => [ "2:1" ] }, @scan.meta["learned"])
+  end
 end

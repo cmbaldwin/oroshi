@@ -10,6 +10,7 @@ class Oroshi::OrderSheetsController < Oroshi::ApplicationController
     @review_count = scans.ready_for_review.count
     @failed_count = scans.failed.count
     @rule_count = Oroshi::OrderSheetRule.in_effect.count
+    @proposal_count = Oroshi::OrderSheetRule.proposals.size
     @active_layout = Oroshi::OrderSheetLayout.current
     @recent_scans = scans.newest_first.includes(:layout).with_attached_file.limit(6)
   end

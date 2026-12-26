@@ -54,6 +54,25 @@ class OroshiOrdersDashboardTest < ApplicationSystemTestCase
     assert_no_text "Content missing"
   end
 
+  test "a tab clicked while the first one is loading wins" do
+    create_dashboard_data
+    visit oroshi_root_path
+    templates = oroshi_orders_templates_path(date: @date)
+
+    # Click the moment the first tab's request starts
+    execute_script(<<~JS, oroshi_orders_path(date: @date), oroshi_orders_orders_path(date: @date), templates)
+      const [page, firstTab, tab] = arguments
+      document.addEventListener("turbo:before-fetch-request", (event) => {
+        if (event.detail.url.pathname !== firstTab) return
+        setTimeout(() => document.querySelector(`a.nav-link[href="${tab}"]`).click())
+      })
+      Turbo.visit(page)
+    JS
+
+    assert_selector "turbo-frame#orders_dashboard[src$='#{templates}'] ##{dom_id(@order_template)}", wait: 10
+    assert_no_selector "turbo-frame#orders_dashboard .spinner-border"
+  end
+
   test "loads supply usage view without errors" do
     create_dashboard_data
     visit oroshi_orders_supply_usage_path(date: @date)

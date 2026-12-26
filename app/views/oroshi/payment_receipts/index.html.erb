@@ -18,9 +18,9 @@
         </ul>
       </div>
       <div class="fk-card-body">
+        <%# Not lazy: a lazy frame ignores a tab clicked before its first load is done. %>
         <%= turbo_frame_tag 'payment_receipts_dashboard',
-                            src: oroshi_payment_receipts_quick_entry_path,
-                            loading: 'lazy' do %>
+                            src: oroshi_payment_receipts_quick_entry_path do %>
           <div class="tab-content" id="pills-tabContent">
             <div class="tab-pane fade show active" id="pills-quick-entry" role="tabpanel" aria-labelledby="pills-quick-entry-tab" tabindex="0">
               <div class="text-center py-5">

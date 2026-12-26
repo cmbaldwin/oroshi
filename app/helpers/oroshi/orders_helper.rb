@@ -123,7 +123,7 @@ module Oroshi::OrdersHelper
     product_variation_orders = orders ? orders[product_variation] || [] : []
     product_variation_templates = templates ? templates[product_variation] || [] : []
     combined_array = product_variation_orders + product_variation_templates
-    combined_array.sort_by { |item| item.buyer.associated_system_id }
+    combined_array.sort_by { |item| item.buyer.associated_system_id.to_s } # may be empty
   end
 
   def render_order_or_template(item)

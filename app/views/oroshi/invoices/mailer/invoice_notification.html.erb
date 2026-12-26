@@ -13,7 +13,6 @@
     <table style="width: 650px; margin: 0 auto; text-align: center; border-collapse: collapse; font-size: 12px;">
       <thead style="background: #83D6F8; border-bottom: 1px solid #FFFFFF;">
         <tr style="border: 1px solid #000; padding: 8px; font-size: 12px; font-weight: bold; color: #FFFFFF; text-align: center;">
-          <th scope="col"><%= t('mailers.invoices.location_label') %></th>
           <th scope="col"><%= t('mailers.invoices.file_label') %></th>
           <th scope="col"><%= t('mailers.invoices.password_label') %></th>
         </tr>
@@ -21,11 +20,6 @@
       <tbody>
         <% @invoice_supplier_organization.invoices.each do |invoice| %>
           <tr style="<%= cycle('background: #D0E4F5;', '') %>">
-            <% if @invoice_supplier_organization.invoices.first == invoice %>
-              <th scope="row" rowspan="<%= @invoice_supplier_organization.invoices.length %>" style="border: 1px solid #000; padding: 5px;">
-                <%= @invoice_supplier_organization.supplier_organization.entity_name %>
-              </th>
-            <% end %>
             <td class="align-middle small" style="border: 1px solid #000; padding: 5px">
               <%= link_to invoice.filename.to_s, invoice.url, target: '_blank' %>
             </td>

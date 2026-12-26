@@ -49,4 +49,16 @@ class Oroshi::InvoiceNotificationMailerTest < ActionMailer::TestCase
     assert_includes body, "info@example.com"
     assert mail.subject.start_with?("テスト水産")
   end
+
+  # Gmail mangled the row-spanned location column, so the table has none.
+  test "invoice_notification lists files and passwords without a row-spanned column" do
+    invoice = create(:oroshi_invoice, :with_supply_dates)
+    join = invoice.invoice_supplier_organizations.first
+    2.times { |i| join.invoices.attach(io: StringIO.new("%PDF"), filename: "file#{i}.pdf", content_type: "application/pdf") }
+
+    body = Oroshi::InvoiceMailer.invoice_notification(join.id).html_part.body.decoded.force_encoding("UTF-8")
+
+    assert_includes body, "file1.pdf"
+    assert_no_match(/rowspan/, body)
+  end
 end

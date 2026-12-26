@@ -10,7 +10,7 @@ class Oroshi::OrderSheets::SheetMatrix
   def self.sections(layout)
     return {} unless layout
 
-    Oroshi::OrderSheets::LayoutGrid.new(layout.grid).sections.map(&:deep_stringify_keys).index_by { |section| section["key"] }
+    Oroshi::OrderSheets::LayoutGrid.new(layout.grid).sections.index_by { |section| section["key"] }
   end
 
   attr_reader :sections, :rows, :not_placed

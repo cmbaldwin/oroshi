@@ -40,7 +40,7 @@ module Oroshi
     end
 
     # Active variations by product, plus the row's own when it is no longer active.
-    def order_sheet_variation_options(variations, row)
+    def order_sheet_row_variation_options(variations, row)
       list = [ *variations, row.product_variation ].compact.uniq.group_by(&:product)
       groups = list.map do |product, members|
         [ product.name, members.map { |v| [ v.default_per_box ? "#{v.handle}（#{v.default_per_box}）" : v.handle, v.id ] } ]

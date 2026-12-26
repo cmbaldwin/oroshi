@@ -34,7 +34,7 @@
   </div>
   <div>
     <label class="form-label mb-0" for="<%= id['product_variation_id'] %>"><%= row.class.human_attribute_name(:product_variation) %></label>
-    <%= select_tag name['product_variation_id'], order_sheet_variation_options(@variations, row),
+    <%= select_tag name['product_variation_id'], order_sheet_row_variation_options(@variations, row),
                    include_blank: t('.choose'), id: id['product_variation_id'], class: 'form-select' %>
   </div>
   <% if row.cell.nil? || @matrix.cell(row.cell).nil? %>

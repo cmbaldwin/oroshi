@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # What was read on the latest confirmed sheets, next to what it turned out to be. Worked
-# out from the unchangeable readings each time: learning keeps no copy of customer data,
-# and deleting a sheet also deletes what it taught.
+# out from the unchangeable readings each time, so corrections need no table of their own
+# and those of a deleted sheet no longer count. Rules already in use stay.
 # ponytail: loads up to SHEETS sheets with their rows; keep corrections in a table if that gets slow.
 class Oroshi::OrderSheets::History
   SHEETS = 60

@@ -57,7 +57,7 @@ export default class extends Controller {
 
   selectEntry(event) {
     // add the loading overlay to the entry card
-    const entryCard = this.element.querySelector('#list-entry-tab .card')
+    const entryCard = this.element.querySelector('#list-entry-tab .fk-card, #list-entry-tab .card')
     entryCard.insertAdjacentHTML('afterbegin', window.loading_overlay);
     // Remove all 'show active' classes from entryLinks parents form, and add to the clicked entryLink parent form
     this.entryLinkTargets.forEach(entryLink => {

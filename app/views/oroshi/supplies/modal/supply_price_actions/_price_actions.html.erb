@@ -11,7 +11,7 @@
     <% suppliers.size.times do |i| %>
       <%= organization_form.fields_for i.to_s do |basket_form| %>
         <div class="col-6 mb-3<%= ' d-none' if i.positive? %> price_card">
-          <div class="card d-flex flex-row p-1 org_prices">
+          <div class="fk-card d-flex flex-row p-1 org_prices">
             <div id="suppliers_select_<%= i %>" class="suppliers_select flex-grow w-100 me-1">
               <%= basket_form.select 'supplier_ids', 
                                       options_for_select(supplier_options), 

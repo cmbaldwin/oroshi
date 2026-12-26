@@ -1,1 +1,221 @@
-// Scan list, upload, review grid, cell dialog, plan panel (batch 3)
+// Scan list, upload, review grid, row dialog, plan panel (batch 3)
+.sheet-camera { display: none; margin: 0; }
+// Phones and tablets have a camera worth offering.
+@media (pointer: coarse) { .sheet-camera { display: inline-block; } }
+.sheet-camera:focus-within { outline: 2px solid var(--fk-accent); outline-offset: 2px; }
+
+.sheet-review {
+  > .fk-card { margin-bottom: 1rem; }
+  .button_to { display: inline-block; }
+}
+
+.sheet-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+
+  fieldset { min-width: 0; }
+  legend { font-size: inherit; }
+}
+
+.sheet-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  @media (min-width: 1100px) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+}
+
+// --- File -----------------------------------------------------------------------
+.sheet-viewer {
+  overflow: hidden;
+
+  iframe { display: block; width: 100%; height: 45vh; border: 0; }
+
+  @media (min-width: 1100px) {
+    position: sticky;
+    top: 1rem;
+    iframe { height: min(75vh, 50rem); }
+  }
+}
+
+.sheet-viewer-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--fk-border);
+}
+
+.sheet-viewer-pane {
+  overflow: auto;
+  max-height: min(75vh, 50rem);
+  background: var(--fk-mist);
+  cursor: grab;
+
+  &:active { cursor: grabbing; }
+  img { display: block; width: 100%; max-width: none; user-select: none; }
+}
+
+// --- Grid -----------------------------------------------------------------------
+.sheet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sheet-scroll { overflow: auto; max-height: 75vh; }
+
+.sheet-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+
+  th, td { border: 1px solid var(--fk-border); padding: 0; }
+
+  th {
+    padding: 0.3rem 0.4rem;
+    background: var(--fk-subtle);
+    color: var(--fk-ink);
+
+    small { float: right; color: var(--fk-muted); }
+  }
+
+  .is-off { opacity: 0.5; }
+}
+
+.sheet-label {
+  padding: 0.2rem 0.4rem !important;
+  color: var(--fk-ink-soft);
+  white-space: nowrap;
+
+  small { padding: 0 0.25rem; border: 1px solid var(--fk-border-strong); border-radius: 4px; }
+}
+
+.sheet-cell { min-width: 5.5rem; height: 2rem; }
+.sheet-none { background: var(--fk-mist); }
+
+.sheet-open {
+  display: block;
+  min-height: 2rem;
+  padding: 0.15rem 0.3rem;
+  color: var(--fk-ink);
+  text-decoration: none;
+
+  &:hover { background: var(--fk-accent-soft); }
+  &:focus-visible { outline: 2px solid var(--fk-accent); outline-offset: -2px; }
+  &.is-blocker { background: var(--fk-danger-soft); }
+  &.is-check { background: var(--fk-warning-soft); }
+  &.is-empty { color: var(--fk-border-strong); }
+}
+
+.sheet-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+
+  b { font-size: 0.95rem; }
+  small { overflow: hidden; color: var(--fk-muted); text-overflow: ellipsis; white-space: nowrap; }
+  .sheet-bundled { flex-shrink: 0; color: var(--fk-accent); }
+  &.is-skip b { text-decoration: line-through; }
+}
+
+.sheet-state {
+  &.is-blocker { color: var(--fk-danger); }
+  &.is-check { color: var(--fk-warning); }
+  &.is-ok { color: var(--fk-success); }
+  &.is-skip { color: var(--fk-muted); }
+}
+
+// "Needs a look" only: the rest steps back but stays readable in its place.
+[data-filter="on"] .sheet-open:is(.is-ok, .is-skip, .is-empty) { opacity: 0.25; }
+[data-filter="on"] [aria-pressed="true"] { background: var(--fk-accent-soft); }
+
+.sheet-not-placed {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+}
+
+// --- Dialog ---------------------------------------------------------------------
+.sheet-dialog {
+  width: min(32rem, 96vw);
+  max-height: 92vh;
+  padding: 1rem;
+
+  // The browser's own focus trap and Esc apply; this only marks the page behind.
+  &::backdrop { background: rgb(0 0 0 / 35%); }
+  turbo-frame { display: block; min-height: 12rem; }
+}
+
+.sheet-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.sheet-fields {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--fk-border);
+}
+
+.sheet-reading {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: var(--fk-subtle);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.sheet-quantities,
+.sheet-overrides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+
+.sheet-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+// --- Plan -----------------------------------------------------------------------
+.sheet-plan {
+  overflow-x: auto;
+
+  table { min-width: 62rem; }
+  .is-off { opacity: 0.55; }
+}
+
+.sheet-problem {
+  display: inline-block;
+  margin-right: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  &.is-blocker { color: var(--fk-danger); }
+  &.is-check { color: var(--fk-warning); }
+}
+
+.sheet-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}

@@ -1,0 +1,43 @@
+<% title t('.title') %>
+<div class="fk-page">
+  <%= oroshi_page_header(t('.title')) do %>
+    <%= link_to t('.hub'), oroshi.order_sheets_path, class: 'btn btn-sm btn-outline-secondary' %>
+  <% end %>
+
+  <% if oroshi_can_write? && Oroshi.configuration.order_sheet_scanning? %>
+    <div class="fk-card"><div class="fk-card-body"><%= render 'upload' %></div></div>
+  <% end %>
+
+  <nav class="fk-tabs mb-3" aria-label="<%= t('.title') %>">
+    <% Oroshi::OrderSheetScansController::TABS.each_key do |tab| %>
+      <%= link_to t(".tabs.#{tab}"), oroshi.order_sheet_scans_path(tab: tab), class: "nav-link #{'active' if tab == @tab}",
+                  aria: { current: ('page' if tab == @tab) } %>
+    <% end %>
+  </nav>
+
+  <% if @scans.empty? %>
+    <div class="fk-empty"><%= t('.empty') %></div>
+  <% else %>
+    <div class="fk-list">
+      <% @scans.each do |scan| %>
+        <%= turbo_stream_from scan if scan.pending? || scan.processing? %>
+        <%= link_to oroshi.order_sheet_scan_path(scan), class: 'fk-row-card order-sheets-scan' do %>
+          <span>
+            <strong><%= scan.shipping_date ? l(scan.shipping_date, format: :long) : t('oroshi.order_sheets.index.no_date') %></strong>
+            <small><%= scan.file.filename if scan.file.attached? %> · <%= l(scan.created_at, format: :short) %></small>
+            <% if scan.failed? %><small><%= order_sheet_error(scan.error_code) %></small><% end %>
+          </span>
+          <span>
+            <% if scan.ready_for_review? && @flagged[scan.id] %>
+              <span class="fk-pill is-warn"><%= icon('question-circle') %> <%= t('.flagged', count: @flagged[scan.id]) %></span>
+            <% end %>
+            <%= order_sheet_status_pill(scan) %>
+          </span>
+        <% end %>
+      <% end %>
+    </div>
+    <% if @scans.size == Oroshi::OrderSheetScansController::LIST_LIMIT %>
+      <p class="text-muted small mt-2"><%= t('.newest_only', count: @scans.size) %></p>
+    <% end %>
+  <% end %>
+</div>

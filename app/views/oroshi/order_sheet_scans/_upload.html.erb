@@ -1,0 +1,24 @@
+<%# Upload box. Photos are made smaller in the browser before they are sent. %>
+<%= form_with url: oroshi.order_sheet_scans_path, multipart: true, class: 'sheet-upload',
+              data: { controller: 'oroshi--order-sheets--upload',
+                      action: 'submit->oroshi--order-sheets--upload#send turbo:submit-end->oroshi--order-sheets--upload#idle',
+                      'oroshi--order-sheets--upload-max-value': Oroshi::OrderSheets::UploadCheck::MAX_FILES,
+                      'oroshi--order-sheets--upload-texts-value': t('.js').to_json } do %>
+  <div class="fk-upload">
+    <label class="form-label mb-0" for="order_sheet_files"><%= t('.files') %></label>
+    <input class="form-control form-control-sm" type="file" id="order_sheet_files" name="files[]" multiple
+           accept="<%= Oroshi::OrderSheets::UploadCheck::TYPES.join(',') %>"
+           data-oroshi--order-sheets--upload-target="files" data-action="oroshi--order-sheets--upload#prepare">
+    <label class="btn btn-sm btn-outline-primary sheet-camera">
+      <%= icon('camera') %> <%= t('.camera') %>
+      <input class="visually-hidden" type="file" name="files[]" accept="image/*" capture="environment"
+             data-oroshi--order-sheets--upload-target="camera" data-action="oroshi--order-sheets--upload#prepare">
+    </label>
+    <button type="submit" class="btn btn-sm btn-primary" data-oroshi--order-sheets--upload-target="submit"><%= t('.submit') %></button>
+    <span role="status" class="small text-muted" data-oroshi--order-sheets--upload-target="status"></span>
+  </div>
+  <p class="small text-muted mt-2 mb-0">
+    <%= t('.limits', count: Oroshi::OrderSheets::UploadCheck::MAX_FILES) %><br>
+    <%= icon('shield-exclamation') %> <%= t('.privacy') %>
+  </p>
+<% end %>

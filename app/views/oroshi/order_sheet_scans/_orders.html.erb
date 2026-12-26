@@ -1,0 +1,21 @@
+<section class="fk-card" aria-label="<%= t('.title') %>">
+  <div class="fk-card-header">
+    <h2 class="h6 mb-0"><%= t('.title') %></h2>
+    <span class="fk-card-note"><%= t('.by', time: l(@scan.confirmed_at, format: :short), user: @scan.confirmed_by&.email || '—') if @scan.confirmed_at %></span>
+  </div>
+  <div class="fk-card-body">
+    <% if @orders.empty? %><p class="mb-2"><%= t('.none') %></p><% end %>
+    <ul class="sheet-not-placed">
+      <% @orders.each do |entry, order| %>
+        <li>
+          <span><%= order ? "#{order.buyer.handle} / #{order.product_variation.handle}" : t('.deleted') %></span>
+          <span><%= t("oroshi.order_sheet_scans.plan.actions.#{entry['action']}") %></span>
+          <span><%= t('oroshi.order_sheet_scans.plan.quantities', items: entry.dig('after', 'item_quantity'), boxes: entry.dig('after', 'receptacle_quantity'), freight: entry.dig('after', 'freight_quantity')) %></span>
+        </li>
+      <% end %>
+    </ul>
+    <% if @scan.shipping_date %>
+      <%= link_to t('.open'), oroshi.orders_path(@scan.shipping_date), class: 'btn btn-sm btn-outline-primary' %>
+    <% end %>
+  </div>
+</section>

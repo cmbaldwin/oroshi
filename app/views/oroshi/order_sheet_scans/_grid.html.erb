@@ -1,0 +1,74 @@
+<%# locals: (scan:, matrix:) %>
+<% editable = order_sheet_editable?(scan) %>
+<% rows = scan.items.reload.map { |row| order_sheet_row_state(row) } %>
+<section id="order_sheet_grid" class="fk-card" aria-label="<%= t('.title') %>" data-oroshi--order-sheets--review-target="grid">
+  <div class="fk-card-header sheet-toolbar">
+    <span role="status">
+      <span class="fk-pill is-danger"><%= icon('exclamation-octagon-fill') %> <%= t('.blockers', count: rows.count(:blocker)) %></span>
+      <span class="fk-pill is-warn"><%= icon('question-circle-fill') %> <%= t('.checks', count: rows.count(:check)) %></span>
+      <span class="fk-pill is-muted"><%= t('.rows', count: rows.size) %></span>
+    </span>
+    <span>
+      <button type="button" class="btn btn-sm btn-outline-secondary" aria-pressed="false" data-oroshi--order-sheets--review-target="filterButton"
+              data-action="oroshi--order-sheets--review#toggleFilter"><%= icon('funnel') %> <%= t('.filter') %></button>
+      <% if editable %>
+        <button type="button" class="btn btn-sm btn-primary" data-action="oroshi--order-sheets--review#next"
+                <%= 'disabled' if (rows & %i[blocker check]).empty? %>><%= t('.next') %> <%= icon('arrow-right') %></button>
+      <% end %>
+    </span>
+  </div>
+
+  <div class="sheet-scroll">
+    <% if matrix.rows.empty? %>
+      <div class="fk-empty"><%= t('.no_layout') %></div>
+    <% else %>
+      <table class="sheet-grid">
+        <tbody>
+          <% matrix.rows.each do |cells| %>
+            <tr>
+              <% cells.each do |cell| %>
+                <% off = cell.section && cell.section['key'].in?(scan.excluded_sections) %>
+                <% case cell.kind %>
+                <% when 'header' %>
+                  <th colspan="<%= cell.span * 2 %>" class="<%= 'is-off' if off %>">
+                    <%= cell.label %>
+                    <small><%= off ? t('.excluded') : [order_sheet_number(cell.total || 0), order_sheet_unit(cell.section)].join %></small>
+                  </th>
+                <% when 'none' %>
+                  <td colspan="2" class="sheet-none"></td>
+                <% else %>
+                  <td class="sheet-label <%= 'is-off' if off %>"><%= cell.label %> <% cell.markers.each do |marker| %><small><%= marker %></small><% end %></td>
+                  <td class="sheet-cell <%= 'is-off' if off %>">
+                    <%= render 'oroshi/order_sheet_scans/cell', scan: scan, rows: cell.items, editable: editable,
+                               dom_id: "sheet_cell_#{cell.address.tr(':', '_')}", label: [cell.section['label'], cell.label].compact_blank.join(' / '),
+                               url: cell.items.empty? ? oroshi.new_order_sheet_scan_order_sheet_scan_item_path(scan, cell: cell.address) : nil %>
+                  </td>
+                <% end %>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+
+  <div class="fk-card-body">
+    <h3 class="fk-section-title"><%= t('.not_placed') %></h3>
+    <p class="small text-muted mb-2"><%= matrix.not_placed.any? ? t('.not_placed_help') : t('.all_placed') %></p>
+    <ul class="sheet-not-placed">
+      <% matrix.not_placed.each do |row| %>
+        <li>
+          <span><%= row.buyer&.handle || row.buyer_label.presence || t('oroshi.order_sheets.review.blockers.buyer_missing') %></span>
+          <%= render 'oroshi/order_sheet_scans/cell', scan: scan, rows: [row], editable: editable, dom_id: "sheet_row_#{row.id}",
+                     label: t('.not_placed'), url: nil %>
+        </li>
+      <% end %>
+    </ul>
+    <% if editable %>
+      <%= link_to oroshi.new_order_sheet_scan_order_sheet_scan_item_path(scan), id: 'sheet_add_row', class: 'btn btn-sm btn-outline-primary',
+                  data: { turbo_frame: 'order_sheet_dialog', action: 'oroshi--order-sheets--review#open', label: t('.add') } do %>
+        <%= icon('plus-lg') %> <%= t('.add') %>
+      <% end %>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,88 @@
+<%# locals: (row:, first:) %>
+<% key = row.new_record? ? 'new' : row.id %>
+<% name = ->(field) { "items[#{key}][#{field}]" } %>
+<% id = ->(field) { "sheet_row_#{key}_#{field}" } %>
+<% packs = @variations.select { |v| v.default_per_box && v.product_id == @section&.dig('product_id') }.group_by(&:default_per_box) %>
+<fieldset class="sheet-fields" data-packs="<%= packs.filter_map { |size, found| [size, found.first.id] if found.one? }.to_h.to_json %>">
+  <% if row.errors.any? %>
+    <div class="alert alert-danger py-2" role="alert"><%= safe_join(row.errors.full_messages, tag.br) %></div>
+  <% end %>
+  <% if row.raw_handwriting.present? || row.review_note.present? || row.buyer_label.present? %>
+    <p class="sheet-reading">
+      <%= icon('pencil') %> <%= t('.read_as') %>
+      <q><%= [row.buyer_label, row.raw_handwriting].compact_blank.join(' ') %></q>
+      <% if row.confidence %><small><%= number_to_percentage(row.confidence * 100, precision: 0) %></small><% end %>
+      <% if row.review_note.present? %><br><small><%= row.review_note %></small><% end %>
+    </p>
+  <% end %>
+  <div class="sheet-quantities">
+    <div>
+      <label class="form-label mb-0" for="<%= id['quantity'] %>"><%= row.class.human_attribute_name(:quantity) %>（<%= order_sheet_unit(@section) %>）</label>
+      <%= number_field_tag name['quantity'], (row.errors[:quantity].any? ? row.quantity_before_type_cast : order_sheet_number(row.quantity)),
+                           id: id['quantity'], min: 0, max: 99_999, step: :any, inputmode: 'decimal', class: 'form-control', autocomplete: 'off',
+                           data: { sheet_autofocus: first } %>
+    </div>
+    <div>
+      <label class="form-label mb-0" for="<%= id['pack_size'] %>"><%= row.class.human_attribute_name(:pack_size) %></label>
+      <%= number_field_tag name['pack_size'], row.pack_size, id: id['pack_size'], min: 1, max: 999, class: 'form-control', autocomplete: 'off' %>
+    </div>
+  </div>
+  <div>
+    <label class="form-label mb-0" for="<%= id['buyer_id'] %>"><%= row.class.human_attribute_name(:buyer) %></label>
+    <%= select_tag name['buyer_id'], options_from_collection_for_select([*@buyers, row.buyer].compact.uniq, :id, :handle, row.buyer_id),
+                   include_blank: t('.choose'), id: id['buyer_id'], class: 'form-select' %>
+  </div>
+  <div>
+    <label class="form-label mb-0" for="<%= id['product_variation_id'] %>"><%= row.class.human_attribute_name(:product_variation) %></label>
+    <%= select_tag name['product_variation_id'], order_sheet_variation_options(@variations, row),
+                   include_blank: t('.choose'), id: id['product_variation_id'], class: 'form-select' %>
+  </div>
+  <% if row.cell.nil? || @matrix.cell(row.cell).nil? %>
+    <div>
+      <label class="form-label mb-0" for="<%= id['section_key'] %>"><%= t('.section') %></label>
+      <%= select_tag name['section_key'], options_for_select(@matrix.sections.map { |section_key, section| [section['label'], section_key] }, row.section_key),
+                     include_blank: t('.choose'), id: id['section_key'], class: 'form-select' %>
+    </div>
+  <% end %>
+  <div>
+    <% %w[bundled skip].each do |flag| %>
+      <%= hidden_field_tag name[flag], '0', id: nil %>
+      <label class="form-check form-check-inline mb-0">
+        <%= check_box_tag name[flag], '1', row[flag], id: id[flag], class: 'form-check-input' %> <%= t(".#{flag}") %>
+      </label>
+    <% end %>
+  </div>
+  <details <%= 'open' if row.overrides.any? || row.errors[:order_overrides].any? %>>
+    <summary><%= row.class.human_attribute_name(:order_overrides) %></summary>
+    <p class="small text-muted mb-1"><%= t('.overrides_help') %></p>
+    <div class="sheet-overrides">
+      <div>
+        <label class="form-label mb-0" for="<%= id['shipping_method_id'] %>"><%= t('.shipping_method') %></label>
+        <%= select_tag name['order_overrides][shipping_method_id'], options_from_collection_for_select(row.buyer ? row.buyer.shipping_methods.select(&:active) : [], :id, :handle, row.overrides['shipping_method_id'].to_i),
+                       include_blank: t('.automatic'), id: id['shipping_method_id'], class: 'form-select form-select-sm' %>
+      </div>
+      <div>
+        <label class="form-label mb-0" for="<%= id['shipping_receptacle_id'] %>"><%= t('.shipping_receptacle') %></label>
+        <%= select_tag name['order_overrides][shipping_receptacle_id'], options_from_collection_for_select(@receptacles, :id, :handle, row.overrides['shipping_receptacle_id'].to_i),
+                       include_blank: t('.automatic'), id: id['shipping_receptacle_id'], class: 'form-select form-select-sm' %>
+      </div>
+      <div>
+        <label class="form-label mb-0" for="<%= id['expiration_date'] %>"><%= t('.expiration_date') %></label>
+        <%= date_field_tag name['order_overrides][expiration_date'], row.overrides['expiration_date'], id: id['expiration_date'], class: 'form-control form-control-sm' %>
+      </div>
+      <div>
+        <label class="form-label mb-0" for="<%= id['sale_price_per_item'] %>"><%= t('.sale_price_per_item') %></label>
+        <%= number_field_tag name['order_overrides][sale_price_per_item'], row.overrides['sale_price_per_item'], id: id['sale_price_per_item'],
+                             min: 0, max: 99_999_999, step: :any, class: 'form-control form-control-sm' %>
+      </div>
+    </div>
+  </details>
+  <% unless row.new_record? %>
+    <div class="sheet-row-actions">
+      <% if row.reading_uid %>
+        <button type="submit" form="sheet_revert_<%= row.id %>" class="btn btn-sm btn-link"><%= icon('arrow-counterclockwise') %> <%= t('.revert') %></button>
+      <% end %>
+      <button type="submit" form="sheet_delete_<%= row.id %>" class="btn btn-sm btn-link text-danger"><%= icon('trash') %> <%= t('.delete') %></button>
+    </div>
+  <% end %>
+</fieldset>

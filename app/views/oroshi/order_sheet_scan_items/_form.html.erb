@@ -1,0 +1,26 @@
+<%# All rows of one cell. The first submit button is Save, so Enter saves. %>
+<% row = @rows.first %>
+<% url = row.new_record? ? oroshi.order_sheet_scan_order_sheet_scan_items_path(@scan) : oroshi.order_sheet_scan_order_sheet_scan_item_path(@scan, row) %>
+<%= turbo_frame_tag 'order_sheet_dialog' do %>
+  <%= form_with url: url, method: row.new_record? ? :post : :patch, id: 'sheet_rows_form' do %>
+    <%= hidden_field_tag :cell, row.cell, id: nil if row.new_record? && row.cell %>
+    <% @rows.each_with_index do |item, index| %>
+      <%= render 'fields', row: item, first: index.zero? %>
+    <% end %>
+    <div class="sheet-dialog-actions">
+      <button type="submit" class="btn btn-primary"><%= t('.save') %></button>
+      <% if !row.new_record? && row.cell %>
+        <%= link_to t('.add'), oroshi.new_order_sheet_scan_order_sheet_scan_item_path(@scan, cell: row.cell), class: 'btn btn-outline-primary' %>
+      <% end %>
+      <%= link_to t('.new_variation'), oroshi.new_product_variation_path, target: '_blank', rel: 'noopener', class: 'small' %>
+      <%= link_to t('.reload_lists'), row.new_record? ? oroshi.new_order_sheet_scan_order_sheet_scan_item_path(@scan, cell: row.cell) : oroshi.edit_order_sheet_scan_order_sheet_scan_item_path(@scan, row), class: 'small' %>
+    </div>
+  <% end %>
+  <% @rows.reject(&:new_record?).each do |item| %>
+    <%= form_with url: oroshi.order_sheet_scan_order_sheet_scan_item_path(@scan, item), method: :delete, id: "sheet_delete_#{item.id}",
+                  data: { turbo_confirm: t('.delete_confirm') } do %><% end %>
+    <% if item.reading_uid %>
+      <%= form_with url: oroshi.revert_order_sheet_scan_order_sheet_scan_item_path(@scan, item), id: "sheet_revert_#{item.id}" do %><% end %>
+    <% end %>
+  <% end %>
+<% end %>

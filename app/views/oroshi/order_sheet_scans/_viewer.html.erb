@@ -1,0 +1,22 @@
+<% url = oroshi.file_order_sheet_scan_path(@scan) %>
+<section class="fk-card sheet-viewer" aria-label="<%= t('.title') %>">
+  <% if !@scan.file.attached? %>
+    <div class="fk-empty"><%= order_sheet_error(:file_missing) %></div>
+  <% elsif @scan.file.content_type == 'application/pdf' %>
+    <iframe src="<%= url %>#view=FitH" title="<%= t('.title') %>"></iframe>
+    <p class="small m-2"><%= link_to t('.open'), url, target: '_blank', rel: 'noopener' %></p>
+  <% else %>
+    <div data-controller="oroshi--order-sheets--viewer">
+      <div class="sheet-viewer-tools">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--viewer#zoomOut" aria-label="<%= t('.zoom_out') %>"><%= icon('zoom-out') %></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--viewer#fit"><%= t('.fit') %></button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--viewer#zoomIn" aria-label="<%= t('.zoom_in') %>"><%= icon('zoom-in') %></button>
+        <%= link_to t('.open'), url, target: '_blank', rel: 'noopener', class: 'small' %>
+      </div>
+      <div class="sheet-viewer-pane" tabindex="0" role="group" aria-label="<%= t('.title') %>" data-oroshi--order-sheets--viewer-target="pane"
+           data-action="pointerdown->oroshi--order-sheets--viewer#grab pointermove->oroshi--order-sheets--viewer#drag pointerup->oroshi--order-sheets--viewer#drop pointercancel->oroshi--order-sheets--viewer#drop">
+        <img src="<%= url %>" alt="<%= t('.title') %>" draggable="false" data-oroshi--order-sheets--viewer-target="image">
+      </div>
+    </div>
+  <% end %>
+</section>

@@ -1,0 +1,6 @@
+<%= turbo_frame_tag 'order_sheet_dialog' do %>
+  <div class="alert alert-warning mb-0" role="alert">
+    <%= t('oroshi.order_sheets.review.closed') %>
+    <%= link_to t('.reload'), oroshi.order_sheet_scan_path(@scan), data: { turbo_frame: '_top' } %>
+  </div>
+<% end %>

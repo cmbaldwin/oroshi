@@ -1,0 +1,22 @@
+<%# locals: (scan:, rows:, editable:, dom_id:, label:, url:) %>
+<% states = rows.map { |row| order_sheet_row_state(row) } %>
+<% worst = %i[blocker check ok skip].find { |state| state.in?(states) } %>
+<% content = capture do %>
+  <% rows.zip(states).each do |row, state| %>
+    <span class="sheet-row is-<%= state %>">
+      <%= order_sheet_row_state_tag(state) %>
+      <b><%= order_sheet_number(row.quantity) || '?' %></b><% if row.pack_size %><small>×<%= row.pack_size %></small><% end %>
+      <% if row.bundled %><small class="sheet-bundled"><%= t('.bundled') %></small><% end %>
+      <small><%= row.product_variation&.handle || row.variant_label %></small>
+    </span>
+  <% end %>
+<% end %>
+<% if editable %>
+  <%= link_to url || oroshi.edit_order_sheet_scan_order_sheet_scan_item_path(scan, rows.first), id: dom_id,
+              class: "sheet-open is-#{worst || 'empty'}", aria: { label: (t('.write', cell: label) if rows.empty?) },
+              data: { turbo_frame: 'order_sheet_dialog', action: 'oroshi--order-sheets--review#open', label: label, state: worst } do %>
+    <%= rows.empty? ? icon('plus') : content %>
+  <% end %>
+<% else %>
+  <span class="sheet-open is-<%= worst || 'empty' %>"><%= content %></span>
+<% end %>

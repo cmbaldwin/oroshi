@@ -13,7 +13,7 @@
                 } do |form| %>
 
 <%= form.hidden_field :shipping_date, value: @date %>
-<div class="input-group input-group-sm">
+<div class="input-group input-group-sm flex-nowrap">
     <%= order_category_handles(template) %>
     <%= order_title_modal_link %>
     <%= order_number_field(form, 

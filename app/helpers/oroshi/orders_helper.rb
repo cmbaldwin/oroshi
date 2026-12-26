@@ -202,24 +202,22 @@ module Oroshi::OrdersHelper
     end.join.html_safe
   end
 
+  ORDER_ROW_TITLE_CLASS = "order-title-modal-link order-row-title input-group-text p-1 d-flex gap-1 cursor-pointer"
+
   def order_title(order = @order)
-    content_tag :div,
-                data: { controller: "oroshi--orders--order-buyer-handle-ticker" },
-                **order_title_class_style do
-      buyer_color_and_handle(order.buyer).html_safe
-    end
+    content_tag :div, buyer_color_and_handle(order.buyer), class: ORDER_ROW_TITLE_CLASS
   end
 
   def order_title_modal_link(order = @order)
     link_to order_show_path(order),
-            **order_title_class_style,
+            class: ORDER_ROW_TITLE_CLASS,
             data: {
               turbo_prefetch: false,
               action: "click->oroshi--orders--order-dashboard#showModal:passive",
-              controller: "tippy oroshi--orders--order-buyer-handle-ticker",
+              controller: "tippy",
               tippy_content: t("oroshi.orders.helper.click_to_show_order")
             } do
-      buyer_color_and_handle(order.buyer).html_safe
+      buyer_color_and_handle(order.buyer)
     end
   end
 
@@ -237,22 +235,9 @@ module Oroshi::OrdersHelper
     end
   end
 
-  def order_title_class_style
-    { class: 'order-title-modal-link input-group-text p-1 text-nowrap
-    d-flex gap-1 cursor-pointer overflow-hidden',
-      style: "max-width: 62px;" }
-  end
-
   def buyer_color_and_handle(buyer)
-    Rails.cache.fetch([ buyer, buyer.color ]) do
-      content = "".html_safe
-      content << render("oroshi/shared/color_circle", color: buyer.color)
-      content << content_tag(:div, class: "ticker-container overflow-x-scroll") do
-        content_tag(:div, buyer.handle,
-                    data: { oroshi__orders__order_buyer_handle_ticker_target: "buyerHandle" }).html_safe
-      end
-      content.html_safe
-    end
+    safe_join([ render("oroshi/shared/color_circle", color: buyer.color),
+                content_tag(:div, buyer.handle, class: "buyer-handle", title: buyer.handle) ])
   end
 
   # Order price entry page

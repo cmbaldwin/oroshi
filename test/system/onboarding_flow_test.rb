@@ -7,6 +7,7 @@ class OnboardingFlowTest < ApplicationSystemTestCase
     @user = create(:user, confirmed_at: Time.current, approved: true, role: :admin)
     # Ensure no onboarding progress exists - we're testing the onboarding flow itself
     @user.onboarding_progress&.destroy
+    @user.reload # login_as hands over this object; drop the destroyed (skipped) progress it still holds
     login_as(@user, scope: :user)
   end
 

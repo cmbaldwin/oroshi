@@ -41,7 +41,7 @@
           <tbody>
             <% @weeks.each do |week| %>
               <tr>
-                <td><%= l(week[:week], format: :short) %></td>
+                <td class="text-nowrap"><%= l(week[:week], format: :short) %></td>
                 <td><%= week[:sheets] %></td>
                 <td><%= week[:rows] %></td>
                 <td><%= week[:corrected] %></td>

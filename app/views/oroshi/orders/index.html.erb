@@ -18,9 +18,9 @@
         <%= render partial: 'oroshi/orders/dashboard/shared/order_view_nav' %>
       </div>
       <div class="fk-card-body">
+        <%# Not lazy: a lazy frame ignores a tab clicked before its first load is done. %>
         <%= turbo_frame_tag 'orders_dashboard',
-                            src: oroshi_orders_orders_path(date: @date),
-                            loading: 'lazy' do %>
+                            src: oroshi_orders_orders_path(date: @date) do %>
           <div class="text-center py-5">
             <%= render 'oroshi/shared/spinner' %>
           </div>

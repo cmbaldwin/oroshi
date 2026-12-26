@@ -356,6 +356,42 @@
 
   .order-grid .fk-card { box-shadow: var(--fk-shadow); }
 
+  // An order row stays one line tall: the buyer's handle takes the room the
+  // numbers and buttons leave, on up to two small lines.
+  .order-grid .input-group {
+    flex-wrap: nowrap;
+
+    .order-row-title {
+      flex: 1 1 5.75rem;
+      min-width: 0;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .color-circle { flex-shrink: 0; min-width: 0.7rem; width: 0.7rem; min-height: 0.7rem; height: 0.7rem; }
+
+    .buyer-handle {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 0.7rem;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .order-number-field { flex: 0 0 2.75rem; width: 2.75rem; min-width: 0; padding-inline: 0.15rem; }
+  }
+
+  @media (max-width: 575.98px) {
+    .order-grid .input-group {
+      .order-number-field { flex-basis: 2.4rem; width: 2.4rem; padding-inline: 0; }
+      > .input-group-text:not(.order-row-title) { padding-inline: 0.1rem !important; }
+      > .btn { padding-inline: 0.35rem; }
+    }
+  }
+
   .fk-oroshi-entry-actions {
     display: flex;
     flex-wrap: wrap;
@@ -501,8 +537,9 @@
   .list-group-flush .list-group-item { border-radius: 0 !important; margin: 0; }
 
   // Tables ----------------------------------------------------------------
-  .fk-table-wrap { overflow-x: auto; border-radius: var(--fk-radius); }
-  .oroshi-table-scroll { overflow-x: auto; max-width: 100%; }
+  // relative: .visually-hidden text inside is absolute and would widen the page.
+  .fk-table-wrap { position: relative; overflow-x: auto; border-radius: var(--fk-radius); }
+  .oroshi-table-scroll { position: relative; overflow-x: auto; max-width: 100%; }
 
   // Badges, alerts and buttons -------------------------------------------
   .badge.bg-info,

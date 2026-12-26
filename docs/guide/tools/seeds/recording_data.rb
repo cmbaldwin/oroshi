@@ -38,8 +38,8 @@ variations = Oroshi::ProductVariation.where(active: true).includes(:product).ord
 categories = Oroshi::OrderCategory.order(:id).to_a
 abort "Run the host app's demo seeds first (no buyers/products)." if buyers.empty? || variations.empty?
 
-prices = { "salmon-fillet-1kg" => 2400, "salmon-fillet-500g" => 1300, "tuna-sashimi-200g" => 980,
-           "veggie-mix-1kg" => 650, "soy-sauce-1l" => 520, "miso-500g" => 780 }
+# By seeding order (salmon 1kg, 500g, tuna, vegetables, soy sauce, miso): names and handles get translated.
+prices = Oroshi::ProductVariation.order(:id).ids.zip([ 2400, 1300, 980, 650, 520, 780 ].cycle).to_h
 
 build_order = lambda do |buyer, variation, date, boxes, status|
   receptacle = variation.default_shipping_receptacle || Oroshi::ShippingReceptacle.first
@@ -50,7 +50,7 @@ build_order = lambda do |buyer, variation, date, boxes, status|
     item_quantity: boxes * per_box, receptacle_quantity: boxes, freight_quantity: [ (boxes / 6.0).ceil, 1 ].max,
     shipping_date: date, arrival_date: date + 1,
     manufacture_date: date - 1, expiration_date: date - 1 + [ variation.shelf_life.to_i, 2 ].max,
-    sale_price_per_item: prices.fetch(variation.handle, 1000) + rng.rand(-2..2) * 20,
+    sale_price_per_item: prices.fetch(variation.id) + rng.rand(-2..2) * 20,
     adjustment: 0, status: status
   )
 end
@@ -75,7 +75,7 @@ Oroshi::Order.suppressing_turbo_broadcasts do
 
   # Price the host seeds' sample orders that were inserted without a sale price
   Oroshi::Order.non_template.where(sale_price_per_item: 0).find_each do |order|
-    order.update_columns(sale_price_per_item: prices.fetch(order.product_variation.handle, 1000))
+    order.update_columns(sale_price_per_item: prices.fetch(order.product_variation_id))
   end
 
   # Order templates (注文テンプレート)

@@ -301,6 +301,13 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+// Shrink-to-fit leaves the supply tool panel too narrow for its supplier lists.
+dialog.supply-modal {
+  width: min(44rem, 92vw);
+
+  input[type="date"] { min-width: 9.5rem; }
+}
+
 .loading_overlay {
   height: 100%;
   width: 100%;

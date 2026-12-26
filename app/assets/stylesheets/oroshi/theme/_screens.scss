@@ -335,6 +335,14 @@
   .fk-list.border { border: 0 !important; }
   .min-w-0 { min-width: 0 !important; }
 
+  // Eleven columns: scroll sideways rather than stack letters on phones.
+  .oroshi-search-results {
+    overflow-x: auto;
+    > .fk-row-card { min-width: 56rem; flex-shrink: 0; }
+  }
+
+  .fk-oroshi-nav .nav-link:hover { text-decoration: none !important; }
+
   // Orders toolbar + supplies entry tabs -----------------------------------
   .fk-oroshi-orders-header { padding: 0.65rem 0.9rem; }
   .fk-oroshi-orders-toolbar { width: 100%; }
@@ -564,6 +572,15 @@
     // so nested cards get the full width.
     .fk-oroshi-nav { flex-direction: row !important; flex-wrap: wrap; }
     .fk-oroshi-nav .nav-link.active { box-shadow: none; }
+    // Order columns and table toolbars must fit (or scroll) at any text size
+    .order-grid { overflow-x: auto; }
+    .fk-card-header > form, .card-header > form { min-width: 0; max-width: 100%; }
+    .fk-card-header > form > .d-flex, .card-header > form > .d-flex { flex-wrap: wrap; justify-content: flex-end; }
+    .fk-card-header .btn-group, .card-header .btn-group { flex-wrap: wrap; }
+
+    // Supplier list above its price inputs
+    .org_prices { flex-direction: column !important; gap: 0.35rem; }
+
     #dashboard-tab-pane {
       background: transparent;
       border: 0;

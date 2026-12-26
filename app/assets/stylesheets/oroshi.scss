@@ -151,8 +151,9 @@ form {
 /* Flash messages: top right; along the bottom on phones so they stay on screen
    and clear of forms. */
 
-.notice_container,
-.alert_container {
+// #notifications: this file loads before Bootstrap, so beat .container's width.
+#notifications .notice_container,
+#notifications .alert_container {
   position: fixed;
   top: 4.5rem;
   right: 1rem;
@@ -167,8 +168,8 @@ form {
 }
 
 @media (max-width: 575.98px) {
-  .notice_container,
-  .alert_container {
+  #notifications .notice_container,
+  #notifications .alert_container {
     top: auto;
     bottom: 0.75rem;
     left: 1rem;

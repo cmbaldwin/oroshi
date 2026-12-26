@@ -4,7 +4,7 @@
         <div class="d-flex text-nowrap gap-2 justify-content-center align-items-center h5 fw-bold"><%= buyer_color_and_handle(buyer).html_safe %></div>
         <div><%= buyer.associated_system_id %></div>
     </div>
-    <div class="fk-list">
+    <div class="fk-list oroshi-search-results">
         <div class="fk-row-card fw-semibold">
             <div class="row">
                 <div class="col"><%= Oroshi::Order.human_attribute_name(:id) %></div>

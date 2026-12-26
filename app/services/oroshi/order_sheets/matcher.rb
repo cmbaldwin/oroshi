@@ -17,8 +17,9 @@ class Oroshi::OrderSheets::Matcher
   end
 
   # row: :cell, :section_key, :buyer_label, :variant_label, :pack_size, :quantity, :confidence, :needs_review
-  # Returns those keys that matching decides.
+  # Returns those keys that matching decides, and the ids of the rules that decided.
   def match(row)
+    @used = []
     section, cell = @cells[row[:cell]]
     section ||= @sections[row[:section_key]]
     buyer, buyer_flag = match_buyer(row, section, cell)
@@ -29,13 +30,21 @@ class Oroshi::OrderSheets::Matcher
            unusual_quantity?(row[:quantity], buyer, variation, section)
 
     { cell: cell && row[:cell], section_key: section && section[:key], buyer_id: buyer&.id,
-      product_variation_id: variation&.id, needs_review: !!flag }
+      product_variation_id: variation&.id, needs_review: !!flag,
+      rule_ids: @used }
+  end
+
+  def self.normalize(text)
+    text.to_s.unicode_normalize(:nfkc).downcase.gsub(/[\s()\[\]{}「」『』【】〔〕<>〈〉《》]/, "")
   end
 
   private
 
-  def normalize(text)
-    text.to_s.unicode_normalize(:nfkc).downcase.gsub(/[\s()\[\]{}「」『』【】〔〕<>〈〉《》]/, "")
+  def normalize(text) = self.class.normalize(text)
+
+  def use(rule, target)
+    @used << rule.id if target
+    target
   end
 
   def buyers = @buyers ||= Oroshi::Buyer.active.order(:id).index_by(&:id)
@@ -65,7 +74,7 @@ class Oroshi::OrderSheets::Matcher
       next if data["section_key"].present? && data["section_key"] != section&.dig(:key)
       next unless Array(data["aliases"]).any? { |name| normalize(name) == label }
 
-      buyer = buyers[data["buyer_id"].to_i]
+      buyer = use(rule, buyers[data["buyer_id"].to_i])
       return buyer if buyer
     end
     nil
@@ -109,7 +118,7 @@ class Oroshi::OrderSheets::Matcher
       next if data["variant"] && marks.exclude?(normalize(data["variant"]))
       next if data["pack_size"] && data["pack_size"].to_i != pack
 
-      variation = variations[data["product_variation_id"].to_i]
+      variation = use(rule, variations[data["product_variation_id"].to_i])
       return variation if variation
     end
     nil

@@ -18,8 +18,34 @@ class Oroshi::OrderSheetScanItem < ApplicationRecord
   validates :pack_size, numericality: { only_integer: true, in: 1..999 }, allow_nil: true
   validates :confidence, numericality: { in: 0..1 }, allow_nil: true
   validate :known_overrides
+  validate :usable_overrides
+
+  # What the operator set for the order, without empty values.
+  def overrides
+    order_overrides.is_a?(Hash) ? order_overrides.stringify_keys.compact_blank : {}
+  end
+
+  # What keeps this row from becoming an order, whatever the rest of the sheet says.
+  def problems
+    [
+      (:buyer_missing unless buyer_id),
+      (:variation_missing unless product_variation_id),
+      (:quantity_missing if quantity.nil?),
+      (:quantity_invalid if quantity && !(quantity.positive? && quantity == quantity.to_i))
+    ].compact
+  end
 
   private
+
+  def usable_overrides
+    price = overrides["sale_price_per_item"]
+    number = BigDecimal(price.to_s, exception: false) if price
+    errors.add(:order_overrides, :price_invalid) if price && !(number&.finite? && number.between?(0, 99_999_999))
+
+    Date.iso8601(overrides["expiration_date"].to_s) if overrides["expiration_date"]
+  rescue Date::Error
+    errors.add(:order_overrides, :expiration_invalid)
+  end
 
   def known_overrides
     return if order_overrides.is_a?(Hash) && (order_overrides.keys.map(&:to_s) - OVERRIDE_KEYS).empty?

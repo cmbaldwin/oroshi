@@ -99,12 +99,14 @@ module Oroshi
     end
 
     test "admins get editable supply inputs" do
+      get oroshi_supply_path(@supply)
+      assert Nokogiri::HTML(response.body).css("input#supply_quantity_#{@supply.id}:not([disabled])").any?
+
+      # A saved supply loads later in its own frame; without one the form holds an empty field.
+      @supply.destroy!
       post entry_oroshi_supply_date_path(@supply_date.date, @supplier_org.id, @reception_time.id), as: :turbo_stream
       assert_response :success
       assert Nokogiri::HTML(response.body).css("input.quantity:not([disabled])").any?
-
-      get oroshi_supply_path(@supply)
-      assert Nokogiri::HTML(response.body).css("input#supply_quantity_#{@supply.id}:not([disabled])").any?
     end
   end
 end

@@ -1,0 +1,7 @@
+<% style, icon_name, key =
+     if layout.archived? then ['is-muted', 'archive', 'archived']
+     elsif layout.active? then ['is-success', 'check-circle', 'active']
+     elsif used then ['is-teal', 'lock', 'used']
+     else ['is-warn', 'pencil', 'draft']
+     end %>
+<span class="fk-pill <%= style %>"><%= icon(icon_name) %><%= t("oroshi.order_sheets.layouts.status.#{key}") %></span>

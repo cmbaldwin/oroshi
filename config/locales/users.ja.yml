@@ -1,0 +1,37 @@
+ja:
+  users:
+    shared:
+      minimum_password: "%{count}文字以上"
+      links:
+        sign_in: ログイン
+        sign_up: サインアップ
+        forgot_password: パスワードを忘れた場合
+        no_confirmation: 確認メールが届かなかった場合
+        no_unlock: ロック解除メールが届かない場合
+        omniauth: "%{provider}でログイン"
+    sessions:
+      new:
+        title: ログイン
+        login: ユーザー名またはメールアドレス
+    registrations:
+      new:
+        title: サインアップ
+      edit:
+        title: プロフィール編集
+        pending_confirmation: "%{email} の確認待ちです。"
+        password_blank: 変更しない場合は空欄のままにしてください。
+        current_password_hint: 変更を保存するには現在のパスワードが必要です。
+        submit: 更新
+    passwords:
+      new:
+        title: パスワードを忘れた場合
+        submit: 再設定メールを送信
+      edit:
+        title: パスワードを変更
+        new_password: 新しいパスワード
+    confirmations:
+      new:
+        title: 確認メールを再送信
+    unlocks:
+      new:
+        title: ロック解除メールを再送信

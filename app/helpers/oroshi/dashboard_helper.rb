@@ -12,7 +12,7 @@ module Oroshi::DashboardHelper
   end
 
   def dashboard_tab_pane(path)
-    content_tag :div, class: "tab-pane card-body fade show active",
+    content_tag :div, class: "tab-pane fk-card-body fade show active",
                       id: "v-pills-dashboard-frame", role: "tabpanel",
                       aria: { labelledby: "v-pills-dashboard-frame-tab" }, tabindex: "0" do
       turbo_frame_tag "dashboard_frame", src: path do

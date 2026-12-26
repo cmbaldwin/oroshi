@@ -1,12 +1,12 @@
-<div class="invoice-form card overflow-hidden mb-2">
-    <div class="card-header py-1">
+<div class="invoice-form fk-card overflow-hidden mb-2">
+    <div class="fk-card-header py-1">
         <h6 class="float-start pt-1">
             <%= t('.schedule_email', 
             model_name: Oroshi::Invoice.model_name.human, 
             action: @invoice.persisted? ? t('.actions.update') : t('.actions.create')) %>
         </h6>
     </div>
-    <div class="card-body">
+    <div class="fk-card-body">
 
         <% if @invoice.errors.any? %>
         <div id="error_explanation" class="m-auto mb-3">
@@ -50,14 +50,14 @@
                                       disabled: !@invoice.sent_at.nil? } %>
             </div>
             <div class="col p-0">
-                <ul class="list-group small">
-                    <li class="list-group-item list-group-item-secondary fw-bold"><%= t('.recipients') %></li>
+                <ul class="fk-list small">
+                    <li class="fk-row-card list-group-item-secondary fw-bold"><%= t('.recipients') %></li>
                     <% @supplier_organizations.each do |supplier_organization| %>
-                    <li class="list-group-item d-none" data-oroshi--supplies--invoice-target="email" data-supplier-organization-id="<%= supplier_organization.id %>">
+                    <li class="fk-row-card d-none" data-oroshi--supplies--invoice-target="email" data-supplier-organization-id="<%= supplier_organization.id %>">
                         <%= supplier_organization.entity_name %>: <samp><%= supplier_organization.email.presence || t('.no_email') %></samp>
                     </li>
                     <% end %>
-                    <li class="list-group-item list-group-item-secondary">
+                    <li class="fk-row-card list-group-item-secondary">
                         <%= t('.company_email') %> <samp><%= Setting.find_by(name: 'oroshi_company_settings')&.settings&.dig('mail') %></samp>
                     </li>
                 </ul>

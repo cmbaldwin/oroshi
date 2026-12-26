@@ -1,4 +1,9 @@
-<div class="container m-auto" style="max-width: 800px;">
-  <%= turbo_stream_from @invoice %>
-  <%= render partial: 'invoice' %>
+<div class="fk-page">
+  <%= oroshi_page_header(t('.title'), subtitle: t('.subtitle')) do %>
+    <%= link_to t('.back_to_list'), oroshi_invoices_path, class: 'btn btn-sm btn-light' %>
+  <% end %>
+  <div class="mx-auto" style="max-width: 960px;">
+    <%= turbo_stream_from @invoice %>
+    <%= render partial: 'invoice' %>
+  </div>
 </div>

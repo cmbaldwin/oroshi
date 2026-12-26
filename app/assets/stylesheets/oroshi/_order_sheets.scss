@@ -1,0 +1,33 @@
+// Order sheets (注文票). Hub styles here; every screen group has its own partial.
+@import "oroshi/order_sheets/layouts";
+@import "oroshi/order_sheets/review";
+@import "oroshi/order_sheets/rules";
+
+.order-sheets-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.order-sheets-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 1rem;
+  color: var(--fk-ink);
+
+  &:hover { box-shadow: var(--fk-shadow-hover); }
+  span { color: var(--fk-muted); font-size: 0.85rem; }
+}
+
+.order-sheets-scan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--fk-ink);
+
+  small { display: block; color: var(--fk-muted); overflow-wrap: anywhere; }
+}

@@ -1,0 +1,75 @@
+<% title t('.title') %>
+<div class="fk-page order-sheets-hub">
+  <%= oroshi_page_header(t('.title'), subtitle: t('.subtitle')) %>
+
+  <% unless Oroshi.configuration.order_sheet_scanning? %>
+    <div class="alert alert-warning" role="status"><%= icon('info-circle') %> <%= t('.scanning_unavailable') %></div>
+  <% end %>
+
+  <div class="fk-kpi-grid">
+    <div class="fk-kpi-card">
+      <div class="kpi-label"><%= t('.to_review') %></div>
+      <div class="kpi-value"><%= @review_count %></div>
+    </div>
+    <div class="fk-kpi-card">
+      <div class="kpi-label"><%= t('.failed') %></div>
+      <div class="kpi-value"><%= @failed_count %></div>
+    </div>
+    <div class="fk-kpi-card">
+      <div class="kpi-label"><%= t('.active_layout') %></div>
+      <div class="kpi-value"><%= @active_layout&.version || t('.no_layout') %></div>
+      <% if @active_layout&.name.present? %><div class="kpi-sub"><%= @active_layout.name %></div><% end %>
+    </div>
+  </div>
+
+  <div class="order-sheets-actions">
+    <% if oroshi_can_write? %>
+      <%= link_to oroshi.new_order_sheet_scan_path, class: 'fk-card order-sheets-action' do %>
+        <%= icon('upload', size: 24) %>
+        <strong><%= t('.upload') %></strong>
+        <span><%= t('.upload_note') %></span>
+      <% end %>
+    <% end %>
+    <% if @active_layout %>
+      <%= link_to oroshi.print_order_sheet_layout_path(@active_layout), class: 'fk-card order-sheets-action', target: '_blank', rel: 'noopener' do %>
+        <%= icon('printer', size: 24) %>
+        <strong><%= t('.print') %></strong>
+        <span><%= t('.print_note') %></span>
+      <% end %>
+    <% end %>
+    <%= link_to oroshi.order_sheet_layouts_path, class: 'fk-card order-sheets-action' do %>
+      <%= icon('grid-3x3', size: 24) %>
+      <strong><%= t('.layouts') %></strong>
+      <span><%= t('.layouts_note') %></span>
+    <% end %>
+    <%= link_to oroshi.order_sheet_rules_path, class: 'fk-card order-sheets-action' do %>
+      <%= icon('list-check', size: 24) %>
+      <strong><%= t('.rules') %></strong>
+      <span><%= t('.rules_note', count: @rule_count) %></span>
+    <% end %>
+  </div>
+
+  <div class="fk-card">
+    <div class="fk-card-header">
+      <h2 class="h6 mb-0"><%= t('.recent') %></h2>
+      <%= link_to t('.all_scans'), oroshi.order_sheet_scans_path %>
+    </div>
+    <div class="fk-card-body">
+      <% if @recent_scans.empty? %>
+        <div class="fk-empty"><%= t('.empty') %></div>
+      <% else %>
+        <div class="fk-list">
+          <% @recent_scans.each do |scan| %>
+            <%= link_to oroshi.order_sheet_scan_path(scan), class: 'fk-row-card order-sheets-scan' do %>
+              <span>
+                <strong><%= scan.shipping_date ? l(scan.shipping_date, format: :long) : t('.no_date') %></strong>
+                <small><%= scan.file.filename if scan.file.attached? %></small>
+              </span>
+              <%= order_sheet_status_pill(scan) %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

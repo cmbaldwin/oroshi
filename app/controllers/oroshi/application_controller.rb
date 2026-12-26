@@ -27,7 +27,9 @@ class Oroshi::ApplicationController < ApplicationController
   OPEN_AREAS = %w[help legal].freeze
   # Orders, money and production: employees read; suppliers and users stay out.
   STAFF_AREAS = %w[orders quick_look invoices payment_receipts payment_receipt_adjustment_types
-                   product_inventories production_requests].freeze
+                   product_inventories production_requests
+                   order_sheets order_sheet_layouts order_sheet_scans order_sheet_scan_items
+                   order_sheet_rules order_sheet_questions].freeze
   SUPPLY_AREAS = %w[supplies supply_dates].freeze
   # What a supplier may open; :all = every action (writes are then checked per record by Pundit).
   SUPPLIER_AREAS = { "supplies" => :all, "suppliers" => :all, "supply_dates" => %w[show entry] }.freeze

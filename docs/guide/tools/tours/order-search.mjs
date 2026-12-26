@@ -1,4 +1,6 @@
 // 注文明細: search form → filter → results grouped by buyer.
+import { tokyoDate } from "../lib/dates.mjs";
+
 export default {
   slug: "order-search",
   start: "/orders/search",
@@ -17,9 +19,9 @@ export default {
     const from = page.locator("#q_shipping_date_gteq");
     const to = page.locator("#q_shipping_date_lteq");
     await d.say({ ja: "まず出荷日の期間を指定します。", en: "Start with a shipping date range." }, { target: from });
-    await d.type(from, "2026-12-01");
+    await d.type(from, tokyoDate(-30));
     await page.keyboard.press("Escape");
-    await d.type(to, "2026-12-31");
+    await d.type(to, tokyoDate(0));
     await page.keyboard.press("Escape");
     await d.pause(300);
 
@@ -37,7 +39,7 @@ export default {
     await d.pause(600);
 
     await d.say({ ja: "結果は卸先ごとにまとまり、数量・単価などが一覧できます。", en: "Results are grouped by buyer with quantities and prices." });
-    await d.scrollTo(page.locator("turbo-frame#app > div.rounded-3").nth(1), { block: "start" });
-    await d.highlight(page.locator("turbo-frame#app > div.rounded-3").nth(1), { hold: 1800 });
+    await d.scrollTo(page.locator("turbo-frame#app .fk-card-body > .fk-card").first(), { block: "start" });
+    await d.highlight(page.locator("turbo-frame#app .fk-card-body > .fk-card").first(), { hold: 1800 });
   }
 };

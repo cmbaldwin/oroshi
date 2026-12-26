@@ -4,7 +4,7 @@ import { tokyoDate } from "../lib/dates.mjs";
 export default {
   slug: "shipping",
   start: () => `/orders/${tokyoDate(2)}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "出荷表を使う", en: "Using the shipping sheet" },
   subtitle: { ja: "出荷組織ごとに卸先と商品の数量を確認し、出荷書類を出力します", en: "Check quantities per shipping organization and print the shipping documents" },
 

@@ -6,7 +6,7 @@ const DATE = () => tokyoDate(2); // a near-future shipping day with a few orders
 export default {
   slug: "creating-orders",
   start: () => `/orders/${DATE()}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "注文を作成する", en: "Creating an order" },
   subtitle: { ja: "注文記載から新規注文を入力し、注文表に追加します", en: "Enter a new order from the Orders dashboard and add it to the day's sheet" },
 
@@ -28,7 +28,7 @@ export default {
 
     await d.say({ ja: "出荷日・到着日は自動で入ります。まず卸先を選びます。",
                   en: "Shipping and arrival dates are filled in for you. First choose the buyer." }, { position: "top" });
-    await d.select(field("buyer_id"), /sapporo/);
+    await d.select(field("buyer_id"), /札幌|sapporo/);
 
     await d.say({ ja: "商品を選ぶと、商品変種と発送容器の候補が絞り込まれます。",
                   en: "Choosing a product narrows the variation and container choices." }, { position: "top" });
@@ -62,12 +62,13 @@ export default {
     const create = dialog.locator('input[type="submit"]').first();
     await d.say({ ja: "「作成」をクリックすると保存されます。", en: "Click Create to save it." }, { target: create });
     await d.click(create, { wait: false });
-    await dialog.waitFor({ state: "detached", timeout: 15000 }).catch(() => {});
+    // Fail here rather than record a form that did not save
+    await dialog.waitFor({ state: "detached", timeout: 15000 });
     await d.settle();
     await page.evaluate(() => document.activeElement?.blur()); // focus returns to "+" and shows its tooltip
     await d.pause(600);
 
     await d.say({ ja: "新しい注文が注文表に追加されました。", en: "The new order now appears on the day's order sheet." });
-    await d.highlight(page.locator("turbo-frame#orders_dashboard .card").filter({ hasText: /マグロ/ }).first(), { hold: 1600, mode: "ring" });
+    await d.highlight(page.locator("turbo-frame#orders_dashboard .fk-card").filter({ hasText: /マグロ/ }).first(), { hold: 1600, mode: "ring" });
   }
 };

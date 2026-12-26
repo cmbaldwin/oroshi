@@ -139,12 +139,15 @@ sections:
       - slug: order-sheet-layouts
         icon: grid-3x3
         screens: ["oroshi/order_sheet_layouts"]
+        video: order-sheet-layouts
       - slug: order-sheet-scanning
         icon: upc-scan
         screens: ["oroshi/order_sheets", "oroshi/order_sheet_scans", "oroshi/order_sheet_scan_items"]
+        video: order-sheet-scanning
       - slug: order-sheet-rules
         icon: list-check
         screens: ["oroshi/order_sheet_rules"]
+        video: order-sheet-rules
 
   - key: payments
     title: { ja: "入金", en: "Payments" }

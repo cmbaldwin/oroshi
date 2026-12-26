@@ -4,7 +4,7 @@ import { tokyoDate } from "../lib/dates.mjs";
 export default {
   slug: "supply-usage",
   start: () => `/orders/${tokyoDate(2)}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "供給量を確認する", en: "Checking supply usage" },
   subtitle: { ja: "その日の注文に必要な原料の量と、商品の在庫を確認します", en: "See how much raw material the day's orders need, and your product stock" },
 

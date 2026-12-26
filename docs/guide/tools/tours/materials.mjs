@@ -27,10 +27,10 @@ export default {
     await d.say({ ja: "「製造材料」では、カテゴリーごとに材料を登録します。", en: "Under Materials, register each material inside a category." }, { target: mat });
     await d.click(mat);
     const cats = page.locator("turbo-frame#material_categories");
-    await cats.locator("a.list-group-item").first().waitFor();
+    await cats.locator("a.fk-row-card").first().waitFor();
     await d.highlight(cats, { hold: 1400 });
 
-    const first = page.locator("turbo-frame#oroshi_material_category_materials a.list-group-item").first();
+    const first = page.locator("turbo-frame#oroshi_material_category_materials a.fk-row-card").first();
     await d.say({ ja: "材料を選ぶと、名前・コスト・単位を設定できます。", en: "Select a material to set its name, cost and unit." }, { target: first });
     await d.click(first);
     await page.locator("#material_cost").waitFor();

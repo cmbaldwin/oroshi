@@ -128,7 +128,14 @@ export class Director {
   async ensureInView(locator) {
     const vp = this.page.viewportSize();
     const box = await locator.boundingBox();
-    if (box && box.y >= 70 && box.y + box.height <= vp.height - 20) return;
+    if (box && box.y >= 70 && box.y + box.height <= vp.height - 20) {
+      // In the window but clipped by a scrolling dialog: a click there would hit the backdrop.
+      const hit = await locator.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      });
+      if (hit) return;
+    }
     await locator.evaluate((el) => el.scrollIntoView({ behavior: "smooth", block: "center" }));
     await sleep(700);
   }

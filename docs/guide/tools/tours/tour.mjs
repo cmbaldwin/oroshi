@@ -1,17 +1,21 @@
-// Overview: the six navbar screens an operator uses every day.
+// Overview: the navbar screens an operator uses every day.
 export default {
   slug: "tour",
   start: "/quick_look",
   waitFor: ".row.g-3",
   title: { ja: "Oroshi の画面ツアー", en: "A tour of Oroshi" },
-  subtitle: { ja: "毎日の卸業務で使う6つの画面を順番に紹介します", en: "The six screens you use every day, one by one" },
+  subtitle: { ja: "毎日の卸業務で使う画面を順番に紹介します", en: "The screens you use every day, one by one" },
 
   async run(d) {
     const { page } = d;
-    // Navbar links by position (same in every language):
-    // 概況 Overview, 原料設定 Supply settings, 原料供給 Supplies, 注文記載 Orders, 注文明細 Order search, 入金 Payments
-    const NAV = ["quick_look", "settings", "supplies", "orders", "search", "payments"];
-    const link = (key) => page.locator("#top_nav ul.navbar-nav a.nav-link").nth(NAV.indexOf(key));
+    // Navbar links by href (same in every language)
+    const mount = new URL(d.baseUrl).pathname.replace(/\/$/, "");
+    const PATHS = { settings: "", supplies: "/supplies", orders: "/orders", search: "/orders/search",
+                    sheets: "/order_sheets", payments: "/payment_receipts" };
+    const link = (key) => {
+      const href = mount + PATHS[key];
+      return page.locator(`#top_nav a.nav-link[href="${href}"], #top_nav a.nav-link[href="${href}/"]`);
+    };
     const navbar = page.locator("#top_nav ul.navbar-nav").first();
 
     await d.say({ ja: "画面上部のナビバーから、各画面に移動します。", en: "Use the navbar at the top to move between screens." },
@@ -36,7 +40,7 @@ export default {
     await d.pause(600);
 
     await d.click(link("orders"));
-    await page.locator("turbo-frame#orders_dashboard .card").first().waitFor({ timeout: 20000 });
+    await page.locator("turbo-frame#orders_dashboard .fk-card").first().waitFor({ timeout: 20000 });
     await d.say({ ja: "注文記載：出荷日ごとの注文表です。上のタブで表示を切り替えます。",
                   en: "Orders: the order sheet for a shipping day. Switch views with the tabs." });
     const tab = (route) => page.locator(`#dashboardNav a[href*="/${route}"]`).first();
@@ -52,6 +56,12 @@ export default {
     await d.say({ ja: "注文明細：期間や卸先・商品などの条件で注文を検索し、一覧で確認します。",
                   en: "Order search: find orders by dates, buyer, product and more." });
     await d.highlight(page.locator("form").first(), { hold: 1300 });
+
+    await d.click(link("sheets"));
+    await page.locator(".order-sheets-hub").waitFor();
+    await d.say({ ja: "注文票：注文を書き込む用紙を印刷し、読み取って注文にします。",
+                  en: "Order sheets: print the paper form, then scan it into orders." });
+    await d.highlight(page.locator(".order-sheets-actions"), { hold: 1500 });
 
     await d.click(link("payments"));
     await page.locator("form").first().waitFor();

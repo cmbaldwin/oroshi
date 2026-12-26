@@ -16,6 +16,7 @@ tools/
   lib/encode.mjs       ffmpeg settings (H.264 High, yuv420p, faststart, no audio) + WebP posters
   tours/<slug>.mjs     one tour per video slug in docs/guide/guide.yml
   seeds/recording_data.rb   extra demo data + the recording account
+  seeds/recording_reset.rb  undo earlier tour runs; one order sheet waiting for review
 ```
 
 ## 1. Set up a host app with demo data
@@ -27,6 +28,7 @@ cd ../oroshi-moab                     # its Gemfile points at ../oroshi
 bundle install
 bin/rails db:prepare                  # creates the DBs and runs the demo seeds
 bin/rails runner ../oroshi/docs/guide/tools/seeds/recording_data.rb
+bin/rails runner ../oroshi/docs/guide/tools/seeds/recording_reset.rb
 bin/rails server -p 3100
 ```
 
@@ -37,6 +39,14 @@ types and payment receipts, and the **recording account** `guide@example.com` /
 `demo_*@oroshi.local` users: demo accounts show the demo banner in every frame.
 Override with `GUIDE_EMAIL`, `GUIDE_USERNAME`, `GUIDE_PASSWORD` (and pass the same
 login/password to the recorder).
+
+`recording_reset.rb` **deletes records** (demo data only): run it before every recording
+pass. It removes what the tours added and re-creates the order sheets from the host's
+`db/seeds/05_order_sheets.rb`, dated today and tomorrow.
+
+`order-sheet-scanning` never uploads or confirms. If the host has order-sheet scanning
+switched off, its first screen shows a "not available here" notice; switch scanning on
+with a dummy `GEMINI_API_KEY` to record the upload box instead (nothing is sent).
 
 ## 2. Record
 
@@ -59,7 +69,8 @@ Captures are deterministic enough to re-run at will; the order tour adds one sam
 order per run (on the day after tomorrow).
 
 **Review every new video** before committing: `node check.mjs` writes a contact sheet
-(`tmp/check/<name>.sheet.png`, one frame every N seconds) — look for error pages,
+(`tmp/check/<name>.sheet.png`, one frame every N seconds;
+`--dir DIR` checks a dry run made with `record.mjs --out DIR`) — look for error pages,
 blank frames, the wrong language, captions covering the target, and the demo banner.
 
 ## 3. Write a tour
@@ -97,7 +108,7 @@ Text is a string or `{ ja, en }`. Guidelines:
 
 ## 4. Re-record after UI changes
 
-Re-seed (`recording_data.rb`), run `record.mjs --only <slugs>`, review with
+Re-seed (`recording_data.rb`, then `recording_reset.rb`), run `record.mjs --only <slugs>`, review with
 `check.mjs`, and commit the changed `.mp4`/`.webp` files. If a selector broke, the run
 fails with a screenshot of the screen it was on.
 

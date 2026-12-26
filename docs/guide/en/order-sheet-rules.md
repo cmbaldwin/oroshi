@@ -2,6 +2,8 @@
 
 Record your own nicknames and marks so that [order sheets are read](order-sheet-scanning.md) correctly.
 
+[![▶ Video: Teaching the reader your shorthand](../assets/oroshi-guide/posters/order-sheet-rules.en.webp)](../assets/oroshi-guide/videos/order-sheet-rules.en.mp4)
+
 - **Where:** Navbar › **Order sheets** › **Reading rules**
 - **Who can use it:** Admins and VIP users add and edit; employees view ([Roles and permissions](roles.md))
 - **Set up first:** Nothing ([Products](products.md) for product mappings, [Buyers](buyers.md) for buyer aliases)

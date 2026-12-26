@@ -1,4 +1,6 @@
 // 入金: quick entry → choose a buyer → amounts → register; then the other tabs.
+import { tokyoDate } from "../lib/dates.mjs";
+
 export default {
   slug: "payments",
   start: "/payment_receipts",
@@ -9,7 +11,7 @@ export default {
   async run(d) {
     const { page } = d;
     const pills = page.locator("ul#pills-tab a");
-    const buyers = page.locator("turbo-frame#payment_receipt_buyer_list a.list-group-item");
+    const buyers = page.locator("turbo-frame#payment_receipt_buyer_list a.fk-row-card");
 
     await d.say({ ja: "入金画面の「クイック入力」では、卸先ごとの未入金の注文をまとめて消し込めます。",
                   en: "On Quick entry, you settle a buyer's outstanding orders in one go." });
@@ -25,7 +27,7 @@ export default {
     const deadline = page.locator("#payment_receipt_deadline_date");
     await d.say({ ja: "締日を入力すると、その日までの未入金の注文がまとめて選ばれます。",
                   en: "Enter a deadline date and every unpaid order up to that day is selected." }, { target: deadline });
-    await d.type(deadline, "2026-12-12");
+    await d.type(deadline, tokyoDate(-1));
     await page.keyboard.press("Enter");
     await page.keyboard.press("Escape");
     await page.locator("#payment_receipt_order_ids").evaluate((el) => el.blur());

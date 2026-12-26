@@ -2,6 +2,8 @@
 
 **注文票** は、電話や店頭で受けた注文を手書きするための紙です。卸先と商品の並びを「レイアウト」として作り、PDFで印刷します。手書きしたシートは、あとで[読み取って注文にできます](order-sheet-scanning.md)。
 
+[![▶ 動画：注文票のレイアウトと印刷](../assets/oroshi-guide/posters/order-sheet-layouts.ja.webp)](../assets/oroshi-guide/videos/order-sheet-layouts.ja.mp4)
+
 - **開き方：** ナビバー › **注文票** › **レイアウト**
 - **利用できるロール：** 管理者・VIPユーザーは作成と編集、従業員は閲覧と印刷（[ロールと権限](roles.md)）
 - **事前に必要な設定：** [卸先](buyers.md)と[商品](products.md)

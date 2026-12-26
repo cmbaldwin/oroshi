@@ -44,6 +44,14 @@ class Oroshi::OrderSheets::GeminiClientTest < ActiveSupport::TestCase
     assert_not_includes @client.inspect, KEY
   end
 
+  test "without a file only the prompt is sent" do
+    stub_request(:post, url("main-model")).to_return(status: 200, body: reply_body([]))
+    @client.call(prompt: "talk", schema: { type: "OBJECT" })
+    assert_requested(:post, url("main-model")) do |request|
+      JSON.parse(request.body)["contents"][0]["parts"] == [ { "text" => "talk" } ]
+    end
+  end
+
   test "a missing model is tried once more with the fallback" do
     stub_request(:post, url("main-model")).to_return(status: 404)
     stub_request(:post, url("spare-model")).to_return(status: 200, body: reply_body([]))

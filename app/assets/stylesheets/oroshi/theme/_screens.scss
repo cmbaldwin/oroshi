@@ -501,8 +501,9 @@
   .list-group-flush .list-group-item { border-radius: 0 !important; margin: 0; }
 
   // Tables ----------------------------------------------------------------
-  .fk-table-wrap { overflow-x: auto; border-radius: var(--fk-radius); }
-  .oroshi-table-scroll { overflow-x: auto; max-width: 100%; }
+  // relative: .visually-hidden text inside is absolute and would widen the page.
+  .fk-table-wrap { position: relative; overflow-x: auto; border-radius: var(--fk-radius); }
+  .oroshi-table-scroll { position: relative; overflow-x: auto; max-width: 100%; }
 
   // Badges, alerts and buttons -------------------------------------------
   .badge.bg-info,

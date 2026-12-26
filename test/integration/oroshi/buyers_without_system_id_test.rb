@@ -13,11 +13,14 @@ class Oroshi::BuyersWithoutSystemIdTest < ActionDispatch::IntegrationTest
     first.buyer.update_columns(associated_system_id: "12")
     second.buyer.update_columns(associated_system_id: nil)
 
-    [ oroshi_orders_orders_path(date: Time.zone.today), oroshi_orders_shipping_path(date: Time.zone.today) ].each do |path|
-      get path
-      assert_response :success
-      assert_includes response.body, first.buyer.handle
-      assert_includes response.body, second.buyer.handle
-    end
+    get oroshi_orders_orders_path(date: Time.zone.today)
+    assert_response :success
+    assert_select "turbo-frame#order_#{first.id}" # the rows load later in their own frames
+    assert_select "turbo-frame#order_#{second.id}"
+
+    get oroshi_orders_shipping_path(date: Time.zone.today)
+    assert_response :success
+    assert_select "table", text: /#{Regexp.escape(first.buyer.handle)}/
+    assert_select "table", text: /#{Regexp.escape(second.buyer.handle)}/
   end
 end

@@ -37,6 +37,26 @@ class Oroshi::OrderSheets::UploadCheckTest < ActiveSupport::TestCase
     assert_equal :heic, check("\0\0\0\x18ftypheic\0\0\0\0heicmif1".b, "photo.jpg").error
   end
 
+  test "refuses a PDF that unpacks to far more than it holds, or nests too deeply" do
+    bomb = object_stream_pdf("1 0 " + " " * 60.megabytes)
+    assert_operator bomb.bytesize, :<, 100.kilobytes
+    before = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    assert_equal :unreadable_pdf, check(bomb).error
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - before, :<, 5
+
+    twice = object_stream_pdf(Zlib.deflate("1 0 " + " " * 60.megabytes), filter: "[/FlateDecode /FlateDecode]")
+    assert_equal :unreadable_pdf, check(twice).error
+
+    assert_equal :unreadable_pdf, check("%PDF-1.7\n1 0 obj\n".b + "[" * 200_000 + "\nendobj\n%%EOF").error
+  end
+
+  test "still accepts a normal PDF with object streams" do
+    pages = "2 0 3 33 << /Type /Catalog /Pages 3 0 R >>".ljust(43) + "<< /Type /Pages /Kids [4 0 R] /Count 1 >>"
+    data = object_stream_pdf(pages, first: 9, count: 2,
+                             extra: "4 0 obj\n<< /Type /Page /Parent 3 0 R /MediaBox [0 0 200 200] >>\nendobj\n")
+    assert_nil check(data).error
+  end
+
   test "refuses empty, big, several pages, encrypted and broken files" do
     assert_equal :empty, check("").error
     assert_equal :too_large, check("%PDF-1.7\n" + ("0" * 14.megabytes)).error
@@ -67,6 +87,12 @@ class Oroshi::OrderSheets::UploadCheckTest < ActiveSupport::TestCase
   end
 
   private
+
+  def object_stream_pdf(content, filter: "/FlateDecode", first: 4, count: 1, extra: "")
+    packed = Zlib.deflate(content)
+    "%PDF-1.7\n1 0 obj\n<< /Type /ObjStm /N #{count} /First #{first} /Filter #{filter} /Length #{packed.bytesize} >>\nstream\n".b +
+      packed + "\nendstream\nendobj\n#{extra}trailer\n<< /Root 2 0 R >>\n%%EOF".b
+  end
 
   def pdf_header = "%PDF-1.7\n%%EOF"
 end

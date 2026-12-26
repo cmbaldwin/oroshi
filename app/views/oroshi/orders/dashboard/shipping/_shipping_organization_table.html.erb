@@ -38,7 +38,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <% shipping_organization.buyers.uniq.sort_by(&:associated_system_id).each do |buyer| %>
+                    <% shipping_organization.buyers.uniq.sort_by { |buyer| buyer.associated_system_id.to_s }.each do |buyer| %>
                     <%= render 'oroshi/orders/dashboard/shipping/shipping_organization_buyer',
                        buyer: buyer, shipping_organization: shipping_organization, orders: orders %>
                     <% end %>

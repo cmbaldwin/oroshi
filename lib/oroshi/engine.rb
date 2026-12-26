@@ -57,6 +57,13 @@ module Oroshi
       Rails.autoloaders.main.ignore(root.join("lib/tasks"))
     end
 
+    # Rails reads config.time_zone before config/initializers run, so a host that sets it
+    # there (as the generated oroshi.rb does) stayed on UTC: "today" was yesterday until
+    # 9:00 in Japan. Read it again once they have run; the host's value always wins.
+    config.after_initialize do |app|
+      Time.zone_default = Time.find_zone!(app.config.time_zone)
+    end
+
     # Configure i18n
     initializer "oroshi.i18n" do |app|
       config.i18n.load_path += Dir[root.join("config", "locales", "**", "*.yml")]

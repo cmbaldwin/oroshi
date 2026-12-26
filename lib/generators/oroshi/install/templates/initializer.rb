@@ -16,7 +16,7 @@ Oroshi.configure do |config|
   config.mail_alert_to = ENV["OROSHI_MAIL_ALERT_TO"]
 end
 
-# Ensure Rails uses the configured timezone
+# Ensure Rails uses the configured timezone (the engine applies it after the initializers)
 Rails.application.config.time_zone = Oroshi.configuration.time_zone
 Rails.application.config.active_record.default_timezone = :utc
 

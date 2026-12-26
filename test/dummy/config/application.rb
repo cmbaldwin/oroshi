@@ -17,7 +17,6 @@ module Dummy
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    config.time_zone = "Asia/Tokyo"
     config.i18n.default_locale = :ja
     config.i18n.available_locales = %i[ja en]
     config.eager_load = false

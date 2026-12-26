@@ -119,15 +119,15 @@
                                     action: "change->oroshi--orders--order-form#updateShippingReceptacleDefaults",
                                     oroshi__orders__order_form_target: "shippingReceptacleSelect"
                                   } %>
-        <div class="input-group input-group-sm mt-1">
-            <div class="input-group-text" data-oroshi--orders--order-form-target="shippingReceptacleEstimatePerBoxQuantity">
-                0
-            </div>
-            <div class="input-group-text"><%= t('oroshi.orders.dashboard.shipping.product_variation_per_container') %></div>
-            <div class="input-group-text" data-oroshi--orders--order-form-target="shippingReceptacleDefaultFreightCount">
-                0
-            </div>
-            <div class="input-group-text"><%= t('oroshi.orders.dashboard.shipping.container_per_freight') %></div>
+        <div class="d-flex flex-wrap justify-content-center gap-1 mt-1">
+            <span class="fk-chip">
+                <%= t('oroshi.orders.dashboard.shipping.product_variation_per_container') %>
+                <strong data-oroshi--orders--order-form-target="shippingReceptacleEstimatePerBoxQuantity">0</strong>
+            </span>
+            <span class="fk-chip">
+                <%= t('oroshi.orders.dashboard.shipping.container_per_freight') %>
+                <strong data-oroshi--orders--order-form-target="shippingReceptacleDefaultFreightCount">0</strong>
+            </span>
         </div>
         <div class="form-check form-switch d-flex gap-1 justify-content-center mt-1">
             <input class="form-check-input" checked type="checkbox" id="quantityLinkToggle" data-oroshi--orders--order-form-target="quantityLinkToggle" data-action="change->oroshi--orders--order-form#toggleQuantityLink">

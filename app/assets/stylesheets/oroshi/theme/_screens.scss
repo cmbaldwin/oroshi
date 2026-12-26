@@ -254,6 +254,9 @@
     border-radius: 7px;
   }
 
+  // keep the text clear of the arrow
+  .form-select-sm:not([multiple]) { padding-right: 1.9rem; }
+
   .input-group-text {
     background: var(--fk-subtle);
     border-color: var(--fk-border);
@@ -556,5 +559,19 @@
     .fk-field-span-3 { grid-column: auto; }
     .country-subregion-select { grid-template-columns: 1fr; }
     .fk-oroshi-list { max-height: 60vh; }
+
+    // Dashboard: sections wrap in a row and the tab pane drops its own card,
+    // so nested cards get the full width.
+    .fk-oroshi-nav { flex-direction: row !important; flex-wrap: wrap; }
+    .fk-oroshi-nav .nav-link.active { box-shadow: none; }
+    #dashboard-tab-pane {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+
+      > .tab-pane.fk-card-body,
+      > .tab-pane > turbo-frame > .fk-card-body { padding: 0; }
+    }
   }
 }

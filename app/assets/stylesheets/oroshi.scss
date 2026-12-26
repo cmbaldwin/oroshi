@@ -148,21 +148,32 @@ form {
   color: var(--fk-danger);
 }
 
-/* Notification Containers */
+/* Flash messages: top right; along the bottom on phones so they stay on screen
+   and clear of forms. */
 
 .notice_container,
 .alert_container {
   position: fixed;
-  top: 4rem;
-  right: 1.5rem;
+  top: 4.5rem;
+  right: 1rem;
   z-index: 1050; // Above onboarding sidebar (1040)
-  min-width: 300px;
-  max-width: 400px;
+  width: min(400px, 100vw - 2rem);
+  animation: slideInRight 0.3s ease-out;
+
+  .alert {
+    margin-bottom: 0;
+    box-shadow: var(--fk-shadow-hover);
+  }
 }
 
-#notifications {
-  position: relative;
-  z-index: 1050;
+@media (max-width: 575.98px) {
+  .notice_container,
+  .alert_container {
+    top: auto;
+    bottom: 0.75rem;
+    left: 1rem;
+    width: auto;
+  }
 }
 
 /* Notification Transition Classes for stimulus-use */

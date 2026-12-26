@@ -31,7 +31,7 @@
         <% end %>
 
         <div class="row mb-2">
-            <div class="col input-group input-group-sm mb-2">
+            <div class="col-12 col-md input-group input-group-sm mb-2">
                 <span class="input-group-text" data-controller="tippy" data-tippy-content="<%= t('.supplier_organizations_tooltip') %>">
                     <%= I18n.t('oroshi.invoice.supplier_organization_ids') %>
                 </span>
@@ -49,7 +49,7 @@
                                       },
                                       disabled: !@invoice.sent_at.nil? } %>
             </div>
-            <div class="col p-0">
+            <div class="col-12 col-md">
                 <ul class="fk-list small">
                     <li class="fk-row-card list-group-item-secondary fw-bold"><%= t('.recipients') %></li>
                     <% @supplier_organizations.each do |supplier_organization| %>

@@ -1,0 +1,10 @@
+ja:
+  oroshi:
+    mail_guard:
+      subject: "仕切り書メール監視アラート"
+      overdue: "送信予定を過ぎた未送信の仕切り書が%{number}件あります: %{ids}"
+      stalled: "定期タスク %{task} が停止しています（最終実行: %{time}）"
+      never: "未実行"
+    mail_canary:
+      subject: "テストメール %{time}"
+      body: "メール送信の確認用テストです。送信日時: %{time}"

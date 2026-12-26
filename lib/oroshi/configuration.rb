@@ -7,11 +7,15 @@ module Oroshi
     # When true, the Help Center (/help) can be read without signing in.
     attr_accessor :public_help
 
+    # Where mail delivery guard alerts go. The guard does nothing while blank.
+    attr_accessor :mail_alert_to
+
     def initialize
       @time_zone = "Asia/Tokyo"
       @locale = :ja
       @domain = "localhost"
       @public_help = false
+      @mail_alert_to = nil
     end
   end
 

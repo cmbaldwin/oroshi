@@ -6,7 +6,7 @@ class Oroshi::OrderSheets::Extract
   MAX_ROWS = 500
   Client = Oroshi::OrderSheets::GeminiClient
 
-  Result = Struct.new(:layout, :json, :rows, :model, :usage, :elapsed_ms, :stamp, :unknown_stamp)
+  Result = Struct.new(:layout, :json, :rows, :model, :usage, :elapsed_ms, :stamp, :unknown_stamp, :learned)
 
   def self.call(scan, token, client: Client.new) = new(client: client).call(scan, token)
 
@@ -31,19 +31,19 @@ class Oroshi::OrderSheets::Extract
   # hand), reads once more with that one.
   def read(data, mime_type, layout:, excluded: [], pinned: false)
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    response, sections, ignored = ask(data, mime_type, layout, excluded)
+    response, sections, ignored, learned = ask(data, mime_type, layout, excluded)
 
     stamp = text(response.json["sheet_stamp"])
     version = stamp.to_s.unicode_normalize(:nfkc)[/v[1-9]\d*/i]&.downcase
     stamped = version && Oroshi::OrderSheetLayout.find_by(version: version)
     if stamped && stamped != layout && !pinned
       layout = stamped
-      response, sections, ignored = ask(data, mime_type, layout, excluded)
+      response, sections, ignored, learned = ask(data, mime_type, layout, excluded)
     end
 
     elapsed = ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 1000).round
-    Result.new(layout, response.json, rows(response.json, sections, ignored), response.model, response.usage,
-               elapsed, stamp, version.present? && stamped.nil?)
+    Result.new(layout, response.json, rows(response.json, sections, ignored, learned.cells), response.model,
+               response.usage, elapsed, stamp, version.present? && stamped.nil?, learned.trace)
   end
 
   private
@@ -51,17 +51,18 @@ class Oroshi::OrderSheets::Extract
   def ask(data, mime_type, layout, excluded)
     sections = Oroshi::OrderSheets::LayoutGrid.new(layout.grid).sections.map { |s| s.to_h.deep_symbolize_keys }
     ignored = sections.select { |s| s[:skip] }.pluck(:key) | excluded
+    learned = Oroshi::OrderSheets::LearnedNotes.for(sections.reject { |section| ignored.include?(section[:key]) })
     prompt = Oroshi::OrderSheets::Prompt.build(
-      sections: sections, excluded: ignored,
+      sections: sections, excluded: ignored, learned: learned,
       rules: Oroshi::OrderSheetRule.in_effect.where(category: "extraction").to_a
     )
     response = @client.call(prompt: prompt, data: data, mime_type: mime_type,
                             schema: Oroshi::OrderSheets::Prompt::SCHEMA)
-    [ response, sections, ignored ]
+    [ response, sections, ignored, learned ]
   end
 
   # The model's output is untrusted: bounded here, and ids come only from the matcher.
-  def rows(json, sections, ignored)
+  def rows(json, sections, ignored, misread_cells)
     matcher = Oroshi::OrderSheets::Matcher.new(sections: sections)
     items = json["items"].is_a?(Array) ? json["items"].grep(Hash).first(MAX_ROWS) : []
 
@@ -77,7 +78,8 @@ class Oroshi::OrderSheets::Extract
         bundled: item["bundled"] == true, needs_review: item["needs_review"] == true
       }
       row.merge!(matcher.match(row))
-      row.merge(skip: ignored.include?(row[:section_key]))
+      again = misread_cells.key?(row[:cell])
+      row.merge(skip: ignored.include?(row[:section_key]), needs_review: row[:needs_review] || again, misread_before: again)
     end
   end
 
@@ -100,13 +102,13 @@ class Oroshi::OrderSheets::Extract
       scan.reload
       scan.items.destroy_all
       result.rows.each.with_index(1) do |row, position|
-        scan.items.create!(row.except(:uid).merge(reading_uid: row[:uid], position: position))
+        scan.items.create!(row.except(:uid, :rule_ids, :misread_before).merge(reading_uid: row[:uid], position: position))
       end
       scan.readings.create!(model: result.model, rows: result.rows.map(&:stringify_keys))
       scan.update!(
         layout: result.layout, raw_extraction: result.json, error_code: nil, **date_for(scan, result.json),
         meta: { "model" => result.model, "elapsed_ms" => result.elapsed_ms, "usage" => result.usage,
-                "stamp" => result.stamp, "stamp_unknown" => result.unknown_stamp }
+                "stamp" => result.stamp, "stamp_unknown" => result.unknown_stamp, "learned" => result.learned }
       )
       true
     end

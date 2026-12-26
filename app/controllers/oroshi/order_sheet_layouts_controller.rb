@@ -138,7 +138,7 @@ class Oroshi::OrderSheetLayoutsController < Oroshi::ApplicationController
     return unless @layout.locked? || @layout.archived?
 
     # The editor URL of a locked layout shows it read-only (the page says why).
-    if request.get?
+    if !request.post?
       load_summary
       render :show
     else

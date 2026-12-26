@@ -16,8 +16,9 @@ require "webmock/minitest"
 
 # Tests never leave this machine. The supply calendar asks a Tokyo market site for holidays.
 WebMock.disable_net_connect!(allow_localhost: true)
-ActiveSupport.on_load(:active_support_test_case) do
-  setup { stub_request(:get, %r{\Ahttps://www\.shijou\.metro\.tokyo\.lg\.jp/}).to_return(status: 200, body: "") }
+# A global stub also answers a browser that is still loading when its test ends.
+WebMock.globally_stub_request do |request|
+  { status: 200, body: "" } if request.uri.host == "www.shijou.metro.tokyo.lg.jp"
 end
 
 # Suppress Turbo broadcasts in tests (they fail with routing errors)

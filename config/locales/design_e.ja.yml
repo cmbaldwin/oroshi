@@ -1,0 +1,23 @@
+ja:
+  oroshi:
+    payment_receipts:
+      index:
+        title: "入金記載"
+        subtitle: "買掛金の入金伝票を作成・検索"
+    invoices:
+      index:
+        title: "仕切り書"
+        subtitle: "作成した仕切り書の確認・送信"
+        back_to_supplies: "供給へ戻る"
+        empty: "仕切り書はまだありません。"
+      show:
+        title: "仕切り書"
+        subtitle: "仕切り書の確認・メール送信・ダウンロード"
+        back_to_list: "一覧へ戻る"
+    supplies:
+      index:
+        subtitle: "日付を選んで供給量を入力します"
+    supply_dates:
+      show:
+        header:
+          subtitle: "受け入れ日付を確認し、供給者と受付時間を選んで数量を入力します"

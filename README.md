@@ -90,6 +90,16 @@ bin/rails db:seed
 bin/rails server
 ```
 
+### ホストアプリのスタイルシート
+
+エンジンのスタイルは入口が 1 つです。独自の `app/assets/stylesheets/application.scss` を持つホストは、次の 1 行で読み込んでください（`bootstrap` gem と `dartsass-rails` が必要）。独自ルールはこの後ろに書きます。
+
+```scss
+@import "oroshi/engine";
+```
+
+独自の `application.scss` がないホストは、ビルド済みの `application.css` がそのまま使われます。
+
 ## インストール詳細
 
 ### インストールジェネレータの動作内容
@@ -133,8 +143,15 @@ Oroshi.configure do |config|
 
   # ヘルプセンター（/help）をログインなしで公開する（デフォルトは false）
   config.public_help = false
+
+  # 仕切り書メールの監視アラート送信先（未設定なら監視は無効）
+  config.mail_alert_to = ENV["OROSHI_MAIL_ALERT_TO"]
 end
 ```
+
+アラートを使う場合は、ホストアプリの `config/recurring.yml` に `oroshi_mail_check_and_send`（`Oroshi::MailerJob`、この名前必須）と
+`oroshi_mail_delivery_guard`（`Oroshi::MailDeliveryGuardJob`）を登録してください。
+デプロイ後の送信確認は `bin/rails "oroshi:mail_canary[you@example.com]"` で行えます。
 
 ヘルプセンター（`/help`）は `docs/guide/` のユーザーガイド（日本語・英語の Markdown と動画）をアプリ内に表示します。
 `config.public_help = true` にすると、未ログインの訪問者もガイドを閲覧できます（デモサイト向け）。
@@ -590,7 +607,7 @@ Oroshi は名前空間分離を持つ Rails エンジンアーキテクチャを
 ### フロントエンドスタイリング
 
 - **Bootstrap 5**: プライマリ UI フレームワーク
-- **カスタムテーマ**: `app/assets/stylesheets/funabiki.scss` で定義された Oroshi ブランドカラー
+- **デザインシステム**: `app/assets/stylesheets/oroshi/theme/`（色は `_palette.scss` のみ、役割トークンは `_tokens.scss`、共通部品は `fk-*` クラス）
 - **コンポーネント標準**: [docs/BOOTSTRAP_COMPONENTS.md](docs/BOOTSTRAP_COMPONENTS.md) 参照
 
 **重要**: すべてのスタイリングは Bootstrap 5 ユーティリティクラスまたはアプリケーションスタイルシートを使用する必要があります。インラインスタイル（`style="..."`）は**厳格に禁止**されています。

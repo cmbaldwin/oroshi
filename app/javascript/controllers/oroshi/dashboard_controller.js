@@ -57,11 +57,11 @@ export default class extends Controller {
     // find the nearest parent turbo-frame
     const checkbox = event.target;
     const frame = checkbox.closest('turbo-frame');
-    // if the event.target is checked then remove list-group-item-light opacity-50 else add it
+    // Toggle the inactive look on both Bootstrap list-group items and .fk-row-card items.
     if (checkbox.checked) {
-      frame.classList.remove('list-group-item-light', 'opacity-50');
+      frame.classList.remove('list-group-item-light', 'opacity-50', 'is-inactive');
     } else {
-      frame.classList.add('list-group-item-light', 'opacity-50');
+      frame.classList.add('list-group-item-light', 'opacity-50', 'is-inactive');
     }
     // check the dataset refresh_targets for any turbo-frames to reload (sepereated by spaces)
     const refreshTargets = checkbox.dataset.refreshTargets.split(' ');
@@ -77,14 +77,16 @@ export default class extends Controller {
   toggleActiveListItem(event) {
     // set event target to later add active class
     let target = event.target;
-    // if the target isn't a list-group-item, find the closest list-group-item
-    if (!target.classList.contains('list-group-item')) {
-      target = target.closest('.list-group-item');
+    // if the target isn't a list item, find the closest one (.fk-row-card or legacy list-group-item)
+    if (!target.classList.contains('list-group-item') && !target.classList.contains('fk-row-card')) {
+      target = target.closest('.list-group-item, .fk-row-card');
     }
-    // find parent list-group for this even target list-group-item
-    const listGroup = target.closest('.list-group');
-    // remove all active classes from list-group-items within the list-group and data-active attributes
-    listGroup.querySelectorAll('.list-group-item').forEach((element) => {
+    if (!target) return;
+    // find parent list for this event target
+    const listGroup = target.closest('.list-group, .fk-list');
+    if (!listGroup) return;
+    // remove all active classes from list items within the list and data-active attributes
+    listGroup.querySelectorAll('.list-group-item, .fk-row-card').forEach((element) => {
       element.classList.remove('active');
       element.dataset.active = "false";
     });

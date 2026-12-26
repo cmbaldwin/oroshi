@@ -1,22 +1,25 @@
 <%= turbo_frame_tag 'app' do %>
 <% title "Oroshi - #{t('oroshi.orders.search.page_title')}" %>
 
-<%= render 'oroshi/orders/search/search_form' %>
+<div class="fk-page">
+  <%= oroshi_page_header(t('oroshi.orders.search.page_title'), subtitle: t('oroshi.orders.search.subtitle')) %>
 
-<% if @orders.present? %>
-<div class="mx-3 mt-3 rounded-3 border border-2 overflow-hidden" style="border-color: #6ba3d4 !important; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
-    <div class="px-3 py-2 text-white" style="background: linear-gradient(135deg, #6ba3d4 0%, #4ecdc4 100%);">
-        <span class="fw-semibold"><%= t('.order_search_results') %></span>
-    </div>
-    <div class="d-flex flex-column">
-        <%= render partial: 'oroshi/orders/search/buyer_orders', collection: @orders, as: :grouped_orders %>
-    </div>
+  <%= render 'oroshi/orders/search/search_form' %>
+
+  <% if @orders.present? %>
+  <div class="fk-card">
+      <div class="fk-card-header">
+          <%= t('.order_search_results') %>
+      </div>
+      <div class="fk-card-body d-flex flex-column gap-2">
+          <%= render partial: 'oroshi/orders/search/buyer_orders', collection: @orders, as: :grouped_orders %>
+      </div>
+  </div>
+  <% else %>
+  <div class="alert alert-info" role="alert">
+      <%= t('.no_orders_from_search_params') %>
+  </div>
+  <% end %>
 </div>
-<% else %>
-<div class="mx-3 mt-3 rounded-3 border px-3 py-3 d-flex align-items-center gap-2 text-muted" style="background-color: #f8f9fa;">
-    <%= icon('info-circle') %>
-    <%= t('.no_orders_from_search_params') %>
-</div>
-<% end %>
 
 <% end %>

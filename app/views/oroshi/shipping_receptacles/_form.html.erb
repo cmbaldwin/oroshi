@@ -14,62 +14,62 @@
 </div>
 <% end %>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
+<div class="fk-form-grid">
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :name, @shipping_receptacle) %>
         <%= form.text_field :name, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :handle, @shipping_receptacle) %>
         <%= form.text_field :handle, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :default_freight_bundle_quantity, @shipping_receptacle) %>
         <%= form.number_field :default_freight_bundle_quantity, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :cost, @shipping_receptacle) %>
         <%= form.number_field :cost, class: 'form-control form-control-sm' %>
     </div>
-    <div class="d-flex flex-fill gap-2 place-items-center justify-content-around align-middle">
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-form-grid is-tight">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :interior_height, @shipping_receptacle) %>
             <%= form.number_field :interior_height, class: 'form-control form-control-sm' %>
         </div>
 
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :interior_width, @shipping_receptacle) %>
             <%= form.number_field :interior_width, class: 'form-control form-control-sm' %>
         </div>
 
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :interior_depth, @shipping_receptacle) %>
             <%= form.number_field :interior_depth, class: 'form-control form-control-sm' %>
         </div>
     </div>
 
-    <div class="d-flex flex-fill gap-2 place-items-center justify-content-around align-middle">
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-form-grid is-tight">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :exterior_height, @shipping_receptacle) %>
             <%= form.number_field :exterior_height, class: 'form-control form-control-sm' %>
         </div>
 
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :exterior_width, @shipping_receptacle) %>
             <%= form.number_field :exterior_width, class: 'form-control form-control-sm' %>
         </div>
 
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :exterior_depth, @shipping_receptacle) %>
             <%= form.number_field :exterior_depth, class: 'form-control form-control-sm' %>
         </div>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :image, @shipping_receptacle) %>
         <%= form.file_field :image, class: 'form-control form-control-sm' %>
     </div>

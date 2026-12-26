@@ -1,0 +1,37 @@
+en:
+  users:
+    shared:
+      minimum_password: "At least %{count} characters"
+      links:
+        sign_in: Log in
+        sign_up: Sign up
+        forgot_password: Forgot your password?
+        no_confirmation: Didn't get the confirmation email?
+        no_unlock: Didn't get the unlock email?
+        omniauth: "Sign in with %{provider}"
+    sessions:
+      new:
+        title: Log in
+        login: Username or email
+    registrations:
+      new:
+        title: Sign up
+      edit:
+        title: Edit profile
+        pending_confirmation: "Waiting for confirmation of %{email}."
+        password_blank: Leave blank to keep your current password.
+        current_password_hint: Your current password is required to save changes.
+        submit: Update
+    passwords:
+      new:
+        title: Forgot your password?
+        submit: Send reset instructions
+      edit:
+        title: Change your password
+        new_password: New password
+    confirmations:
+      new:
+        title: Resend confirmation email
+    unlocks:
+      new:
+        title: Resend unlock email

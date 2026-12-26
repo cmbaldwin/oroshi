@@ -1,5 +1,5 @@
 <%= turbo_frame_tag 'shipping_receptacle',
-                    class: 'card p-2' do %>
+                    class: 'fk-card p-2' do %>
   <div class="d-flex gap-2">
     <% if @shipping_receptacle.image.attached? %>
       <%= image_tag main_app.url_for(@shipping_receptacle.image), 

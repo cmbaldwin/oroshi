@@ -1,7 +1,7 @@
 <% active_buyer ||= @buyers.first %>
 
 <%= turbo_frame_tag 'buyer_sales_nav', 
-                    class: "card w-100 p-2",
+                    class: "fk-card w-100 p-2",
                     data: {
                       oroshi__orders__sales_form_target: "buyerSalesNav"
                     } do %>

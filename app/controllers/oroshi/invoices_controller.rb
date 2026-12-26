@@ -48,7 +48,18 @@ class Oroshi::InvoicesController < Oroshi::ApplicationController
 
   # PATCH/PUT /oroshi/invoice/1
   def update
-    if @invoice.update(parsed_invoice_params)
+    # Marked in the same transaction, so the mailer can't send the old PDFs as
+    # the edited invoice while the job is still queued.
+    saved = Oroshi::Invoice.transaction do
+      # The lock and touch make a running InvoiceJob see the edit, even one that
+      # only changed associations.
+      @invoice.lock!
+      next false unless @invoice.update(parsed_invoice_params)
+
+      @invoice.invoice_supplier_organizations.update_all(completed: false)
+      @invoice.touch
+    end
+    if saved
       process_invoice
       render_modal
     else

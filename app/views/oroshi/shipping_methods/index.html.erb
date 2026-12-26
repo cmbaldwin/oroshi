@@ -1,6 +1,6 @@
-<%= turbo_frame_tag 'shipping_methods', class: 'card' do %>
-<div class="card-body pb-0 pt-2">
-    <div class="card-title d-flex justify-content-between align-items-center align-middle">
+<%= turbo_frame_tag 'shipping_methods', class: 'fk-card' do %>
+<div class="fk-card-body pb-0 pt-2">
+    <div class="fk-card-title d-flex justify-content-between align-items-center align-middle">
         <div class="d-flex justify-content-start align-items-center align-middle">
             <h5 class="m-0">
                 <%= t('oroshi.dashboard.edit_sub_models', 
@@ -32,13 +32,13 @@
         </div>
     </div>
 </div>
-<div class="card-body pt-0 frame collapse show">
+<div class="fk-card-body pt-0 frame collapse show">
     <% if @shipping_organization %>
-    <div class="list-group">
+    <div class="fk-list">
         <% unless @shipping_methods.empty? %>
         <% @shipping_methods.each do |shipping_method| %>
         <%= turbo_frame_tag dom_id(shipping_method),
-                                class: "list-group-item list-group-item-primary #{'list-group-item-light opacity-50' unless shipping_method.active?}",
+                                class: "fk-row-card #{'is-inactive opacity-50' unless shipping_method.active?}",
                                 src: edit_oroshi_shipping_method_path(shipping_method),
                                 data: {
                                   oroshi__dashboard_target: 'shipping_method',

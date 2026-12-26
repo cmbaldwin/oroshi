@@ -11,6 +11,9 @@ Oroshi.configure do |config|
   # Application domain (for URL generation)
   # In production, set via OROSHI_DOMAIN environment variable
   config.domain = ENV.fetch("OROSHI_DOMAIN", "localhost")
+
+  # Where invoice mail guard alerts are sent (the guard is off while unset)
+  config.mail_alert_to = ENV["OROSHI_MAIL_ALERT_TO"]
 end
 
 # Ensure Rails uses the configured timezone

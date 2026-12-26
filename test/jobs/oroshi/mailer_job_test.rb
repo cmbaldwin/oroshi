@@ -192,4 +192,51 @@ class Oroshi::MailerJobTest < ActiveJob::TestCase
 
     Oroshi::MailerJob.perform_now(nil, nil)
   end
+
+  test "retrying after a partial failure does not mail the sent organization again" do
+    supplier_organizations = create_list(:oroshi_supplier_organization, 2)
+    invoice = create(:oroshi_invoice, send_email: true, sent_at: nil, send_at: 1.minute.ago, supplier_organizations: supplier_organizations)
+    first, second = invoice.invoice_supplier_organizations.order(:id).to_a
+    [ first, second ].each { |join| join.update!(completed: true) }
+    mail = stub(deliver_now: true)
+
+    Oroshi::InvoiceMailer.expects(:invoice_notification).with(first.id).once.returns(mail)
+    Oroshi::InvoiceMailer.expects(:invoice_notification).with(second.id).twice
+                         .raises(RuntimeError, "smtp down").then.returns(mail)
+
+    Oroshi::MailerJob.perform_now(invoice.id, @message.id)
+    assert_nil invoice.reload.sent_at
+    assert_equal false, @message.reload.state
+
+    Oroshi::MailerJob.perform_now
+    assert invoice.reload.sent_at
+  end
+
+  test "a regenerated invoice is mailed once, also to organizations that got the old one" do
+    Oroshi::Documents::Invoice.any_instance.stubs(:render).returns("%PDF-1.4 stub")
+    invoice = create(:oroshi_invoice, send_email: true, sent_at: nil, send_at: 1.minute.ago,
+                                      supply_dates: [ create(:oroshi_supply_date) ],
+                                      supplier_organizations: create_list(:oroshi_supplier_organization, 2))
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+    first, second = invoice.invoice_supplier_organizations.order(:id).to_a
+    mail = stub(deliver_now: true)
+    Oroshi::InvoiceMailer.expects(:invoice_notification).with(first.id).twice.returns(mail)
+    Oroshi::InvoiceMailer.expects(:invoice_notification).with(second.id).twice
+                         .raises(RuntimeError, "smtp down").then.returns(mail)
+    Oroshi::MailerJob.perform_now(invoice.id, nil)
+
+    # Edit saved, regeneration still queued: nothing may go out.
+    invoice.invoice_supplier_organizations.update_all(completed: false)
+    Oroshi::MailerJob.perform_now
+    assert_nil invoice.reload.sent_at
+
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+    Oroshi::MailerJob.perform_now
+    Oroshi::MailerJob.perform_now
+    assert invoice.reload.sent_at
+  end
+
+  test "invoice and mail jobs share one concurrency key" do
+    assert_equal Oroshi::MailerJob.new.concurrency_key, Oroshi::InvoiceJob.new(1, 1).concurrency_key
+  end
 end

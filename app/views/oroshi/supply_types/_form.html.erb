@@ -14,24 +14,24 @@
 </div>
 <% end %>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
+<div class="fk-form-grid">
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :name, @supply_type) %>
         <%= form.text_field :name, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :handle, @supply_type) %>
         <%= form.text_field :handle, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :units, @supply_type) %>
         <%= form.text_field :units, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :position, @supply_type) %>
         <%= form.text_field :position, class: 'form-control form-control-sm' %>
     </div>

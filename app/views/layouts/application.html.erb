@@ -9,22 +9,11 @@
     <title><%= content_for?(:title) ? content_for(:title) : t('layouts.application.title') %></title>
 
     <%= capybara_lockstep if defined?(Capybara::Lockstep) %>
-    <!--
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="船曳商店" />
-    <link rel="manifest" href="/site.webmanifest" />
-    -->
-
     <%= action_cable_meta_tag %>
     <%= turbo_refreshes_with method: :morph, scroll: :preserve  %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%# Bootstrap 5 CSS from CDN (modern Rails 8 approach) %>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <%# Bootstrap Icons from CDN %>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <%# Animate.css from CDN %>
@@ -39,10 +28,11 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
+    <%= render 'layouts/shared/theme_head' %>
     <%= yield :head %>
 </head>
 
-<body data-spy="scroll" class="d-flex flex-column h-100" data-oroshi-mount-path="<%= oroshi_mount_path %>" data-oroshi-help-url="<%= help_url_for_screen %>">
+<body data-spy="scroll" class="d-flex flex-column h-100 oroshi-ui" data-oroshi-mount-path="<%= oroshi_mount_path %>" data-oroshi-help-url="<%= help_url_for_screen %>">
     <%= render partial: 'layouts/shared/navbar' %>
 
     <%# Demo account indicator banner %>
@@ -130,7 +120,7 @@
             <div class="container alert_container mt-2" data-controller="notification" data-notification-delay-value="4000">
                 <div class="alert alert-danger d-flex justify-content-between align-items-center">
                     <span><%= alert %></span>
-                    <button type="button" class="btn-close btn-close-white" data-action="notification#hide"></button>
+                    <button type="button" class="btn-close" data-action="notification#hide"></button>
                 </div>
             </div>
             <% end %>

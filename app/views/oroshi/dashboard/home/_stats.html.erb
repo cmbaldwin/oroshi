@@ -1,96 +1,96 @@
 <%= turbo_frame_tag 'oroshi_dashboard_stats', 
-                    class: 'card m-1' do %>
-<div class="card-body">
+                    class: 'fk-card w-100 m-0' do %>
+<div class="fk-card-body">
     <div class="d-flex justify-content-between justify-items-center align-middle">
-        <h4 class="card-title"><%= t('.stats') %></h4>
+        <h4 class="fk-card-title"><%= t('.stats') %></h4>
         <%= information_tippy('stats') %>
     </div>
-    <ul class="list-group">
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+    <ul class="fk-list">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.organizations') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::SupplierOrganization.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.suppliers') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::Supplier.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.supply_types') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::SupplyType.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.supply_type_variations') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::SupplyTypeVariation.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.shipping_organizations') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::ShippingOrganization.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.shipping_methods') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::ShippingMethod.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.buyers') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::Buyer.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.shipping_receptacles') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::ShippingReceptacle.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.packagings') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::Packaging.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.materials') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::Material.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.products') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::Product.active.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.product_variations') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::ProductVariation.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.supplies') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::Supply.with_quantity.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.supply_dates') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::SupplyDate.with_supplies.count %>
             </span>
         </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+        <li class="fk-row-card d-flex justify-content-between align-items-center">
             <%= t('oroshi.dashboard.home.stats_labels.order_templates') %>
             <span class="badge text-bg-primary rounded-pill">
                 <%= Oroshi::OrderTemplate.count %>

@@ -1,49 +1,48 @@
-<div class="d-flex flex-column flex-md-row justify-content-center justify-content-md-start align-items-center align-middle gap-4">
+<div class="fk-oroshi-orders-toolbar">
+  <button class="btn btn-sm btn-light d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false" aria-label="<%= t('oroshi.orders.dashboard.menu_icon_label') %>" data-oroshi--orders--order-dashboard-target="menuButton">
+    <%= icon('list') %> <%= t('oroshi.orders.dashboard.menu_button_label') %>
+  </button>
 
-    <button class="btn btn-sm btn-light text-nowrap" type="button" data-bs-toggle="collapse" data-bs-target="#dashboardNav" aria-controls="dashboardNav" aria-expanded="false" aria-label="<%= t('oroshi.orders.dashboard.menu_icon_label') %>" data-oroshi--orders--order-dashboard-target="menuButton">
-        <%= icon('list') %> <%= t('oroshi.orders.dashboard.menu_button_label') %>
-    </button>
+  <div class="collapse d-md-block" id="dashboardNav" data-oroshi--orders--order-dashboard-target="navbar">
+    <ul class="nav nav-pills flex-column flex-md-row align-items-stretch align-items-md-center gap-2 w-100">
+      <li class="nav-item d-flex align-items-center gap-2">
+        <%= link_to icon('calendar'),
+            oroshi_orders_calendar_path,
+            class: 'btn btn-sm btn-success',
+            aria: { label: t('oroshi.orders.dashboard.orders.change_date_tooltip') },
+            data: {
+              controller: 'tippy',
+              tippy_content: t('oroshi.orders.dashboard.orders.change_date_tooltip'),
+              action: 'oroshi--orders--order-dashboard#showModal:passive',
+              turbo_frame: 'orders_modal_content'
+            } %>
+        <span class="fw-bold small text-nowrap"><%= l(@date, format: :long) %></span>
+      </li>
 
-    <div class="collapse navbar-collapse" id="dashboardNav" data-oroshi--orders--order-dashboard-target="navbar">
-        <ul class="nav nav-pills flex-column flex-md-row card-header-pills align-items-center align-items-md-start row-gap-2">
-            <li class="nav-item d-md-flex">
-                <%= link_to icon('calendar'), 
-                    oroshi_orders_calendar_path, 
-                    class: 'btn btn-success',
-                    data: {
-                      controller: 'tippy',
-                      tippy_content: t('oroshi.orders.dashboard.orders.change_date_tooltip'),
-                      action: 'oroshi--orders--order-dashboard#showModal:passive',
-                      turbo_frame: 'orders_modal_content'
-                    } %>
-                <a class="nav-link disabled fw-bold" aria-disabled="true">
-                    <%= l(@date, format: :long) %>
-                </a>
-            </li>
-            <div class="vr me-2 d-none d-md-block"></div>
-            <div class="d-flex flex-column flex-md-row gap-1">
-                <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.orders'), oroshi_orders_orders_path(date: @date), true) %>
-                <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.supply_usage'), oroshi_orders_supply_usage_path(date: @date), false) %>
-                <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.production'), oroshi_orders_production_path(date: @date), false) %>
-                <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.shipping'), oroshi_orders_shipping_path(date: @date), false) %>
-                <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.sales'), oroshi_orders_sales_path(date: @date), false) %>
-                <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.revenue'), oroshi_orders_revenue_path(date: @date), false) %>
-            </div>
-            <li class="nav-item d-flex gap-1 justify-content-start place-items-center align-middle ms-md-auto">
-                <%= order_nav_item(icon('file-spreadsheet').html_safe, 
-                              oroshi_orders_templates_path(date: @date), 
-                              false, {data: {controller: 'tippy', tippy_content: t('oroshi.orders.dashboard.shared.order_view_nav.order_templates_tooltip')}}) %>
-                <%= link_to icon('plus-square'), 
-                    oroshi_new_order_path(date: @date), 
-                    class: 'btn btn-success ms-1',
-                    data: {
-                      controller: 'tippy',
-                      tippy_content: t('oroshi.orders.dashboard.orders.add_new_order_tooltip'),
-                      action: 'oroshi--orders--order-dashboard#showModal:passive',
-                      turbo_frame: 'orders_modal_content'
-                    } %>
-            </li>
-        </ul>
-    </div>
+      <li class="nav-item d-none d-md-block"><span class="vr d-block"></span></li>
 
+      <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.orders'), oroshi_orders_orders_path(date: @date), true) %>
+      <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.supply_usage'), oroshi_orders_supply_usage_path(date: @date), false) %>
+      <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.production'), oroshi_orders_production_path(date: @date), false) %>
+      <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.shipping'), oroshi_orders_shipping_path(date: @date), false) %>
+      <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.sales'), oroshi_orders_sales_path(date: @date), false) %>
+      <%= order_nav_item(t('oroshi.orders.dashboard.shared.order_view_nav.revenue'), oroshi_orders_revenue_path(date: @date), false) %>
+
+      <%= order_nav_item(icon('file-spreadsheet').html_safe,
+                         oroshi_orders_templates_path(date: @date),
+                         false, { class: 'ms-md-auto', data: { controller: 'tippy', tippy_content: t('oroshi.orders.dashboard.shared.order_view_nav.order_templates_tooltip') } }) %>
+      <li class="nav-item d-flex align-items-center">
+        <%= link_to icon('plus-square'),
+            oroshi_new_order_path(date: @date),
+            class: 'btn btn-sm btn-success ms-md-1',
+            aria: { label: t('oroshi.orders.dashboard.orders.add_new_order_tooltip') },
+            data: {
+              controller: 'tippy',
+              tippy_content: t('oroshi.orders.dashboard.orders.add_new_order_tooltip'),
+              action: 'oroshi--orders--order-dashboard#showModal:passive',
+              turbo_frame: 'orders_modal_content'
+            } %>
+      </li>
+    </ul>
+  </div>
 </div>

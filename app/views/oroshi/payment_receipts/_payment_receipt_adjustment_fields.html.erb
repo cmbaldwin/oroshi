@@ -1,16 +1,16 @@
-<div class="d-flex gap-2 justify-content-end justify-items-end align-middle mb-2" data-oroshi--payment-receipts--dashboard-target="adjustment">
-    <div class="d-flex gap-2 justify-content-end justify-items-center align-middle">
+<div class="fk-oroshi-adjustment-row w-100" data-oroshi--payment-receipts--dashboard-target="adjustment">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :payment_receipt_adjustment_type_id, @payment_receipt, false) %>
         <%# Active types only, plus the type already chosen on a saved adjustment. %>
         <% adjustment_types = Oroshi::PaymentReceiptAdjustmentType.active
                                 .or(Oroshi::PaymentReceiptAdjustmentType.where(id: form.object.payment_receipt_adjustment_type_id))
                                 .order(:id) %>
-        <%= form.collection_select :payment_receipt_adjustment_type_id, adjustment_types, :id, :name, {}, { class: 'form-select p-1' } %>
+        <%= form.collection_select :payment_receipt_adjustment_type_id, adjustment_types, :id, :name, {}, { class: 'form-select form-select-sm' } %>
     </div>
 
-    <div class="d-flex gap-2 justify-content-end justify-items-center align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :amount, @payment_receipt, false) %>
-        <%= form.number_field :amount, class: 'form-control p-1 text-end',
+        <%= form.number_field :amount, class: 'form-control form-control-sm text-end',
                               data: { 
                                 oroshi__payment_receipts__dashboard_target: "adjustmentAmount",
                                 action: "oroshi--payment-receipts--dashboard#depositChange" } %>

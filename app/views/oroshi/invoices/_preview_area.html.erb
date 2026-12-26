@@ -1,5 +1,5 @@
-<div class="invoice-preview-area card overflow-hidden mb-2">
-    <div class="card-header py-1">
+<div class="invoice-preview-area fk-card overflow-hidden mb-2">
+    <div class="fk-card-header py-1">
         <h6 class="float-start pt-1">
             <%= t('oroshi.invoices.preview_area.title') %>
         </h6>
@@ -7,7 +7,7 @@
             <%= icon('file-earmark') %>
         </span>
     </div>
-    <div class="card-body p-0">
+    <div class="fk-card-body p-0">
         <table class="table table-sm small align-middle text-center mb-0">
             <thead class="table-secondary">
                 <tr>
@@ -48,9 +48,9 @@
                                 <%= t('oroshi.invoices.preview_area.show_list') %>
                             </button>
                             <div class="collapse mt-2" id="incompleteSuppliesList<%= supplier_organization.id %>">
-                                <ol class="list-group list-group-numbered small">
+                                <ol class="fk-list list-group-numbered small">
                                     <% incomplete_supply_type_variations_list.each do |supply| %>
-                                    <li class="list-group-item list-group-item-warning"><%= supply %></li>
+                                    <li class="fk-row-card list-group-item-warning"><%= supply %></li>
                                     <% end %>
                                 </ol>
                             </div>

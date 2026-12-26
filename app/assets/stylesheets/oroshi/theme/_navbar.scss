@@ -1,0 +1,76 @@
+@use "palette";
+
+// Light app bar on the original light blue; logo is inline SVG (currentColor).
+.fk-navbar {
+  background: var(--fk-navbar-bg);
+  border-bottom: 1px solid var(--fk-navbar-border);
+  box-shadow: var(--fk-shadow-sm);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+
+  .navbar-brand { color: var(--fk-ink); }
+  .navbar-brand:hover .fk-logo { color: var(--fk-accent); }
+
+  .navbar-nav.h5 { font-size: 1rem; font-weight: 500; }
+
+  .nav-link {
+    color: var(--fk-ink) !important;
+    padding: 0.55rem 0.8rem !important;
+    margin: 0.15rem 0.1rem;
+    border-radius: var(--fk-radius-sm);
+    text-decoration: none !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    &:hover, &:focus, &.show { background: rgba(palette.$white, 0.8); color: var(--fk-accent-hover) !important; }
+    &.active, &[aria-current="page"] { background: var(--fk-surface); color: var(--fk-accent-hover) !important; font-weight: 700; }
+  }
+
+  .dropdown-menu {
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius);
+    box-shadow: var(--fk-shadow-hover);
+    padding: 0.35rem;
+  }
+
+  .dropdown-item {
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    color: var(--fk-ink);
+    &:hover, &:focus { background: var(--fk-accent-soft); color: var(--fk-accent-hover); text-decoration: none !important; }
+  }
+
+  .vr { opacity: 0.15; }
+  .navbar-toggler { border-color: var(--fk-border-strong); }
+}
+
+.fk-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fk-ink);
+  transition: color 0.15s ease;
+
+  svg, img { height: 38px; width: auto; display: block; }
+}
+
+.fk-text-size {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius-sm);
+  background: rgba(palette.$white, 0.7);
+}
+
+.fk-text-size-btn {
+  border: none;
+  background: transparent;
+  color: var(--fk-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.4rem 0.55rem;
+  border-radius: 6px;
+
+  sup { font-size: 0.6em; }
+  &:hover, &.active { background: var(--fk-accent-soft); color: var(--fk-accent-hover); }
+}

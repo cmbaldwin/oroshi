@@ -1,6 +1,6 @@
-<%= turbo_frame_tag 'product', class: 'card m-1 overflow-y-scroll' do  %>
+<%= turbo_frame_tag 'product', class: 'fk-card m-1 overflow-y-scroll' do  %>
   <% if @product %>
-    <div class="card-body">
+    <div class="fk-card-body">
       <div class="d-flex justify-content-start align-items-center align-middle">
         <h5 class="m-0">
           <%= t('oroshi.products.edit.title', name: @product.name) %>

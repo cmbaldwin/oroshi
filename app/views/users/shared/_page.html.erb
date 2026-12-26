@@ -1,0 +1,13 @@
+<%# locals: (title:) -%>
+<%# Page with one small form for people who are not signed in. Use as a layout. %>
+<div class="fk-page is-narrow">
+  <div class="fk-form-column fk-form">
+    <div class="fk-card">
+      <h1 class="fk-card-header m-0"><%= title %></h1>
+      <div class="fk-card-body">
+        <%= yield %>
+      </div>
+    </div>
+    <div class="text-center small"><%= render "users/shared/links" %></div>
+  </div>
+</div>

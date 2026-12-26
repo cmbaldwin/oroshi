@@ -3,7 +3,9 @@
 module Oroshi::OrdersHelper
   # Order Dashboard Nav
   def order_nav_item(name, path, active, options = {})
-    content_tag :li, class: "nav-item", **options do
+    options = options.dup
+    extra_class = options.delete(:class)
+    content_tag :li, class: [ "nav-item", extra_class ].compact.join(" "), **options do
       link_to name, path, class: "nav-link #{'active' if active}",
                           data: { turbo_frame: "orders_dashboard",
                                   action: "oroshi--orders--order-dashboard#toggleActiveLink:passive" }

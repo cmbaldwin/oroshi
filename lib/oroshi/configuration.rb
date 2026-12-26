@@ -7,6 +7,9 @@ module Oroshi
     # When true, the Help Center (/help) can be read without signing in.
     attr_accessor :public_help
 
+    # Where mail delivery guard alerts go. The guard does nothing while blank.
+    attr_accessor :mail_alert_to
+
     # Reading scanned order sheets with Gemini. The key is a string or a callable; when it is
     # blank, #gemini_api_key falls back to the stored credential, then ENV["GEMINI_API_KEY"].
     attr_writer :gemini_api_key
@@ -20,6 +23,7 @@ module Oroshi
       @locale = :ja
       @domain = "localhost"
       @public_help = false
+      @mail_alert_to = nil
       @gemini_model = "gemini-flash-latest"
       @gemini_fallback_model = "gemini-3.5-flash-lite"
       @order_sheet_scanning = true

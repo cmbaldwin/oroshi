@@ -11,10 +11,10 @@ module Oroshi::SuppliesHelper
   end
 
   def supply_link_params(supply_reception_time)
-    color_class = supply_reception_time.hour < 12 ? "list-group-item-light" : "list-group-item-dark"
+    time_class = supply_reception_time.hour < 12 ? "is-am" : "is-pm"
     { id: "list-entry-tab-list",
-      form_class: "entry-link-form list-group-item list-group-item-action #{color_class} text-center small p-0",
-      class: "btn btn-link text-decoration-none text-dark text-truncate w-100 h-100",
+      form_class: "entry-link-form fk-oroshi-supply-tab #{time_class}",
+      class: "btn w-100 h-100",
       role: "tab",
       aria_controls: "list-entry-tab",
       data: {
@@ -40,8 +40,8 @@ module Oroshi::SuppliesHelper
                   labelledby: "list-entry-tab-list"
                 } do
       content_tag(:div, class: "container-xl") do
-        content_tag(:div, class: "card mw-lg overflow-auto") do
-          content_tag(:div, class: "card-body overflow-auto") { block.call }
+        content_tag(:div, class: "fk-card fk-oroshi-supply-entry-card mw-lg overflow-auto") do
+          content_tag(:div, class: "fk-card-body overflow-auto") { block.call }
         end
       end
     end

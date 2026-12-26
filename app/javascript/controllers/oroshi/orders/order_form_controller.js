@@ -44,7 +44,7 @@ export default class extends Controller {
   toggleShippingMethods() {
     // get buyer id from this.buyerSelectTarget selected option
     const select = this.shippingMethodSelectTarget;
-    const tippyTarget = select.closest('.flex-column');
+    const tippyTarget = select.closest('.flex-column, .fk-field');
     const buyerId = this.buyerSelectTarget.selectedOptions[0].value;
     let hasOptions = false;
     this.shippingMethodOptionTargets.forEach(option => {
@@ -54,7 +54,7 @@ export default class extends Controller {
       if (buyerIds.includes(buyerId)) {
         option.disabled = false;
         option.style.display = 'block';
-        tippyTarget.dataset.tippyContent = '';
+        if (tippyTarget) tippyTarget.dataset.tippyContent = '';
         hasOptions = true;
       } else {
         option.disabled = true;

@@ -1,6 +1,6 @@
 <%= turbo_frame_tag 'orders_dashboard' do %>
-  <div class="card mb-2">
-    <div class="card-header py-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div class="fk-card mb-2">
+    <div class="fk-card-header p-1 d-flex flex-wrap justify-content-between align-items-center gap-2">
       <span class="fw-bold me-auto text-nowrap"><%= t('oroshi.orders.dashboard.supply_usage_title') %></span>
       <%= render layout: "oroshi/orders/dashboard/shared/document_exports",
                  locals: {
@@ -9,16 +9,16 @@
                  } do |f| %>
       <% end %>
     </div>
-    <div class="card-body">
+    <div class="fk-card-body">
       <div class="d-flex flex-column flex-lg-row justify-content-center align-items-stretch align-middle gap-2 mb-2">
-        <%= turbo_frame_tag 'supply_volumes', 
-                            src: oroshi_orders_order_supply_volumes_path(@date), 
+        <%= turbo_frame_tag 'supply_volumes',
+                            src: oroshi_orders_order_supply_volumes_path(@date),
                             class: 'd-flex w-100 w-lg-50',
                             loading: 'lazy' do %>
           <%= render partial: 'oroshi/shared/spinner' %>
         <% end %>
-        <%= turbo_frame_tag 'product_inventories', 
-                            src: oroshi_orders_order_product_inventories_path(@date), 
+        <%= turbo_frame_tag 'product_inventories',
+                            src: oroshi_orders_order_product_inventories_path(@date),
                             class: 'd-flex w-100 w-lg-50',
                             loading: 'lazy' do %>
           <%= render partial: 'oroshi/shared/spinner' %>

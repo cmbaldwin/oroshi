@@ -1,0 +1,14 @@
+en:
+  oroshi:
+    order_entry:
+      new_link: "Enter order"
+      expand: "Edit order in full page"
+      new_title: "Enter order"
+      edit_title: "Edit order"
+      subtitle: "Enter ship date, buyer, product, quantities and costs in one place"
+      back: "Back to orders"
+      new_heading: "New order for %{date}"
+      edit_heading: "Editing order #%{id}"
+      created: "Order created."
+      updated: "Order updated."
+      template_created: "Order template created."

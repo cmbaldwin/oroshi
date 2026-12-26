@@ -15,13 +15,13 @@ module Oroshi
   module TypstRenderer
     class Error < StandardError; end
 
-    PAPERS = { a4: "a4", b4: "jis-b4" }.freeze
+    PAPERS = { a4: "a4", b4: "jis-b4", a3: "a3" }.freeze
     ORIENTATIONS = %i[portrait landscape].freeze
 
     class << self
       # @param template [String, Symbol] template name without extension, e.g. "shipping_chart"
       # @param data [Hash] JSON-serializable document data
-      # @param paper [Symbol, String] :a4 or :b4 (JIS B4)
+      # @param paper [Symbol, String] :a4, :b4 (JIS B4) or :a3
       # @param orientation [Symbol, String] :portrait or :landscape
       # @return [String] PDF bytes (binary)
       def render(template, data:, paper: :a4, orientation: :portrait)
@@ -46,7 +46,7 @@ module Oroshi
         ::Typst.clear_cache
       end
 
-      # Turns a user-supplied paper value ("a4", "B4", nil) into :a4 or :b4.
+      # Turns a user-supplied paper value ("a4", "B4", nil) into a PAPERS key.
       def normalize_paper(paper, default: :a4)
         key = paper.to_s.downcase.delete_prefix("jis-").to_sym
         PAPERS.key?(key) ? key : default

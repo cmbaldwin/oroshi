@@ -12,7 +12,7 @@ export default {
     await d.say({ ja: "原料設定の「出荷組織・方法」タブを開きます。", en: "Open the Shipping tab under Supply settings." }, { target: tab });
     await d.click(tab);
     const list = page.locator("turbo-frame#shipping_organizations");
-    await list.locator("a.list-group-item").first().waitFor();
+    await list.locator("a.fk-row-card").first().waitFor();
     d.poster();
 
     await d.say({ ja: "左の一覧が運送会社などの出荷組織です。", en: "The list on the left holds your shipping organizations, such as carriers." }, { target: list });
@@ -25,14 +25,14 @@ export default {
     const methods = page.locator("#nav-shipping_methods-tab");
     await d.say({ ja: "「発送方法」タブで、冷蔵便・冷凍便などの出荷方法を管理します。", en: "The Shipping methods tab manages options such as chilled or frozen delivery." }, { target: methods });
     await d.click(methods);
-    await page.locator("turbo-frame#shipping_methods, #nav-shipping_methods .list-group-item").first().waitFor();
+    await page.locator("turbo-frame#shipping_methods, #nav-shipping_methods .fk-row-card").first().waitFor();
     await d.highlight(page.locator("#nav-shipping_methods"), { hold: 1600 });
 
     const mat = page.locator('#dashboard-nav a[href$="/dashboard/materials"]');
     await d.say({ ja: "発送容器は「製造材料」タブの「出荷容器」にあります。", en: "Shipping containers are under Materials, in the Shipping containers tab." }, { target: mat });
     await d.click(mat);
     const rec = page.locator("turbo-frame#shipping_receptacles");
-    await rec.locator("a.list-group-item").first().waitFor();
+    await rec.locator("a.fk-row-card").first().waitFor();
     await d.highlight(rec, { hold: 1400 });
 
     await d.say({ ja: "箱の名前・コスト・内寸と外寸を登録します。", en: "Enter each box's name, cost and interior and exterior size." }, { target: page.locator("#shipping_receptacle_cost") });

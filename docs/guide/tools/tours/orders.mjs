@@ -6,7 +6,7 @@ const DATE = () => tokyoDate(2);
 export default {
   slug: "orders",
   start: () => `/orders/${DATE()}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "注文記載の使いかた", en: "Using the Orders dashboard" },
   subtitle: { ja: "出荷日ごとの注文を確認し、タブで製造・出荷・売上へ切り替えます", en: "Review each shipping day's orders and switch to production, shipping and sales" },
 
@@ -18,7 +18,7 @@ export default {
     await d.say({ ja: "注文記載には、選んだ出荷日の注文が商品ごとのカードで並びます。",
                   en: "The Orders dashboard lists the selected shipping day's orders as product cards." });
     d.poster();
-    await d.highlight(page.locator("turbo-frame#orders_dashboard .card").first(), { hold: 1500 });
+    await d.highlight(page.locator("turbo-frame#orders_dashboard .fk-card").first(), { hold: 1500 });
 
     const cal = nav.locator('a[href*="/orders/calendar"]').first();
     await d.say({ ja: "左端のカレンダーボタンで、別の出荷日に移動できます。", en: "The calendar button on the left jumps to another shipping day." }, { target: cal });
@@ -43,7 +43,7 @@ export default {
     await d.pause(700);
 
     await d.click(tab("orders"), { wait: false });
-    await page.locator("turbo-frame#orders_dashboard .card").first().waitFor({ timeout: 15000 });
+    await page.locator("turbo-frame#orders_dashboard .fk-card").first().waitFor({ timeout: 15000 });
     await d.settle();
 
     const add = nav.locator('a[href*="/new"]').last();

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Review helper: for each video, print its specs and write a contact sheet
 // (one frame every N seconds, tiled) plus full-size frames at chosen times.
-//   node check.mjs [--every 3] [--at 4,12] [slug.locale ...]
+//   node check.mjs [--every 3] [--at 4,12] [--dir ASSETS] [slug.locale ...]   (--dir = record.mjs --out)
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,7 +13,7 @@ const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv.splice(i, 2)[1] : d; };
 const every = +opt("every", 3);
 const at = opt("at", "")?.split(",").filter(Boolean).map(Number);
-const videos = path.join(here, "../assets/oroshi-guide/videos");
+const videos = path.join(path.resolve(opt("dir", path.join(here, "../assets/oroshi-guide"))), "videos");
 const names = argv.length ? argv : fs.readdirSync(videos).filter((f) => f.endsWith(".mp4")).map((f) => f.replace(/\.mp4$/, ""));
 const out = path.join(here, "tmp", "check");
 fs.mkdirSync(out, { recursive: true });

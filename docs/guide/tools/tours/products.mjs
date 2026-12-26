@@ -32,7 +32,7 @@ export default {
     await d.say({ ja: "「商品変種」タブで、容量や包装ごとの規格を管理します。", en: "The Variations tab manages each size and packaging." }, { target: varTab });
     await d.click(varTab);
     const vlist = page.locator("turbo-frame#product_variations");
-    await vlist.locator("a.list-group-item").first().waitFor();
+    await vlist.locator("a.fk-row-card").first().waitFor();
     await d.highlight(page.locator("turbo-frame#product_variation"), { hold: 1500 });
 
     const add = vlist.locator("a.btn-success").first();

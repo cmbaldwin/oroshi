@@ -9,7 +9,7 @@ export default {
   async run(d) {
     const { page } = d;
     const pills = page.locator("ul#pills-tab a");
-    const buyers = page.locator("turbo-frame#payment_receipt_buyer_list a.list-group-item");
+    const buyers = page.locator("turbo-frame#payment_receipt_buyer_list a.fk-row-card");
 
     await d.say({ ja: "入金画面の「クイック入力」では、卸先ごとの未入金の注文をまとめて消し込めます。",
                   en: "On Quick entry, you settle a buyer's outstanding orders in one go." });

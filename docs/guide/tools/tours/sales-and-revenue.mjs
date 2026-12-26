@@ -4,7 +4,7 @@ import { tokyoDate } from "../lib/dates.mjs";
 export default {
   slug: "sales-and-revenue",
   start: () => `/orders/${tokyoDate(2)}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "単価記載と収入・計算", en: "Pricing and revenue" },
   subtitle: { ja: "卸先ごとに単価を入力し、その日の収入と経費を確認します", en: "Enter unit prices per buyer and review the day's income and expenses" },
 

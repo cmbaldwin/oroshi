@@ -6,7 +6,7 @@ const DATE = (offset) => tokyoDate(offset);
 export default {
   slug: "order-templates",
   start: () => `/orders/${DATE(4)}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "注文テンプレートを使う", en: "Using order templates" },
   subtitle: { ja: "定期的な注文をひな型にして、ボタン1つで注文を作成します", en: "Turn recurring orders into templates and create an order with one click" },
 
@@ -18,7 +18,7 @@ export default {
     // Prefer a day whose sheet still shows an unused template row
     for (const off of [4, 5, 6, 7, 3]) {
       if (await rows.count()) break;
-      await d.goto(`/orders/${DATE(off)}`, { waitFor: "turbo-frame#orders_dashboard .card" });
+      await d.goto(`/orders/${DATE(off)}`, { waitFor: "turbo-frame#orders_dashboard .fk-card" });
     }
 
     await d.say({ ja: "注文表には、まだその日に使っていないテンプレートの行も薄く表示されます。",

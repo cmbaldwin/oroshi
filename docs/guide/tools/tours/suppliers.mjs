@@ -17,7 +17,7 @@ export default {
     d.poster();
     await d.highlight(list, { hold: 1800 });
 
-    const second = list.locator("a.list-group-item").nth(1);
+    const second = list.locator("a.fk-row-card").nth(1);
     await d.say({ ja: "組織をクリックすると、右にその組織の設定が表示されます。", en: "Click an organization to see its settings on the right." }, { target: second });
     await d.click(second);
     await page.locator("#supplier_organization_entity_name").waitFor();

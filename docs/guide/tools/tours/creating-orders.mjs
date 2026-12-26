@@ -6,7 +6,7 @@ const DATE = () => tokyoDate(2); // a near-future shipping day with a few orders
 export default {
   slug: "creating-orders",
   start: () => `/orders/${DATE()}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "注文を作成する", en: "Creating an order" },
   subtitle: { ja: "注文記載から新規注文を入力し、注文表に追加します", en: "Enter a new order from the Orders dashboard and add it to the day's sheet" },
 
@@ -68,6 +68,6 @@ export default {
     await d.pause(600);
 
     await d.say({ ja: "新しい注文が注文表に追加されました。", en: "The new order now appears on the day's order sheet." });
-    await d.highlight(page.locator("turbo-frame#orders_dashboard .card").filter({ hasText: /マグロ/ }).first(), { hold: 1600, mode: "ring" });
+    await d.highlight(page.locator("turbo-frame#orders_dashboard .fk-card").filter({ hasText: /マグロ/ }).first(), { hold: 1600, mode: "ring" });
   }
 };

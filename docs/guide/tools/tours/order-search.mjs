@@ -37,7 +37,7 @@ export default {
     await d.pause(600);
 
     await d.say({ ja: "結果は卸先ごとにまとまり、数量・単価などが一覧できます。", en: "Results are grouped by buyer with quantities and prices." });
-    await d.scrollTo(page.locator("turbo-frame#app > div.rounded-3").nth(1), { block: "start" });
-    await d.highlight(page.locator("turbo-frame#app > div.rounded-3").nth(1), { hold: 1800 });
+    await d.scrollTo(page.locator("turbo-frame#app .fk-card-body > .fk-card").first(), { block: "start" });
+    await d.highlight(page.locator("turbo-frame#app .fk-card-body > .fk-card").first(), { hold: 1800 });
   }
 };

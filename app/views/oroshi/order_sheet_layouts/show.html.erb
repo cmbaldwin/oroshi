@@ -51,7 +51,7 @@
       <% else %>
         <div class="fk-list">
           <% @sections.each do |section| %>
-            <div class="fk-row-card layout-row">
+            <div class="fk-row-card layout-row is-section">
               <strong><%= section['label'] %></strong>
               <small><%= section['rows'].filter_map { |r| r['label'].presence && [r['label'], *r['markers']].join(' ') }.join('、') %></small>
             </div>

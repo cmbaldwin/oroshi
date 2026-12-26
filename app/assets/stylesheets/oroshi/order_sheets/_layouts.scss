@@ -7,6 +7,9 @@
   color: var(--fk-ink);
 
   small { display: block; color: var(--fk-muted); overflow-wrap: anywhere; }
+
+  // Section name above its buyers
+  @media (max-width: 575.98px) { &.is-section { flex-direction: column; align-items: flex-start; gap: 0.15rem; } }
 }
 
 .layout-toolbar {

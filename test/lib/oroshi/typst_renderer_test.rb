@@ -34,6 +34,16 @@ class Oroshi::TypstRendererTest < ActiveSupport::TestCase
     assert_pdf pdf
   end
 
+  # The bundled fonts have no combining circle, and used to drop the character with it.
+  test "prints circled characters in names" do
+    circled, plain = [ "大\u20DD東", "大東" ].map do |name|
+      Oroshi::TypstRenderer.render("shipping_slips", data: slips_data(name: name))
+    end
+
+    assert_pdf circled
+    assert_operator circled.bytesize, :>, plain.bytesize
+  end
+
   test "normalizes paper values" do
     assert_equal :b4, Oroshi::TypstRenderer.normalize_paper("B4")
     assert_equal :b4, Oroshi::TypstRenderer.normalize_paper("jis-b4")

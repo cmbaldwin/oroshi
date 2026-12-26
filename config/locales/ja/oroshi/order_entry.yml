@@ -1,0 +1,14 @@
+ja:
+  oroshi:
+    order_entry:
+      new_link: "注文を入力"
+      expand: "注文を全画面で編集"
+      new_title: "注文を入力"
+      edit_title: "注文を編集"
+      subtitle: "出荷日・卸先・商品・数量・コストをまとめて入力します"
+      back: "注文表へ戻る"
+      new_heading: "%{date}の新しい注文"
+      edit_heading: "注文 #%{id} の編集"
+      created: "注文を作成しました。"
+      updated: "注文を更新しました。"
+      template_created: "注文テンプレートを作成しました。"

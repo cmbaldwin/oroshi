@@ -34,6 +34,7 @@ class I18nRenderedPagesTest < ActionDispatch::IntegrationTest
       "supply price actions" => supply_price_actions_oroshi_supply_dates_path(supply_dates: [ date ]),
       "supply invoice actions" => supply_invoice_actions_oroshi_supply_dates_path(supply_dates: [ date ]),
       "orders" => oroshi_orders_path(date: date),
+      "orders: new entry" => oroshi_new_order_entry_path(date: date),
       "orders: orders" => oroshi_orders_orders_path(date: date),
       "orders: templates" => oroshi_orders_templates_path(date: date),
       "orders: supply usage" => oroshi_orders_supply_usage_path(date: date),

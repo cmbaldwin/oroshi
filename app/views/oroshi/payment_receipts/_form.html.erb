@@ -24,7 +24,7 @@
                 <%= form.collection_select :buyer_id, [@payment_receipt.buyer], :id, :name, { selected: @payment_receipt.buyer.id }, { class: 'form-select form-select-sm', disabled: true } %>
                 <%= form.hidden_field :buyer_id, value: @payment_receipt.buyer.id %>
                 <% else %>
-                <%= form.select :buyer_id, buyer_select_options,
+                <%= form.select :buyer_id, payment_receipt_buyer_options,
                 { prompt: true },
                 { class: 'form-select form-select-sm',
                   data: {

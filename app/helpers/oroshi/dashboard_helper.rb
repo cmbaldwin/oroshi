@@ -50,13 +50,4 @@ module Oroshi::DashboardHelper
     end
     safe_join(parts)
   end
-
-  def information_tippy(translation_key_suffix)
-    content_tag :div, class: "tippy", data: {
-      controller: "tippy",
-      tippy_content: t("oroshi.dashboard.information_tippys.#{translation_key_suffix}")
-    } do
-      icon("info-circle")
-    end
-  end
 end

@@ -32,7 +32,8 @@ module Oroshi
 
       assert_response :success
       assert_select "form[action=?]", oroshi_order_path(order)
-      assert_select "select[name='order[buyer_id]']"
+      # The form works out costs from the chosen buyer's option.
+      assert_select "select[name='order[buyer_id]'] option[selected][value='#{order.buyer_id}'][data-handling-cost][data-optional-cost]"
       assert_select "input[type='hidden'][name='return_to'][value='page']"
 
       get oroshi_edit_order_path(order), headers: frame(order)

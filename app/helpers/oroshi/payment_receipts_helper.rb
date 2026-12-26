@@ -35,7 +35,7 @@ module Oroshi::PaymentReceiptsHelper
                                action: "oroshi--payment-receipts--dashboard#addAdjustment:prevent" })
   end
 
-  def buyer_select_options
+  def payment_receipt_buyer_options
     options = Oroshi::Buyer.active.order_by_associated_system_id.map do |buyer|
       [ "#{buyer.name} (#{buyer.handle})", buyer.id, { data: { color: buyer.color } } ]
     end

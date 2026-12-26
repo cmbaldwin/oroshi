@@ -1,4 +1,28 @@
-# Batch 2 fills this in.
 ja:
   oroshi:
-    order_sheets: {}
+    order_sheets:
+      errors:
+        not_configured: "シート読み取り用のAPIキーが設定されていません。"
+        no_layout: "使用中のレイアウトがありません。レイアウトを公開してから読み取ってください。"
+        invalid_key: "APIキーが無効です。設定を確認してください。"
+        rejected: "読み取りサービスがこのリクエストを受け付けませんでした。"
+        rate_limited: "読み取りサービスの利用回数の上限に達しました。しばらくしてからもう一度お試しください。"
+        unavailable: "読み取りサービスが一時的に利用できません。しばらくしてからもう一度お試しください。"
+        timeout: "読み取りに時間がかかりすぎたため中止しました。"
+        network: "読み取りサービスに接続できませんでした。"
+        blocked: "読み取りサービスがこのシートの読み取りを拒否しました。"
+        truncated: "読み取り結果が途中で切れました。"
+        bad_response: "読み取り結果を解析できませんでした。"
+        no_items: "手書きの注文が見つかりませんでした。行は手入力で追加できます。"
+        file_missing: "アップロードされたファイルが見つかりません。"
+        unexpected: "読み取り中にエラーが発生しました。"
+        empty: "ファイルが空です。"
+        too_large: "ファイルが大きすぎます(14MBまで)。"
+        heic: "HEIC形式には対応していません。JPEGに変換してください。"
+        unsupported_type: "PDF、JPEG、PNG、WebPのファイルを選んでください。"
+        unreadable_pdf: "PDFを開けませんでした。"
+        encrypted_pdf: "パスワードで保護されたPDFは読み取れません。"
+        multi_page: "1ページのPDFを選んでください。"
+        unreadable_image: "画像を開けませんでした。"
+        image_too_large: "画像が大きすぎます(1辺12,000ピクセルまで)。"
+        too_many_files: "一度にアップロードできるのは10ファイルまでです。"

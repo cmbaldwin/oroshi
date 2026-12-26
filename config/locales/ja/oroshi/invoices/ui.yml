@@ -42,6 +42,7 @@ ja:
         created: "供給料仕切り書作成完了"
         mail_sent: "メールを送信しました。"
         mail_failed: "メールの送信に失敗しました。"
+        create_failed: "仕切り書の作成に失敗しました。もう一度お試しください。"
         filename_formats:
           organization: "組織"
           supplier: "供給者"

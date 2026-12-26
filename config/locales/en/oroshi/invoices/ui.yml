@@ -42,6 +42,7 @@ en:
         created: "Supplier invoices created"
         mail_sent: "Email sent."
         mail_failed: "Email could not be sent."
+        create_failed: "Invoice creation failed. Please try again."
         filename_formats:
           organization: "Organization"
           supplier: "Supplier"

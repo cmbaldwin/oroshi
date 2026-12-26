@@ -230,4 +230,21 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
       assert_equal 2, join.invoices.count
     end
   end
+
+  test "a failed render keeps the old files and passwords and fails the message" do
+    invoice = create(:oroshi_invoice, supply_dates: [ create(:oroshi_supply_date) ])
+    Oroshi::Documents::Invoice.any_instance.stubs(:render).returns("%PDF-1.4 old")
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+    join = invoice.invoice_supplier_organizations.first.reload
+    old = [ join.invoices.map(&:blob_id).sort, join.passwords ]
+
+    Oroshi::Documents::Invoice.any_instance.stubs(:render).returns("%PDF-1.4 new").then.raises(RuntimeError, "boom")
+    assert_raises(RuntimeError) { Oroshi::InvoiceJob.perform_now(invoice.id, @message.id) }
+
+    join.reload
+    assert_equal old, [ join.invoices.map(&:blob_id).sort, join.passwords ]
+    assert_not join.completed?, "stale files must not be mailed"
+    assert_nil @message.reload.state
+    assert_equal I18n.t("oroshi.invoices.messages.create_failed"), @message.message
+  end
 end

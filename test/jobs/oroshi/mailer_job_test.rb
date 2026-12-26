@@ -192,4 +192,23 @@ class Oroshi::MailerJobTest < ActiveJob::TestCase
 
     Oroshi::MailerJob.perform_now(nil, nil)
   end
+
+  test "retrying after a partial failure does not mail the sent organization again" do
+    supplier_organizations = create_list(:oroshi_supplier_organization, 2)
+    invoice = create(:oroshi_invoice, sent_at: nil, send_at: 1.minute.ago, supplier_organizations: supplier_organizations)
+    first, second = invoice.invoice_supplier_organizations.order(:id).to_a
+    [ first, second ].each { |join| join.update!(completed: true) }
+    mail = stub(deliver_now: true)
+
+    Oroshi::InvoiceMailer.expects(:invoice_notification).with(first.id).once.returns(mail)
+    Oroshi::InvoiceMailer.expects(:invoice_notification).with(second.id).twice
+                         .raises(RuntimeError, "smtp down").then.returns(mail)
+
+    Oroshi::MailerJob.perform_now(invoice.id, @message.id)
+    assert_nil invoice.reload.sent_at
+    assert_equal false, @message.reload.state
+
+    Oroshi::MailerJob.perform_now
+    assert invoice.reload.sent_at
+  end
 end

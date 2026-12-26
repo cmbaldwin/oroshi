@@ -3,6 +3,9 @@
 class Oroshi::MailerJob < ApplicationJob
   queue_as :default
 
+  # The recurring run and "send now" must not mail the same invoice at once.
+  limits_concurrency key: "oroshi_invoice_mail" if respond_to?(:limits_concurrency)
+
   def perform(invoice_id = nil, message_id = nil)
     if invoice_id.nil?
       send_all_unsent
@@ -37,6 +40,9 @@ class Oroshi::MailerJob < ApplicationJob
 
   def send_invoice_notifications(invoice)
     invoice.invoice_supplier_organizations.each do |invoice_supplier_organization|
+      # Retrying a half-sent invoice must not mail the same organization twice.
+      # A fully sent invoice (invoice.sent_at set) is a deliberate resend.
+      next if invoice.sent_at.nil? && invoice_supplier_organization.sent_at
       next if send_invoice_notification(invoice_supplier_organization)
 
       Rails.logger.error("Failed to send email for invoice: #{invoice.id}")
@@ -75,5 +81,9 @@ class Oroshi::MailerJob < ApplicationJob
       Rails.logger.error(invoice_supplier_organization.errors.full_messages)
       false
     end
+  rescue StandardError => e
+    Rails.error.report(e)
+    Rails.logger.error("Failed to send email for invoice_supplier_organization: #{id}: #{e.class}: #{e.message}")
+    false
   end
 end

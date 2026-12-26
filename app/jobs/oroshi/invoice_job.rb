@@ -3,36 +3,52 @@
 class Oroshi::InvoiceJob < ApplicationJob
   queue_as :default
 
+  # Says so on the message instead of leaving it pending. Joins that were not
+  # re-rendered keep their old files, but are marked incomplete so the mailer
+  # never sends them as the new invoice.
+  rescue_from(StandardError) do |error|
+    @unrefreshed&.each { |join| join.update_columns(completed: false) }
+    @message&.update(state: nil, message: I18n.t("oroshi.invoices.messages.create_failed"))
+    @invoice&.broadcast_replace
+    raise error
+  end
+
   def perform(invoice_id, message_id, paper = nil)
-    message = Oroshi::JobMessage.find(message_id)
-    invoice = Oroshi::Invoice.find(invoice_id)
+    @message = Oroshi::JobMessage.find(message_id)
+    @invoice = invoice = Oroshi::Invoice.find(invoice_id)
 
     @paper = paper || invoice.paper
     create_or_refresh_invoices(invoice)
     # Replace the invoice frame so pages showing spinners pick up the finished PDFs.
     invoice.broadcast_replace if invoice.respond_to?(:broadcast_replace)
-    message&.update(state: true, message: I18n.t("oroshi.invoices.messages.created"))
+    @message&.update(state: true, message: I18n.t("oroshi.invoices.messages.created"))
   end
 
   private
 
   def create_or_refresh_invoices(invoice)
-    passwords = {}
+    joins = invoice.invoice_supplier_organizations.to_a
+    @unrefreshed = joins.dup
 
-    invoice.invoice_supplier_organizations.each do |join|
-      reset_join(join)
-      %w[organization supplier].each do |invoice_format|
+    joins.each do |join|
+      # Render everything before touching the old files, so a failure keeps them.
+      pdfs = %w[organization supplier].map do |invoice_format|
         password = SecureRandom.hex(4)
+        [ invoice_format, password, generate_pdf(invoice, join, invoice_format, password) ]
+      end
+
+      reset_join(join)
+      passwords = pdfs.to_h do |invoice_format, password, pdf|
         invoice_record = join.invoices.attach(
-          io: generate_pdf(invoice, join, invoice_format, password),
+          io: pdf,
           content_type: "application/pdf",
           filename: filename(invoice, join, invoice_format)
         ).last
         invoice_record.save!
-        passwords[invoice_record.id] = password
+        [ invoice_record.id, password ]
       end
       join.update!(passwords: passwords, completed: true)
-      passwords = {}
+      @unrefreshed.delete(join)
     end
   end
 

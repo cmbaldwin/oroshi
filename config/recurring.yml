@@ -4,6 +4,12 @@
 # Timezones: All schedules use Asia/Tokyo timezone (JST) for consistency
 
 production:
+  # Alerts config.mail_alert_to about overdue invoice mail; does nothing while unset
+  oroshi_mail_delivery_guard:
+    class: Oroshi::MailDeliveryGuardJob
+    schedule: "*/15 * * * * Asia/Tokyo"
+    description: "Alert if Oroshi invoice mail is overdue or the mail run has stalled"
+
   # Oroshi mail check and send (every 10 minutes)
   oroshi_mail_check_and_send:
     class: Oroshi::MailerJob

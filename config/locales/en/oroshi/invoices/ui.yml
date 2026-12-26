@@ -25,6 +25,8 @@ en:
         delete_confirm: "Delete this?"
         cannot_delete_sent: "Cannot delete: it has been sent, so recipients could no longer open the files and the transaction data would be lost."
       documents:
+        pending: "Creating the PDFs. If this does not change, it failed: update the invoice to retry."
+        stale: "The files below are the previous version (still being rebuilt, or the rebuild failed). They will not be mailed."
         title: "Supplier invoices"
         location: "Location"
         file: "File"
@@ -42,6 +44,7 @@ en:
         created: "Supplier invoices created"
         mail_sent: "Email sent."
         mail_failed: "Email could not be sent."
+        create_failed: "Invoice creation failed. Please try again."
         filename_formats:
           organization: "Organization"
           supplier: "Supplier"

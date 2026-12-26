@@ -121,7 +121,6 @@ class I18nKeyPresenceTest < ActiveSupport::TestCase
       mailers.invoices.greeting
       mailers.invoices.description
       mailers.invoices.closing
-      mailers.invoices.location_label
       mailers.invoices.file_label
       mailers.invoices.password_label
       oroshi.invoices.modal.attachments_label

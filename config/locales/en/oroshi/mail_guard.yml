@@ -1,0 +1,10 @@
+en:
+  oroshi:
+    mail_guard:
+      subject: "Invoice mail guard alert"
+      overdue: "%{number} invoice(s) due and unsent: %{ids}"
+      stalled: "Recurring task %{task} has stalled (last run: %{time})"
+      never: "never"
+    mail_canary:
+      subject: "Test mail %{time}"
+      body: "This checks that mail delivery works. Sent at %{time}"

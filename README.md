@@ -143,8 +143,15 @@ Oroshi.configure do |config|
 
   # ヘルプセンター（/help）をログインなしで公開する（デフォルトは false）
   config.public_help = false
+
+  # 仕切り書メールの監視アラート送信先（未設定なら監視は無効）
+  config.mail_alert_to = ENV["OROSHI_MAIL_ALERT_TO"]
 end
 ```
+
+アラートを使う場合は、ホストアプリの `config/recurring.yml` に `oroshi_mail_check_and_send`（`Oroshi::MailerJob`、この名前必須）と
+`oroshi_mail_delivery_guard`（`Oroshi::MailDeliveryGuardJob`）を登録してください。
+デプロイ後の送信確認は `bin/rails "oroshi:mail_canary[you@example.com]"` で行えます。
 
 ヘルプセンター（`/help`）は `docs/guide/` のユーザーガイド（日本語・英語の Markdown と動画）をアプリ内に表示します。
 `config.public_help = true` にすると、未ログインの訪問者もガイドを閲覧できます（デモサイト向け）。

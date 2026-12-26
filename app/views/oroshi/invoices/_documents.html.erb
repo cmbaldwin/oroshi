@@ -22,28 +22,27 @@
       <tbody>
         <% @supplies = @supply_dates.flat_map(&:supplies).select{ |supply| supply.quantity&.positive? } %>
         <% @invoice.invoice_supplier_organizations.each do |join| %>
-          <% if join.completed? %>
-            <% join.invoices.each do |invoice| %>
-              <tr>
-                <% if join.invoices.first == invoice %>
-                  <th scope="row" rowspan="<%= join.invoices.length %>" class="align-middle table-secondary fs-6">
-                    <%= join.supplier_organization.entity_name %>
-                  </th>
-                <% end %>
-                <td class="align-middle small">
-                  <%= link_to invoice.filename.to_s, rails_blob_path(invoice, disposition: "attachment"), target: '_blank' %>
-                </td>
-                <%= pdf_password_cell(join, invoice) %>
-              </tr>
-            <% end %>
-          <% else %>
+          <% files = join.invoices.to_a %>
+          <% pending = !join.completed? %>
+          <% name_cell = tag.th(join.supplier_organization.entity_name, scope: "row", class: "align-middle table-secondary fs-6",
+                                rowspan: files.size + (pending ? 1 : 0)) %>
+          <% if pending %>
             <tr>
-              <th scope="row" class="align-middle table-secondary fs-6">
-                <%= join.supplier_organization.entity_name %>
-              </th>
+              <%= name_cell %>
               <td class="align-middle" colspan="2">
                 <%= render partial: 'oroshi/shared/spinner' %>
+                <div class="small text-muted"><%= t(files.any? ? 'oroshi.invoices.documents.stale' : 'oroshi.invoices.documents.pending') %></div>
               </td>
+            </tr>
+          <% end %>
+          <% files.each_with_index do |invoice, index| %>
+            <tr>
+              <%= name_cell if index.zero? && !pending %>
+              <td class="align-middle small">
+                <%= link_to invoice.filename.to_s, rails_blob_path(invoice, disposition: "attachment"), target: '_blank' %>
+              </td>
+              <%= pdf_password_cell(join, invoice) %>
+            </tr>
           <% end %>
         <% end %>
       </tbody>

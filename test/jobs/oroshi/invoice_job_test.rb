@@ -31,7 +31,8 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
       invoice_supplier_organizations: [ join ]
     )
 
-    invoices_attachment.stubs(:purge)
+    invoices_attachment.stubs(:attachments).returns([])
+    join.stubs(:update_columns)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     invoice.stubs(:paper).returns(nil)
@@ -69,41 +70,8 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     )
     invoice.expects(:invoice_supplier_organizations).returns([ join ])
 
-    invoices_attachment.stubs(:purge)
-    invoices_attachment.stubs(:attach).returns([ invoice_record ])
-
-    invoice.stubs(:paper).returns(nil)
-    Oroshi::Invoice.stubs(:find).returns(invoice)
-    Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
-
-    Oroshi::InvoiceJob.perform_now(1, @message.id)
-  end
-
-  test "resets join by purging invoices and resetting passwords" do
-    supplier_org = stub(id: 1, entity_name: "Test Supplier")
-    invoices_attachment = stub
-    invoice_record = stub(id: 1)
-    invoice_record.stubs(:save!).returns(true)
-    oroshi_invoice = stub(render: "PDF content")
-
-    join = stub(
-      supplier_organization: supplier_org,
-      invoices: invoices_attachment
-    )
-    join.stubs(:transaction).yields
-    join.stubs(:update!)
-    join.expects(:completed=).with(false)
-
-    invoice = stub(
-      id: 1,
-      start_date: Date.new(2025, 10, 1),
-      end_date: Date.new(2025, 10, 31),
-      invoice_layout: "standard",
-      invoice_date: Date.new(2025, 10, 31),
-      invoice_supplier_organizations: [ join ]
-    )
-
-    invoices_attachment.expects(:purge)
+    invoices_attachment.stubs(:attachments).returns([])
+    join.stubs(:update_columns)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     invoice.stubs(:paper).returns(nil)
@@ -137,7 +105,8 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
       invoice_supplier_organizations: [ join ]
     )
 
-    invoices_attachment.stubs(:purge)
+    invoices_attachment.stubs(:attachments).returns([])
+    join.stubs(:update_columns)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     invoice.stubs(:paper).returns(nil)
@@ -171,7 +140,8 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
       invoice_supplier_organizations: [ join ]
     )
 
-    invoices_attachment.stubs(:purge)
+    invoices_attachment.stubs(:attachments).returns([])
+    join.stubs(:update_columns)
     invoices_attachment.expects(:attach).twice.returns([ invoice_record ])
 
     invoice.stubs(:paper).returns(nil)
@@ -206,7 +176,8 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
       invoice_supplier_organizations: [ join ]
     )
 
-    invoices_attachment.stubs(:purge)
+    invoices_attachment.stubs(:attachments).returns([])
+    join.stubs(:update_columns)
     invoices_attachment.stubs(:attach).returns([ invoice_record ])
 
     invoice.stubs(:paper).returns(nil)
@@ -246,5 +217,20 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     assert_not join.completed?, "stale files must not be mailed"
     assert_nil @message.reload.state
     assert_equal I18n.t("oroshi.invoices.messages.create_failed"), @message.message
+  end
+
+  test "a storage failure keeps the old files" do
+    invoice = create(:oroshi_invoice, supply_dates: [ create(:oroshi_supply_date) ])
+    Oroshi::Documents::Invoice.any_instance.stubs(:render).returns("%PDF-1.4 stub")
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+    join = invoice.invoice_supplier_organizations.first.reload
+    old = [ join.invoices.map(&:blob_id).sort, join.passwords ]
+
+    ActiveStorage::Blob.service.stubs(:upload).raises(IOError, "disk full")
+    assert_raises(IOError) { Oroshi::InvoiceJob.perform_now(invoice.id, nil) }
+
+    join.reload
+    assert_equal old, [ join.invoices.map(&:blob_id).sort, join.passwords ]
+    assert_not join.completed?
   end
 end

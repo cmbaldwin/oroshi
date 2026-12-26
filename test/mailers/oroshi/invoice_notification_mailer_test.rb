@@ -56,6 +56,8 @@ class Oroshi::InvoiceNotificationMailerTest < ActionMailer::TestCase
     join = invoice.invoice_supplier_organizations.first
     2.times { |i| join.invoices.attach(io: StringIO.new("%PDF"), filename: "file#{i}.pdf", content_type: "application/pdf") }
 
+    ActiveStorage::Current.url_options = { host: "example.com" }
+
     body = Oroshi::InvoiceMailer.invoice_notification(join.id).html_part.body.decoded.force_encoding("UTF-8")
 
     assert_includes body, "file1.pdf"

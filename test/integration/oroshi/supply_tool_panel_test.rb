@@ -99,5 +99,20 @@ module Oroshi
       assert_response :ok
       assert_includes response.body, %(id="invoice_#{invoice.id}")
     end
+
+    test "editing marks the documents stale and keeps the old files offered" do
+      Oroshi::InvoiceJob.stubs(:perform_later)
+      invoice = create(:oroshi_invoice, send_email: false, sent_at: nil, supply_dates: [ create(:oroshi_supply_date) ])
+      join = invoice.invoice_supplier_organizations.first
+      join.invoices.attach(io: StringIO.new("%PDF"), filename: "old.pdf", content_type: "application/pdf")
+      join.update!(completed: true)
+
+      patch oroshi_invoice_path(invoice), params: { oroshi_invoice: { invoice_layout: "simple" } }
+
+      assert_not join.reload.completed?
+      get oroshi_invoice_path(invoice)
+      assert_includes response.body, "old.pdf"
+      assert_includes response.body, I18n.t("oroshi.invoices.documents.stale")
+    end
   end
 end

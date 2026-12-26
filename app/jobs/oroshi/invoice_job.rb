@@ -3,11 +3,12 @@
 class Oroshi::InvoiceJob < ApplicationJob
   queue_as :default
 
-  # Says so on the message instead of leaving it pending. Joins that were not
-  # re-rendered keep their old files, but are marked incomplete so the mailer
-  # never sends them as the new invoice.
+  # Never render and mail at once. The shared group makes the key span both jobs.
+  limits_concurrency key: "oroshi_invoice_mail", group: "oroshi_invoice", duration: 15.minutes
+
+  # Says so on the message instead of leaving it pending. Unfinished joins stay
+  # incomplete: their old files remain downloadable but are never mailed.
   rescue_from(StandardError) do |error|
-    @unrefreshed&.each { |join| join.update_columns(completed: false) }
     @message&.update(state: nil, message: I18n.t("oroshi.invoices.messages.create_failed"))
     @invoice&.broadcast_replace
     raise error
@@ -28,36 +29,29 @@ class Oroshi::InvoiceJob < ApplicationJob
 
   def create_or_refresh_invoices(invoice)
     joins = invoice.invoice_supplier_organizations.to_a
-    @unrefreshed = joins.dup
-
-    joins.each do |join|
-      # Render everything before touching the old files, so a failure keeps them.
-      pdfs = %w[organization supplier].map do |invoice_format|
-        password = SecureRandom.hex(4)
-        [ invoice_format, password, generate_pdf(invoice, join, invoice_format, password) ]
-      end
-
-      reset_join(join)
-      passwords = pdfs.to_h do |invoice_format, password, pdf|
-        invoice_record = join.invoices.attach(
-          io: pdf,
-          content_type: "application/pdf",
-          filename: filename(invoice, join, invoice_format)
-        ).last
-        invoice_record.save!
-        [ invoice_record.id, password ]
-      end
-      join.update!(passwords: passwords, completed: true)
-      @unrefreshed.delete(join)
-    end
+    joins.each { |join| join.update_columns(completed: false) }
+    joins.each { |join| refresh(invoice, join) }
   end
 
-  def reset_join(join)
-    join.transaction do
-      join.invoices.purge
-      join.update!(passwords: {})
-      join.completed = false
+  # The old files go only once the new ones are uploaded and attached. The new
+  # documents have not been mailed to anyone, so sent_at is cleared.
+  def refresh(invoice, join)
+    uploads = %w[organization supplier].map do |invoice_format|
+      password = SecureRandom.hex(4)
+      blob = ActiveStorage::Blob.create_and_upload!(
+        io: generate_pdf(invoice, join, invoice_format, password),
+        content_type: "application/pdf",
+        filename: filename(invoice, join, invoice_format)
+      )
+      [ blob, password ]
     end
+
+    old = join.invoices.attachments.to_a
+    join.transaction do
+      passwords = uploads.to_h { |blob, password| [ join.invoices.attach(blob).last.id, password ] }
+      join.update!(passwords: passwords, completed: true, sent_at: nil)
+    end
+    old.each(&:purge_later)
   end
 
   def generate_pdf(invoice, join, invoice_format, password)

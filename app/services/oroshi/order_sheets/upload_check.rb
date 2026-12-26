@@ -13,6 +13,43 @@ module Oroshi::OrderSheets::UploadCheck
   TYPES = %w[application/pdf image/jpeg image/png image/webp].freeze
   HEIC_TYPES = %w[image/heic image/heif image/heic-sequence image/heif-sequence].freeze
 
+  # A few KB of PDF can hold gigabytes. CombinePDF unpacks object streams only, all through
+  # this one method, so the limit sits here; it applies only inside UploadCheck.
+  module InflateBudget
+    MAX_BYTES = 10.megabytes
+
+    def self.limit
+      Thread.current[:oroshi_inflate_budget] = MAX_BYTES
+      yield
+    ensure
+      Thread.current[:oroshi_inflate_budget] = nil
+    end
+
+    def inflate_object(object = nil)
+      if Thread.current[:oroshi_inflate_budget] && object.is_a?(Hash)
+        filters = Array.wrap(object[:Filter])
+        raise ArgumentError, "unexpected filter" unless filters.all?(Symbol)
+
+        filters.take_while { |f| f == :FlateDecode }.inject(object[:raw_stream_content].to_s) { |data, _| spend(data) }
+      end
+      super
+    end
+
+    private
+
+    # Unpacks one layer in small pieces and stops once the budget is used up.
+    def spend(data)
+      out = +"".b
+      Zlib::Inflate.new.inflate(data) do |piece|
+        raise ArgumentError, "PDF unpacks to too much data" if (Thread.current[:oroshi_inflate_budget] -= piece.bytesize).negative?
+
+        out << piece
+      end
+      out
+    end
+  end
+  CombinePDF::PDFFilter.singleton_class.prepend(InflateBudget)
+
   Result = Struct.new(:data, :content_type, :filename, :error) do
     def ok? = error.nil?
     def attachment = { io: StringIO.new(data), filename: filename, content_type: content_type, identify: false }
@@ -47,11 +84,11 @@ module Oroshi::OrderSheets::UploadCheck
     end
 
     def pdf_error(data)
-      pages = CombinePDF.parse(data, raise_on_encrypted: true).pages.size
+      pages = InflateBudget.limit { CombinePDF.parse(data, raise_on_encrypted: true).pages.size }
       :multi_page unless pages == 1
     rescue CombinePDF::EncryptionError
       :encrypted_pdf
-    rescue StandardError # the parser raises many kinds on odd files
+    rescue StandardError, SystemStackError # the parser raises many kinds on odd files, and recurses into nested ones
       :unreadable_pdf
     end
 

@@ -2,8 +2,8 @@
 
 require "httparty"
 
-# The only class that knows the Gemini API (generateContent). One file and a prompt in,
-# parsed JSON out. Errors carry a code and an HTTP status, never the key or any body text.
+# The only class that knows the Gemini API (generateContent). A prompt, and optionally one
+# file, in; parsed JSON out. Errors carry a code and an HTTP status, never the key or any body text.
 class Oroshi::OrderSheets::GeminiClient
   ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models"
   BLOCKED_REASONS = %w[SAFETY RECITATION BLOCKLIST PROHIBITED_CONTENT SPII IMAGE_SAFETY LANGUAGE].freeze
@@ -33,9 +33,11 @@ class Oroshi::OrderSheets::GeminiClient
     @fallback_model = fallback_model
   end
 
-  def call(prompt:, data:, mime_type:, schema:)
+  def call(prompt:, schema:, data: nil, mime_type: nil)
     raise Error.new(:not_configured) if @api_key.blank?
 
+    # A sheet is read in a background job; a text request holds a web request open.
+    @read_timeout = data ? 180 : 45
     body = request_body(prompt, data, mime_type, schema)
     model = @model
     reply = post(model, body)
@@ -60,10 +62,9 @@ class Oroshi::OrderSheets::GeminiClient
   private
 
   def request_body(prompt, data, mime_type, schema)
-    { contents: [ { role: "user", parts: [
-        { text: prompt },
-        { inline_data: { mime_type: mime_type, data: Base64.strict_encode64(data) } }
-      ] } ],
+    parts = [ { text: prompt } ]
+    parts << { inline_data: { mime_type: mime_type, data: Base64.strict_encode64(data) } } if data
+    { contents: [ { role: "user", parts: parts } ],
       generationConfig: { temperature: 0, responseMimeType: "application/json", responseSchema: schema,
                           thinkingConfig: { thinkingLevel: "LOW" } } }
   end
@@ -71,7 +72,7 @@ class Oroshi::OrderSheets::GeminiClient
   def post(model, body)
     HTTParty.post("#{ENDPOINT}/#{model}:generateContent",
                   headers: { "Content-Type" => "application/json", "x-goog-api-key" => @api_key },
-                  body: body.to_json, open_timeout: 10, read_timeout: 180, write_timeout: 60,
+                  body: body.to_json, open_timeout: 10, read_timeout: @read_timeout, write_timeout: 60,
                   format: :plain, follow_redirects: false)
   rescue Timeout::Error # open, read and write timeouts
     raise Retryable.new(:timeout, model: model), cause: nil

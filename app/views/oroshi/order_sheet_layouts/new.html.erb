@@ -1,0 +1,35 @@
+<% title t('.title') %>
+<div class="fk-page">
+  <%= oroshi_page_header(t('.title'), subtitle: t('.subtitle')) do %>
+    <%= link_to t('.all'), oroshi.order_sheet_layouts_path, class: 'btn btn-sm btn-outline-secondary' %>
+  <% end %>
+
+  <% problems = @grid.errors.map { |e| e['message'] } + @layout.errors.full_messages %>
+  <% if request.post? && problems.any? %>
+    <div class="alert alert-danger" role="alert"><%= problems.to_sentence %></div>
+  <% end %>
+
+  <%= form_with url: oroshi.order_sheet_layouts_path, scope: :order_sheet_layout, class: 'fk-card' do |f| %>
+    <div class="fk-card-body row g-3">
+      <div class="col-12">
+        <%= f.label :name, t('oroshi.order_sheets.layouts.fields.name'), class: 'form-label' %>
+        <%= f.text_field :name, value: @layout.name, maxlength: 80, class: 'form-control' %>
+      </div>
+      <% { rows: Oroshi::OrderSheets::LayoutGrid::ROWS, pairs: Oroshi::OrderSheets::LayoutGrid::PAIRS }.each do |field, range| %>
+        <div class="col-6 col-md-3">
+          <%= f.label field, t("oroshi.order_sheets.layouts.fields.#{field}"), class: 'form-label' %>
+          <%= f.number_field field, value: @grid.public_send(field), min: range.min, max: range.max, required: true, class: 'form-control' %>
+        </div>
+      <% end %>
+      <div class="col-6 col-md-3">
+        <%= f.label :paper, t('oroshi.order_sheets.layouts.fields.paper'), class: 'form-label' %>
+        <%= f.select :paper, options_for_select(Oroshi::OrderSheets::LayoutGrid::PAPERS.keys.map { |k| [t("oroshi.order_sheets.layouts.papers.#{k}"), k] }, @grid.paper), {}, class: 'form-select' %>
+      </div>
+      <div class="col-6 col-md-3">
+        <%= f.label :orientation, t('oroshi.order_sheets.layouts.fields.orientation'), class: 'form-label' %>
+        <%= f.select :orientation, options_for_select(Oroshi::OrderSheets::LayoutGrid::ORIENTATIONS.map { |k| [t("oroshi.order_sheets.layouts.orientations.#{k}"), k] }, @grid.orientation), {}, class: 'form-select' %>
+      </div>
+      <div class="col-12"><%= f.submit t('.create'), class: 'btn btn-success' %></div>
+    </div>
+  <% end %>
+</div>

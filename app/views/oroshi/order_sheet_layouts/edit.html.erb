@@ -1,0 +1,146 @@
+<% title "#{t('.title')} #{@layout.version}" %>
+<% grid_class = Oroshi::OrderSheets::LayoutGrid %>
+<div class="fk-page layout-editor"
+     data-controller="oroshi--order-sheets--layout-grid"
+     data-oroshi--order-sheets--layout-grid-grid-value="<%= grid_class.new(@layout.grid).to_h.to_json %>"
+     data-oroshi--order-sheets--layout-grid-url-value="<%= oroshi.order_sheet_layout_path(@layout) %>"
+     data-oroshi--order-sheets--layout-grid-buyers-value="<%= @buyers.map { |b| { id: b.id, handle: b.handle, name: b.name } }.to_json %>"
+     data-oroshi--order-sheets--layout-grid-errors-value="<%= @errors.to_json %>"
+     data-oroshi--order-sheets--layout-grid-limits-value="<%= { rows: grid_class::ROWS.minmax, pairs: grid_class::PAIRS.minmax }.to_json %>"
+     data-oroshi--order-sheets--layout-grid-text-value="<%= t('oroshi.order_sheets.layouts.editor.js').to_json %>">
+  <%= oroshi_page_header("#{@layout.version} #{@layout.name}".strip, subtitle: t('.title')) do %>
+    <%= link_to t('.done'), oroshi.order_sheet_layout_path(@layout), class: 'btn btn-sm btn-outline-secondary' %>
+    <%= link_to oroshi.print_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-outline-dark', target: '_blank', rel: 'noopener' do %>
+      <%= icon('printer') %> <%= t('.print_saved') %>
+    <% end %>
+    <button type="button" class="btn btn-sm btn-success" data-action="oroshi--order-sheets--layout-grid#save">
+      <%= icon('save') %> <%= t('.save') %>
+    </button>
+  <% end %>
+
+  <div class="fk-card">
+    <div class="fk-card-body">
+      <div class="layout-toolbar">
+        <label><%= t('oroshi.order_sheets.layouts.fields.name') %>
+          <input type="text" class="form-control form-control-sm" maxlength="80" value="<%= @layout.name %>"
+                 data-oroshi--order-sheets--layout-grid-target="name" data-action="input->oroshi--order-sheets--layout-grid#touch">
+        </label>
+        <% %w[rows pairs].each do |which| %>
+          <span class="layout-stepper" role="group" aria-label="<%= t("oroshi.order_sheets.layouts.fields.#{which}") %>">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--layout-grid#resize"
+                    data-oroshi--order-sheets--layout-grid-which-param="<%= which %>" data-oroshi--order-sheets--layout-grid-delta-param="-1"
+                    aria-label="<%= t(".remove_#{which}") %>">−</button>
+            <span data-oroshi--order-sheets--layout-grid-target="<%= which %>Label"></span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--layout-grid#resize"
+                    data-oroshi--order-sheets--layout-grid-which-param="<%= which %>" data-oroshi--order-sheets--layout-grid-delta-param="1"
+                    aria-label="<%= t(".add_#{which}") %>">＋</button>
+          </span>
+        <% end %>
+        <% { paper: grid_class::PAPERS.keys, orientation: grid_class::ORIENTATIONS }.each do |field, values| %>
+          <label><%= t("oroshi.order_sheets.layouts.fields.#{field}") %>
+            <select class="form-select form-select-sm" data-setting="<%= field %>" data-oroshi--order-sheets--layout-grid-target="setting"
+                    data-action="oroshi--order-sheets--layout-grid#setting">
+              <% values.each do |value| %>
+                <option value="<%= value %>"><%= t("oroshi.order_sheets.layouts.#{field}s.#{value}") %></option>
+              <% end %>
+            </select>
+          </label>
+        <% end %>
+      </div>
+      <p class="small text-muted mb-1" id="layout-grid-help"><%= t('.help') %></p>
+      <div class="small fw-bold" role="status" aria-live="polite" data-oroshi--order-sheets--layout-grid-target="status"></div>
+      <ul class="layout-errors small text-danger mb-0" aria-live="assertive" data-oroshi--order-sheets--layout-grid-target="errors"></ul>
+    </div>
+  </div>
+
+  <div class="layout-workspace">
+    <div class="layout-canvas-wrap">
+      <div class="layout-canvas" role="grid" aria-label="<%= t('.grid') %>" aria-describedby="layout-grid-help"
+           data-oroshi--order-sheets--layout-grid-target="canvas"></div>
+    </div>
+
+    <aside class="fk-card layout-panel" data-oroshi--order-sheets--layout-grid-target="panel">
+      <div class="fk-card-body">
+        <div class="fw-bold mb-2" data-oroshi--order-sheets--layout-grid-target="position"></div>
+        <fieldset class="mb-3">
+          <legend class="form-label small mb-1"><%= t('.cell_type') %></legend>
+          <% %w[empty blank buyer header].each do |type| %>
+            <label class="form-check form-check-inline small">
+              <input class="form-check-input" type="radio" name="cell_type" value="<%= type %>"
+                     data-action="oroshi--order-sheets--layout-grid#type">
+              <%= t(".types.#{type}") %>
+            </label>
+          <% end %>
+        </fieldset>
+
+        <div data-panel="buyer" hidden>
+          <label class="form-label small mb-0" for="layout_buyer"><%= t('.buyer') %></label>
+          <select id="layout_buyer" name="buyer_id" class="form-select form-select-sm mb-2" data-action="oroshi--order-sheets--layout-grid#field">
+            <option value=""><%= t('.no_buyer') %></option>
+            <% @buyers.each do |buyer| %>
+              <option value="<%= buyer.id %>"><%= buyer.handle %></option>
+            <% end %>
+          </select>
+          <label class="form-label small mb-0" for="layout_label"><%= t('.printed_name') %></label>
+          <input id="layout_label" name="label" type="text" maxlength="40" class="form-control form-control-sm mb-2"
+                 data-action="change->oroshi--order-sheets--layout-grid#field">
+          <label class="form-label small mb-0" for="layout_markers"><%= t('.markers') %></label>
+          <input id="layout_markers" name="markers" type="text" class="form-control form-control-sm mb-2"
+                 data-action="change->oroshi--order-sheets--layout-grid#field">
+        </div>
+
+        <div data-panel="header" hidden>
+          <label class="form-label small mb-0" for="layout_section_label"><%= t('.section_name') %></label>
+          <input id="layout_section_label" name="label" type="text" maxlength="40" class="form-control form-control-sm mb-2"
+                 data-action="change->oroshi--order-sheets--layout-grid#field">
+          <label class="form-label small mb-0" for="layout_product"><%= t('.product') %></label>
+          <select id="layout_product" name="product" class="form-select form-select-sm mb-2" data-action="oroshi--order-sheets--layout-grid#field">
+            <option value=""><%= t('.no_product') %></option>
+            <% @products.each do |product| %>
+              <optgroup label="<%= product %>">
+                <option value="p:<%= product.id %>" data-product="<%= product.id %>"><%= t('.any_variation', product: product.name) %></option>
+                <% product.product_variations.select(&:active).each do |variation| %>
+                  <option value="v:<%= variation.id %>" data-product="<%= product.id %>"><%= variation.handle %> - <%= variation.name %></option>
+                <% end %>
+              </optgroup>
+            <% end %>
+          </select>
+          <label class="form-label small mb-0" for="layout_unit"><%= t('.quantity_unit') %></label>
+          <select id="layout_unit" name="quantity_unit" class="form-select form-select-sm mb-2" data-action="oroshi--order-sheets--layout-grid#field">
+            <% grid_class::QUANTITY_UNITS.each do |unit| %>
+              <option value="<%= unit %>"><%= t(".units.#{unit}") %></option>
+            <% end %>
+          </select>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small mb-0" for="layout_span"><%= t('.width') %></label>
+              <input id="layout_span" name="span" type="number" min="1" max="7" class="form-control form-control-sm"
+                     data-action="change->oroshi--order-sheets--layout-grid#field">
+            </div>
+            <div class="col-6">
+              <label class="form-label small mb-0" for="layout_height"><%= t('.height') %></label>
+              <input id="layout_height" name="height" type="number" min="0" max="43" class="form-control form-control-sm"
+                     data-action="change->oroshi--order-sheets--layout-grid#field">
+            </div>
+          </div>
+          <label class="form-check small mb-2">
+            <input class="form-check-input" type="checkbox" name="skip" data-action="oroshi--order-sheets--layout-grid#field">
+            <%= t('.skip') %>
+          </label>
+          <div class="small fw-bold mb-1"><%= t('.move_section') %></div>
+          <div class="layout-move mb-2">
+            <% { up: '↑', left: '←', right: '→', down: '↓' }.each do |dir, arrow| %>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--layout-grid#moveSection"
+                      data-oroshi--order-sheets--layout-grid-dir-param="<%= dir %>" aria-label="<%= t(".move.#{dir}") %>"><%= arrow %></button>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-1" data-panel="rows">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--layout-grid#insertRow"><%= t('.insert_row') %></button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-action="oroshi--order-sheets--layout-grid#deleteRow"><%= t('.delete_row') %></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

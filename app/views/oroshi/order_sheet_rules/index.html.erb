@@ -1,0 +1,50 @@
+<% title t('oroshi.order_sheets.rules.index.title') %>
+<div class="fk-page order-sheets-rules">
+  <%= oroshi_page_header(t('oroshi.order_sheets.rules.index.title'), subtitle: t('oroshi.order_sheets.rules.index.subtitle')) do %>
+    <%= link_to t('oroshi.order_sheets.nav'), oroshi.order_sheets_path, class: 'btn btn-sm btn-outline-secondary' %>
+  <% end %>
+
+  <% active_buyers = Oroshi::Buyer.active.ids.to_set %>
+  <% active_variations = Oroshi::ProductVariation.active.ids.to_set %>
+  <% Oroshi::OrderSheetRule::METADATA_KEYS.each_key do |category| %>
+    <section class="fk-card" id="rules-<%= category %>">
+      <div class="fk-card-header">
+        <h2 class="h6 mb-0"><%= t("oroshi.order_sheets.rules.categories.#{category}") %></h2>
+        <% if oroshi_can_write? %>
+          <%= link_to oroshi.new_order_sheet_rule_path(category: category), class: 'btn btn-sm btn-primary' do %>
+            <%= icon('plus-lg') %> <%= t('oroshi.order_sheets.rules.index.add') %>
+          <% end %>
+        <% end %>
+      </div>
+      <div class="fk-card-body">
+        <p class="order-sheets-rules-hint"><%= t("oroshi.order_sheets.rules.hints.#{category}") %></p>
+        <div class="fk-list">
+          <% @rules.fetch(category, []).each do |rule| %>
+            <div class="fk-row-card order-sheets-rule" id="rule-<%= rule.id %>">
+              <div>
+                <strong><%= rule.title %></strong>
+                <span class="fk-pill <%= rule.active ? 'is-success' : 'is-muted' %>"><%= t(rule.active ? 'oroshi.order_sheets.rules.index.on' : 'oroshi.order_sheets.rules.index.off') %></span>
+                <% if rule.origin == 'learned' %><span class="fk-pill is-teal"><%= t('oroshi.order_sheets.rules.index.learned') %></span><% end %>
+                <% if rule.inactive_target?(active_buyers, active_variations) %>
+                  <span class="fk-pill is-warn"><%= icon('exclamation-triangle') %> <%= t('oroshi.order_sheets.rules.index.inactive_target') %></span>
+                <% end %>
+                <small><%= order_sheet_rule_conditions(rule.metadata) %></small>
+                <% if rule.instruction.present? %><small><%= rule.instruction %></small><% end %>
+              </div>
+              <% if oroshi_can_write? %>
+                <div class="order-sheets-rule-actions">
+                  <%= button_to t(rule.active ? 'oroshi.order_sheets.rules.index.turn_off' : 'oroshi.order_sheets.rules.index.turn_on'), oroshi.toggle_order_sheet_rule_path(rule), class: 'btn btn-sm btn-outline-secondary' %>
+                  <%= link_to t('common.buttons.edit'), oroshi.edit_order_sheet_rule_path(rule), class: 'btn btn-sm btn-outline-primary' %>
+                  <%= button_to t('common.buttons.delete'), oroshi.order_sheet_rule_path(rule), method: :delete, class: 'btn btn-sm btn-outline-danger', form: { data: { turbo_confirm: t('oroshi.order_sheets.rules.index.delete_confirm') } } %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+        <% if @rules[category].blank? %><div class="fk-empty"><%= t('oroshi.order_sheets.rules.index.empty') %></div><% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <%= render 'chat' %>
+</div>

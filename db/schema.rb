@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -223,6 +223,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.json "rows", null: false
     t.bigint "scan_id", null: false
     t.index ["scan_id"], name: "index_oroshi_order_sheet_readings_on_scan_id"
+  end
+
+  create_table "oroshi_order_sheet_rule_messages", force: :cascade do |t|
+    t.json "actions", null: false
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.string "role", null: false
+    t.bigint "user_id"
   end
 
   create_table "oroshi_order_sheet_rules", force: :cascade do |t|
@@ -732,6 +740,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
   add_foreign_key "oroshi_order_order_categories", "oroshi_orders", column: "order_id"
   add_foreign_key "oroshi_order_sheet_layouts", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "oroshi_order_sheet_readings", "oroshi_order_sheet_scans", column: "scan_id", on_delete: :cascade
+  add_foreign_key "oroshi_order_sheet_rule_messages", "users", on_delete: :nullify
   add_foreign_key "oroshi_order_sheet_rules", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "oroshi_order_sheet_scan_items", "oroshi_buyers", column: "buyer_id", on_delete: :nullify
   add_foreign_key "oroshi_order_sheet_scan_items", "oroshi_order_sheet_scans", column: "scan_id", on_delete: :cascade

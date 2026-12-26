@@ -44,6 +44,14 @@ class Oroshi::OrderSheets::GeminiClientTest < ActiveSupport::TestCase
     assert_not_includes @client.inspect, KEY
   end
 
+  test "without a file only the prompt is sent" do
+    stub_request(:post, url("main-model")).to_return(status: 200, body: reply_body([]))
+    @client.call(prompt: "talk", schema: { type: "OBJECT" })
+    assert_requested(:post, url("main-model")) do |request|
+      JSON.parse(request.body)["contents"][0]["parts"] == [ { "text" => "talk" } ]
+    end
+  end
+
   test "a missing model is tried once more with the fallback" do
     stub_request(:post, url("main-model")).to_return(status: 404)
     stub_request(:post, url("spare-model")).to_return(status: 200, body: reply_body([]))
@@ -96,5 +104,18 @@ class Oroshi::OrderSheets::GeminiClientTest < ActiveSupport::TestCase
     @client = Client.new(api_key: nil, model: "main-model", fallback_model: nil)
     assert_fails "not_configured"
     assert_not_requested :post, MODEL_URL
+  end
+
+  test "a text-only request gives up sooner than reading a sheet" do
+    waits = []
+    stub_request(:post, /generativelanguage/).to_return(
+      body: { candidates: [ { content: { parts: [ { text: "{}" } ] } } ] }.to_json
+    )
+    client = Oroshi::OrderSheets::GeminiClient.new(api_key: "k", model: "m", fallback_model: nil)
+    client.call(prompt: "hi", schema: {})
+    waits << client.instance_variable_get(:@read_timeout)
+    client.call(prompt: "hi", schema: {}, data: "x", mime_type: "image/png")
+    waits << client.instance_variable_get(:@read_timeout)
+    assert_equal [ 45, 180 ], waits
   end
 end

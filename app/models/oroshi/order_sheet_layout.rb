@@ -23,7 +23,19 @@ class Oroshi::OrderSheetLayout < ApplicationRecord
     find_by(active: true)
   end
 
+  def self.next_version
+    "v#{pluck(:version).map { |v| v.delete_prefix("v").to_i }.max.to_i + 1}"
+  end
+
   def archived? = archived_at.present?
+
+  # Makes this the one printed and read layout. Callers check the grid first.
+  def publish!
+    transaction do
+      self.class.where(active: true).where.not(id: id).update_all(active: false, updated_at: Time.current)
+      update!(active: true)
+    end
+  end
 
   def locked?
     active_in_database || scans.exists?

@@ -145,6 +145,12 @@
 
 // ── Page frame ──────────────────────────────────────────────────────────────
 // meta: (kind, title, subtitle, date, company: (name, ...), generated_at)
+// A character inside a circle.
+#let circled(character) = box(inset: (x: 0.14em), {
+  place(center + horizon, circle(radius: 0.62em, stroke: 0.05em))
+  character
+})
+
 #let frame(meta: (:), margin: auto, body) = {
   let kind = meta.at("kind", default: "")
   let title = meta.at("title", default: "")
@@ -154,6 +160,9 @@
   let company-name = if company != none { company.at("name", default: none) } else { none }
   let generated = meta.at("generated_at", default: none)
 
+  // Names such as 大⃝東 use a combining circle that the bundled fonts lack; without this
+  // the whole character disappears.
+  show regex(".\u{20DD}"): it => circled(it.text.codepoints().first())
   set document(title: title)
   set page(
     paper: paper,

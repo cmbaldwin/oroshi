@@ -34,6 +34,20 @@ class Oroshi::OrderSheetRule < ApplicationRecord
   scope :visible, -> { where(hidden_at: nil) }
   scope :in_effect, -> { active.visible.order(:priority, :id) }
 
+  # Section key => printed label, from the active layout.
+  def self.section_labels
+    cells = Oroshi::OrderSheetLayout.current&.grid&.dig("cells") || {}
+    cells.values.select { |cell| cell["type"] == "header" }.to_h { |cell| [ cell["key"], cell["label"] ] }
+  end
+
+  # True when the buyer or variation the rule points at is gone or switched off; the
+  # matcher then ignores the rule.
+  def inactive_target?(buyer_ids, variation_ids)
+    data = metadata.stringify_keys
+    (data["buyer_id"].present? && !buyer_ids.include?(data["buyer_id"].to_i)) ||
+      (data["product_variation_id"].present? && !variation_ids.include?(data["product_variation_id"].to_i))
+  end
+
   # ApplicationRecord mixes in ApplicationHelper, whose #title(page_title) hides the column.
   def title = self[:title]
 

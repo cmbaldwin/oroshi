@@ -211,6 +211,11 @@ Oroshi::Engine.routes.draw do
     end
     resources :order_sheet_rules, path: "rules", except: :show do
       post :toggle, on: :member
+      collection do
+        post :chat
+        post :apply
+        delete :clear_chat
+      end
     end
     resources :order_sheet_scans, path: "scans" do
       member do

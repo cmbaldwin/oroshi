@@ -1,0 +1,5 @@
+<% title t('oroshi.order_sheets.rules.edit.title') %>
+<div class="fk-page order-sheets-rules">
+  <%= oroshi_page_header(t('oroshi.order_sheets.rules.edit.title'), subtitle: t("oroshi.order_sheets.rules.categories.#{@rule.category}")) %>
+  <%= render 'form', rule: @rule %>
+</div>

@@ -1,0 +1,33 @@
+<section class="fk-card" id="chat">
+  <div class="fk-card-header">
+    <h2 class="h6 mb-0"><%= t('oroshi.order_sheets.rules.chat.title') %></h2>
+    <% if oroshi_can_write? && @messages.any? %>
+      <%= button_to t('oroshi.order_sheets.rules.chat.clear'), oroshi.clear_chat_order_sheet_rules_path, method: :delete, class: 'btn btn-sm btn-outline-secondary', form: { data: { turbo_confirm: t('oroshi.order_sheets.rules.chat.clear_confirm') } } %>
+    <% end %>
+  </div>
+  <div class="fk-card-body">
+    <p class="order-sheets-rules-hint"><%= t('oroshi.order_sheets.rules.chat.note') %></p>
+
+    <% @messages.each do |message| %>
+      <div class="order-sheets-message is-<%= message.role %>">
+        <strong><%= t("oroshi.order_sheets.rules.chat.#{message.role}") %></strong>
+        <div class="order-sheets-message-text"><%= message.content %></div>
+        <% message.actions.each_with_index do |action, index| %>
+          <%= render 'proposal', message: message, action: action, index: index %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if oroshi_can_write? %>
+      <% if Oroshi.configuration.order_sheet_scanning? %>
+        <%= form_with url: oroshi.chat_order_sheet_rules_path, method: :post do |f| %>
+          <%= f.label :content, t('oroshi.order_sheets.rules.chat.message'), class: 'form-label' %>
+          <%= f.text_area :content, value: flash[:order_sheet_rule_draft], rows: 3, required: true, maxlength: Oroshi::OrderSheets::RuleChat::MAX_MESSAGE, class: 'form-control mb-2', placeholder: t('oroshi.order_sheets.rules.chat.placeholder') %>
+          <%= f.submit t('oroshi.order_sheets.rules.chat.send'), class: 'btn btn-primary', data: { turbo_submits_with: t('oroshi.order_sheets.rules.chat.sending') } %>
+        <% end %>
+      <% else %>
+        <div class="alert alert-warning" role="status"><%= icon('info-circle') %> <%= t('oroshi.order_sheets.rules.chat.unavailable') %></div>
+      <% end %>
+    <% end %>
+  </div>
+</section>

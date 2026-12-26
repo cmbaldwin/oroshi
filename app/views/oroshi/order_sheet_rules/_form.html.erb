@@ -1,0 +1,75 @@
+<% data = rule.metadata.to_h.stringify_keys %>
+<% keys = Oroshi::OrderSheetRule::METADATA_KEYS.fetch(rule.category, []) %>
+<% field = ->(key) { "order_sheet_rule[metadata][#{key}]" } %>
+<% id = ->(key) { "order_sheet_rule_metadata_#{key}" } %>
+<div class="fk-card">
+  <div class="fk-card-body">
+    <%= form_with model: rule, scope: :order_sheet_rule, url: rule.persisted? ? oroshi.order_sheet_rule_path(rule) : oroshi.order_sheet_rules_path do |f| %>
+      <% if rule.errors.any? %>
+        <div class="alert alert-danger" role="alert"><%= rule.errors.full_messages.to_sentence %></div>
+      <% end %>
+      <p class="order-sheets-rules-hint"><%= t("oroshi.order_sheets.rules.hints.#{rule.category}") %></p>
+      <% unless rule.persisted? %><%= f.hidden_field :category %><% end %>
+
+      <div class="mb-3">
+        <%= f.label :title, Oroshi::OrderSheetRule.human_attribute_name(:title), class: 'form-label' %>
+        <%= f.text_field :title, value: rule.title, maxlength: 80, required: true, class: 'form-control' %>
+      </div>
+
+      <% if keys.include?('aliases') %>
+        <div class="mb-3">
+          <%= label_tag id.('aliases'), t('oroshi.order_sheets.rules.fields.aliases'), class: 'form-label' %>
+          <%= text_field_tag field.('aliases'), Array(data['aliases']).join('、'), id: id.('aliases'), class: 'form-control' %>
+          <div class="form-text"><%= t('oroshi.order_sheets.rules.fields.aliases_note') %></div>
+        </div>
+      <% end %>
+      <% if keys.include?('section_key') %>
+        <% sections = order_sheet_sections %>
+        <% sections = sections.merge(data['section_key'] => data['section_key']) if data['section_key'].present? && !sections.key?(data['section_key']) %>
+        <div class="mb-3">
+          <%= label_tag id.('section_key'), t('oroshi.order_sheets.rules.fields.section_key'), class: 'form-label' %>
+          <%= select_tag field.('section_key'), options_for_select(sections.map(&:reverse), data['section_key']), id: id.('section_key'), include_blank: t('oroshi.order_sheets.rules.fields.any'), class: 'form-select' %>
+        </div>
+      <% end %>
+      <% if keys.include?('buyer_id') %>
+        <div class="mb-3">
+          <%= label_tag id.('buyer_id'), t('oroshi.order_sheets.rules.fields.buyer_id'), class: 'form-label' %>
+          <%= select_tag field.('buyer_id'), order_sheet_buyer_options(data['buyer_id']), id: id.('buyer_id'), include_blank: t('oroshi.order_sheets.rules.fields.any'), class: 'form-select' %>
+        </div>
+      <% end %>
+      <% if keys.include?('variant') %>
+        <div class="mb-3">
+          <%= label_tag id.('variant'), t('oroshi.order_sheets.rules.fields.variant'), class: 'form-label' %>
+          <%= text_field_tag field.('variant'), data['variant'], id: id.('variant'), maxlength: 40, class: 'form-control' %>
+        </div>
+        <div class="mb-3">
+          <%= label_tag id.('pack_size'), t('oroshi.order_sheets.rules.fields.pack_size'), class: 'form-label' %>
+          <%= number_field_tag field.('pack_size'), data['pack_size'], id: id.('pack_size'), min: 1, max: 999, step: 1, class: 'form-control' %>
+        </div>
+      <% end %>
+      <% if keys.include?('product_variation_id') %>
+        <div class="mb-3">
+          <%= label_tag id.('product_variation_id'), t('oroshi.order_sheets.rules.fields.product_variation_id'), class: 'form-label' %>
+          <%= select_tag field.('product_variation_id'), order_sheet_variation_options(data['product_variation_id']), id: id.('product_variation_id'), include_blank: true, class: 'form-select' %>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :instruction, Oroshi::OrderSheetRule.human_attribute_name(:instruction), class: 'form-label' %>
+        <%= f.text_area :instruction, rows: 4, maxlength: 2000, required: rule.category == 'extraction', class: 'form-control' %>
+      </div>
+      <div class="mb-3">
+        <%= f.label :priority, Oroshi::OrderSheetRule.human_attribute_name(:priority), class: 'form-label' %>
+        <%= f.number_field :priority, min: 0, max: 999, step: 1, required: true, class: 'form-control' %>
+        <div class="form-text"><%= t('oroshi.order_sheets.rules.fields.priority_note') %></div>
+      </div>
+      <div class="form-check mb-3">
+        <%= f.check_box :active, class: 'form-check-input' %>
+        <%= f.label :active, Oroshi::OrderSheetRule.human_attribute_name(:active), class: 'form-check-label' %>
+      </div>
+
+      <%= f.submit t('common.buttons.save'), class: 'btn btn-primary' %>
+      <%= link_to t('common.buttons.cancel'), oroshi.order_sheet_rules_path, class: 'btn btn-outline-secondary' %>
+    <% end %>
+  </div>
+</div>

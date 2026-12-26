@@ -13,10 +13,10 @@
         <div class="mb-3">
           <%= f.label :password, class: "form-label" %>
           <%= f.password_field :password, class: "form-control", autocomplete: "new-password", required: true %>
-        </div>
         <% if @minimum_password_length %>
-          <div class="form-text mb-3"><%= t("users.shared.minimum_password", count: @minimum_password_length) %></div>
+          <div class="form-text"><%= t("users.shared.minimum_password", count: @minimum_password_length) %></div>
         <% end %>
+        </div>
         <div class="mb-3">
           <%= f.label :password_confirmation, class: "form-label" %>
           <%= f.password_field :password_confirmation, class: "form-control", autocomplete: "new-password", required: true %>

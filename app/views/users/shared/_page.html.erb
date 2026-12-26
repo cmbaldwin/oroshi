@@ -8,6 +8,8 @@
         <%= yield %>
       </div>
     </div>
-    <div class="text-center small"><%= render "users/shared/links" %></div>
+    <% unless user_signed_in? %>
+      <div class="text-center small"><%= render "users/shared/links" %></div>
+    <% end %>
   </div>
 </div>

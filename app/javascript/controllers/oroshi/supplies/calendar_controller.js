@@ -83,7 +83,8 @@ export default class extends Controller {
     const phone = window.matchMedia('(max-width: 575.98px)').matches;
     return {
       locale: this.localeValue,
-      aspectRatio: phone ? 0.85 : 1.78, // 16:9
+      aspectRatio: 1.78, // 16:9
+      ...(phone && { height: 'auto' }), // rows fit their content, also at large text sizes
       themeSystem: 'bootstrap5',
       headerToolbar: {
         left: 'prevYear,prev,next,nextYear,reload shikiriList shikiriNew tankaEntry',

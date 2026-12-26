@@ -47,11 +47,19 @@ class Oroshi::InvoiceJob < ApplicationJob
     end
 
     old = join.invoices.attachments.to_a
-    join.transaction do
+    current = join.transaction do
+      # Edited while rendering: these PDFs hold old data. The edit queued its own job.
+      next false unless unchanged?(invoice)
+
       passwords = uploads.to_h { |blob, password| [ join.invoices.attach(blob).last.id, password ] }
       join.update!(passwords: passwords, completed: true, sent_at: nil)
     end
-    old.each(&:purge_later)
+    (current ? old : uploads.map(&:first)).each(&:purge_later)
+  end
+
+  # Locks the row against a concurrent edit (on SQLite the write transaction does).
+  def unchanged?(invoice)
+    Oroshi::Invoice.lock.find(invoice.id).updated_at == invoice.updated_at
   end
 
   def generate_pdf(invoice, join, invoice_format, password)

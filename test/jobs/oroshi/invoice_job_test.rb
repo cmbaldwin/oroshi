@@ -38,6 +38,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).with(1).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::InvoiceJob.any_instance.stubs(:unchanged?).returns(true)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
 
@@ -77,6 +78,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::InvoiceJob.any_instance.stubs(:unchanged?).returns(true)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -112,6 +114,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.expects(:new).twice.returns(oroshi_invoice)
+    Oroshi::InvoiceJob.any_instance.stubs(:unchanged?).returns(true)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -147,6 +150,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::InvoiceJob.any_instance.stubs(:unchanged?).returns(true)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -183,6 +187,7 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     invoice.stubs(:paper).returns(nil)
     Oroshi::Invoice.stubs(:find).returns(invoice)
     Oroshi::Documents::Invoice.stubs(:new).returns(oroshi_invoice)
+    Oroshi::InvoiceJob.any_instance.stubs(:unchanged?).returns(true)
 
     Oroshi::InvoiceJob.perform_now(1, @message.id)
   end
@@ -232,5 +237,26 @@ class Oroshi::InvoiceJobTest < ActiveJob::TestCase
     join.reload
     assert_equal old, [ join.invoices.map(&:blob_id).sort, join.passwords ]
     assert_not join.completed?
+  end
+
+  test "an edit during rendering leaves the stale PDFs off until the queued re-render" do
+    invoice = create(:oroshi_invoice, send_email: true, sent_at: nil, send_at: 1.minute.ago,
+                                      supply_dates: [ create(:oroshi_supply_date) ])
+    edited = false
+    Oroshi::Documents::Invoice.any_instance.stubs(:render)
+                              .with { edited ||= Oroshi::Invoice.find(invoice.id).touch }.returns("%PDF-1.4 stub")
+    Oroshi::InvoiceMailer.expects(:invoice_notification).never
+
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+    Oroshi::MailerJob.perform_now(invoice.id, nil)
+
+    invoice.invoice_supplier_organizations.reload.each do |join|
+      assert_not join.completed?
+      assert_empty join.invoices
+    end
+    assert_nil invoice.reload.sent_at
+
+    Oroshi::InvoiceJob.perform_now(invoice.id, nil)
+    assert invoice.invoice_supplier_organizations.reload.all?(&:completed?)
   end
 end

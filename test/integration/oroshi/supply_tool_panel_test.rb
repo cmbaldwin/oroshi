@@ -107,9 +107,12 @@ module Oroshi
       join.invoices.attach(io: StringIO.new("%PDF"), filename: "old.pdf", content_type: "application/pdf")
       join.update!(completed: true)
 
+      version = invoice.reload.updated_at
+
       patch oroshi_invoice_path(invoice), params: { oroshi_invoice: { invoice_layout: "simple" } }
 
       assert_not join.reload.completed?
+      assert_operator invoice.reload.updated_at, :>, version
       get oroshi_invoice_path(invoice)
       assert_includes response.body, "old.pdf"
       assert_includes response.body, I18n.t("oroshi.invoices.documents.stale")

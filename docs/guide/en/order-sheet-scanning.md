@@ -2,6 +2,8 @@
 
 Upload a photo or PDF of a handwritten [order sheet](order-sheet-layouts.md) and the buyers, products and quantities are read for you. Check and fix them, then **Confirm orders** to create the orders. No order changes until you confirm.
 
+[![▶ Video: Turning a scanned sheet into orders](../assets/oroshi-guide/posters/order-sheet-scanning.en.webp)](../assets/oroshi-guide/videos/order-sheet-scanning.en.mp4)
+
 - **Where:** Navbar › **Order sheets** › **Scan a sheet**
 - **Who can use it:** Admins and VIP users scan and confirm; employees can view ([Roles and permissions](roles.md))
 - **Set up first:** [A layout in use](order-sheet-layouts.md), and a Gemini API key set by your system administrator

@@ -2,6 +2,8 @@
 
 お店独自の呼び名や印の意味を登録して、[注文票の読み取り](order-sheet-scanning.md)を正しくします。
 
+[![▶ 動画：読み取りルールを登録する](../assets/oroshi-guide/posters/order-sheet-rules.ja.webp)](../assets/oroshi-guide/videos/order-sheet-rules.ja.mp4)
+
 - **開き方：** ナビバー › **注文票** › **読み取りルール**
 - **利用できるロール：** 管理者・VIPユーザーは追加と編集、従業員は閲覧（[ロールと権限](roles.md)）
 - **事前に必要な設定：** なし（商品の対応には[商品](products.md)、卸先の別名には[卸先](buyers.md)）

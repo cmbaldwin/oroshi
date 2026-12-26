@@ -2,6 +2,8 @@
 
 手書きした[注文票](order-sheet-layouts.md)を写真かPDFでアップロードすると、卸先・商品・数量が読み取られます。内容を確認して直し、**注文を確定** すると注文ができます。確定するまで注文は変わりません。
 
+[![▶ 動画：注文票を読み取って注文にする](../assets/oroshi-guide/posters/order-sheet-scanning.ja.webp)](../assets/oroshi-guide/videos/order-sheet-scanning.ja.mp4)
+
 - **開き方：** ナビバー › **注文票** › **シートを読み取る**
 - **利用できるロール：** 読み取りと確定は管理者・VIPユーザー、閲覧は従業員も可能（[ロールと権限](roles.md)）
 - **事前に必要な設定：** [使用中のレイアウト](order-sheet-layouts.md)と、システム管理者によるGemini APIキーの設定

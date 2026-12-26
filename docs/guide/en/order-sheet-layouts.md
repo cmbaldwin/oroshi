@@ -2,6 +2,8 @@
 
 An **order sheet** is the paper you write on when orders come in by phone or in person. You set up the buyers and products as a "layout" and print it as a PDF. Later you can [scan the handwritten sheet and turn it into orders](order-sheet-scanning.md).
 
+[![▶ Video: Order sheet layouts and printing](../assets/oroshi-guide/posters/order-sheet-layouts.en.webp)](../assets/oroshi-guide/videos/order-sheet-layouts.en.mp4)
+
 - **Where:** Navbar › **Order sheets** › **Layouts**
 - **Who can use it:** Admins and VIP users create and edit; employees view and print ([Roles and permissions](roles.md))
 - **Set up first:** [Buyers](buyers.md) and [Products](products.md)

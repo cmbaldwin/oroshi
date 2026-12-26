@@ -169,24 +169,10 @@ class Oroshi::OrderSheets::RuleLearnerTest < ActiveSupport::TestCase
     Oroshi::OrderSheets::LearnedNotes.for(sections.reject { |section| ignored.include?(section[:key]) })
   end
 
-  test "the prompt gets learned rules in effect by name, and none that are off, proposed or manual" do
-    metadata = { "section_key" => "s_boxes", "aliases" => [ "B店" ], "buyer_id" => @other.id }
-    rule = create(:oroshi_order_sheet_rule, :buyer_alias, origin: "learned", metadata: metadata)
-    create(:oroshi_order_sheet_rule, :buyer_alias, origin: "learned", active: false, metadata: metadata)
-    create(:oroshi_order_sheet_rule, :buyer_alias, metadata: metadata)
-    mapping = create(:oroshi_order_sheet_rule, :product_mapping, origin: "learned", metadata: {
-      "section_key" => "s_boxes", "buyer_id" => buyer.id, "variant" => "特", "product_variation_id" => @large.id
-    })
-    assert_equal({ rule.id => { section_key: "s_boxes", written: [ "B店" ], means: "卸先B" },
-                   mapping.id => { section_key: "s_boxes", buyer: "卸先A", mark: "特", means: "商品A 大" } }, notes.rules)
-    assert_empty notes(ignored: [ "s_boxes" ]).rules
-    @other.update_columns(active: false)
-    assert_equal [ mapping.id ], notes.trace["rule_ids"]
-
-    prompt = Oroshi::OrderSheets::Prompt.build(sections: [], learned: notes)
-    assert_includes prompt, "商品A 大"
-    assert_not_includes prompt, "buyer_id"
-    assert_not_includes Oroshi::OrderSheets::Prompt.build(sections: []), "misread"
+  test "a learned rule stays out of the prompt" do
+    create(:oroshi_order_sheet_rule, :buyer_alias, origin: "learned",
+           metadata: { "section_key" => "s_boxes", "aliases" => [ "B店" ], "buyer_id" => @other.id })
+    assert_not_includes Oroshi::OrderSheets::Prompt.build(sections: [], learned: notes), "B店"
   end
 
   test "cells whose figures were corrected bring up to three examples, newest first" do
@@ -204,6 +190,6 @@ class Oroshi::OrderSheets::RuleLearnerTest < ActiveSupport::TestCase
 
   test "trouble while collecting notes leaves the prompt without them" do
     Oroshi::OrderSheets::History.any_instance.stubs(:rows).raises(ActiveRecord::StatementInvalid)
-    assert_equal({ "rule_ids" => [], "cells" => [] }, notes.trace)
+    assert_equal({ "cells" => [] }, notes.trace)
   end
 end

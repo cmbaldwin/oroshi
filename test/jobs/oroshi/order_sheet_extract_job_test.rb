@@ -224,10 +224,10 @@ class Oroshi::OrderSheetExtractJobTest < ActiveJob::TestCase
 
     assert_requested(:post, MODEL_URL) do |request|
       prompt = JSON.parse(request.body).dig("contents", 0, "parts", 0, "text")
-      prompt.include?('"written":["B店"],"means":"卸先B"') && prompt.include?('"handwriting":"ノ"') && !prompt.include?("buyer_id")
+      !prompt.include?("B店") && prompt.include?('"handwriting":"ノ"') && !prompt.include?("buyer_id")
     end
     assert_equal [ [ @buyer, true ], [ other, false ] ], @scan.items.map { |item| [ item.buyer, item.needs_review ] }
     assert_equal [ [ [], true ], [ [ rule.id ], false ] ], @scan.readings.sole.rows.map { |row| row.values_at("rule_ids", "misread_before") }
-    assert_equal({ "rule_ids" => [ rule.id ], "cells" => [ "2:1" ] }, @scan.meta["learned"])
+    assert_equal({ "cells" => [ "2:1" ] }, @scan.meta["learned"])
   end
 end

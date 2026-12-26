@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "webmock/minitest"
-
 module OrderSheetReadingHelpers
   KEY = "test-secret-key"
   MODEL_URL = %r{generativelanguage\.googleapis\.com/v1beta/models/}

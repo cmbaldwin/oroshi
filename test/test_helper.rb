@@ -12,6 +12,13 @@ require "rails/test_help"
 require_relative "support/route_helpers"
 require_relative "support/pdf_assertions"
 require "mocha/minitest"
+require "webmock/minitest"
+
+# Tests never leave this machine. The supply calendar asks a Tokyo market site for holidays.
+WebMock.disable_net_connect!(allow_localhost: true)
+ActiveSupport.on_load(:active_support_test_case) do
+  setup { stub_request(:get, %r{\Ahttps://www\.shijou\.metro\.tokyo\.lg\.jp/}).to_return(status: 200, body: "") }
+end
 
 # Suppress Turbo broadcasts in tests (they fail with routing errors)
 module Turbo

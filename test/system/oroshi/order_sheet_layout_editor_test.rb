@@ -12,7 +12,7 @@ class Oroshi::OrderSheetLayoutEditorTest < ApplicationSystemTestCase
     login_as create(:user, :admin), scope: :user
     visit oroshi_order_sheet_layout_path(@layout)
     click_on I18n.t("oroshi.order_sheet_layouts.show.edit")
-    assert_selector ".layout-input"
+    assert_selector ".layout-input", visible: :all # transparent until something is typed
     add_styles
   end
 

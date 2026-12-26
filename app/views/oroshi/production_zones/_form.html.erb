@@ -14,9 +14,9 @@
 </div>
 <% end %>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
+<div class="fk-form-grid">
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :name, @production_zone) %>
         <%= form.text_field :name, class: 'form-control form-control-sm' %>
     </div>

@@ -1,18 +1,18 @@
 <%= turbo_frame_tag 'product_variations' do %>
 
 <div class="d-flex flex-column align-items-center flex-lg-row align-items-lg-start justify-content-around gap-2">
-    <div class="card product-variations-card">
-        <div class="card-body overflow-auto product-variations-body">
-            <div class="card-title d-flex justify-content-between align-items-center align-middle">
+    <div class="fk-card product-variations-card">
+        <div class="fk-card-body overflow-auto product-variations-body">
+            <div class="fk-card-title d-flex justify-content-between align-items-center align-middle">
                 <h5 class="mb-0"><%= @product ? t('oroshi.product_variations.index.title_for_product', product: @product.name, model_name: Oroshi::ProductVariation.model_name.human) : Oroshi::ProductVariation.model_name.human %></h5>
                 <%= link_to icon('arrow-clockwise'), oroshi_product_product_variations_path(@product), class: 'btn btn-sm btn-light', data: { turbo_frame: 'product_variations' } %>
             </div>
             <% if @product_variations %>
-            <div class="list-group mb-3">
+            <div class="fk-list mb-3">
                 <% @product_variations.each do |product_variation| %>
-                <% link_class = 'list-group-item list-group-item-action d-flex justify-content-between align-items-start' %>
+                <% link_class = 'fk-row-card d-flex justify-content-between align-items-start' %>
                 <% link_class += ' active' if @product_variations.first == product_variation %>
-                <% link_class += ' list-group-item-light opacity-50' unless product_variation.active %>
+                <% link_class += ' is-inactive opacity-50' unless product_variation.active %>
                 <%= link_to load_oroshi_product_variation_path(product_variation),
                           class: link_class,
                           data: {
@@ -30,7 +30,7 @@
                 <%= t('oroshi.product_variations.index.no_variations_warning') %>
             </div>
             <% end %>
-            <h6 class="card-subtitle mb-2 d-flex justify-content-between align-items-center align-middle">
+            <h6 class="fk-card-subtitle mb-2 d-flex justify-content-between align-items-center align-middle">
                 <%= content_tag :div, class: 'form-check form-switch d-flex justify-content-between align-items-center align-middle' do %>
                 <%= content_tag :input, 
                             nil, 
@@ -59,7 +59,7 @@
     <%= turbo_frame_tag 'product_variation',
                         src: product_variation_path,
                         loading: 'lazy',
-                        class: 'card flex-fill' do %>
+                        class: 'fk-card flex-fill' do %>
     <div class="row m-2">
         <div class="col-12 text-center">
             <%= render partial: 'oroshi/shared/spinner' %>

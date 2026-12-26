@@ -14,19 +14,19 @@
 </div>
 <% end %>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
+<div class="fk-form-grid">
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :name, @product) %>
         <%= form.text_field :name, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :units, @product) %>
         <%= form.text_field :units, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :supply_type_id, @product) %>
         <%= form.collection_select :supply_type_id, 
                               Oroshi::SupplyType.active.order(:name), 
@@ -35,35 +35,35 @@
                               { class: 'form-select form-select-sm' } %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :tax_rate, @product) %>
         <%= form.number_field :tax_rate, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle" data-controller="tippy" data-tippy-content="<%= t('oroshi.products.form.position_tooltip') %>">
+    <div class="fk-field" data-controller="tippy" data-tippy-content="<%= t('oroshi.products.form.position_tooltip') %>">
         <%= label_with_validation_warning(form, :position, @product) %>
         <%= text_field_tag nil, form.object.position, 
                       class: 'form-control form-control-sm',
                       disabled: true %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :supply_loss_adjustment, @product) %>
         <%= form.number_field :supply_loss_adjustment, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill gap-2 place-items-center justify-content-around align-middle">
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-form-grid is-tight">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :exterior_height, @product) %>
             <%= form.number_field :exterior_height, class: 'form-control form-control-sm' %>
         </div>
 
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :exterior_width, @product) %>
             <%= form.number_field :exterior_width, class: 'form-control form-control-sm' %>
         </div>
 
-        <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+        <div class="fk-field">
             <%= label_with_validation_warning(form, :exterior_depth, @product) %>
             <%= form.number_field :exterior_depth, class: 'form-control form-control-sm' %>
         </div>

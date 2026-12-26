@@ -14,19 +14,19 @@
 </div>
 <% end %>
 
-<div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
+<div class="fk-form-grid">
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :name, @packaging) %>
         <%= form.text_field :name, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :cost, @packaging) %>
         <%= form.text_field :cost, class: 'form-control form-control-sm' %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :product_id, @packaging) %>
         <%= form.select :product_id,
                               options_for_select(
@@ -37,7 +37,7 @@
                               { class: 'form-select form-select-sm' } %>
     </div>
 
-    <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+    <div class="fk-field">
         <%= label_with_validation_warning(form, :image, @packaging) %>
         <%= form.file_field :image, class: 'form-control form-control-sm' %>
     </div>

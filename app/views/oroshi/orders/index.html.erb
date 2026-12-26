@@ -5,7 +5,13 @@
   <%= render partial: 'oroshi/orders/modal/order_modal' %>
 
   <div class="fk-page fk-page-wide">
-    <%= oroshi_page_header(t('oroshi.orders.index.page_title'), subtitle: t('oroshi.orders.index.subtitle')) %>
+    <%= oroshi_page_header(t('oroshi.orders.index.page_title'), subtitle: t('oroshi.orders.index.subtitle')) do %>
+      <% if policy(Oroshi::Order).create? %>
+        <%= link_to oroshi_new_order_entry_path(date: @date), class: 'btn btn-sm btn-success', data: { turbo_frame: '_top' } do %>
+          <%= icon('pencil-square') %> <%= t('oroshi.order_entry.new_link') %>
+        <% end %>
+      <% end %>
+    <% end %>
 
     <div class="fk-card">
       <div class="fk-card-header fk-oroshi-orders-header">

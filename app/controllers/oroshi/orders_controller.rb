@@ -23,7 +23,7 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
   # 注文表 rows load through edit; employees (read-only) get a read-only row
   before_action :authorize_order_show, only: %i[edit]
   before_action :authorize_order_update, only: %i[quantity_update price_update]
-  before_action :authorize_order_create, only: %i[new create new_order_from_template destroy_template]
+  before_action :authorize_order_create, only: %i[new new_entry create new_order_from_template destroy_template]
   before_action :authorize_order_index, only: %i[index search calendar calendar_orders] + DASHBOARD_ACTIONS
 
   # GET /oroshi/orders/:date
@@ -90,8 +90,21 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
     end
   end
 
+  # GET /oroshi/orders/new: full-page entry (/orders/:date/new stays the modal)
+  def new_entry
+    @date = parse_entry_date(params[:date])
+    @order = Oroshi::Order.new(shipping_date: @date)
+    render :entry_form
+  end
+
   # GET /oroshi/orders/1/edit
-  def edit; end
+  # The 注文表 row loads this into its own Turbo Frame (inline quantities);
+  # any other visit opens the full-page form. Read-only roles only get the row.
+  def edit
+    return if request.headers["Turbo-Frame"] == helpers.dom_id(@order) || !policy(@order).update?
+
+    render_entry_form
+  end
 
   # POST /oroshi/orders
   def create
@@ -100,22 +113,29 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
     if @order.save
       @date = @order.shipping_date
       resave_with_order_categories
+      redirect_from_entry_page(:created) if from_entry_page?
     else
       set_input_vars
-      show_orders_modal(status: :unprocessable_entity)
+      render_form_errors
     end
   end
 
   # PATCH/PUT /oroshi/orders/1
   def update
     if order_params.delete(:copy_template) == "1"
-      show_orders_modal(status: :unprocessable_entity) unless new_template_from_order
+      if !new_template_from_order
+        render_form_errors
+      elsif from_entry_page?
+        redirect_from_entry_page(:template_created)
+      end
     elsif @order.update(order_params)
+      return redirect_from_entry_page(:updated) if from_entry_page?
+
       turbo_stream.replace("oroshi_order_#{@order.id}",
                            partial: "oroshi/orders/order",
                            locals: { order: @order })
     else
-      show_orders_modal(status: :unprocessable_entity)
+      render_form_errors
     end
   end
 
@@ -158,6 +178,33 @@ class Oroshi::OrdersController < Oroshi::ApplicationController
     render turbo_stream: [
       turbo_stream.replace("orders_modal_content", partial: "orders_modal_form")
     ], **options
+  end
+
+  # The full-page form posts return_to=page; the modal does not.
+  def from_entry_page?
+    params[:return_to] == "page"
+  end
+
+  def redirect_from_entry_page(message)
+    redirect_to orders_path(date: @order.shipping_date),
+                notice: t("oroshi.order_entry.#{message}"), status: :see_other
+  end
+
+  def render_form_errors
+    return render_entry_form(status: :unprocessable_entity) if from_entry_page?
+
+    show_orders_modal(status: :unprocessable_entity)
+  end
+
+  def render_entry_form(**options)
+    @date = @order.shipping_date || Time.zone.today
+    render :entry_form, formats: :html, **options
+  end
+
+  def parse_entry_date(raw)
+    raw.present? ? Date.parse(raw.to_s) : Time.zone.today
+  rescue Date::Error
+    Time.zone.today
   end
 
   def order_params_without_order_catergory_ids

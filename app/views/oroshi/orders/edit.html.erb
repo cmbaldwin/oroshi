@@ -38,6 +38,16 @@
                       } do %>
     <%= icon('box-seam') %>
     <% end %>
+    <%= link_to icon('arrows-angle-expand'),
+                oroshi_edit_order_path(@order),
+                class: 'btn btn-sm btn-light border',
+                aria: { label: t('oroshi.order_entry.expand') },
+                data: {
+                  turbo_frame: '_top',
+                  turbo_prefetch: false,
+                  controller: 'tippy',
+                  tippy_content: t('oroshi.order_entry.expand')
+                } %>
     <% end %>
 </div>
 <% end %>

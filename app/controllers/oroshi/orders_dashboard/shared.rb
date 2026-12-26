@@ -12,9 +12,9 @@ module Oroshi
     # Views which don't require a date
     before_action :set_date, except: %i[search show calendar calendar_orders new_order_from_template
                                         new_template_from_order create edit update quantity_update
-                                        price_update destroy destroy_template]
+                                        price_update destroy destroy_template new_entry]
     # Views which require model attributes
-    before_action :set_input_vars, only: %i[show new edit create update]
+    before_action :set_input_vars, only: %i[show new new_entry edit create update]
   end
 
   private

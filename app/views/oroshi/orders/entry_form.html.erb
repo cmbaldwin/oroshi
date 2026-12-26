@@ -1,0 +1,48 @@
+<% page_title = t(@order.persisted? ? 'oroshi.order_entry.edit_title' : 'oroshi.order_entry.new_title') %>
+<% title "Oroshi - #{page_title}" %>
+
+<div class="fk-page">
+  <%= oroshi_page_header(page_title, subtitle: t('oroshi.order_entry.subtitle')) do %>
+    <%= link_to t('oroshi.order_entry.back'), oroshi_orders_path(date: @date), class: 'btn btn-sm btn-light' %>
+  <% end %>
+
+  <%= form_with model: @order,
+                url: @order.persisted? ? oroshi_order_path(@order) : oroshi_orders_path,
+                method: @order.persisted? ? :patch : :post,
+                data: {
+                  controller: 'oroshi--orders--order-form',
+                  order_id: @order.id,
+                  'oroshi--orders--order-form-estimate-url-value': order_form_estimate_url_template,
+                  'oroshi--orders--order-form-material-cost-url-value': order_form_material_cost_url_template,
+                  'oroshi--orders--order-form-bundlable-orders-url-value': order_form_bundlable_orders_url_template
+                } do |form| %>
+    <%= hidden_field_tag :return_to, 'page' %>
+
+    <div class="fk-card">
+      <div class="fk-card-header">
+        <h2 class="fk-oroshi-panel-title">
+          <% if @order.persisted? %>
+            <%= t('oroshi.order_entry.edit_heading', id: @order.id) %>
+          <% else %>
+            <%= t('oroshi.order_entry.new_heading', date: l(@date, format: :long)) %>
+          <% end %>
+        </h2>
+      </div>
+      <div class="fk-card-body">
+        <%= render 'form', form: form %>
+      </div>
+      <div class="fk-card-footer fk-oroshi-entry-actions">
+        <% if @order.persisted? && @order.order_template.present? %>
+          <div class="form-check form-switch d-flex align-items-center gap-1">
+            <%= form.check_box :copy_template, { class: 'form-check-input' } %>
+            <%= form.label :copy_template, t('oroshi.orders.modal.copy_template_label'), class: 'form-check-label' %>
+          </div>
+        <% end %>
+        <div class="d-flex flex-wrap gap-2 ms-auto">
+          <%= link_to t('common.buttons.cancel'), oroshi_orders_path(date: @date), class: 'btn btn-sm btn-light' %>
+          <%= form.submit t(@order.persisted? ? 'common.buttons.update' : 'common.buttons.create'), class: 'btn btn-sm btn-primary' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

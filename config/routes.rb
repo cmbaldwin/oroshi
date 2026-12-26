@@ -162,6 +162,8 @@ Oroshi::Engine.routes.draw do
   get "orders/calendar", to: "orders#calendar", as: :orders_calendar
   get "orders/calendar/orders", to: "orders#calendar_orders", as: :calendar_orders
   get "orders/search", to: "orders#search", as: :search_orders
+  # Full-page order entry; must precede "orders(/:date)/new" (the dated modal)
+  get "orders/new", to: "orders#new_entry", as: :new_order_entry
   get "orders(/:date)", to: "orders#index", as: :orders, constraints: { date: /\d{4}-\d{1,2}-\d{1,2}/ }
   get "orders(/:date)/new", to: "orders#new", as: :new_order
   post "orders/from_template/:template_id", to: "orders#new_order_from_template", as: :new_order_from_template

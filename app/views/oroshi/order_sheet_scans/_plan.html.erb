@@ -70,7 +70,7 @@
                     <td>
                       <% if order&.shipping_date %>
                         <%= t('.arrives', date: l(order.arrival_date, format: :short)) %>
-                        <% if order.expiration_date %><div class="small text-muted"><%= t('.expires', date: l(order.expiration_date, format: :short)) %></div><% end %>
+                        <% if order.expiration_date %><div class="small text-muted"><%= t('.expires', date: l(order.expiration_date, format: order.expiration_date.year == order.shipping_date.year ? :short : :default)) %></div><% end %>
                       <% end %>
                     </td>
                     <td><%= yenify_with_decimal(order.sale_price_per_item) if order %></td>

@@ -28,7 +28,7 @@ export default {
 
     await d.say({ ja: "出荷日・到着日は自動で入ります。まず卸先を選びます。",
                   en: "Shipping and arrival dates are filled in for you. First choose the buyer." }, { position: "top" });
-    await d.select(field("buyer_id"), /sapporo/);
+    await d.select(field("buyer_id"), /札幌|sapporo/);
 
     await d.say({ ja: "商品を選ぶと、商品変種と発送容器の候補が絞り込まれます。",
                   en: "Choosing a product narrows the variation and container choices." }, { position: "top" });
@@ -62,7 +62,8 @@ export default {
     const create = dialog.locator('input[type="submit"]').first();
     await d.say({ ja: "「作成」をクリックすると保存されます。", en: "Click Create to save it." }, { target: create });
     await d.click(create, { wait: false });
-    await dialog.waitFor({ state: "detached", timeout: 15000 }).catch(() => {});
+    // Fail here rather than record a form that did not save
+    await dialog.waitFor({ state: "detached", timeout: 15000 });
     await d.settle();
     await page.evaluate(() => document.activeElement?.blur()); // focus returns to "+" and shows its tooltip
     await d.pause(600);

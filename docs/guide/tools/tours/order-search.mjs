@@ -1,4 +1,6 @@
 // 注文明細: search form → filter → results grouped by buyer.
+import { tokyoDate } from "../lib/dates.mjs";
+
 export default {
   slug: "order-search",
   start: "/orders/search",
@@ -17,9 +19,9 @@ export default {
     const from = page.locator("#q_shipping_date_gteq");
     const to = page.locator("#q_shipping_date_lteq");
     await d.say({ ja: "まず出荷日の期間を指定します。", en: "Start with a shipping date range." }, { target: from });
-    await d.type(from, "2026-12-01");
+    await d.type(from, tokyoDate(-30));
     await page.keyboard.press("Escape");
-    await d.type(to, "2026-12-31");
+    await d.type(to, tokyoDate(0));
     await page.keyboard.press("Escape");
     await d.pause(300);
 

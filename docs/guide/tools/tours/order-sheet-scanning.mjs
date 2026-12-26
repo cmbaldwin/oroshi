@@ -74,7 +74,7 @@ export default {
       await d.say({ ja: fix.ja, en: fix.en }, { position: "top" });
       if (fix.quantity) await d.type(dialog.locator('input[name$="[quantity]"]').first(), fix.quantity);
       if (fix.buyer) await d.select(dialog.locator('select[name$="[buyer_id]"]').first(), fix.buyer);
-      await d.click(dialog.locator('#sheet_rows_form button[type="submit"]').first(), { wait: false });
+      await d.click(dialog.locator('.sheet-dialog-actions button[type="submit"]').first(), { wait: false });
       await dialog.waitFor({ state: "hidden" });
       await d.settle();
     }

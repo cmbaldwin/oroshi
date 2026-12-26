@@ -1,4 +1,6 @@
 // 入金: quick entry → choose a buyer → amounts → register; then the other tabs.
+import { tokyoDate } from "../lib/dates.mjs";
+
 export default {
   slug: "payments",
   start: "/payment_receipts",
@@ -25,7 +27,7 @@ export default {
     const deadline = page.locator("#payment_receipt_deadline_date");
     await d.say({ ja: "締日を入力すると、その日までの未入金の注文がまとめて選ばれます。",
                   en: "Enter a deadline date and every unpaid order up to that day is selected." }, { target: deadline });
-    await d.type(deadline, "2026-12-12");
+    await d.type(deadline, tokyoDate(-1));
     await page.keyboard.press("Enter");
     await page.keyboard.press("Escape");
     await page.locator("#payment_receipt_order_ids").evaluate((el) => el.blur());

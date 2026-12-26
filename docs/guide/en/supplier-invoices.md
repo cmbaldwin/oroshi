@@ -132,7 +132,7 @@ Creating the invoice locks the selected organizations' supplies for that period 
 
 - **Some lines show 0 yen.** The price is missing. Set it in [Setting supply prices](supply-prices.md), then click **更新・送信予約** to rebuild the PDFs.
 - **The organization didn't get the email.** Check its Email in [Supplier organizations and suppliers](suppliers.md). Without one, mail goes only to your company email.
-- **The dark green bars on the calendar.** They mark periods that have an invoice. To open one, use **Supplier invoices**.
+- **The light indigo bars on the calendar.** They mark periods that have an invoice. To open one, use **Supplier invoices**.
 - **The spinner doesn't go away.** PDFs are made in the background. Wait a moment and open the page again. If it doesn't change, creation failed: click **更新・送信予約** to rebuild. Until the rebuild finishes, the previous files can be downloaded but are not mailed.
 - **Progress messages.** The message strip at the top of the screen only shows progress in installations that provide a message feature. In a standard installation, watch the spinners on the card.
 

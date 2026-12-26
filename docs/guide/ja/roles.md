@@ -37,6 +37,8 @@ Oroshi のアカウントには、5つのロール（管理者・VIPユーザー
 | 原料供給の数量・単価の入力 | ✅ | ✅ | — | 🔒 | — |
 | [注文記載](orders.md)・[注文明細](order-search.md)の閲覧 | ✅ | ✅ | 👁 | — | — |
 | 注文の[作成](creating-orders.md)・編集・削除、[テンプレート](order-templates.md)からの作成・テンプレートの削除 | ✅ | ✅ | — | — | — |
+| [注文票](order-sheet-layouts.md)の閲覧・印刷 | ✅ | ✅ | 👁 | — | — |
+| 注文票のレイアウト・ルールの編集、シートの[読み取りと確定](order-sheet-scanning.md) | ✅ | ✅ | — | — | — |
 | [入金](payments.md)（ナビバーのメニュー） | ✅ | ✅ | — | — | — |
 | [プロフィールの編集](getting-started.md)・ログアウト | ✅ | ✅ | ✅ | ✅ | ✅ |
 

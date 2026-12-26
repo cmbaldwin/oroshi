@@ -22,6 +22,7 @@ The bar across the top is the navbar. Items from left to right are listed below;
 | **Supplies** | [Supplies](supplies.md) | Everyone |
 | **Orders** | [Orders](orders.md) | Everyone |
 | **Order search** | [Order search](order-search.md) | Everyone |
+| **Order sheets** | [Order sheets](order-sheet-scanning.md) | Admin, VIP user, Employee |
 | **Payments** | [Payments](payments.md) | Admin, VIP user |
 
 On the right side:
@@ -29,6 +30,7 @@ On the right side:
 | Button | What it does |
 |---|---|
 | 🇯🇵 / 🇬🇧 | Switches the display language to Japanese or English. The current language's button looks pressed. |
+| **A−** / **A＋** | Makes the text smaller or larger (**Text size**). Your browser remembers the size. |
 | **?** | Help. Opens the guide page for the screen you are on. |
 | **Setup** (checklist) | Appears only while first-time setup is unfinished. The badge counts the unfinished steps. See [Setup wizard](onboarding.md). |
 | Sign-out icon (circle with an up-right arrow) | Signs you out. Hover to see "Log out". |
@@ -68,18 +70,18 @@ The bottom of every page shows the copyright notice and links to the **Privacy p
 
 ## How to sign in
 
-1. Open the app's URL. The sign-in screen appears.
-2. In the first box (placeholder "ユーザー名またはメールアドレス", username or email), enter your **username or email address**. Either works, and upper/lower case does not matter.
-3. Enter your password in the second box (placeholder "パスワード").
+1. Open the app's URL. The **Log in** screen appears.
+2. Enter your **Username or email**. Either works, and upper/lower case does not matter.
+3. Enter your **Password**.
 4. To stay signed in on this device next time, check **Remember me**.
-5. Click **ログイン** (Sign in). The settings dashboard opens, or the screen you were trying to reach.
+5. Click **Log in**. The settings dashboard opens, or the screen you were trying to reach.
 
 > [!NOTE]
-> The sign-in screen is shown in Japanese even when English is selected. If first-time setup is not finished, the [setup wizard](onboarding.md) opens automatically after you sign in.
+> If first-time setup is not finished, the [setup wizard](onboarding.md) opens automatically after you sign in.
 
 ## How to sign up
 
-1. Click **サインアップ** (Sign up) below the sign-in form, or **Sign up** in the navbar.
+1. Click **Sign up** below the sign-in form, or **Sign up** in the navbar.
 2. Fill in the form.
 
 | Field | What it means | Required | Example |
@@ -89,12 +91,12 @@ The bottom of every page shows the copyright notice and links to the **Privacy p
 | **Password** | At least 6 characters ("6 characters minimum"). | Yes | — |
 | **Password Confirmation** | Type the password again. | Yes | — |
 
-3. Click **サインアップ** (Sign up). If something is wrong, the errors appear in a red box above the form.
+3. Click **Sign up**. If something is wrong, the errors appear in a red box above the form.
 4. A confirmation email arrives at the address you entered. Click the link in it to confirm your address.
 5. Wait for an administrator to approve your account and set your role (next section).
 
 > [!IMPORTANT]
-> The confirmation link expires (after 3 days with the standard settings). If it has expired or never arrived, resend it with **確認メールが届けなった場合** (didn't receive the confirmation email) on the sign-in screen. See [Resending the confirmation email](#resending-the-confirmation-email).
+> The confirmation link expires (after 3 days with the standard settings). If it has expired or never arrived, resend it with **Didn't get the confirmation email?** on the sign-in screen. See [Resending the confirmation email](#resending-the-confirmation-email).
 
 ## Waiting for approval
 
@@ -106,16 +108,16 @@ Approval and roles are set by your system administrator; Oroshi's screens have n
 
 ## Resending the confirmation email
 
-1. On the sign-in screen, click **確認メールが届けなった場合**. The "メール確認を再送信" (resend confirmation) screen opens.
+1. On the sign-in screen, click **Didn't get the confirmation email?**. The **Resend confirmation email** screen opens.
 2. Enter your registered address in **Email**.
-3. Click **メール確認を再送信**. A new confirmation email arrives.
+3. Click **Resend confirmation email**. A new confirmation email arrives.
 
 ## If you forget your password
 
-1. On the sign-in screen, click **パスワードを忘れた場合** (forgot password). The **Forgot your password?** screen opens.
-2. Enter your registered address in **Email** and click **Send me reset password instructions**.
+1. On the sign-in screen, click **Forgot your password?**.
+2. Enter your registered address in **Email** and click **Send reset instructions**.
 3. Open the link in the email you receive.
-4. On **Change your password**, enter a **New password** (at least 6 characters) and **Confirm your new password**, then click **Change my password**.
+4. On **Change your password**, enter a **New password** (at least 6 characters) and **Password Confirmation**, then click **Change your password**.
 5. Sign in with the new password.
 
 > [!NOTE]
@@ -123,17 +125,17 @@ Approval and roles are set by your system administrator; Oroshi's screens have n
 
 ## How to edit your profile
 
-1. Click the person icon at the top right of the navbar. The "ユーザーアカウント編集" (edit account) screen opens.
+1. Click the person icon at the top right of the navbar. The **Edit profile** screen opens.
 2. Change what you need.
 
 | Field | What it means | Required |
 |---|---|---|
 | **Email** | The address you sign in and receive mail with. | Yes |
-| **Password** | A new password (at least 6 characters). Leave blank to keep the current one (hint "変更したくない場合は入力なし"). | No |
+| **Password** | A new password (at least 6 characters). Leave blank to keep the current one. | No |
 | **Password Confirmation** | The new password again. | Only when changing the password |
 | **Current password** | Required for every change, to confirm it is you. | Yes |
 
-3. Click **更新** (Update).
+3. Click **Update**. Saving any change needs your current password.
 
 > [!NOTE]
 > You cannot change your username here. Ask an administrator if it needs to change.
@@ -157,7 +159,6 @@ The public demo does not use usernames or passwords.
 ## Tips and gotchas
 
 - **Can't sign in:** check your username or email and your password. You also cannot sign in before confirming your email address. See the [FAQ](faq.md).
-- **Some account screens stay in Japanese or English:** parts of the sign-in, sign-up and password screens do not change with the language switch.
 - **The language reverts:** the choice is stored per browser. Clearing your browser's cookies brings back the default, Japanese.
 
 ## Related pages

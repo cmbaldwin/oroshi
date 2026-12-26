@@ -97,12 +97,12 @@ Search by buyer, period and other criteria in [Order search](order-search.md). T
 
 ### Why are some days shaded on the calendars?
 
-On the [Orders](orders.md) and [Supplies](supplies.md) calendars, these days are shaded gray:
+On the [Orders](orders.md) and [Supplies](supplies.md) calendars, these days are shaded:
 
 | Shading | Meaning |
 |---|---|
-| Light gray with a holiday name | A Japanese national holiday |
-| Darker gray | A closing day of the Tokyo Metropolitan Central Wholesale Market (seafood division) |
+| Light pink with a holiday name | A Japanese national holiday |
+| Gray | A closing day of the Tokyo Metropolitan Central Wholesale Market (seafood division) |
 
 Market closing days are imported automatically from the closing-day calendar the Tokyo Metropolitan Central Wholesale Market publishes on its website. If the import fails, market days are simply not shaded (national holidays still are).
 
@@ -123,6 +123,16 @@ Invoices that have been sent cannot be deleted; trying to delete one fails with 
 ### I can't change orders with an Employee account
 
 Employees can only view orders. Admins and VIP users create, change and delete them ([Roles and permissions](roles.md)).
+
+## Order sheets
+
+### I can't scan a sheet
+
+Scanning is switched off or no Gemini API key is set. Ask your system administrator. Employees can only view and print ([Scanning and confirming order sheets](order-sheet-scanning.md)).
+
+### Are handwritten sheets sent outside?
+
+Yes. They are sent to Google's Gemini API to be read. See [Scanning and confirming order sheets](order-sheet-scanning.md).
 
 ## PDFs and printing
 

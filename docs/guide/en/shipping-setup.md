@@ -15,7 +15,7 @@ The **Shipping Organizations & Methods** tab has two panels.
 | Area | What it shows |
 |---|---|
 | Left: **Shipping Organization** list | Each organization's name and a badge with its number of active shipping methods. Hidden organizations appear faded. ↻ reloads the list. |
-| Bottom left: **Display All**, **Add** | Show hidden organizations too / register a new organization. |
+| Bottom: **Display All** (left), **Add** (right) | Show hidden organizations too / register a new organization. |
 | Right: settings panel | Settings for the selected organization. The **Shipping organizations** tab edits the organization; the **Shipping methods** tab edits its methods. |
 
 > [!NOTE]

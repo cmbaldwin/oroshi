@@ -16,7 +16,7 @@ The **Buyers** tab has two panels.
 |---|---|
 | Left: **Buyer** list | Each buyer's name with a colored dot, sorted by **Associated System ID**. Hidden buyers appear faded. The ↻ button reloads the list. |
 | Bottom left: **Display All** switch | Turn it on to include buyers whose display is switched off. |
-| Bottom left: **Add** button | Opens a window for registering a new buyer. |
+| Bottom right: **Add** button | Opens a window for registering a new buyer. |
 | Right: edit form | Settings for the buyer selected in the list. The first buyer opens by default. |
 
 Hover over the ⓘ icon at the top right for a short explanation of buyers.

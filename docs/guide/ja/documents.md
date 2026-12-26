@@ -21,6 +21,7 @@ Oroshi で印刷・ダウンロードできるすべての帳票（PDF）とCSV�
 | 在庫表 / Inventory sheet | 注文記載 › 製造表 | **在庫表**・**CSV** | PDF・CSV | A4・縦 |
 | 単価記載表 / Price sheet | 注文記載 › 単価記載 | **単価記載**・**CSV** | PDF・CSV | A4・縦 |
 | 収入・計算書 / Revenue statement | 注文記載 › 収入・計算 | **収入・計算**・**CSV** | PDF・CSV | A4・横 |
+| 注文票 / Order sheet | 注文票 | **注文票を印刷**・**印刷（PDF）** | PDF | A4・B4・A3（レイアウトで指定） |
 | 支払明細書 / Settlement statement | 原料供給 › 仕切り書 | プレビュー・作成 | PDF（パスワード付きあり） | A4・縦 |
 | 供給・受入チェック表 / Supply receiving check sheet | 原料供給 › 供給日 | チェック表 | PDF | A4・縦 |
 

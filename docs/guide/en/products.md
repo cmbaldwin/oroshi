@@ -13,7 +13,7 @@ Use this screen to register the products you sell, their product variations (eac
 | Area | What it shows |
 |---|---|
 | Left: **Products & variations** list | "Product name (units)" and a badge with the number of active variations, in list order (position). Hidden products appear faded. The ↻ button reloads the whole tab. |
-| Bottom left: **Display All**, **Add** | Show hidden products too / register a new product. |
+| Bottom: **Display All** (left), **Add** (right) | Show hidden products too / register a new product. |
 | Right: settings panel | Settings for the selected product. The **Products** tab edits the product; the **Product variations** tab edits its variations. |
 
 > [!NOTE]

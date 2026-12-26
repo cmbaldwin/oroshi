@@ -12,6 +12,8 @@
 
 ## Screen layout
 
+At the top, the **Enter order** button (admins and VIP users) opens the [full-page entry screen](creating-orders.md#the-full-page-entry-screen). The **⤢** button on an order row (**Edit order in full page**) opens it too.
+
 The card header at the top holds the date, the action buttons and the tabs.
 
 | Position | What you see | What it does |
@@ -48,7 +50,7 @@ Shading on the calendar:
 
 | Shading | Meaning |
 |---|---|
-| Light gray, with a holiday name | Japanese national holiday |
+| Light pink, with a holiday name | Japanese national holiday |
 | Slightly darker gray, no name | Closed day of the Tokyo Metropolitan Central Wholesale Market (seafood division), imported automatically from the market's published calendar |
 
 > [!NOTE]
@@ -182,6 +184,7 @@ While the Order Table is open, rows update automatically when another user creat
 
 ## Related pages
 
+- [Scanning and confirming order sheets](order-sheet-scanning.md)
 - [Creating and editing orders](creating-orders.md)
 - [Order templates](order-templates.md)
 - [Supply usage](supply-usage.md), [Production](production.md), [Shipping](shipping.md), [Sales and revenue](sales-and-revenue.md)

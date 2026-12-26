@@ -4,6 +4,7 @@ require "application_system_test_case"
 
 class OroshiOrdersDashboardTest < ApplicationSystemTestCase
   include JavaScriptTest
+  include ActionView::RecordIdentifier
 
   setup do
     @admin = create(:user, :admin)
@@ -45,8 +46,11 @@ class OroshiOrdersDashboardTest < ApplicationSystemTestCase
 
   test "loads templates view without errors" do
     create_dashboard_data
-    visit oroshi_orders_templates_path(date: @date)
-    assert_selector "turbo-frame#orders_dashboard", wait: 10
+    # The tab's own URL is only the frame's content: no layout, so no JavaScript to
+    # connect its live updates. Open it from the page, as people do.
+    visit oroshi_orders_path(date: @date)
+    find("a.nav-link[href='#{oroshi_orders_templates_path(date: @date)}']").click
+    assert_selector "turbo-frame#orders_dashboard ##{dom_id(@order_template)}", wait: 10
     assert_no_text "Content missing"
   end
 

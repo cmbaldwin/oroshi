@@ -1,0 +1,83 @@
+ja:
+  activerecord:
+    models:
+      oroshi/order_sheet_layout: "注文票レイアウト"
+      oroshi/order_sheet_scan: "読み取りシート"
+      oroshi/order_sheet_scan_item: "読み取り行"
+      oroshi/order_sheet_rule: "読み取りルール"
+    attributes:
+      oroshi/order_sheet_layout:
+        version: "版"
+        name: "名前"
+        grid: "表"
+        active: "使用中"
+      oroshi/order_sheet_scan:
+        file: "ファイル"
+        status: "状態"
+        shipping_date: "出荷日"
+        date_source: "日付の取得元"
+      oroshi/order_sheet_scan_item:
+        cell: "マス"
+        buyer: "卸先"
+        buyer_label: "卸先の表記"
+        variant_label: "変種の表記"
+        product_variation: "商品変種"
+        quantity: "数量"
+        pack_size: "入数"
+        raw_handwriting: "手書きの内容"
+        review_note: "確認メモ"
+        confidence: "確信度"
+        order_overrides: "注文の個別設定"
+      oroshi/order_sheet_rule:
+        category: "種類"
+        title: "タイトル"
+        instruction: "指示"
+        metadata: "条件"
+        priority: "優先順位"
+        origin: "作成元"
+        learned_key: "学習キー"
+        active: "有効"
+    errors:
+      models:
+        oroshi/order_sheet_layout:
+          attributes:
+            grid:
+              locked: "は、使用中または読み取り済みのレイアウトのため変更できません。コピーして新しい版を作成してください。"
+        oroshi/order_sheet_rule:
+          attributes:
+            metadata:
+              aliases_missing: "に別名を1つ以上入力してください。"
+              buyer_missing: "の卸先を選択してください。"
+              condition_missing: "を1つ以上指定してください。"
+              product_variation_missing: "の商品変種を選択してください。"
+  oroshi:
+    order_sheets:
+      nav: "注文票"
+      status:
+        pending: "読み取り待ち"
+        processing: "読み取り中"
+        ready_for_review: "確認待ち"
+        confirmed: "確定済み"
+        failed: "読み取り失敗"
+      index:
+        title: "注文票"
+        subtitle: "注文票を印刷し、手書きしたシートを読み取って注文を作成します。"
+        scanning_unavailable: "この環境ではシートの読み取りを利用できません。レイアウトと印刷は利用できます。"
+        to_review: "確認待ち"
+        failed: "読み取り失敗"
+        active_layout: "使用中のレイアウト"
+        no_layout: "なし"
+        upload: "シートを読み取る"
+        upload_note: "PDFまたは写真をアップロード"
+        print: "注文票を印刷"
+        print_note: "使用中のレイアウトをPDFで開く"
+        layouts: "レイアウト"
+        layouts_note: "注文票の表を編集"
+        rules: "読み取りルール"
+        rules_note:
+          one: "有効なルール %{count}件"
+          other: "有効なルール %{count}件"
+        recent: "最近のシート"
+        all_scans: "すべて表示"
+        empty: "まだシートがありません。"
+        no_date: "日付未設定"

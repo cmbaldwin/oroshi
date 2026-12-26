@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -212,6 +212,97 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_010000) do
     t.index [ "order_id" ], name: "index_oroshi_order_order_categories_on_order_id"
   end
 
+  create_table "oroshi_order_sheet_layouts", force: :cascade do |t|
+    t.boolean "active", default: false, null: false
+    t.datetime "archived_at"
+    t.datetime "created_at", null: false
+    t.bigint "created_by_id"
+    t.json "grid", null: false
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.string "version", null: false
+    t.index [ "active" ], name: "idx_order_sheet_one_active_layout", unique: true, where: "active"
+    t.index [ "version" ], name: "index_oroshi_order_sheet_layouts_on_version", unique: true
+  end
+
+  create_table "oroshi_order_sheet_readings", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "model"
+    t.json "rows", null: false
+    t.bigint "scan_id", null: false
+    t.index [ "scan_id" ], name: "index_oroshi_order_sheet_readings_on_scan_id"
+  end
+
+  create_table "oroshi_order_sheet_rules", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.string "category", null: false
+    t.datetime "created_at", null: false
+    t.bigint "created_by_id"
+    t.json "evidence", null: false
+    t.datetime "hidden_at"
+    t.text "instruction", null: false
+    t.string "learned_key"
+    t.json "metadata", null: false
+    t.string "origin", default: "manual", null: false
+    t.integer "priority", default: 100, null: false
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.index [ "active", "priority" ], name: "idx_order_sheet_rules_active"
+    t.index [ "learned_key" ], name: "index_oroshi_order_sheet_rules_on_learned_key", unique: true
+  end
+
+  create_table "oroshi_order_sheet_scan_items", force: :cascade do |t|
+    t.boolean "bundled", default: false, null: false
+    t.bigint "buyer_id"
+    t.string "buyer_label"
+    t.string "cell"
+    t.decimal "confidence", precision: 4, scale: 3
+    t.datetime "created_at", null: false
+    t.boolean "needs_review", default: false, null: false
+    t.bigint "order_id"
+    t.json "order_overrides", null: false
+    t.integer "pack_size"
+    t.integer "position", default: 0, null: false
+    t.bigint "product_variation_id"
+    t.decimal "quantity", precision: 10, scale: 2
+    t.string "raw_handwriting"
+    t.string "reading_uid"
+    t.string "review_note"
+    t.bigint "scan_id", null: false
+    t.string "section_key"
+    t.boolean "skip", default: false, null: false
+    t.datetime "updated_at", null: false
+    t.string "variant_label"
+    t.index [ "buyer_id" ], name: "index_oroshi_order_sheet_scan_items_on_buyer_id"
+    t.index [ "order_id" ], name: "index_oroshi_order_sheet_scan_items_on_order_id"
+    t.index [ "product_variation_id" ], name: "idx_order_sheet_items_variation"
+    t.index [ "scan_id", "position" ], name: "idx_order_sheet_items_position"
+  end
+
+  create_table "oroshi_order_sheet_scans", force: :cascade do |t|
+    t.datetime "archived_at"
+    t.json "confirm_snapshot", null: false
+    t.datetime "confirmed_at"
+    t.bigint "confirmed_by_id"
+    t.datetime "created_at", null: false
+    t.string "date_source"
+    t.string "error_code"
+    t.json "excluded_sections", null: false
+    t.datetime "extraction_started_at"
+    t.string "extraction_token"
+    t.bigint "layout_id"
+    t.boolean "layout_pinned", default: false, null: false
+    t.json "meta", null: false
+    t.json "raw_extraction", null: false
+    t.date "shipping_date"
+    t.string "status", default: "pending", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "uploaded_by_id"
+    t.index [ "layout_id" ], name: "index_oroshi_order_sheet_scans_on_layout_id"
+    t.index [ "shipping_date" ], name: "index_oroshi_order_sheet_scans_on_shipping_date"
+    t.index [ "status", "created_at" ], name: "idx_order_sheet_scans_status"
+  end
+
   create_table "oroshi_order_templates", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "identifier"
@@ -249,6 +340,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_010000) do
     t.index [ "payment_receipt_id" ], name: "index_oroshi_orders_on_payment_receipt_id"
     t.index [ "product_inventory_id" ], name: "index_oroshi_orders_on_product_inventory_id"
     t.index [ "product_variation_id" ], name: "index_oroshi_orders_on_product_variation_id"
+    t.index [ "shipping_date", "buyer_id", "product_variation_id" ], name: "idx_oroshi_orders_day_buyer_variation"
     t.index [ "shipping_method_id" ], name: "index_oroshi_orders_on_shipping_method_id"
     t.index [ "shipping_receptacle_id" ], name: "index_oroshi_orders_on_shipping_receptacle_id"
   end
@@ -646,6 +738,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_010000) do
   add_foreign_key "oroshi_onboarding_progresses", "users"
   add_foreign_key "oroshi_order_order_categories", "oroshi_order_categories", column: "order_category_id"
   add_foreign_key "oroshi_order_order_categories", "oroshi_orders", column: "order_id"
+  add_foreign_key "oroshi_order_sheet_layouts", "users", column: "created_by_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_readings", "oroshi_order_sheet_scans", column: "scan_id", on_delete: :cascade
+  add_foreign_key "oroshi_order_sheet_rules", "users", column: "created_by_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_scan_items", "oroshi_buyers", column: "buyer_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_scan_items", "oroshi_order_sheet_scans", column: "scan_id", on_delete: :cascade
+  add_foreign_key "oroshi_order_sheet_scan_items", "oroshi_orders", column: "order_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_scan_items", "oroshi_product_variations", column: "product_variation_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_scans", "oroshi_order_sheet_layouts", column: "layout_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_scans", "users", column: "confirmed_by_id", on_delete: :nullify
+  add_foreign_key "oroshi_order_sheet_scans", "users", column: "uploaded_by_id", on_delete: :nullify
   add_foreign_key "oroshi_order_templates", "oroshi_orders", column: "order_id"
   add_foreign_key "oroshi_orders", "oroshi_buyers", column: "buyer_id"
   add_foreign_key "oroshi_orders", "oroshi_orders", column: "bundled_with_order_id"

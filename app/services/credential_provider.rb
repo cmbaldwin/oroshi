@@ -118,6 +118,8 @@ class CredentialProvider
         when "login" then "INFOMART_LOGIN"
         when "password" then "INFOMART_PASS"
         end
+      when "gemini"
+        "GEMINI_API_KEY" if key_name == "api_key"
       end
     end
   end

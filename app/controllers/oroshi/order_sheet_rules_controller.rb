@@ -11,7 +11,9 @@ class Oroshi::OrderSheetRulesController < Oroshi::ApplicationController
   before_action :set_rule, only: %i[edit update destroy toggle]
 
   def index
-    @rules = Oroshi::OrderSheetRule.visible.order(:priority, :id).group_by(&:category)
+    @proposals, rules = Oroshi::OrderSheetRule.visible.order(:priority, :id).partition(&:proposed?)
+    @rules = rules.group_by(&:category)
+    @weeks = Oroshi::OrderSheets::History.new.weekly
     @messages = Oroshi::OrderSheetRuleMessage.order(id: :desc).limit(MESSAGES_SHOWN).to_a.reverse
   end
 
@@ -38,7 +40,8 @@ class Oroshi::OrderSheetRulesController < Oroshi::ApplicationController
 
   # Not validated: a rule whose buyer is gone must still be switchable.
   def toggle
-    @rule.update_columns(active: !@rule.active, updated_at: Time.current)
+    @rule.active = !@rule.active
+    @rule.save!(validate: false)
     back_to_rules
   end
 

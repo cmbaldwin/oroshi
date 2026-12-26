@@ -1,0 +1,56 @@
+<%# Rules proposed from one sheet, and how much is being corrected. %>
+<section class="fk-card" id="learning">
+  <div class="fk-card-header">
+    <h2 class="h6 mb-0"><%= t('oroshi.order_sheets.learning.title') %></h2>
+  </div>
+  <div class="fk-card-body">
+    <p class="order-sheets-rules-hint"><%= t('oroshi.order_sheets.learning.hint') %></p>
+
+    <% if @proposals.any? %>
+      <h3 class="fk-section-title"><%= t('oroshi.order_sheets.learning.question') %></h3>
+      <div class="fk-list mb-3">
+        <% @proposals.each do |rule| %>
+          <div class="fk-row-card order-sheets-rule" id="rule-<%= rule.id %>">
+            <div>
+              <strong><%= rule.title %></strong>
+              <small><%= order_sheet_rule_conditions(rule.metadata) %></small>
+              <small><%= t('oroshi.order_sheets.learning.sources') %> <%= order_sheet_links(rule.evidence['scan_ids']) %></small>
+            </div>
+            <% if oroshi_can_write? %>
+              <div class="order-sheets-rule-actions">
+                <%= button_to t('oroshi.order_sheets.learning.accept'), oroshi.toggle_order_sheet_rule_path(rule), class: 'btn btn-sm btn-primary' %>
+                <%= button_to t('oroshi.order_sheets.learning.refuse'), oroshi.order_sheet_rule_path(rule), method: :delete, class: 'btn btn-sm btn-outline-secondary' %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if @weeks.any? %>
+      <div class="fk-table-wrap">
+        <table class="fk-table">
+          <caption class="caption-top"><%= t('oroshi.order_sheets.learning.weekly') %></caption>
+          <thead>
+            <tr>
+              <% %w[week sheets rows corrected rate].each do |column| %>
+                <th scope="col"><%= t("oroshi.order_sheets.learning.columns.#{column}") %></th>
+              <% end %>
+            </tr>
+          </thead>
+          <tbody>
+            <% @weeks.each do |week| %>
+              <tr>
+                <td><%= l(week[:week], format: :short) %></td>
+                <td><%= week[:sheets] %></td>
+                <td><%= week[:rows] %></td>
+                <td><%= week[:corrected] %></td>
+                <td><%= number_with_precision(week[:corrected] * 100.0 / week[:rows], precision: 1) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+</section>

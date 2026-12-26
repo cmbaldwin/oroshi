@@ -120,4 +120,56 @@ class Oroshi::OrderSheetRulesControllerTest < ActionDispatch::IntegrationTest
   ensure
     Oroshi.configuration.order_sheet_scanning = true
   end
+
+  def proposal
+    scan = create(:oroshi_order_sheet_scan, :confirmed)
+    create(:oroshi_order_sheet_reading, scan: scan)
+    create(:oroshi_order_sheet_rule, :buyer_alias, origin: "learned", active: false, learned_key: "k#{scan.id}", title: "学習した別名",
+           evidence: { "proposed" => true, "scan_ids" => [ scan.id ] })
+  end
+
+  test "a proposal is asked about apart from the rules; yes turns it on, no hides it" do
+    rule = proposal
+    %w[ja en].each do |locale|
+      get oroshi_order_sheet_rules_path(locale: locale)
+      assert_response :success
+      assert_no_match(/translation.missing/i, response.body)
+    end
+    assert_select "#learning #rule-#{rule.id} a[href=?]", oroshi_order_sheet_scan_path(rule.evidence["scan_ids"].first)
+    assert_select "#learning table tbody tr", 1
+    assert_select "#rules-buyer_alias .order-sheets-rule", 0
+    get oroshi_order_sheets_path
+    assert_select ".order-sheets-action .is-warn", 1
+
+    post toggle_oroshi_order_sheet_rule_path(rule)
+    assert_equal [ true, false ], [ rule.reload.active, rule.proposed? ]
+    assert rule.evidence["enabled_at"]
+    get oroshi_order_sheet_rules_path
+    assert_select "#learning .order-sheets-rule", 0
+    assert_select "#rules-buyer_alias #rule-#{rule.id} .is-teal", 1
+    post toggle_oroshi_order_sheet_rule_path(rule)
+    assert_equal [ false, false ], [ rule.reload.active, rule.proposed? ]
+
+    refused = proposal
+    delete oroshi_order_sheet_rule_path(refused)
+    assert refused.reload.hidden_at
+    assert_not refused.active
+  end
+
+  test "employees see proposals but cannot answer them" do
+    rule = proposal
+    sign_in create(:user, :employee)
+    get oroshi_order_sheet_rules_path
+    assert_select "#learning #rule-#{rule.id}", 1
+    assert_select "#learning form", 0
+    post toggle_oroshi_order_sheet_rule_path(rule)
+    assert_not rule.reload.active
+  end
+
+  test "a rule switched off by learning says why" do
+    rule = proposal
+    rule.update_columns(evidence: { "scan_ids" => [ 0 ], "switched_off_by" => rule.evidence["scan_ids"] })
+    get oroshi_order_sheet_rules_path
+    assert_includes css_select("#rule-#{rule.id}").text, I18n.t("oroshi.order_sheets.learning.switched_off")
+  end
 end

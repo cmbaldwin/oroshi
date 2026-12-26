@@ -16,6 +16,14 @@ module Oroshi
       end.join(" / ")
     end
 
+    # Links to the sheets behind a learned rule; deleted sheets are left out.
+    def order_sheet_links(scan_ids)
+      dates = Oroshi::OrderSheetScan.where(id: scan_ids).order(:id).pluck(:id, :shipping_date)
+      safe_join(dates.map { |id, date|
+        link_to(date ? l(date, format: :short) : "##{id}", oroshi.order_sheet_scan_path(id))
+      }, t("oroshi.order_sheets.learning.comma"))
+    end
+
     def order_sheet_sections
       @order_sheet_sections ||= Oroshi::OrderSheetRule.section_labels
     end

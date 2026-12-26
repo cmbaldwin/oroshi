@@ -46,6 +46,7 @@
       <%= icon('list-check', size: 24) %>
       <strong><%= t('.rules') %></strong>
       <span><%= t('.rules_note', count: @rule_count) %></span>
+      <% if @proposal_count.positive? %><span class="fk-pill is-warn"><%= t('oroshi.order_sheets.learning.waiting', count: @proposal_count) %></span><% end %>
     <% end %>
   </div>
 

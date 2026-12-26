@@ -88,6 +88,11 @@ Oroshi::Order.suppressing_turbo_broadcasts do
       Oroshi::OrderTemplate.create!(order: order, identifier: identifier, notes: "")
     end
 end
+# Packaging (商品包装), shown in the materials tour
+{ "真空パック袋" => 12, "発泡トレー" => 18, "ラベルシール" => 4 }.each do |name, cost|
+  Oroshi::Packaging.find_or_create_by!(name: name) { |packaging| packaging.cost = cost }
+end
+
 puts "✓ #{created} orders added (#{Oroshi::Order.non_template.count} total), #{Oroshi::OrderTemplate.count} templates"
 
 %w[値引き 振込手数料 相殺 返品 その他].each do |name|

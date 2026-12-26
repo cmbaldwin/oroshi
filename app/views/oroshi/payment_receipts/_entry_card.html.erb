@@ -4,7 +4,7 @@
      data-controller="oroshi--payment-receipts--dashboard"
      data-oroshi--payment-receipts--dashboard-outstanding-orders-url-value="<%= outstanding_payment_orders_oroshi_buyer_path('__BUYER_ID__') %>">
     <div class="fk-card-header <%= 'bg-info text-white' if @payment_receipt.persisted? %>">
-        <h5 class="mb-0 d-flex justify-content-between align-middle align-items-center">
+        <h5 class="mb-0 d-flex gap-3 justify-content-between align-middle align-items-center">
             <div class="me-auto d-flex align-middle align-items-center <%= 'd-none' unless buyer %>"
                  data-oroshi--payment-receipts--dashboard-target="paymentReceiptBuyerHeader">
                 <%= render 'oroshi/shared/color_circle', color: buyer&.color %>

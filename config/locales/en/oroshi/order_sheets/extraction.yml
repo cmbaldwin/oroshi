@@ -1,0 +1,28 @@
+en:
+  oroshi:
+    order_sheets:
+      errors:
+        not_configured: "No API key is set up for reading sheets."
+        no_layout: "There is no active layout. Publish a layout, then read the sheet."
+        invalid_key: "The API key is not valid. Check the settings."
+        rejected: "The reading service did not accept this request."
+        rate_limited: "The reading service's usage limit was reached. Please try again later."
+        unavailable: "The reading service is temporarily unavailable. Please try again later."
+        timeout: "Reading took too long and was stopped."
+        network: "Could not connect to the reading service."
+        blocked: "The reading service refused to read this sheet."
+        truncated: "The result was cut off before the end."
+        bad_response: "The result could not be understood."
+        no_items: "No handwritten orders were found. You can add rows by hand."
+        file_missing: "The uploaded file could not be found."
+        unexpected: "Something went wrong while reading."
+        empty: "The file is empty."
+        too_large: "The file is too large (14 MB at most)."
+        heic: "HEIC files are not supported. Please convert to JPEG."
+        unsupported_type: "Choose a PDF, JPEG, PNG or WebP file."
+        unreadable_pdf: "The PDF could not be opened."
+        encrypted_pdf: "Password-protected PDFs cannot be read."
+        multi_page: "Choose a PDF with one page."
+        unreadable_image: "The image could not be opened."
+        image_too_large: "The image is too large (12,000 pixels per side at most)."
+        too_many_files: "You can upload 10 files at a time."

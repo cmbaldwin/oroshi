@@ -15,6 +15,7 @@ module Oroshi
         "shipping_slips" => { paper: :a4, orientation: :portrait },
         "invoice" => { paper: :a4, orientation: :portrait },
         "supply_check" => { paper: :a4, orientation: :portrait },
+        "order_sheet" => { paper: :a4, orientation: :landscape },
         # Orders dashboard documents (Oroshi::Documents::Dashboard)
         "supply_volumes" => { paper: :a4, orientation: :portrait },
         "production_manufacture" => { paper: :b4, orientation: :landscape },

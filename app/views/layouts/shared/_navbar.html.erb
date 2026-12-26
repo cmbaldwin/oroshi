@@ -19,6 +19,9 @@
             <li><%= link_to t('layouts.application.navbar.supplies'), oroshi.supplies_path, class: "nav-link" %></li>
             <li class="nav-item"><%= link_to t('layouts.application.navbar.orders'), oroshi.orders_path, class: "nav-link" %></li>
             <li class="nav-item"><%= link_to t('layouts.application.navbar.order_search'), oroshi.search_orders_path, class: "nav-link" %></li>
+            <% if Oroshi::OrderSheetScanPolicy.new(current_user, Oroshi::OrderSheetScan).index? %>
+            <li class="nav-item"><%= link_to t('oroshi.order_sheets.nav'), oroshi.order_sheets_path, class: "nav-link" %></li>
+            <% end %>
             <% if current_user.vip? || current_user.admin? %>
             <li><%= link_to t('layouts.application.navbar.payments'), oroshi.payment_receipts_path, class: "nav-link" %></li>
             <% end %>

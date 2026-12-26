@@ -1,0 +1,83 @@
+en:
+  activerecord:
+    models:
+      oroshi/order_sheet_layout: "Order sheet layout"
+      oroshi/order_sheet_scan: "Scanned sheet"
+      oroshi/order_sheet_scan_item: "Scanned row"
+      oroshi/order_sheet_rule: "Reading rule"
+    attributes:
+      oroshi/order_sheet_layout:
+        version: "Version"
+        name: "Name"
+        grid: "Grid"
+        active: "Active"
+      oroshi/order_sheet_scan:
+        file: "File"
+        status: "Status"
+        shipping_date: "Shipping date"
+        date_source: "Date source"
+      oroshi/order_sheet_scan_item:
+        cell: "Cell"
+        buyer: "Buyer"
+        buyer_label: "Written buyer"
+        variant_label: "Written variation"
+        product_variation: "Product variation"
+        quantity: "Quantity"
+        pack_size: "Pack size"
+        raw_handwriting: "Handwriting"
+        review_note: "Review note"
+        confidence: "Confidence"
+        order_overrides: "Order settings"
+      oroshi/order_sheet_rule:
+        category: "Type"
+        title: "Title"
+        instruction: "Instruction"
+        metadata: "Conditions"
+        priority: "Priority"
+        origin: "Origin"
+        learned_key: "Learned key"
+        active: "Active"
+    errors:
+      models:
+        oroshi/order_sheet_layout:
+          attributes:
+            grid:
+              locked: "cannot be changed because this layout is active or was used by a scan. Copy it to a new version instead."
+        oroshi/order_sheet_rule:
+          attributes:
+            metadata:
+              aliases_missing: "need at least one alias."
+              buyer_missing: "need a buyer."
+              condition_missing: "need at least one condition."
+              product_variation_missing: "need a product variation."
+  oroshi:
+    order_sheets:
+      nav: "Order sheets"
+      status:
+        pending: "Waiting"
+        processing: "Reading"
+        ready_for_review: "To review"
+        confirmed: "Confirmed"
+        failed: "Failed"
+      index:
+        title: "Order sheets"
+        subtitle: "Print order sheets, then scan the handwritten ones to create orders."
+        scanning_unavailable: "Scanning is not available here. Layouts and printing still work."
+        to_review: "To review"
+        failed: "Failed"
+        active_layout: "Active layout"
+        no_layout: "None"
+        upload: "Scan a sheet"
+        upload_note: "Upload a PDF or photo"
+        print: "Print order sheet"
+        print_note: "Open the active layout as a PDF"
+        layouts: "Layouts"
+        layouts_note: "Edit the grid of the order sheet"
+        rules: "Reading rules"
+        rules_note:
+          one: "%{count} rule in effect"
+          other: "%{count} rules in effect"
+        recent: "Recent sheets"
+        all_scans: "Show all"
+        empty: "No sheets yet."
+        no_date: "No date"

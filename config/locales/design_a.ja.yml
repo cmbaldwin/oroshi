@@ -1,0 +1,8 @@
+ja:
+  layouts:
+    application:
+      navbar:
+        text_size:
+          label: 文字サイズ
+          smaller: 文字を小さく
+          larger: 文字を大きく

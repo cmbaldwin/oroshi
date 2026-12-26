@@ -1,0 +1,16 @@
+// Loaded before Bootstrap: feeds our palette into its $theme-colors.
+@use "palette";
+
+$white: palette.$white;
+
+$theme-colors: (
+  "primary": palette.$blue-600,
+  "secondary": palette.$slate-600,
+  "success": palette.$emerald-600,
+  "info": palette.$cyan-600,
+  "warning": palette.$amber-600,
+  "danger": palette.$red-600,
+  "light": palette.$slate-100,
+  "dark": palette.$slate-900,
+  "yellow": palette.$butter,
+);

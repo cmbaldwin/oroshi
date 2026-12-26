@@ -5,7 +5,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  background: linear-gradient(135deg, var(--fk-accent) 0%, var(--fk-accent-hover) 100%);
 }
 
 .onboarding-header {
@@ -57,7 +57,7 @@
 
 // Onboarding Modal Styles (for checklist overlay - DEPRECATED, modal removed)
 .onboarding-modal-content {
-  background: linear-gradient(135deg, $primary 0%, $secondary 100%);
+  background: linear-gradient(135deg, var(--fk-accent) 0%, var(--fk-accent-hover) 100%);
   min-height: 80vh;
   border: none;
   border-radius: 1rem;

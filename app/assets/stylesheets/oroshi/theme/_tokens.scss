@@ -1,0 +1,49 @@
+@use "palette";
+
+// What each color is *for*. Raw shades live in _palette.scss; the rest of the
+// app reads these roles, so most recoloring is a one-line change here.
+// (Bootstrap's own colors are set in _bootstrap_overrides.scss.)
+
+:root {
+  // Text
+  --fk-ink: #{palette.$slate-900};
+  --fk-ink-soft: #{palette.$slate-700};
+  --fk-muted: #{palette.$slate-500};
+  --fk-faint: #{palette.$slate-400};
+
+  // Surfaces
+  --fk-surface: #{palette.$white};
+  --fk-subtle: #{palette.$slate-50};
+  --fk-mist: #{palette.$slate-100};          // page background
+  --fk-border: #{palette.$slate-200};
+  --fk-border-strong: #{palette.$slate-300};
+  --fk-navbar-bg: #{palette.$aqua-50};
+  --fk-navbar-border: #{palette.$aqua-150};
+
+  // Accent
+  --fk-accent: #{palette.$blue-600};
+  --fk-accent-hover: #{palette.$blue-700};
+  --fk-accent-border: #{palette.$blue-300};
+  --fk-on-accent: #{palette.$white};
+  --fk-accent-soft: #{palette.$blue-50};
+  --fk-ochre: #{palette.$amber-600};
+  --fk-ochre-soft: #{palette.$amber-50};
+
+  // Status
+  --fk-success: #{palette.$emerald-600};
+  --fk-success-soft: #{palette.$emerald-50};
+  --fk-warning: #{palette.$amber-700};
+  --fk-warning-soft: #{palette.$amber-50};
+  --fk-danger: #{palette.$red-600};
+  --fk-danger-soft: #{palette.$red-50};
+
+  // Shape
+  --fk-radius-sm: 8px;
+  --fk-radius: 12px;
+  --fk-radius-lg: 14px;
+  --fk-shadow-sm: 0 1px 2px #{rgba(palette.$slate-900, 0.04)};
+  --fk-shadow: 0 1px 3px #{rgba(palette.$slate-900, 0.05)};
+  --fk-shadow-hover: 0 4px 12px #{rgba(palette.$slate-900, 0.08)};
+
+  --fk-font: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

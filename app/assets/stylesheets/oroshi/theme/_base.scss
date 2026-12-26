@@ -1,0 +1,22 @@
+// Site-wide element defaults. Loaded before Bootstrap, so Bootstrap wins ties.
+@use "palette";
+
+.bg-white {
+  background-color: palette.$white;
+}
+
+.dark_link {
+  color: palette.$blackcoral;
+}
+.light_link:hover,
+.dark_link:hover {
+  color: palette.$ochre;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: underline !important;
+}

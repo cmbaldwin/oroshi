@@ -25,7 +25,7 @@ svg.bi {
 /* Turbo Loading Bar */
 .turbo-progress-bar {
   height: 6px;
-  background-color: #caed09;
+  background-color: var(--fk-accent);
 }
 
 .picker-switch table {
@@ -35,16 +35,6 @@ svg.bi {
 
 .timepicker-picker {
   text-align: center;
-}
-
-/* Standards */
-/* Japanese font standards info: https://stackoverflow.com/a/69312090/6759431 */
-
-body {
-  background-color: white;
-  font-family:
-    "メイリオ", "Hiragino Kaku Gothic Pro", Meiryo, "ヒラギノ角ゴ Pro W3",
-    "MS PGothic", "MS UI Gothic", Helvetica, Arial, sans-serif;
 }
 
 #index .card-columns {
@@ -139,24 +129,13 @@ dialog[data-oroshi--orders--order-dialog-target="dialog"] {
   &.order-modal,
   &.supply-modal {
     max-width: 1000px; /* modal-lg */
-    border: 2px solid #4ecdc4; /* Primary brand color - greenish-cyan */
-    border-radius: 0.75rem;
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-lg);
 
     .modal-header {
-      background: linear-gradient(135deg, #4ecdc4 0%, #6ba3d4 100%);
-      color: white;
-      border-top-left-radius: calc(0.75rem - 2px);
-      border-top-right-radius: calc(0.75rem - 2px);
+      background: var(--fk-subtle);
+      border-bottom: 1px solid var(--fk-border);
       padding: 1rem 1.5rem;
-
-      .btn-close {
-        filter: brightness(0) invert(1);
-        opacity: 0.8;
-
-        &:hover {
-          opacity: 1;
-        }
-      }
     }
 
     .modal-body {
@@ -164,9 +143,7 @@ dialog[data-oroshi--orders--order-dialog-target="dialog"] {
     }
 
     .modal-footer {
-      border-bottom-left-radius: calc(0.75rem - 2px);
-      border-bottom-right-radius: calc(0.75rem - 2px);
-      background-color: #f8f9fa;
+      background-color: var(--fk-subtle);
       padding: 1rem 1.5rem;
     }
   }
@@ -257,13 +234,13 @@ body:has(dialog[data-oroshi--orders--order-dialog-target="dialog"][open]) {
   font-size: 1.75rem;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: #333;
+  color: var(--fk-ink);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .oroshi-brand:hover {
-  color: #e67e22;
+  color: var(--fk-ochre);
 }
 
 @media (max-width: 991.98px) {
@@ -304,16 +281,16 @@ body:has(dialog[data-oroshi--orders--order-dialog-target="dialog"][open]) {
 }
 
 .even {
-  background-color: $white;
-  border: 1px solid $silver;
+  background-color: var(--fk-surface);
+  border: 1px solid var(--fk-border);
 }
 
 .odd {
-  background-color: $silver;
+  background-color: var(--fk-mist);
 }
 
 .rowhead {
-  background-color: $silver;
+  background-color: var(--fk-mist);
 }
 
 /* Input styling */
@@ -422,17 +399,17 @@ input[type="number"]::-webkit-outer-spin-button {
   .current {
     font-style: normal;
     font-weight: bold;
-    color: $terra;
+    color: var(--fk-accent);
   }
   a {
     border: 1px solid #dddddd;
-    color: $terra;
+    color: var(--fk-accent);
     text-decoration: none;
   }
   a:hover,
   a:focus {
-    border-color: $blackcoral;
-    background: $blackcoral;
+    border-color: var(--fk-accent);
+    background: var(--fk-accent);
     color: white;
   }
   .page_info {
@@ -494,7 +471,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .tippy_tab .nav-link.active {
-  color: $dark !important;
+  color: var(--fk-ink) !important;
 }
 
 #notifications {

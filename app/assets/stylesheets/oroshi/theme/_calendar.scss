@@ -1,0 +1,175 @@
+// Every FullCalendar (class="fullCalendar"). Feeds pick a look with className,
+// never colors:
+//
+//   (default)     soft blue bar
+//   .cal-count    number of orders; .is-new when it includes undated orders
+//   .cal-money    amount for the day; wraps on phones instead of truncating
+//   .cal-am       morning session
+//   .cal-invoice  date span covered by an invoice
+//   .cal-supply   one supply line on the supply calendar
+//   .cal-supplied background: day has supplies
+//   .cal-holiday  background: national holiday
+@use "palette";
+
+.fullCalendar {
+  --fc-border-color: var(--fk-border);
+  --fc-today-bg-color: transparent;
+  --fc-highlight-color: var(--fk-accent-soft);
+  --fc-bg-event-opacity: 1;
+  --fc-event-bg-color: var(--fk-accent-soft);
+  --fc-event-border-color: transparent;
+  --fc-event-text-color: var(--fk-accent-hover);
+
+  font-variant-numeric: tabular-nums;
+
+  // Keeps a modal from jumping open while its calendar is still being drawn.
+  &:empty { min-height: 24rem; }
+
+  // ── Toolbar ──
+  .fc-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .fc-toolbar-chunk { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .fc-toolbar-title { font-size: 1.1rem; font-weight: 700; }
+
+  .fc-toolbar .btn {
+    margin: 0;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.85rem;
+    background: var(--fk-surface);
+    border-color: var(--fk-border);
+    color: var(--fk-ink-soft);
+
+    &:hover, &:focus { background: var(--fk-accent-soft); color: var(--fk-accent-hover); }
+  }
+
+  // Month arrows: same segmented control as .fk-action-group
+  .fc-toolbar .btn-group {
+    gap: 2px;
+    padding: 2px;
+    background: var(--fk-subtle);
+    border: 1px solid var(--fk-border);
+    border-radius: 10px;
+
+    > .btn {
+      padding: 0.25rem 0.55rem;
+      background: transparent;
+      border: none;
+      border-radius: var(--fk-radius-sm);
+      &:hover, &:focus { background: var(--fk-accent-soft); }
+    }
+  }
+
+  // ── Grid: rounded outline, light inner lines ──
+  .fc-scrollgrid {
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    background: var(--fk-surface);
+  }
+  .fc-scrollgrid > * > tr > * { border-width: 0; }
+  .fc-scrollgrid th, .fc-scrollgrid td { border-color: var(--fk-border); }
+  .fc-daygrid-day { border-width: 1px 0 0 1px; &:first-child { border-left-width: 0; } }
+
+  .fc-col-header-cell {
+    border-width: 0;
+    background: var(--fk-subtle);
+    color: var(--fk-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .fc-col-header-cell-cushion, .fc-daygrid-day-number { color: inherit; text-decoration: none !important; }
+
+  // ── Days ──
+  .fc-daygrid-day-frame { cursor: pointer; transition: background-color 0.12s ease; }
+  .fc-daygrid-day:hover .fc-daygrid-day-frame { background: var(--fk-subtle); }
+  .fc-daygrid-day-number {
+    margin: 2px;
+    padding: 0.05rem 0.35rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--fk-ink-soft);
+  }
+  .fc-day-today .fc-daygrid-day-number {
+    background: var(--fk-accent);
+    color: var(--fk-on-accent);
+    font-weight: 700;
+  }
+  .fc-daygrid-day.fc-selected-day {
+    background: var(--fk-accent-soft);
+    box-shadow: inset 0 0 0 2px var(--fk-accent);
+
+    .fc-daygrid-day-frame { background: transparent; }
+  }
+
+  // ── Events ──
+  .fc-daygrid-event { border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+  .fc-h-event .fc-event-main { overflow: hidden; }
+  .fc-event-title-container { min-width: 0; }
+  .fc-daygrid-event .fc-event-title {
+    display: block;
+    padding: 0.1rem 0.35rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .fc-daygrid-more-link { font-size: 0.72rem; font-weight: 600; color: var(--fk-muted); }
+
+  // "◯件を表示" popup
+  .fc-popover { border-color: var(--fk-border); border-radius: var(--fk-radius); box-shadow: var(--fk-shadow-hover); overflow: hidden; }
+  .fc-popover-header { background: var(--fk-subtle); border-bottom: 1px solid var(--fk-border); font-size: 0.85rem; font-weight: 700; }
+
+  .cal-count.is-new {
+    --fc-event-bg-color: var(--fk-ochre-soft);
+    --fc-event-border-color: #{palette.$amber-200};
+    --fc-event-text-color: var(--fk-warning);
+  }
+  .cal-am {
+    --fc-event-bg-color: #{palette.$sky-50};
+    --fc-event-border-color: #{palette.$sky-200};
+    --fc-event-text-color: #{palette.$sky-700};
+  }
+  .cal-invoice {
+    --fc-event-bg-color: #{palette.$indigo-100}; // stands out from the green .cal-supplied days
+    --fc-event-border-color: #{palette.$indigo-200};
+    --fc-event-text-color: #{palette.$indigo-800};
+  }
+
+  .cal-supply {
+    --fc-event-bg-color: var(--fk-surface);
+    --fc-event-border-color: var(--fk-border);
+    --fc-event-text-color: var(--fk-ink-soft);
+  }
+
+  // ── Background markers ──
+  .fc-bg-event { mix-blend-mode: multiply; } // tint the day without hiding its number
+  .cal-supplied { background: var(--fk-success-soft); }
+  .cal-holiday { background: palette.$rose-100; }
+  .fc-bg-event .fc-event-title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0.1rem 0.2rem;
+    font-size: 0.68rem;
+    font-style: normal;
+    text-align: center;
+    color: palette.$rose-800;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .fullCalendar {
+    .fc-daygrid-day-number { padding: 0 0.25rem; font-size: 0.72rem; }
+    .fc-daygrid-event { font-size: 0.65rem; }
+    .fc-daygrid-event .fc-event-title { padding: 0.1rem; }
+    .fc-daygrid-more-link { font-size: 0.65rem; }
+    .cal-money .fc-event-title { font-size: 0.6rem; white-space: normal; word-break: break-all; }
+  }
+}

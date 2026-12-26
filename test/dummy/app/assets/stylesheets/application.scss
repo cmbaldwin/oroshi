@@ -1,1 +1,3 @@
-// Dummy app stylesheets - uses engine assets
+// The dummy app compiles the engine stylesheet like a host does (bin/rails test runs
+// dartsass:build), so system tests render styled. The output is not committed.
+@import "oroshi/engine";

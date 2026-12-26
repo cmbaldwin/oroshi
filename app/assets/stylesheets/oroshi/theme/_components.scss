@@ -1,0 +1,491 @@
+@use "palette";
+
+// Shared components.
+// Use these on every screen before writing a new class.
+//
+//   .fk-page            page wrapper (max width, font, ink color); .is-narrow for one form
+//   .fk-header-card     title row: <h1 class="fk-title"> + .fk-subtitle + actions
+//   .fk-kpi-grid > .fk-kpi-card (.kpi-label / .kpi-value / .kpi-sub)
+//   .fk-list > .fk-row-card (accent: .is-teal .is-ochre .is-success .is-danger)
+//   .fk-pill (.is-teal .is-ochre .is-success .is-warn .is-danger .is-muted)
+//   .fk-chip            small metric chip, <strong> for the value
+//   .fk-action-group > .fk-icon-btn (.is-edit .is-danger .has-count)
+//   .fk-tabs            segmented tabs around .nav-link; scrolls sideways if too wide
+//   .fk-day-header      <h2> of a day's list, with an action group at the right
+//   .fk-upload          file field + submit button; wraps on phones
+//   .fk-card            plain panel; .fk-card-header (+ .fk-card-note) / .fk-card-body
+//   .fk-counts          product counts (.fk-count tiles)
+//   .fk-section-title   small heading inside a card
+//   .fk-meter           label, bar and number on one line
+//   .fk-chart-grid      cards holding charts, as many per row as fit
+//   .fk-form-column     centered column for one small form; .fk-form spaces simple_form fields
+//   .fk-dialog          small native <dialog>, e.g. a choice inside a modal
+//   .fk-table           tidy table inside .fk-card; .fk-cell-wide / .fk-cell-url for long text
+//   .fk-empty           empty state
+
+html {
+  font-size: var(--fk-font-scale, 100%);
+  min-height: 100%;
+  background: var(--fk-mist);
+}
+
+body {
+  font-family: var(--fk-font);
+  color: var(--fk-ink);
+  background: transparent;
+}
+
+a { color: var(--fk-accent); }
+a:hover { color: var(--fk-accent-hover); }
+
+.fk-page {
+  font-family: var(--fk-font);
+  color: var(--fk-ink);
+  max-width: 1200px;
+
+  &.is-narrow { max-width: 760px; }
+}
+
+.fk-header-card {
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius-lg);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--fk-shadow);
+  margin-bottom: 1rem;
+}
+
+.fk-header-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  .fk-title { font-size: 1.25rem; font-weight: 700; margin: 0; letter-spacing: 0.01em; }
+  .fk-subtitle { font-size: 0.8rem; color: var(--fk-muted); margin: 0.15rem 0 0; }
+}
+
+.fk-tabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  background: var(--fk-subtle);
+  border: 1px solid var(--fk-border);
+  border-radius: 10px;
+
+  .nav-link {
+    border: none;
+    white-space: nowrap;
+    border-radius: var(--fk-radius-sm);
+    color: var(--fk-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+
+    &:hover { background: palette.$slate-200; color: var(--fk-ink); }
+    &.active { background: var(--fk-surface); color: var(--fk-accent); box-shadow: var(--fk-shadow-sm); }
+  }
+}
+
+.fk-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+
+  h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+}
+
+.fk-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+
+  input[type="file"] { min-width: 0; max-width: 100%; }
+  .btn { flex-shrink: 0; }
+}
+
+.fk-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.fk-kpi-card {
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius);
+  padding: 0.85rem 1rem;
+  box-shadow: var(--fk-shadow-sm);
+
+  .kpi-label { font-size: 0.74rem; font-weight: 600; color: var(--fk-muted); margin-bottom: 0.25rem; }
+  .kpi-value { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .kpi-sub { font-size: 0.72rem; color: var(--fk-faint); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
+}
+
+.fk-list { display: flex; flex-direction: column; gap: 0.55rem; }
+
+.fk-row-card {
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border);
+  border-left: 4px solid var(--fk-border-strong);
+  border-radius: var(--fk-radius);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--fk-shadow-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+
+  &:hover { transform: translateY(-1px); box-shadow: var(--fk-shadow-hover); }
+  &.is-teal { border-left-color: var(--fk-accent); }
+  &.is-ochre { border-left-color: var(--fk-ochre); }
+  &.is-success { border-left-color: var(--fk-success); }
+  &.is-danger { border-left-color: var(--fk-danger); }
+  &.is-muted { opacity: 0.7; }
+}
+
+.fk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--fk-subtle);
+  color: var(--fk-muted);
+  border: 1px solid var(--fk-border);
+
+  &.is-teal { background: var(--fk-accent-soft); color: var(--fk-accent-hover); border-color: palette.$blue-200; }
+  &.is-ochre { background: var(--fk-ochre-soft); color: palette.$rust-700; border-color: palette.$rust-200; }
+  &.is-success { background: var(--fk-success-soft); color: var(--fk-success); border-color: palette.$leaf-200; }
+  &.is-warn { background: var(--fk-warning-soft); color: var(--fk-warning); border-color: palette.$apricot-200; }
+  &.is-danger { background: var(--fk-danger-soft); color: var(--fk-danger); border-color: palette.$blush-200; }
+}
+
+.fk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--fk-radius-sm);
+  background: var(--fk-subtle);
+  border: 1px solid var(--fk-border);
+  font-size: 0.75rem;
+  color: var(--fk-muted);
+  font-variant-numeric: tabular-nums;
+
+  strong { color: var(--fk-ink); font-weight: 600; }
+}
+
+.fk-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--fk-subtle);
+  border: 1px solid var(--fk-border);
+  border-radius: 10px;
+  padding: 0.2rem;
+
+  form { display: inline-flex; margin: 0; }
+}
+
+.fk-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--fk-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--fk-muted);
+  padding: 0;
+  text-decoration: none !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+
+  &:hover { background: var(--fk-accent-soft); color: var(--fk-accent-hover); }
+  &.is-edit:hover { background: var(--fk-success-soft); color: var(--fk-success); }
+  &.has-count { width: auto; gap: 0.25rem; padding: 0 0.4rem; .badge { font-size: 0.65rem; border-radius: 999px; } }
+  &:focus-visible, &:focus-within { outline: 2px solid var(--fk-accent); outline-offset: -2px; }
+  &.is-danger { color: var(--fk-faint); }
+  &.is-danger:hover { background: var(--fk-danger-soft); color: var(--fk-danger); }
+}
+
+.fk-card {
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius);
+  box-shadow: var(--fk-shadow);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.fk-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--fk-subtle);
+  border-bottom: 1px solid var(--fk-border);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.fk-card-note { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--fk-muted); font-weight: 500; font-size: 0.8rem; }
+.fk-card-body { padding: 1rem; }
+
+.fk-counts { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 0.75rem 1rem; }
+
+.fk-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 5.5rem;
+  text-align: center;
+
+  .fk-count-label { font-weight: 500; small { display: block; color: var(--fk-muted); font-size: 0.75rem; } }
+  .fk-count-value {
+    padding: 0.25rem 0.6rem;
+    border-radius: 7px;
+    background: var(--fk-accent);
+    color: var(--fk-on-accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.fk-section-title { font-size: 0.95rem; font-weight: 600; padding-bottom: 0.3rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--fk-border); }
+
+.fk-meter {
+  display: grid;
+  grid-template-columns: 7rem 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+
+  > :last-child { text-align: right; color: var(--fk-muted); font-variant-numeric: tabular-nums; }
+}
+
+.fk-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem; > * { min-width: 0; margin: 0; } }
+
+.fk-form-column { max-width: 30rem; margin-inline: auto; }
+
+.fk-form {
+  .form-group { margin-bottom: 1rem; }
+  .form-group > label { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .required { color: inherit; abbr { color: var(--fk-danger); text-decoration: none; margin-left: 0.2rem; } }
+  .form-group-invalid .invalid-feedback { display: block; }
+}
+
+.fk-dialog {
+  width: min(22rem, 90vw);
+  padding: 1rem;
+  background: var(--fk-surface);
+  color: inherit;
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius-lg);
+  box-shadow: var(--fk-shadow-hover);
+}
+
+.fk-table {
+  width: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    background: var(--fk-subtle);
+    color: var(--fk-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--fk-border);
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--fk-border); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--fk-subtle); }
+  .fk-cell-wide { min-width: 13rem; }
+  .fk-cell-url { max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.fk-empty {
+  text-align: center;
+  color: var(--fk-muted);
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--fk-border-strong);
+  border-radius: var(--fk-radius);
+  background: var(--fk-surface);
+}
+
+
+// Buttons — one style app-wide.
+.btn {
+  border-radius: var(--fk-radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+
+  &:focus-visible { box-shadow: 0 0 0 3px rgba(palette.$blue-600, 0.25); }
+}
+
+.btn-sm { border-radius: 7px; }
+
+.btn-primary {
+  background-color: var(--fk-accent); border-color: var(--fk-accent); color: var(--fk-on-accent);
+  &:hover, &:focus { background-color: var(--fk-accent-hover); border-color: var(--fk-accent-hover); color: var(--fk-on-accent); }
+}
+
+.btn-secondary, .btn-info {
+  background-color: palette.$slate-500; border-color: palette.$slate-500; color: var(--fk-on-accent);
+  &:hover, &:focus { background-color: palette.$slate-600; border-color: palette.$slate-600; color: var(--fk-on-accent); }
+}
+
+.btn-light {
+  background-color: var(--fk-surface); border-color: var(--fk-border-strong); color: var(--fk-ink-soft);
+  &:hover, &:focus { background-color: var(--fk-subtle); color: var(--fk-ink); }
+}
+
+.btn-outline-primary {
+  color: var(--fk-accent-hover); border-color: var(--fk-accent-border); background-color: var(--fk-surface);
+  &:hover, &:focus, &.active { background-color: var(--fk-accent); border-color: var(--fk-accent); color: var(--fk-on-accent); }
+}
+
+.btn-outline-secondary, .btn-outline-info, .btn-outline-dark, .btn-outline-light {
+  color: var(--fk-ink-soft); border-color: var(--fk-border-strong); background-color: var(--fk-surface);
+  &:hover, &:focus, &.active { background-color: palette.$slate-700; border-color: palette.$slate-700; color: var(--fk-on-accent); }
+}
+
+.btn-outline-success {
+  color: palette.$emerald-700; border-color: palette.$emerald-200; background-color: var(--fk-surface);
+  &:hover, &:focus, &.active { background-color: var(--fk-success); border-color: var(--fk-success); color: var(--fk-on-accent); }
+}
+
+.btn-outline-warning {
+  color: palette.$amber-700; border-color: palette.$amber-200; background-color: var(--fk-surface);
+  &:hover, &:focus, &.active { background-color: palette.$amber-600; border-color: palette.$amber-600; color: var(--fk-on-accent); }
+}
+
+.btn-outline-danger {
+  color: palette.$red-700; border-color: palette.$red-200; background-color: var(--fk-surface);
+  &:hover, &:focus, &.active { background-color: var(--fk-danger); border-color: var(--fk-danger); color: var(--fk-on-accent); }
+}
+
+.btn-warning { color: var(--fk-on-accent); &:hover, &:focus { color: var(--fk-on-accent); } }
+
+// Oroshi supply entry: computed subtotal cells (bg-secondary / bg-primary
+// input-group-text) — readable light chips instead of dark-on-dark.
+.input-group-text.bg-secondary {
+  background: var(--fk-mist) !important;
+  color: var(--fk-ink) !important;
+  border-color: var(--fk-border);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.input-group-text.bg-primary,
+.input-group-text.bg-info {
+  background: var(--fk-accent-soft) !important;
+  color: var(--fk-accent-hover) !important;
+  border-color: palette.$blue-200;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.subtotal-column .badge.bg-info { background: var(--fk-accent) !important; color: var(--fk-on-accent); }
+// Supplier number badges were black text on the old light-grey secondary.
+.badge.bg-secondary.text-black { background: var(--fk-mist) !important; color: var(--fk-ink) !important; border: 1px solid var(--fk-border); }
+
+// ── Site-wide button groups: light segmented style ───────────────────────
+.btn-group:not(.fk-text-size):has(> .btn-info, > .btn-secondary, > .btn-dark, > form > .btn-info, > span.btn-info) {
+  background: var(--fk-surface);
+  border: 1px solid var(--fk-border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+  box-shadow: var(--fk-shadow-sm);
+
+  > .btn, > form > .btn, > span.btn {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 7px !important;
+    color: palette.$slate-600 !important;
+    box-shadow: none !important;
+
+    &:hover, &:focus-visible { background: var(--fk-accent-soft) !important; color: var(--fk-accent-hover) !important; }
+    .text-white, .text-light { color: inherit !important; }
+  }
+}
+
+// Number + order-id pairs keep a quiet two-tone pill.
+.btn-group-sm:has(> .btn-outline-primary + .btn-primary) {
+  > .btn-outline-primary { background: var(--fk-surface); color: var(--fk-muted); border-color: var(--fk-border-strong); }
+  > .btn-primary { background: var(--fk-accent-soft); color: var(--fk-accent-hover); border-color: palette.$blue-200; font-weight: 600; }
+}
+
+// ── File inputs (CSV uploads etc.) ───────────────────────────────────────
+input[type="file"] {
+  font-size: 0.8rem;
+  color: var(--fk-muted);
+  max-width: 16rem;
+
+  &::file-selector-button {
+    margin-right: 0.5rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--fk-border-strong);
+    border-radius: 8px;
+    background: var(--fk-surface);
+    color: var(--fk-ink-soft);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 120ms;
+  }
+  &:hover::file-selector-button { background: var(--fk-accent-soft); border-color: var(--fk-accent-border); color: var(--fk-accent-hover); }
+}
+
+// btn-info (the generic "tool" button): light outline.
+.btn-info {
+  --bs-btn-bg: var(--fk-surface);
+  --bs-btn-color: var(--fk-ink-soft);
+  --bs-btn-border-color: var(--fk-border-strong);
+  --bs-btn-hover-bg: var(--fk-accent-soft);
+  --bs-btn-hover-color: var(--fk-accent-hover);
+  --bs-btn-hover-border-color: #{palette.$blue-300};
+  --bs-btn-active-bg: #{palette.$blue-100};
+  --bs-btn-active-color: var(--fk-accent-hover);
+  --bs-btn-active-border-color: #{palette.$blue-300};
+  .text-white, .text-light { color: inherit !important; }
+}
+
+// Some pages nest a real button inside a tooltip wrapper (span.btn > a.btn,
+// form.btn > input): the inner one must not draw a second box.
+.btn > .btn, .btn > form > .btn, span.btn > form .btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  padding: 0.3rem 0.55rem;
+}
+.btn-group > span.btn.p-0 { display: inline-flex; align-items: center; }
+form.btn.p-0 { border: none; background: transparent; gap: 0.25rem; }
+// …except a form's own submit button (e.g. CSV upload), which keeps its outline.
+form.btn > input[type="submit"].btn {
+  background: var(--fk-surface) !important;
+  border: 1px solid var(--fk-border-strong) !important;
+  color: var(--fk-ink-soft) !important;
+  &:hover { background: var(--fk-accent-soft) !important; color: var(--fk-accent-hover) !important; }
+}

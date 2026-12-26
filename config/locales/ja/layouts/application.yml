@@ -3,8 +3,6 @@ ja:
     application:
       title: "Oroshi"
       description: "Oroshi Management System"
-      meta:
-        title: "船曳商店"
       navbar:
         toggle: "トグルナビ"
         brand: "OROSHI"

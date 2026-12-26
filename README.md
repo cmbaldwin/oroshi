@@ -90,6 +90,16 @@ bin/rails db:seed
 bin/rails server
 ```
 
+### ホストアプリのスタイルシート
+
+エンジンのスタイルは入口が 1 つです。独自の `app/assets/stylesheets/application.scss` を持つホストは、次の 1 行で読み込んでください（`bootstrap` gem と `dartsass-rails` が必要）。独自ルールはこの後ろに書きます。
+
+```scss
+@import "oroshi/engine";
+```
+
+独自の `application.scss` がないホストは、ビルド済みの `application.css` がそのまま使われます。
+
 ## インストール詳細
 
 ### インストールジェネレータの動作内容
@@ -590,7 +600,7 @@ Oroshi は名前空間分離を持つ Rails エンジンアーキテクチャを
 ### フロントエンドスタイリング
 
 - **Bootstrap 5**: プライマリ UI フレームワーク
-- **カスタムテーマ**: `app/assets/stylesheets/funabiki.scss` で定義された Oroshi ブランドカラー
+- **デザインシステム**: `app/assets/stylesheets/oroshi/theme/`（色は `_palette.scss` のみ、役割トークンは `_tokens.scss`、共通部品は `fk-*` クラス）
 - **コンポーネント標準**: [docs/BOOTSTRAP_COMPONENTS.md](docs/BOOTSTRAP_COMPONENTS.md) 参照
 
 **重要**: すべてのスタイリングは Bootstrap 5 ユーティリティクラスまたはアプリケーションスタイルシートを使用する必要があります。インラインスタイル（`style="..."`）は**厳格に禁止**されています。

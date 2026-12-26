@@ -78,3 +78,6 @@ tmp/local_secret.txt
 test/dummy/log/
 test/dummy/tmp/
 .playwright-mcp/
+
+# Compiled by the dummy app during tests (see test/dummy/app/assets/stylesheets)
+/test/dummy/app/assets/builds/

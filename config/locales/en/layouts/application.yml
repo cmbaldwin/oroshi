@@ -3,8 +3,6 @@ en:
     application:
       title: "Oroshi"
       description: "Oroshi Management System"
-      meta:
-        title: "Funabiki Shoten"
       navbar:
         toggle: "Toggle navigation"
         brand: "OROSHI"

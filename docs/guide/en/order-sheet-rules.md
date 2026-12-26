@@ -46,9 +46,16 @@ Your message and your buyer and product names are sent to Google. Chat is not av
 
 ## Learning from corrections
 
-<!-- TODO: learning from corrections (spec section 8) is still being built. Expand this section when it ships. -->
+When you correct a buyer or a product variation on a sheet and confirm it, the correction can become a rule.
 
-The original reading is kept even after you correct it. **Delete** removes a **Learned** rule from the list and stops it from being learned again.
+- **Corrected on one sheet** — a question appears under **Learning from corrections**. **Yes, use it** turns the rule on; **No** means it is not used.
+- **The same correction on two sheets** — the rule turns on by itself.
+
+Both happen only when the rule, tried on past confirmed sheets, spoils no row that was read correctly. If rows read with a learned rule are corrected twice afterwards, the rule turns itself off. You can turn it off by hand at any time.
+
+Cells whose quantity or other figures you corrected are marked for review the next time. Learning never changes orders.
+
+**Delete** removes a **Learned** rule from the list and stops it from being learned again.
 
 ## Tips and gotchas
 

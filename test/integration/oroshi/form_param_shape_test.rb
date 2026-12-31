@@ -15,7 +15,7 @@ class Oroshi::FormParamShapeTest < ActionDispatch::IntegrationTest
   # Every GET page is scanned (new/edit, modals, dashboard panes with inline
   # autosave forms, onboarding steps...); pages without forms pass trivially.
   NON_HTML_ACTIONS = %w[image images cost material_cost estimate_per_box_quantity calendar_orders subregions
-                        checklist preview dashboard_document shipping_chart shipping_list shipping_slips].freeze
+                        checklist preview dashboard_document shipping_chart shipping_list shipping_slips print file].freeze
 
   # Forms that are intentionally not submitted, with the reason.
   SKIP_FORMS = {

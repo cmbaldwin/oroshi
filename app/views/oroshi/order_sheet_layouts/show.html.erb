@@ -1,0 +1,75 @@
+<% title "#{t('.title')} #{@layout.version}" %>
+<% used = @layout.scans.exists? %>
+<% locked = @layout.active? || used %>
+<div class="fk-page">
+  <%= oroshi_page_header("#{@layout.version} #{@layout.name}".strip, subtitle: t('.title')) do %>
+    <%= render 'status', layout: @layout, used: used %>
+    <%= link_to t('.all'), oroshi.order_sheet_layouts_path, class: 'btn btn-sm btn-outline-secondary' %>
+    <%= link_to oroshi.print_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-outline-dark', target: '_blank', rel: 'noopener' do %>
+      <%= icon('printer') %> <%= t('.print') %>
+    <% end %>
+    <% if oroshi_can_write? %>
+      <% unless locked || @layout.archived? %>
+        <%= link_to t('.edit'), oroshi.edit_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-primary' %>
+      <% end %>
+      <% unless @layout.active? || @layout.archived? %>
+        <%= button_to t('.publish'), oroshi.publish_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-success',
+                      form: { data: { turbo_confirm: t('.publish_confirm') } } %>
+      <% end %>
+      <%= button_to t('.copy'), oroshi.copy_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-outline-primary' %>
+      <% if @layout.archived? %>
+        <%= button_to t('.unarchive'), oroshi.unarchive_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-outline-secondary' %>
+      <% elsif !@layout.active? %>
+        <%= button_to t('.archive'), oroshi.archive_order_sheet_layout_path(@layout), class: 'btn btn-sm btn-outline-secondary' %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <% if locked %>
+    <div class="alert alert-info" role="status"><%= icon('lock') %> <%= t('oroshi.order_sheets.layouts.locked') %></div>
+  <% end %>
+  <% if @errors.any? %>
+    <div class="alert alert-warning" role="alert">
+      <strong><%= icon('exclamation-triangle') %> <%= t('.needs_update') %></strong>
+      <ul class="mb-0">
+        <% @errors.first(20).each do |error| %>
+          <li><%= "#{error['cell']} " if error['cell'] %><%= error['message'] %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="fk-card">
+    <div class="fk-card-body">
+      <p class="text-muted">
+        <%= t('.size', rows: @layout.grid['rows'], pairs: @layout.grid['pairs']) %> ·
+        <%= t("oroshi.order_sheets.layouts.papers.#{@layout.grid['paper'] || 'a4'}") %> ·
+        <%= t("oroshi.order_sheets.layouts.orientations.#{@layout.grid['orientation'] || 'landscape'}") %>
+      </p>
+      <% if @sections.empty? %>
+        <div class="fk-empty"><%= t('.no_sections') %></div>
+      <% else %>
+        <div class="fk-list">
+          <% @sections.each do |section| %>
+            <div class="fk-row-card layout-row is-section">
+              <strong><%= section['label'] %></strong>
+              <small><%= section['rows'].filter_map { |r| r['label'].presence && [r['label'], *r['markers']].join(' ') }.join('、') %></small>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if oroshi_can_write? && !locked %>
+    <%= form_with url: oroshi.order_sheet_layout_path(@layout), method: :delete, class: 'fk-card' do %>
+      <div class="fk-card-body d-flex flex-wrap align-items-end gap-2">
+        <div>
+          <label class="form-label mb-0" for="confirm_version"><%= t('.delete_label', version: @layout.version) %></label>
+          <input class="form-control form-control-sm" type="text" id="confirm_version" name="confirm_version" autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn btn-sm btn-outline-danger"><%= t('.delete') %></button>
+      </div>
+    <% end %>
+  <% end %>
+</div>

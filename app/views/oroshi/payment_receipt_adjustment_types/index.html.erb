@@ -1,8 +1,8 @@
 <% @payment_receipt_adjustment_types ||= payment_receipt_adjustment_types %>
 
-<%= turbo_frame_tag 'payment_receipt_adjustment_types', class: 'card' do %>
-<div class="card-body">
-    <div class="card-title d-flex justify-content-between align-items-center align-middle">
+<%= turbo_frame_tag 'payment_receipt_adjustment_types', class: 'fk-card' do %>
+<div class="fk-card-body">
+    <div class="fk-card-title d-flex justify-content-between align-items-center align-middle">
         <div class="d-flex flex-grow-1 justify-content-between align-items-center align-middle me-2">
             <h4 class="m-0">
                 <%= Oroshi::PaymentReceiptAdjustmentType.model_name.human %>
@@ -18,10 +18,10 @@
             } %>
     </div>
     <% if @payment_receipt_adjustment_types.any? %>
-    <div class="list-group">
+    <div class="fk-list">
         <% @payment_receipt_adjustment_types.each do |payment_receipt_adjustment_type| %>
         <%= turbo_frame_tag dom_id(payment_receipt_adjustment_type),
-                              class: 'list-group-item list-group-item-primary',
+                              class: 'fk-row-card',
                               src: edit_oroshi_payment_receipt_adjustment_type_path(payment_receipt_adjustment_type),
                               loading: 'lazy' do %>
         <div class="d-flex w-100 text-center justify-content-center align-items-center align-middle">

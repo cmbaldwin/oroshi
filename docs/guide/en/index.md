@@ -15,6 +15,7 @@ Oroshi is an order management system for wholesalers of seafood, produce and sim
 | Master data | **Supply settings** | Register producers, supply types, buyers, products, shipping methods, materials and other basic data. |
 | Receiving supply | **Supplies** | Record, per day, the quantity and unit price received from each producer; print check sheets and invoices. |
 | Taking orders | **Orders** | Record buyers' orders by shipping date. Templates make repeat orders fast. |
+| Order sheets | **Order sheets** | Print sheets for handwritten orders, scan them and turn them into orders. |
 | Production and shipping | Tabs under **Orders** | Check supply usage and production volumes; print shipping charts, lists and slips. |
 | Sales | **Orders** › Sales / Revenue | See sales and revenue per buyer and adjust sale prices. |
 | Payments | **Payments** | Record payments from buyers and match them to orders. |
@@ -36,7 +37,7 @@ Oroshi is an order management system for wholesalers of seafood, produce and sim
 - **Help Center:** read this guide inside the app at any time. Pick a chapter from the table of contents on the left, or search by keyword with the search box at the top.
 - **? button:** click **?** at the top right of the navbar (tooltip "Help") to open the page that explains the screen you are on.
 - **Language:** switch the app and the guide between Japanese and English with 🇯🇵 / 🇬🇧 in the navbar. Your browser remembers the choice.
-- **Videos:** every page starts with a short recording of the screen it describes.
+- **Videos:** most pages start with a short recording of the screen it describes.
 - **Conventions:** buttons and field names appear in **bold**. Menu paths use ›, for example `Navbar › **Orders**`.
 
 > [!TIP]
@@ -107,6 +108,14 @@ Oroshi is an order management system for wholesalers of seafood, produce and sim
 | [Shipping](shipping.md) | Shipping charts, shipping lists and shipping slips |
 | [Sales and revenue](sales-and-revenue.md) | Sales per buyer, revenue, price adjustments |
 | [Order search](order-search.md) | Searching orders by criteria |
+
+### Order sheets
+
+| Page | Covers |
+|---|---|
+| [Order sheet layouts and printing](order-sheet-layouts.md) | Setting up and printing paper order sheets |
+| [Scanning and confirming order sheets](order-sheet-scanning.md) | Reading a sheet and creating orders |
+| [Reading rules](order-sheet-rules.md) | Nicknames and marks |
 
 ### Payments
 

@@ -162,6 +162,8 @@ Oroshi::Engine.routes.draw do
   get "orders/calendar", to: "orders#calendar", as: :orders_calendar
   get "orders/calendar/orders", to: "orders#calendar_orders", as: :calendar_orders
   get "orders/search", to: "orders#search", as: :search_orders
+  # Full-page order entry; must precede "orders(/:date)/new" (the dated modal)
+  get "orders/new", to: "orders#new_entry", as: :new_order_entry
   get "orders(/:date)", to: "orders#index", as: :orders, constraints: { date: /\d{4}-\d{1,2}-\d{1,2}/ }
   get "orders(/:date)/new", to: "orders#new", as: :new_order
   post "orders/from_template/:template_id", to: "orders#new_order_from_template", as: :new_order_from_template
@@ -194,6 +196,42 @@ Oroshi::Engine.routes.draw do
 
   resources :orders, except: %i[index new show] do
     get "show", to: "orders#show", as: :show
+  end
+
+  # Order sheets (注文票): layouts, scans, rules
+  get "order_sheets", to: "order_sheets#index", as: :order_sheets
+  scope path: "order_sheets" do
+    resources :order_sheet_layouts, path: "layouts" do
+      member do
+        get :print
+        post :publish
+        post :copy
+        post :archive
+        post :unarchive
+      end
+      post :build_default, on: :collection
+    end
+    resources :order_sheet_rules, path: "rules", except: :show do
+      post :toggle, on: :member
+      collection do
+        post :chat
+        post :apply
+        delete :clear_chat
+      end
+    end
+    resources :order_sheet_scans, path: "scans" do
+      member do
+        get :file
+        get :plan
+        post :extract
+        post :confirm
+        post :archive
+        post :unarchive
+      end
+      resources :order_sheet_scan_items, path: "items", only: %i[new create edit update destroy] do
+        post :revert, on: :member
+      end
+    end
   end
 
   resources :product_inventories, except: %i[destroy] do

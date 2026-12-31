@@ -25,6 +25,8 @@ ja:
         delete_confirm: "削除しますか？"
         cannot_delete_sent: "削除できません。送信済みのため、受信者がファイルを開けなくなり、取引データが失われます。"
       documents:
+        pending: "PDFを作成中です。表示が変わらない場合は失敗しています。更新して作り直してください。"
+        stale: "下のファイルは前の版です（作り直し中、または失敗）。メールでは送信されません。"
         title: "仕切り書"
         location: "場所"
         file: "ファイル"
@@ -42,6 +44,7 @@ ja:
         created: "供給料仕切り書作成完了"
         mail_sent: "メールを送信しました。"
         mail_failed: "メールの送信に失敗しました。"
+        create_failed: "仕切り書の作成に失敗しました。もう一度お試しください。"
         filename_formats:
           organization: "組織"
           supplier: "供給者"

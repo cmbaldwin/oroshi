@@ -1,0 +1,8 @@
+en:
+  layouts:
+    application:
+      navbar:
+        text_size:
+          label: Text size
+          smaller: Smaller text
+          larger: Larger text

@@ -1,8 +1,8 @@
-<div class="list-group-item" id="<%= dom_id(payment_receipt) %>">
+<div class="fk-row-card" id="<%= dom_id(payment_receipt) %>">
     <div class="row align-items-center">
         <div class="col text-start"><%= payment_receipt.deposit_date %></div>
         <div class="col text-start"><%= payment_receipt.id %></div>
-        <div class="col text-start">[<%= payment_receipt.buyer.associated_system_id %>] <%= payment_receipt.buyer.name %></div>
+        <div class="col text-start"><%= "[#{payment_receipt.buyer.associated_system_id}]" if payment_receipt.buyer.associated_system_id.present? %> <%= payment_receipt.buyer.name %></div>
         <div class="col text-end"><%= number_to_currency(payment_receipt.total) %></div>
         <div class="col-auto d-flex gap-1 justify-content-end" style="min-width: 9rem;">
             <%= link_to t('common.buttons.edit'),

@@ -48,7 +48,7 @@ class OroshiClickThroughTest < ApplicationSystemTestCase
 
     input = all("turbo-frame#supply_entry_frame input.quantity:not([disabled])", minimum: 1).first
     input.fill_in(with: "7")
-    find("h4", match: :first).click # blur → change → autosave
+    find("h1.fk-title").click # blur → change → autosave
     assert_no_text "undefined"
     wait_until(timeout: 8) { Oroshi::Supply.where(supply_date: supply_date, quantity: 7).exists? }
   end

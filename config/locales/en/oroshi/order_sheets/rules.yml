@@ -1,0 +1,75 @@
+en:
+  activerecord:
+    models:
+      oroshi/order_sheet_rule_message: "Rule chat message"
+  oroshi:
+    order_sheets:
+      rules:
+        categories:
+          extraction: "Reading instructions"
+          buyer_alias: "Buyer aliases"
+          product_mapping: "Product mappings"
+        hints:
+          extraction: "Instructions given to the AI when it reads a sheet, such as what a mark means."
+          buyer_alias: "Which buyer a hand-written name means."
+          product_mapping: "Which product variation a mark, pack size, section or buyer means. At least one condition is needed."
+        fields:
+          section_key: "Section"
+          aliases: "Aliases"
+          aliases_note: "Separate names with commas."
+          buyer_id: "Buyer"
+          variant: "Written mark"
+          pack_size: "Pack size"
+          product_variation_id: "Product variation"
+          any: "Any"
+          priority_note: "Rules with a smaller number win."
+        index:
+          title: "Reading rules"
+          subtitle: "Record how your company writes its order sheets."
+          add: "Add"
+          empty: "No rules yet."
+          "on": "On"
+          "off": "Off"
+          learned: "Learned"
+          inactive_target: "Not used: its target is inactive"
+          turn_on: "Turn on"
+          turn_off: "Turn off"
+          delete_confirm: "Delete this rule?"
+        new:
+          title: "Add a rule"
+        edit:
+          title: "Edit rule"
+        create:
+          saved: "Rule saved."
+        destroy:
+          destroyed: "Rule deleted."
+        chat:
+          title: "Make rules by chat"
+          note: "The AI only proposes changes. Nothing is saved until you press Apply. Your message and your buyer and product names are sent to Google."
+          user: "You"
+          assistant: "Assistant"
+          message: "Message"
+          placeholder: "For example: \"A-ten\" means Buyer A."
+          send: "Send"
+          sending: "Sending…"
+          clear: "Clear history"
+          clear_confirm: "Clear the whole chat history?"
+          unavailable: "Chat is not available here. You can still add rules by hand."
+          apply: "Apply"
+          applied: "Applied"
+          stale: "Cannot be applied"
+          current: "Now"
+          no_reply: "No answer was returned."
+          dropped: "(%{count} invalid proposals were left out.)"
+          types:
+            create: "New"
+            update: "Change"
+            toggle: "Switch"
+          empty: "Enter a message."
+          failed: "Could not send. %{reason}"
+        apply:
+          applied: "Rule applied."
+          already_applied: "This proposal was already applied."
+          invalid: "This proposal cannot be applied; something may have changed."
+        clear_chat:
+          cleared: "Chat history cleared."

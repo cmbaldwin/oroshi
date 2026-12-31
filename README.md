@@ -8,6 +8,7 @@
 
 - **注文管理**: 作成から履行までの完全な注文ライフサイクル
 - **仕入追跡**: マルチユーザーによる仕入入力と検証
+- **注文票**: 手書き用の注文票を印刷し、写真や PDF を読み取って確認後に注文を作成（Google Gemini を利用。オフにできます）
 - **帳票生成**: 請求書、梱包リスト、レポートの自動生成（日本語フォント対応 PDF）
 - **リアルタイム更新**: Solid Cable によるライブ注文更新（Turbo Streams）
 - **バックグラウンドジョブ**: メール配信と非同期処理（Solid Queue）
@@ -19,7 +20,7 @@
 
 <p align="center"><img src="docs/guide/assets/oroshi-guide/diagrams/workflow.ja.svg" alt="原料供給から入金・仕切り書までの Oroshi の一日のサイクル" width="860"></p>
 
-画面ごとの操作手順・計算式・帳票を説明したユーザーガイド（日本語・英語、29 ページ、操作動画付き）を用意しています。アプリ内では右上の「?」ボタンまたは `/help` から、今開いている画面のページを表示できます。
+画面ごとの操作手順・計算式・帳票を説明したユーザーガイド（日本語・英語、32 ページ、多くのページに操作動画付き）を用意しています。アプリ内では右上の「?」ボタンまたは `/help` から、今開いている画面のページを表示できます。
 
 | セクション | ページ |
 |---|---|
@@ -27,6 +28,7 @@
 | 原料設定・マスタ登録 | [原料設定ダッシュボード](docs/guide/ja/settings-dashboard.md) · [供給組織・供給者・受入時間](docs/guide/ja/suppliers.md) · [供給種類・変種](docs/guide/ja/supply-types.md) · [卸先と卸先カテゴリー](docs/guide/ja/buyers.md) · [商品・商品変種・製造ゾーン](docs/guide/ja/products.md) · [出荷組織・出荷方法・発送容器](docs/guide/ja/shipping-setup.md) · [製造材料と商品包装](docs/guide/ja/materials.md) · [注文カテゴリー](docs/guide/ja/order-categories.md) |
 | 原料供給 | [原料供給の記録](docs/guide/ja/supplies.md) · [受入チェック表](docs/guide/ja/supply-check-sheets.md) · [供給単価の設定](docs/guide/ja/supply-prices.md) · [仕切り書（支払明細書）](docs/guide/ja/supplier-invoices.md) |
 | 注文 | [注文記載（注文ダッシュボード）](docs/guide/ja/orders.md) · [注文の作成・編集](docs/guide/ja/creating-orders.md) · [注文テンプレート](docs/guide/ja/order-templates.md) · [供給量（原料の必要量と在庫）](docs/guide/ja/supply-usage.md) · [製造表・在庫・製造依頼](docs/guide/ja/production.md) · [出荷表と出荷書類](docs/guide/ja/shipping.md) · [単価記載と収入・計算](docs/guide/ja/sales-and-revenue.md) · [注文明細（注文検索）](docs/guide/ja/order-search.md) |
+| 注文票 | [レイアウトと印刷](docs/guide/ja/order-sheet-layouts.md) · [読み取りと確定](docs/guide/ja/order-sheet-scanning.md) · [読み取りルール](docs/guide/ja/order-sheet-rules.md) |
 | 入金 | [入金](docs/guide/ja/payments.md) |
 | リファレンス | [帳票・出力一覧](docs/guide/ja/documents.md) · [用語集](docs/guide/ja/glossary.md) · [よくある質問](docs/guide/ja/faq.md) |
 
@@ -44,7 +46,7 @@
 - **認証**: Devise
 - **フロントエンド**: Hotwire（Turbo + Stimulus）+ Bootstrap 5
 - **アセット**: Propshaft + Importmap（Node.js 不要）
-- **PDF 生成**: Typst（`typst` gem、A4 / JIS B4、日本語フォント：M PLUS 1p、さわらび明朝、Takao P明朝）
+- **PDF 生成**: Typst（`typst` gem、A4 / JIS B4、日本語フォント：M PLUS 1p、さわらび明朝、Takao P明朝）。パスワード付き仕切り書には `qpdf` コマンドが必要（`apt-get install qpdf` / `brew install qpdf`）
 
 ## クイックスタート（3 コマンド）
 
@@ -90,6 +92,16 @@ bin/rails db:seed
 bin/rails server
 ```
 
+### ホストアプリのスタイルシート
+
+エンジンのスタイルは入口が 1 つです。独自の `app/assets/stylesheets/application.scss` を持つホストは、次の 1 行で読み込んでください（`bootstrap` gem と `dartsass-rails` が必要）。独自ルールはこの後ろに書きます。
+
+```scss
+@import "oroshi/engine";
+```
+
+独自の `application.scss` がないホストは、ビルド済みの `application.css` がそのまま使われます。
+
 ## インストール詳細
 
 ### インストールジェネレータの動作内容
@@ -133,8 +145,56 @@ Oroshi.configure do |config|
 
   # ヘルプセンター（/help）をログインなしで公開する（デフォルトは false）
   config.public_help = false
+
+  # 仕切り書メールの監視アラート送信先（未設定なら監視は無効）
+  config.mail_alert_to = ENV["OROSHI_MAIL_ALERT_TO"]
 end
 ```
+
+### 定期ジョブ（ホストアプリで登録が必要）
+
+エンジンの `config/recurring.yml` はホストアプリには読み込まれません。次の 2 つをホストアプリの `config/recurring.yml` に追加してください。
+`oroshi_mail_check_and_send` は予約した仕切り書メールの送信に必要で、タスク名は変えられません。
+`oroshi_mail_delivery_guard` は `mail_alert_to` を設定すると、送信の遅れや停止を通知します。
+
+```yaml
+# config/recurring.yml（production の下）
+oroshi_mail_check_and_send:
+  class: Oroshi::MailerJob
+  schedule: "*/10 * * * * Asia/Tokyo"
+oroshi_mail_delivery_guard:
+  class: Oroshi::MailDeliveryGuardJob
+  schedule: "*/15 * * * * Asia/Tokyo"
+```
+
+デプロイ後の送信確認は `bin/rails "oroshi:mail_canary[you@example.com]"` で行えます。
+
+### 注文票の読み取り（Google Gemini）
+
+```ruby
+Oroshi.configure do |config|
+  # 未設定なら credentials の gemini.api_key、環境変数 GEMINI_API_KEY の順に使います
+  config.gemini_api_key = ENV["GEMINI_API_KEY"]
+  # 読み取りとチャットをオフにする（レイアウト・印刷・ルールは使えます）
+  # config.order_sheet_scanning = false
+  # 1枚のシートの修正からはルールを提案しない（2枚で同じ修正があれば自動で有効になります）
+  # config.order_sheet_rule_proposals = false
+end
+```
+
+- **課金を有効にした API キーを使ってください。** シートには取引先名などが含まれます。無料枠では入力内容が Google の製品改善に使われることがあります。
+- Active Storage と、常時動くバックグラウンドジョブ（Solid Queue）が必要です。利用回数の制限には共有キャッシュ（Solid Cache など）が必要です。
+- ログに残さないため、`filter_parameters` に `:gemini_api_key, :raw_extraction, :raw_handwriting` を追加することをおすすめします。
+
+### アップグレード
+
+```bash
+bundle update oroshi
+bin/rails oroshi:install:migrations   # 注文票のテーブルなど
+bin/rails db:migrate
+```
+
+そのうえで、上の定期ジョブを追加し、ワーカーを再起動してください。
 
 ヘルプセンター（`/help`）は `docs/guide/` のユーザーガイド（日本語・英語の Markdown と動画）をアプリ内に表示します。
 `config.public_help = true` にすると、未ログインの訪問者もガイドを閲覧できます（デモサイト向け）。
@@ -590,7 +650,7 @@ Oroshi は名前空間分離を持つ Rails エンジンアーキテクチャを
 ### フロントエンドスタイリング
 
 - **Bootstrap 5**: プライマリ UI フレームワーク
-- **カスタムテーマ**: `app/assets/stylesheets/funabiki.scss` で定義された Oroshi ブランドカラー
+- **デザインシステム**: `app/assets/stylesheets/oroshi/theme/`（色は `_palette.scss` のみ、役割トークンは `_tokens.scss`、共通部品は `fk-*` クラス）
 - **コンポーネント標準**: [docs/BOOTSTRAP_COMPONENTS.md](docs/BOOTSTRAP_COMPONENTS.md) 参照
 
 **重要**: すべてのスタイリングは Bootstrap 5 ユーティリティクラスまたはアプリケーションスタイルシートを使用する必要があります。インラインスタイル（`style="..."`）は**厳格に禁止**されています。

@@ -24,7 +24,7 @@
 ) do |form| %>
 <%= active_order_overlay %>
 <%= form.hidden_field :shipping_date, value: @date %>
-<div class="input-group input-group-sm">
+<div class="input-group input-group-sm flex-nowrap">
     <%= order_category_handles(order_template) %>
     <%= order_title(order_template) %>
     <%= order_number_field(form, 

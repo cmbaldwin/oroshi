@@ -78,9 +78,13 @@ export default class extends Controller {
   }
 
   settings(controllerInstance) {
+    // Phone day cells are too narrow for supply lines: show a per-day count that
+    // opens the list, and let the grid keep a readable height.
+    const phone = window.matchMedia('(max-width: 575.98px)').matches;
     return {
       locale: this.localeValue,
       aspectRatio: 1.78, // 16:9
+      ...(phone && { height: 'auto' }), // rows fit their content, also at large text sizes
       themeSystem: 'bootstrap5',
       headerToolbar: {
         left: 'prevYear,prev,next,nextYear,reload shikiriList shikiriNew tankaEntry',
@@ -89,10 +93,12 @@ export default class extends Controller {
       },
       customButtons: this.customButtons(controllerInstance),
       progressiveEventRendering: true,
-      dayMaxEventRows: true, // for all non-TimeGrid views
+      dayMaxEventRows: !phone, // for all non-TimeGrid views
+      dayMaxEvents: phone ? 0 : false,
       moreLinkClassNames: 'text-center w-100',
       eventOrder: ['order', 'title'],
       moreLinkContent: function (args) {
+        if (phone) return String(args.num);
         return controllerInstance.t('more_link', '%{count}供給件を表示').replace('%{count}', args.num);
       }
     }

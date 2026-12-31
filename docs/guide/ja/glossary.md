@@ -91,6 +91,9 @@ Oroshi の画面に出てくる業務用語を、分野ごとに日本語・英�
 | 商品単価 | Sale Price Per Item | 1個あたりの販売価格 | [注文の作成](creating-orders.md) |
 | 合計調整 | Total Adjustment | 注文の費用を調整する金額 | [注文の作成](creating-orders.md) |
 | 注文カテゴリー（注文カテゴリ） | Order Category | 注文を分類・色分けするカテゴリー | [注文カテゴリー](order-categories.md) |
+| 注文票 | Order sheet | 注文を手書きする紙と、その読み取り機能（ナビバーの項目） | [注文票のレイアウトと印刷](order-sheet-layouts.md) |
+| 見出し・区分 | Heading / Section | 注文票の商品ごとのまとまり | [注文票のレイアウトと印刷](order-sheet-layouts.md) |
+| 読み取りルール | Reading rules | 呼び名や印の意味の登録 | [読み取りルール](order-sheet-rules.md) |
 | 注文テンプレート | Order templates | 定期注文を再利用するための雛形 | [注文テンプレート](order-templates.md) |
 | 見積・確定・出荷済み | Estimate / Confirmed / Shipped | 注文の状態 | [概況](quick-look.md) |
 | 商品在庫 | Product Inventory | 製造日・商品変種ごとの在庫 | [製造](production.md) |

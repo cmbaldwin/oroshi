@@ -20,7 +20,7 @@ module Oroshi
         events = japanese_holidays.each_with_object([]) do |holiday, memo|
           memo << {
             title: holiday.name,
-            className: "bg-secondary bg-opacity-20",
+            className: "cal-holiday",
             start: holiday.date,
             end: holiday.date,
             display: "background"

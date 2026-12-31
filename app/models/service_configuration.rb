@@ -52,6 +52,11 @@ class ServiceConfiguration < ApplicationRecord
       name: "Infomart",
       description: "Infomart B2B platform integration",
       required_credentials: [ "login", "password" ]
+    },
+    gemini: {
+      name: "Google Gemini",
+      description: "Read scanned order sheets with Google Gemini",
+      required_credentials: [ "api_key" ]
     }
   }.freeze
 

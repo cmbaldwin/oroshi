@@ -10,9 +10,10 @@
 (() => {
   if (window.__guide) return;
 
+  // Mirrors app/assets/stylesheets/oroshi/theme/_palette.scss (the roles in _tokens.scss).
   const PALETTE = {
-    gunmetal: "#2d3142", blackcoral: "#4f5d75", ochre: "#ef8354",
-    silver: "#bfc0c0", teal: "#4ecdc4", blue: "#6ba3d4"
+    ink: "#0f172a", inkSoft: "#334155", border: "#cbd5e1", accent: "#2563eb",
+    accentBorder: "#93c5fd", aqua: "#8fd5da", success: "#059669"
   };
   const EASE = "cubic-bezier(.65,0,.35,1)";
   const FONT = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif';
@@ -28,38 +29,38 @@
   .g-cursor svg{width:34px;height:34px;display:block;transition:transform .12s ease}
   .g-cursor.down svg{transform:scale(.86)}
   .g-ripple{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
-    border:3px solid ${PALETTE.ochre};background:rgba(239,131,84,.25);animation:g-ripple .65s ease-out forwards;z-index:4}
+    border:3px solid ${PALETTE.accent};background:rgba(37,99,235,.22);animation:g-ripple .65s ease-out forwards;z-index:4}
   @keyframes g-ripple{from{transform:scale(.4);opacity:1}to{transform:scale(3.4);opacity:0}}
   .g-spot{position:absolute;border-radius:12px;opacity:0;z-index:2;
-    box-shadow:0 0 0 3px rgba(239,131,84,.95),0 0 22px 6px rgba(239,131,84,.45),0 0 0 200vmax rgba(24,26,38,.38);
+    box-shadow:0 0 0 3px rgba(37,99,235,.95),0 0 22px 6px rgba(37,99,235,.4),0 0 0 200vmax rgba(15,23,42,.34);
     transition:left .45s ${EASE},top .45s ${EASE},width .45s ${EASE},height .45s ${EASE},opacity .35s ease}
   .g-spot.on{opacity:1}
-  .g-spot.ring{box-shadow:0 0 0 3px rgba(239,131,84,.95),0 0 22px 6px rgba(239,131,84,.45)}
+  .g-spot.ring{box-shadow:0 0 0 3px rgba(37,99,235,.95),0 0 22px 6px rgba(37,99,235,.4)}
   .g-cap{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;bottom:40px;transform:translateY(12px);opacity:0;z-index:3;
     display:flex;align-items:center;gap:16px;max-width:min(1100px,86vw);padding:16px 28px 16px 16px;border-radius:18px;
-    background:rgba(45,49,66,.94);box-shadow:0 12px 32px rgba(0,0,0,.28);border:1px solid rgba(191,192,192,.25);
+    background:rgba(15,23,42,.94);box-shadow:0 12px 32px rgba(0,0,0,.28);border:1px solid rgba(203,213,225,.25);
     transition:opacity .35s ease,transform .35s ${EASE},top .35s ${EASE},bottom .35s ${EASE}}
   .g-cap.on{opacity:1;transform:none}
   .g-cap.top{bottom:auto;top:14px}
-  .g-chip{flex:none;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:${PALETTE.ochre};
+  .g-chip{flex:none;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:${PALETTE.accent};
     color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
   .g-text{font-size:26px;line-height:1.38;font-weight:600;letter-spacing:.01em;text-wrap:balance;word-break:auto-phrase}
   .g-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    background:radial-gradient(1200px 700px at 30% 20%, ${PALETTE.blackcoral} 0%, ${PALETTE.gunmetal} 62%, #1f2230 100%);
+    background:radial-gradient(1200px 700px at 30% 20%, ${PALETTE.inkSoft} 0%, ${PALETTE.ink} 62%, #0b1120 100%);
     opacity:0;transition:opacity .45s ease;z-index:10;text-align:center}
   .g-card.on{opacity:1}
-  .g-brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:.32em;color:${PALETTE.silver}}
-  .g-mark{width:58px;height:58px;border-radius:14px;background:${PALETTE.ochre};color:#fff;display:flex;align-items:center;
-    justify-content:center;font-size:34px;font-weight:900;letter-spacing:0;box-shadow:0 8px 24px rgba(239,131,84,.35)}
+  .g-brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:.32em;color:${PALETTE.border}}
+  .g-mark{width:58px;height:58px;border-radius:14px;background:${PALETTE.accent};color:#fff;display:flex;align-items:center;
+    justify-content:center;font-size:34px;font-weight:900;letter-spacing:0;box-shadow:0 8px 24px rgba(37,99,235,.35)}
   .g-title{font-size:64px;font-weight:800;line-height:1.2;max-width:80vw;color:#fff}
-  .g-sub{font-size:28px;font-weight:500;color:#d9dbe4;max-width:72vw;line-height:1.5}
-  .g-bar{width:0;height:6px;border-radius:3px;background:linear-gradient(90deg,${PALETTE.teal},${PALETTE.blue},${PALETTE.ochre});
+  .g-sub{font-size:28px;font-weight:500;color:#e2e8f0;max-width:72vw;line-height:1.5}
+  .g-bar{width:0;height:6px;border-radius:3px;background:linear-gradient(90deg,${PALETTE.aqua},${PALETTE.accentBorder},${PALETTE.accent});
     transition:width 1.4s ${EASE} .2s}
   .g-card.on .g-bar{width:min(520px,40vw)}
   .g-card .g-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ${EASE}}
   .g-card.on .g-in{opacity:1;transform:none}
   .g-card.on .g-in.d1{transition-delay:.15s}.g-card.on .g-in.d2{transition-delay:.35s}.g-card.on .g-in.d3{transition-delay:.55s}
-  .g-check{width:96px;height:96px;border-radius:50%;background:${PALETTE.teal};display:flex;align-items:center;justify-content:center}
+  .g-check{width:96px;height:96px;border-radius:50%;background:${PALETTE.success};display:flex;align-items:center;justify-content:center}
   .g-check svg{width:56px;height:56px}
   .g-check path{stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset .7s ease .35s}
   .g-card.on .g-check path{stroke-dashoffset:0}
@@ -67,7 +68,7 @@
 
   const CURSOR_SVG = `<svg viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
     <path d="M7 3.5 L7 27 L12.6 21.6 L16.4 30.2 L20.6 28.4 L16.9 20 L24.6 19.6 Z"
-      fill="#ffffff" stroke="${PALETTE.gunmetal}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+      fill="#ffffff" stroke="${PALETTE.ink}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 
   const state = { cursor: { x: -200, y: -200 }, caption: null };
   let root, cursor, spot, cap, chip, text, card;

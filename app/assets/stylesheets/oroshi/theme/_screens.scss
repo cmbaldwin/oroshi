@@ -1,0 +1,631 @@
+@use "palette";
+
+// Oroshi screens. Reuses the shared .fk-* components first; the
+// `.oroshi-ui` scope below only adapts Bootstrap-era markup still used by the
+// dense order/supply tables so every oroshi screen reads as one system.
+
+.oroshi-ui {
+  // Turbo frames are inline by default; resource cards/frames must be blocks.
+  turbo-frame { display: block; }
+  turbo-frame.fk-card,
+  turbo-frame.fk-row-card { display: block; }
+
+  // Direct visits to a resource frame (edit/new/index outside the dashboard)
+  // get the same centered page gutter as full pages.
+  main > turbo-frame:not(#app) {
+    display: block;
+  }
+
+  main > turbo-frame.fk-card,
+  main > turbo-frame.fk-row-card {
+    width: calc(100% - 2rem);
+    max-width: 1240px;
+    margin: 1rem auto;
+  }
+
+  main > turbo-frame:not(#app):not(.fk-card):not(.fk-row-card) {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 1rem 1.25rem;
+  }
+
+  @media (max-width: 575px) {
+    main > turbo-frame.fk-card,
+    main > turbo-frame.fk-row-card { width: calc(100% - 1.5rem); margin: 0.75rem auto; }
+    main > turbo-frame:not(#app):not(.fk-card):not(.fk-row-card) { padding: 0.75rem; }
+  }
+
+  // Page frame ------------------------------------------------------------
+  .fk-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: 1rem 1.25rem 1.5rem;
+  }
+
+  .fk-page-wide {
+    max-width: 1440px;
+  }
+
+  @media (max-width: 575px) {
+    .fk-page { padding: 0.75rem 0.75rem 1.25rem; }
+  }
+
+  // Headings --------------------------------------------------------------
+  .fk-oroshi-heading { min-width: 0; }
+
+  .fk-oroshi-header-actions,
+  .fk-oroshi-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .fk-oroshi-panel-heading { min-width: 0; }
+
+  .fk-oroshi-panel-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--fk-ink);
+    letter-spacing: 0.01em;
+  }
+
+  .fk-oroshi-panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: var(--fk-surface);
+    border-bottom: 1px solid var(--fk-border);
+    padding: 0.75rem 1rem;
+  }
+
+  // Dashboard sidebar nav -------------------------------------------------
+  .fk-oroshi-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    background: var(--fk-surface);
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius);
+    box-shadow: var(--fk-shadow-sm);
+
+    .nav-link {
+      justify-content: flex-start;
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--fk-radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--fk-ink-soft);
+    }
+
+    .nav-link.active,
+    .nav-link:hover { color: var(--fk-accent-hover); background: var(--fk-accent-soft); }
+
+    .nav-link.active { box-shadow: inset 3px 0 0 var(--fk-accent); }
+  }
+
+  // Pills / tabs / action groups -----------------------------------------
+  .nav-pills {
+    gap: 0.25rem;
+
+    .nav-link {
+      border-radius: var(--fk-radius-sm);
+      border: 1px solid transparent;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--fk-ink-soft);
+      background: transparent;
+
+      &:hover { background: var(--fk-accent-soft); color: var(--fk-accent-hover); }
+      &.active { background: var(--fk-accent); border-color: var(--fk-accent); color: var(--fk-on-accent); }
+    }
+  }
+
+  .nav-tabs {
+    gap: 0.15rem;
+    border-bottom: 1px solid var(--fk-border);
+
+    .nav-link {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: var(--fk-radius-sm) var(--fk-radius-sm) 0 0;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--fk-muted);
+
+      &:hover { color: var(--fk-accent-hover); background: var(--fk-accent-soft); }
+      &.active { color: var(--fk-accent-hover); background: var(--fk-surface); border-bottom-color: var(--fk-accent); }
+    }
+  }
+
+  // Forms -----------------------------------------------------------------
+  .fk-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem 1rem;
+    align-items: start;
+  }
+
+  .fk-form-grid.is-tight { gap: 0.65rem 0.85rem; }
+
+  .fk-form-section {
+    padding-top: 0.85rem;
+    margin-top: 0.85rem;
+    border-top: 1px solid var(--fk-border);
+  }
+
+  .fk-field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .fk-field-narrow { max-width: 8.5rem; }
+  .fk-field-full { grid-column: 1 / -1; }
+  .fk-field-span-2 { grid-column: span 2; }
+  .fk-field-span-3 { grid-column: span 3; }
+  .fk-field .form-check-inline { margin-right: 0.75rem; }
+
+  .country-subregion-select {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    align-items: end;
+  }
+
+  .fk-address-card {
+    background: var(--fk-subtle);
+    border-left: 3px solid var(--fk-accent-border);
+    box-shadow: none;
+    margin-bottom: 0.65rem !important;
+
+    .fk-address-header {
+      background: transparent;
+      border-bottom-color: var(--fk-border);
+      padding: 0.5rem 0.75rem;
+    }
+
+    .fk-card-body { padding: 0.75rem; background: var(--fk-surface); }
+  }
+
+  .fk-check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.9rem;
+    min-height: 2.1rem;
+    padding: 0.4rem 0.65rem;
+    background: var(--fk-subtle);
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-sm);
+  }
+
+  .fk-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+
+  .form-label {
+    margin-bottom: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--fk-ink-soft);
+  }
+
+  // Inside the responsive form grid, long Japanese labels wrap instead of
+  // forcing a column wider than its track.
+  .fk-field .form-label { white-space: normal !important; }
+
+  .form-text { font-size: 0.74rem; color: var(--fk-muted); }
+
+  .form-control,
+  .form-select {
+    border-color: var(--fk-border-strong);
+    border-radius: var(--fk-radius-sm);
+    background-color: var(--fk-surface);
+    color: var(--fk-ink);
+    font-size: 0.84rem;
+
+    &:focus {
+      border-color: var(--fk-accent-border);
+      box-shadow: 0 0 0 3px rgba(palette.$blue-600, 0.14);
+    }
+  }
+
+  .form-control-sm,
+  .form-select-sm {
+    padding: 0.38rem 0.6rem;
+    font-size: 0.82rem;
+    border-radius: 7px;
+  }
+
+  // keep the text clear of the arrow
+  .form-select-sm:not([multiple]) { padding-right: 1.9rem; }
+
+  .input-group-text {
+    background: var(--fk-subtle);
+    border-color: var(--fk-border);
+    color: var(--fk-ink-soft);
+    border-radius: var(--fk-radius-sm);
+    font-size: 0.78rem;
+  }
+
+  .form-check-input { border-color: var(--fk-border-strong); }
+  .form-check-input:checked { background-color: var(--fk-accent); border-color: var(--fk-accent); }
+  .form-check-label { font-size: 0.82rem; color: var(--fk-ink-soft); }
+  .required { color: var(--fk-danger); font-weight: 700; }
+
+  // Resource lists / cards ------------------------------------------------
+  .fk-index-card { margin-bottom: 0; }
+
+  .fk-oroshi-list {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  .fk-row-card {
+    width: 100%;
+  }
+
+  a.fk-row-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none !important;
+
+    &:hover { color: inherit; border-color: var(--fk-border-strong); }
+  }
+
+  .fk-row-card.is-active,
+  .fk-row-card.active {
+    background: var(--fk-accent-soft);
+    border-color: palette.$blue-200;
+    border-left-color: var(--fk-accent);
+    color: var(--fk-accent-hover);
+  }
+
+  .fk-row-card.is-inactive { opacity: 0.55; }
+  .fk-row-card.is-editing { border-left-color: var(--fk-accent); box-shadow: var(--fk-shadow-hover); }
+
+  .fk-row-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--fk-ink);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .fk-row-meta { font-size: 0.74rem; color: var(--fk-muted); }
+  .fk-row-main { min-width: 0; flex: 1 1 auto; }
+
+  .fk-list-empty {
+    padding: 1.25rem 1rem;
+    border: 1px dashed var(--fk-border-strong);
+    border-radius: var(--fk-radius);
+    color: var(--fk-muted);
+    background: var(--fk-subtle);
+    text-align: center;
+    font-size: 0.84rem;
+  }
+
+  ul.fk-list,
+  ol.fk-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+
+  .fk-list.border { border: 0 !important; }
+  .min-w-0 { min-width: 0 !important; }
+
+  // Eleven columns: scroll sideways rather than stack letters on phones.
+  .oroshi-search-results {
+    overflow-x: auto;
+    > .fk-row-card { min-width: 56rem; flex-shrink: 0; }
+  }
+
+  .fk-oroshi-nav .nav-link:hover { text-decoration: none !important; }
+
+  // Orders toolbar + supplies entry tabs -----------------------------------
+  .fk-oroshi-orders-header { padding: 0.65rem 0.9rem; }
+  .fk-oroshi-orders-toolbar { width: 100%; }
+
+  .fk-oroshi-orders-toolbar .nav-pills .nav-link {
+    padding: 0.4rem 0.75rem;
+    white-space: nowrap;
+  }
+
+  .fk-oroshi-orders-toolbar .nav-pills .nav-link.active { color: var(--fk-on-accent); }
+
+  .order-grid .fk-card { box-shadow: var(--fk-shadow); }
+
+  // An order row stays one line tall: the buyer's handle takes the room the
+  // numbers and buttons leave, on up to two small lines.
+  .order-grid .input-group {
+    flex-wrap: nowrap;
+
+    .order-row-title {
+      flex: 1 1 5.75rem;
+      min-width: 0;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .color-circle { flex-shrink: 0; min-width: 0.7rem; width: 0.7rem; min-height: 0.7rem; height: 0.7rem; }
+
+    .buyer-handle {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 0.7rem;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .order-number-field { flex: 0 0 2.75rem; width: 2.75rem; min-width: 0; padding-inline: 0.15rem; }
+  }
+
+  @media (max-width: 575.98px) {
+    .order-grid .input-group {
+      .order-number-field { flex-basis: 2.4rem; width: 2.4rem; padding-inline: 0; }
+      > .input-group-text:not(.order-row-title) { padding-inline: 0.1rem !important; }
+      > .btn { padding-inline: 0.35rem; }
+    }
+  }
+
+  .fk-oroshi-entry-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--fk-subtle);
+    border-top: 1px solid var(--fk-border);
+    padding: 0.75rem 1rem;
+  }
+
+  .fk-oroshi-search-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .fk-oroshi-search-grid .form-select { min-width: 0; }
+
+  .fk-oroshi-supply-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: stretch;
+    margin-bottom: 0.9rem;
+  }
+
+  .fk-oroshi-supply-tab {
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .fk-oroshi-supply-tab .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--fk-border-strong);
+    border-radius: var(--fk-radius-sm);
+    background: var(--fk-surface);
+    color: var(--fk-ink-soft) !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    box-shadow: var(--fk-shadow-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .fk-oroshi-supply-tab .btn:hover { background: var(--fk-accent-soft); border-color: var(--fk-accent-border); color: var(--fk-accent-hover) !important; }
+  .fk-oroshi-supply-tab.active .btn { background: var(--fk-accent); border-color: var(--fk-accent); color: var(--fk-on-accent) !important; }
+
+  .fk-oroshi-date-picker { max-width: 19rem; }
+  .fk-oroshi-date-picker .form-control { min-width: 0; }
+
+  .fk-oroshi-subpanel {
+    padding: 0.85rem;
+    background: var(--fk-subtle);
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius);
+  }
+
+  .fk-oroshi-money-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    margin-bottom: 0.65rem;
+
+    > .d-flex { flex: 0 0 8.5rem; min-width: 8.5rem; justify-content: flex-start; }
+    > .form-control { flex: 1 1 12rem; min-width: 0; }
+  }
+
+  .fk-oroshi-adjustment-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.65rem;
+    background: var(--fk-surface);
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-sm);
+  }
+
+  .fk-oroshi-money-row > .d-flex .form-label,
+  .fk-oroshi-adjustment-row .form-label { white-space: normal !important; }
+
+  // Legacy Bootstrap card/list fallbacks used by dense partials -----------
+  .card {
+    background: var(--fk-surface);
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius);
+    box-shadow: var(--fk-shadow-sm);
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: var(--fk-subtle);
+    border-bottom: 1px solid var(--fk-border);
+    padding: 0.65rem 1rem;
+    font-weight: 700;
+    color: var(--fk-ink);
+  }
+
+  .card-body { padding: 1rem; }
+  .card-footer { background: var(--fk-subtle); border-top: 1px solid var(--fk-border); padding: 0.65rem 1rem; }
+  .fk-card-title,
+  .card-title { font-weight: 700; color: var(--fk-ink); }
+  .fk-card-title.d-flex { flex-wrap: wrap; gap: 0.5rem; }
+  .fk-card-title .btn,
+  .fk-card-title .form-check-label { white-space: nowrap; }
+  .fk-card-subtitle,
+  .card-subtitle { color: var(--fk-muted); }
+
+  .fk-card-footer {
+    background: var(--fk-subtle);
+    border-top: 1px solid var(--fk-border);
+    padding: 0.65rem 1rem;
+  }
+  .card-footer { background: var(--fk-subtle); border-top: 1px solid var(--fk-border); padding: 0.65rem 1rem; }
+
+  .list-group {
+    gap: 0.35rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .list-group-item {
+    background: var(--fk-surface);
+    border: 1px solid var(--fk-border);
+    border-left: 3px solid var(--fk-border-strong);
+    border-radius: var(--fk-radius-sm) !important;
+    padding: 0.6rem 0.8rem;
+    color: var(--fk-ink);
+    font-size: 0.84rem;
+
+    &.list-group-item-action:hover { background: var(--fk-subtle); color: var(--fk-ink); }
+    &.active {
+      background: var(--fk-accent-soft);
+      border-color: palette.$blue-200;
+      border-left-color: var(--fk-accent);
+      color: var(--fk-accent-hover);
+    }
+    &.list-group-item-light { background: var(--fk-subtle); }
+  }
+
+  .list-group-flush .list-group-item { border-radius: 0 !important; margin: 0; }
+
+  // Tables ----------------------------------------------------------------
+  // relative: .visually-hidden text inside is absolute and would widen the page.
+  .fk-table-wrap { position: relative; overflow-x: auto; border-radius: var(--fk-radius); }
+  .oroshi-table-scroll { position: relative; overflow-x: auto; max-width: 100%; }
+
+  // Badges, alerts and buttons -------------------------------------------
+  .badge.bg-info,
+  .badge.text-bg-info {
+    background: var(--fk-accent-soft) !important;
+    color: var(--fk-accent-hover) !important;
+    border: 1px solid palette.$blue-200;
+    font-weight: 700;
+  }
+
+  .badge.bg-secondary,
+  .badge.text-bg-secondary {
+    background: var(--fk-none, var(--fk-subtle)) !important;
+    color: var(--fk-ink-soft) !important;
+    border: 1px solid var(--fk-border);
+  }
+
+  .alert {
+    border-radius: var(--fk-radius);
+    border: 1px solid var(--fk-border);
+    font-size: 0.84rem;
+  }
+
+  .alert-warning { background: var(--fk-warning-soft); border-color: palette.$amber-200; color: palette.$amber-800; }
+  .alert-success { background: var(--fk-success-soft); border-color: palette.$emerald-200; color: palette.$emerald-800; }
+  .alert-danger { background: var(--fk-danger-soft); border-color: palette.$red-200; color: palette.$red-700; }
+  .alert-info { background: var(--fk-accent-soft); border-color: palette.$blue-200; color: palette.$blue-900; }
+
+  .btn-success { background-color: var(--fk-success); border-color: var(--fk-success); color: var(--fk-on-accent); }
+  .btn-success:hover, .btn-success:focus { background-color: palette.$emerald-700; border-color: palette.$emerald-700; color: var(--fk-on-accent); }
+  .btn-danger { background-color: var(--fk-danger); border-color: var(--fk-danger); color: var(--fk-on-accent); }
+  .btn-danger:hover, .btn-danger:focus { background-color: palette.$red-700; border-color: palette.$red-700; color: var(--fk-on-accent); }
+
+  .text-muted { color: var(--fk-muted) !important; }
+  .text-secondary { color: var(--fk-muted) !important; }
+  .border, .border-top, .border-bottom, .border-end, .border-start { border-color: var(--fk-border) !important; }
+
+  // Modals ----------------------------------------------------------------
+  .modal-content {
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-lg);
+    box-shadow: 0 20px 50px rgba(palette.$slate-900, 0.18);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    background: var(--fk-subtle);
+    border-bottom: 1px solid var(--fk-border);
+    padding: 0.85rem 1.1rem;
+  }
+
+  .modal-title { font-weight: 700; color: var(--fk-ink); }
+  .modal-body { padding: 1.1rem; }
+  .modal-footer { background: var(--fk-subtle); border-top: 1px solid var(--fk-border); padding: 0.75rem 1.1rem; gap: 0.5rem; }
+
+  // Small screens: never let a wide control force the page sideways.
+  @media (max-width: 767px) {
+    .fk-header-card { padding: 0.85rem 1rem; }
+    .fk-form-grid { grid-template-columns: 1fr; }
+    .fk-field-narrow { max-width: none; }
+    .fk-field-span-2,
+    .fk-field-span-3 { grid-column: auto; }
+    .country-subregion-select { grid-template-columns: 1fr; }
+    .fk-oroshi-list { max-height: 60vh; }
+
+    // Dashboard: sections wrap in a row and the tab pane drops its own card,
+    // so nested cards get the full width.
+    .fk-oroshi-nav { flex-direction: row !important; flex-wrap: wrap; }
+    .fk-oroshi-nav .nav-link.active { box-shadow: none; }
+    // Order columns and table toolbars must fit (or scroll) at any text size
+    .order-grid { overflow-x: auto; }
+    .fk-card-header > form, .card-header > form { min-width: 0; max-width: 100%; }
+    .fk-card-header > form > .d-flex, .card-header > form > .d-flex { flex-wrap: wrap; justify-content: flex-end; }
+    .fk-card-header .btn-group, .card-header .btn-group { flex-wrap: wrap; }
+
+    // Supplier list above its price inputs
+    .org_prices { flex-direction: column !important; gap: 0.35rem; }
+
+    #dashboard-tab-pane {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+
+      > .tab-pane.fk-card-body,
+      > .tab-pane > turbo-frame > .fk-card-body { padding: 0; }
+    }
+  }
+}

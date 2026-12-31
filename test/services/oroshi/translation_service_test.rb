@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "test_helper"
-require "webmock/minitest"
 
 module Oroshi
   class TranslationServiceTest < ActiveSupport::TestCase
@@ -10,12 +9,10 @@ module Oroshi
       TranslationService.clear_cache
       # Mock API key
       ENV["OPENROUTER_API_KEY"] = "test_api_key_123"
-      WebMock.disable_net_connect!
     end
 
     teardown do
       ENV.delete("OPENROUTER_API_KEY")
-      WebMock.allow_net_connect!
     end
 
     test "translate returns original text when locales are the same" do

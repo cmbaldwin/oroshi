@@ -1,0 +1,143 @@
+ja:
+  oroshi:
+    documents:
+      order_sheet:
+        title: "注文票"
+        date_line: "出荷日　　　月　　　日（　　）"
+        notes: "備考"
+        draft: "下書き"
+    order_sheets:
+      layouts:
+        locked: "使用中または読み取り済みのレイアウトは直接編集できません。コピーして新しい版を作ってください。"
+        status: { draft: "下書き", active: "使用中", used: "読み取り済み", archived: "保管" }
+        papers: { a4: "A4", b4: "B4", a3: "A3" }
+        orientations: { landscape: "横", portrait: "縦" }
+        fields: { name: "名前", rows: "行数", pairs: "列数", paper: "用紙", orientation: "向き" }
+        errors:
+          rows_range: "行数は%{min}〜%{max}にしてください。"
+          pairs_range: "列数は%{min}〜%{max}にしてください。"
+          paper: "用紙または向きが正しくありません。"
+          no_fit: "この用紙には%{rows}行が入りません。行を減らすか、大きい用紙を選んでください。"
+          too_many_cells: "マスが多すぎます（最大%{max}）。"
+          cell_type: "マスの種類が正しくありません。"
+          out_of_bounds: "表の外にマスがあります。"
+          label_required: "名前を入力してください。"
+          label_too_long: "名前は%{max}文字以内にしてください。"
+          markers: "印は%{max}個まで、各%{length}文字以内です。"
+          span: "見出しの幅が表からはみ出しています。"
+          rows_until: "区分の最終行が正しくありません。"
+          quantity_unit: "数量の単位が正しくありません。"
+          overlap: "見出し「%{label}」と重なっています。"
+          orphan: "このマスの上に見出しがありません。"
+          duplicate_row: "同じ区分に「%{label}」が重複しています。"
+          duplicate_key: "区分の識別子が重複しています。"
+          unknown_buyer: "卸先が見つかりません。"
+          inactive_buyer: "無効になった卸先です。"
+          unknown_product: "商品が見つかりません。"
+          inactive_product: "無効になった商品です。"
+          unknown_variation: "商品変種が見つかりません。"
+          inactive_variation: "無効になった商品変種です。"
+          variation_mismatch: "商品変種が商品と一致しません。"
+        editor:
+          js:
+            rows: "%{count}行"
+            pairs: "%{count}列"
+            column: "列%{number}"
+            position: "%{row}行 列%{column}"
+            types: { empty: "なし", blank: "空欄の行", buyer: "卸先", header: "見出し" }
+            new_section: "新しい区分"
+            unsaved: "未保存の変更があります"
+            saving: "保存中…"
+            saved: "保存しました（区分%{count}件）"
+            not_saved: "保存できません。赤いマスを確認してください。"
+            save_failed: "保存に失敗しました。もう一度お試しください。"
+            leave: "未保存の変更があります。このページを離れますか？"
+            delete_header: "見出し「%{label}」を削除しますか？（下のマスは残ります）"
+            cannot_widen: "%{row}行 列%{column}が空いていないため広げられません。"
+            pick_row: "区分の中の卸先か空欄のマスを選んでください。"
+            section_full: "区分の最後の行が埋まっています。先に区分の行数を増やしてください。"
+            outside: "表の外には移動できません。"
+            occupied: "%{row}行 列%{column}に他のマスがあります。"
+            not_empty: "削除する行または列にマスが残っています。"
+    order_sheet_layouts:
+      index:
+        title: "注文票レイアウト"
+        subtitle: "印刷して手書きする注文票の表です"
+        hub: "注文票トップ"
+        build_default: "お店のデータから作成"
+        new_blank: "空の下書き"
+        empty: "レイアウトはまだありません。お店のデータから作成してみてください。"
+        no_archived: "保管したレイアウトはありません。"
+        show_archived: "保管したレイアウトを表示"
+        show_current: "現在のレイアウトを表示"
+      show:
+        title: "注文票レイアウト"
+        all: "一覧"
+        print: "印刷（PDF）"
+        edit: "表を編集"
+        publish: "使用を開始"
+        publish_confirm: "このレイアウトを使用中にしますか？いまのレイアウトは使われなくなります。"
+        copy: "コピーして新版"
+        archive: "保管"
+        unarchive: "保管から戻す"
+        needs_update: "このレイアウトは更新が必要です"
+        size: "%{rows}行 × %{pairs}列"
+        no_sections: "見出しがまだありません。"
+        delete_label: "削除するには版（%{version}）を入力してください"
+        delete: "削除"
+      new:
+        title: "空の下書き"
+        subtitle: "大きさと用紙を選びます"
+        all: "一覧"
+        create: "作成して編集"
+      edit:
+        title: "レイアウト編集"
+        done: "戻る"
+        print_saved: "保存内容を印刷"
+        save: "保存"
+        grid: "注文票の表"
+        help: "マスを選んでそのまま入力すると卸先になります。Enterで確定して下へ、矢印で移動、Deleteで消去。見出しはドラッグ、移動ボタン、Alt+矢印で区分ごと動かせます。"
+        add_rows: "行を増やす"
+        remove_rows: "行を減らす"
+        add_pairs: "列を増やす"
+        remove_pairs: "列を減らす"
+        cell_type: "マスの種類"
+        types: { empty: "なし", blank: "空欄の行", buyer: "卸先", header: "見出し" }
+        buyer: "卸先"
+        no_buyer: "（登録なし）"
+        printed_name: "印刷する名前"
+        markers: "印（空白区切り）"
+        section_name: "区分名"
+        product: "商品"
+        no_product: "（指定なし）"
+        any_variation: "%{product}（変種は印で判断）"
+        quantity_unit: "数量の単位"
+        units: { receptacle: "箱で書く", item: "個数で書く" }
+        width: "幅（列）"
+        height: "下の行数"
+        skip: "読み取りから除外する"
+        move_section: "区分を移動"
+        move: { up: "上へ", left: "左へ", right: "右へ", down: "下へ" }
+        insert_row: "行を挿入"
+        delete_row: "行を削除"
+      destroy:
+        in_use: "使用中または読み取り済みのレイアウトは削除できません。"
+        type_version: "確認のため版（%{version}）を入力してください。"
+        deleted: "%{version}を削除しました。"
+      publish:
+        archived: "保管したレイアウトは使用できません。先に戻してください。"
+        no_sections: "見出しが一つもないレイアウトは使用できません。"
+        published: "%{version}を使用中にしました。"
+        race: "ほかの操作と重なりました。もう一度お試しください。"
+      copy:
+        copied: "%{from}をコピーして%{to}を作りました。"
+      archive:
+        active: "使用中のレイアウトは保管できません。"
+        archived: "%{version}を保管しました。"
+      unarchive:
+        restored: "%{version}を戻しました。"
+      build_default:
+        name: "標準"
+        built: "下書きを作りました。確認してから使用を開始してください。"
+        built_partly: "下書きを作りました。%{count}件の商品変種は入りきりませんでした。"
+        no_products: "有効な商品変種がないため作成できません。先に商品を登録してください。"

@@ -1,7 +1,7 @@
-<%= turbo_frame_tag 'product_variation', class: 'card' do %>
+<%= turbo_frame_tag 'product_variation', class: 'fk-card' do %>
   <%= @params %>
   <%= turbo_frame_tag dom_id(@product_variation),
-                      class: "card-body",
+                      class: "fk-card-body",
                       data: {
                         oroshi__dashboard_target: 'product_variation',
                         active: product_variation.active?

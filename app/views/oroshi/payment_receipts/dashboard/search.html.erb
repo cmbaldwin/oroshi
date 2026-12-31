@@ -8,15 +8,15 @@
 
         <% if @payment_receipts.present? %>
         <% total_deposit = @payment_receipts.sum(&:deposit_total) %>
-        <div class="mx-3 mt-3 rounded-3 border border-2 overflow-hidden" style="border-color: #6ba3d4 !important; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
-            <div class="px-3 py-2 text-white d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #6ba3d4 0%, #4ecdc4 100%);">
-                <span class="fw-semibold"><%= display_search_date(params) %><%= t('.payment_receipt_search_results') %></span>
-                <span class="fw-semibold"><%= t('.payment_receipt_deposit_sum_total') %>: <%= number_to_currency(total_deposit) %></span>
+        <div class="fk-card m-3">
+            <div class="fk-card-header d-flex justify-content-between align-middle bg-secondary text-start">
+                <div><%= display_search_date(params) %><%= t('.payment_receipt_search_results') %></div>
+                <div><%= t('.payment_receipt_deposit_sum_total') %>: <%= number_to_currency(total_deposit) %></div>
             </div>
-            <div class="p-0">
-                <div class="list-group list-group-flush">
-                    <div class="list-group-item fw-semibold small" style="background-color: #f8f9fa;">
-                        <div class="row border-bottom pb-1">
+            <div class="fk-card-body d-flex flex-column">
+                <div class="fk-list">
+                    <div class="fk-row-card border-2">
+                        <div class="row border-bottom">
                             <div class="col text-start"><%= Oroshi::PaymentReceipt.human_attribute_name(:deposit_date) %></div>
                             <div class="col text-start"><%= Oroshi::PaymentReceipt.human_attribute_name(:id) %></div>
                             <div class="col text-start">[<%= Oroshi::Buyer.human_attribute_name(:associated_system_id) %>] <%= Oroshi::PaymentReceipt.human_attribute_name(:buyer) %></div>

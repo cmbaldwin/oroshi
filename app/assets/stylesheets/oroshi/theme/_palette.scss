@@ -1,0 +1,132 @@
+// Every raw color in the app lives here, and only here
+// (theme/ partials must not hard-code colors).
+//
+// Adding or changing a style? In order of preference:
+//   1. a role from _tokens.scss:   color: var(--fk-muted);
+//   2. a shade from this file:     @use "oroshi/theme/palette";
+//                                  background: palette.$amber-100;
+// Load with @use, never @import: names like $blue-600 would otherwise leak
+// into Bootstrap's own variables and change its generated colors.
+
+$white: #fff;
+$black: #000;
+
+// Slate: text, borders, surfaces
+$slate-25: #fcfdff;
+$slate-50: #f8fafc;
+$slate-75: #eef2f7;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
+$slate-300: #cbd5e1;
+$slate-400: #94a3b8;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-700: #334155;
+$slate-800: #3b4258;
+$slate-900: #0f172a;
+
+// Blue: accent
+$blue-25: #fbfdff;
+$blue-50: #eff6ff;
+$blue-100: #dbeafe;
+$blue-200: #bfdbfe;
+$blue-300: #93c5fd;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$blue-900: #1e3a8a;
+
+// Aqua: navbar and order-sheet highlights
+$aqua-50: rgb(233, 253, 254);
+$aqua-100: #cdf3f3;
+$aqua-150: #c9eef1;
+$aqua-200: #b3ecec;
+$aqua-300: #8fd5da;
+
+// Green
+$emerald-50: #ecfdf5;
+$emerald-100: #d1fae5;
+$emerald-200: #a7f3d0;
+$emerald-300: #6ee7b7;
+$emerald-400: #34d399;
+$emerald-500: #10b981;
+$emerald-600: #059669;
+$emerald-700: #047857;
+$emerald-800: #065f46;
+$green-100: #dcfce7;
+$green-700: #15803d;
+$leaf-200: #bfe2bb;
+$lime-400: #caed09;
+
+// Amber, yellow, orange
+$amber-50: #fffbeb;
+$amber-100: #fef3c7;
+$amber-200: #fde68a;
+$amber-300: #fcd34d;
+$amber-400: #fbbf24;
+$amber-500: #f59e0b;
+$amber-600: #d97706;
+$amber-700: #b45309;
+$amber-800: #92400e;
+$yellow-50: #fefce8;
+$yellow-100: #fef9c3;
+$yellow-800: #854d0e;
+$butter: #ffed94;
+$apricot-200: #f3d2ae;
+$rust-200: #f7c9b2;
+$rust-700: #a5461c;
+
+// Red, pink
+$red-50: #fef2f2;
+$red-100: #fee2e2;
+$red-200: #fecaca;
+$red-300: #fca5a5;
+$red-500: #ef4444;
+$red-600: #dc2626;
+$red-700: #b91c1c;
+$red-800: #991b1b;
+$rose-100: #ffe4e6;
+$rose-800: #9f1239;
+$blush-200: #efc0c0;
+$coral: #fc9376;
+$vermilion: #e8411c;
+$error-red: #c00;
+$pink-50: #fdf2f8;
+$pink-400: #f472b6;
+$pink-700: #be185d;
+$hot-pink: #ff69b4;
+
+// Sky, cyan, indigo: 午前/午後 sessions and origin chips
+$sky-50: #f0f9ff;
+$sky-200: #bae6fd;
+$sky-500: #0ea5e9;
+$sky-700: #0369a1;
+$cyan-100: #cffafe;
+$cyan-600: #0891b2;
+$cyan-800: #155e75;
+$indigo-50: #eef2ff;
+$indigo-100: #e0e7ff;
+$indigo-200: #c7d2fe;
+$indigo-500: #6366f1;
+$indigo-700: #4338ca;
+$indigo-800: #3730a3;
+
+// Plain greys and Bootstrap defaults still used by older screens.
+// Prefer slate for anything new.
+$grey-97: #f7f7f7;
+$grey-94: #f0f0f0;
+$grey-87: #ddd;
+$grey-80: #ccc;
+$grey-77: #c3c3c3;
+$grey-67: #aaa;
+$grey-40: #666;
+$alice: rgb(240, 248, 255);
+$bs-gray-100: #f8f9fa;
+$bs-gray-300: #dee2e6;
+$bs-gray-900: #212529;
+$bs-yellow: #ffc107;
+$bs-green: #198754;
+
+// Original brand palette
+$blackcoral: rgb(79, 93, 117);
+$ochre: rgb(239, 131, 84);
+$terra: rgb(204, 75, 75);

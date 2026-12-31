@@ -12,7 +12,7 @@ You create, edit and delete single orders in the **Order Details** panel of the 
 
 The Order Details panel opens in the middle of the screen. Its header reads **Order Details**, and the form below it is titled **New Order** (or **Edit Order** when you open an existing order). From top to bottom the form has these parts:
 
-1. **Status flow**: "**Entry** → Estimate → Confirmed → Shipped". This only explains how an order progresses; there is no status field on this screen.
+1. **Status flow**: "**Entry** → Estimate → Confirmed → Shipped". Choose **Estimate**, **Confirmed** or **Shipped** in the **Status** box next to it (a new order starts as **Estimate**).
 2. **Basics**: shipping date, arrival date, buyer, shipping method, product, product variation, shipping receptacle
 3. **Manufacturing and expiration dates**: appear once you pick a product variation
 4. **Quantities**: appear once a shipping receptacle is selected
@@ -30,6 +30,15 @@ Buttons at the bottom of the panel:
 | **Create** | For a new order | Saves the order |
 | **Update** | When you open an existing order | Saves your changes |
 | **Close** | Always | Closes without saving (so does the × at the top right, or clicking outside the panel) |
+
+### The full-page entry screen
+
+Click **Enter order** above the order list to open the full-page form (admins and VIP users). The **⤢** button on an order row (**Edit order in full page**) opens it too.
+
+- **Create** or **Update** saves and returns to the order list.
+- **Cancel** or **Back to orders** returns without saving.
+- The **Copy and Create Template** switch starts from a template.
+- There is no **Delete** here; delete from the order panel.
 
 ## How to create an order
 
@@ -159,7 +168,7 @@ There is no button to copy an order. For orders you enter again and again, creat
 - **I can't choose a shipping method.** Choose the buyer first. If the buyer has no shipping methods, assign some in [Buyers](buyers.md).
 - **I can't choose a variation or receptacle.** Choose the product first. Inactive (hidden) variations and receptacles are not listed.
 - **I want a quantity of 0.** Quantities must be above 0. Delete the order if it isn't needed.
-- **I want to change the status (Estimate, Confirmed, Shipped).** The order screen has no status field at the moment; the line at the top is a guide only.
+- **I want to change the status (Estimate, Confirmed, Shipped).** Open the order, choose it in **Status** at the top, and click **Update**.
 - **Common errors**: "… can't be blank" (a required field is empty), "… must be greater than 0" (quantity of 0 or less), "… must be greater than or equal to 0" (negative price or adjustment), "… is too long" (note over 255 characters).
 
 ## Related pages

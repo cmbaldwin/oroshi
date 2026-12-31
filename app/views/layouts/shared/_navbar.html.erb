@@ -1,26 +1,29 @@
-<nav id="top_nav" class="navbar navbar-light bg-silver navbar-expand-lg px-3" data-turbo-permanent
+<nav id="top_nav" class="navbar fk-navbar navbar-light navbar-expand-lg px-3" data-turbo-permanent
      data-controller="navbar oroshi--help--navbar" data-action="turbo:load@document->oroshi--help--navbar#refresh">
     <%= link_to oroshi.root_path, class: 'navbar-brand p-0 d-block d-lg-none', data: { turbo: false } do %>
-    <%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 30 %>
+    <span class="fk-logo"><%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 38 %></span>
     <% end %>
-    <button class="navbar-toggler m-1 float-end bg-light" type="button" data-navbar-target="toggle" aria-controls="navbar_t" aria-expanded="false" aria-label="<%= t('layouts.application.navbar.toggle') %>">
-        <%= icon('menu-down', class: 'text-primary') %>
+    <button class="navbar-toggler m-1 float-end" type="button" data-navbar-target="toggle" aria-controls="navbar_t" aria-expanded="false" aria-label="<%= t('layouts.application.navbar.toggle') %>">
+        <%= icon('list', class: 'text-primary') %>
     </button>
     <div class="collapse navbar-collapse" id="navbar_t" data-navbar-target="collapse">
         <%= link_to oroshi.root_path, class: 'navbar-brand m-0 p-0 d-none d-lg-block' do %>
-        <%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 30 %>
+        <span class="fk-logo"><%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 38 %></span>
         <% end %>
         <% if user_signed_in? %>
         <ul class="navbar-nav h5 ms-3 me-auto mt-2 mt-lg-0 mobile-center">
             <% if Oroshi::OrderPolicy.new(current_user, Oroshi::Order).index? %>
-            <li class="nav-item"><%= link_to t('layouts.application.navbar.quick_look'), oroshi.quick_look_path, class: "nav-link light_link" %></li>
+            <li class="nav-item"><%= link_to t('layouts.application.navbar.quick_look'), oroshi.quick_look_path, class: "nav-link" %></li>
             <% end %>
-            <li><%= link_to t('layouts.application.navbar.supply_settings'), oroshi.root_path, class: "nav-link light_link" %></li>
-            <li><%= link_to t('layouts.application.navbar.supplies'), oroshi.supplies_path, class: "nav-link light_link" %></li>
-            <li class="nav-item"><%= link_to t('layouts.application.navbar.orders'), oroshi.orders_path, class: "nav-link light_link" %></li>
-            <li class="nav-item"><%= link_to t('layouts.application.navbar.order_search'), oroshi.search_orders_path, class: "nav-link light_link" %></li>
+            <li><%= link_to t('layouts.application.navbar.supply_settings'), oroshi.root_path, class: "nav-link" %></li>
+            <li><%= link_to t('layouts.application.navbar.supplies'), oroshi.supplies_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to t('layouts.application.navbar.orders'), oroshi.orders_path, class: "nav-link" %></li>
+            <li class="nav-item"><%= link_to t('layouts.application.navbar.order_search'), oroshi.search_orders_path, class: "nav-link" %></li>
+            <% if Oroshi::OrderSheetScanPolicy.new(current_user, Oroshi::OrderSheetScan).index? %>
+            <li class="nav-item"><%= link_to t('oroshi.order_sheets.nav'), oroshi.order_sheets_path, class: "nav-link" %></li>
+            <% end %>
             <% if current_user.vip? || current_user.admin? %>
-            <li><%= link_to t('layouts.application.navbar.payments'), oroshi.payment_receipts_path, class: "nav-link light_link" %></li>
+            <li><%= link_to t('layouts.application.navbar.payments'), oroshi.payment_receipts_path, class: "nav-link" %></li>
             <% end %>
         </ul>
         <% end %>
@@ -37,12 +40,18 @@
                 <% end %>
             </li>
             <% end %>
+            <li class="nav-item">
+                <div class="fk-text-size" data-controller="text-size" role="group" aria-label="<%= t('layouts.application.navbar.text_size.label') %>">
+                    <button type="button" class="fk-text-size-btn" data-action="text-size#smaller" title="<%= t('layouts.application.navbar.text_size.smaller') %>" aria-label="<%= t('layouts.application.navbar.text_size.smaller') %>">A<sup>−</sup></button>
+                    <button type="button" class="fk-text-size-btn" data-action="text-size#larger" title="<%= t('layouts.application.navbar.text_size.larger') %>" aria-label="<%= t('layouts.application.navbar.text_size.larger') %>">A<sup>＋</sup></button>
+                </div>
+            </li>
             <%# Language Picker: reloads the current page in the other language %>
             <li class="nav-item">
-                <div class="btn-group" role="group">
+                <div class="fk-text-size" role="group">
                     <% { ja: ["🇯🇵", "日本語"], en: ["🇬🇧", "English"] }.each do |locale, (flag, name)| %>
                     <%= link_to flag, current_url_with_locale(locale),
-                          class: "btn btn-sm btn-outline-secondary border-0 #{'active' if I18n.locale == locale}",
+                          class: "btn fk-text-size-btn #{'active' if I18n.locale == locale}",
                           title: name, lang: locale, hreflang: locale,
                           data: { turbo: false, locale: locale, "oroshi--help--navbar-target": "locale" } %>
                     <% end %>
@@ -51,10 +60,10 @@
             <% if user_signed_in? %>
             <%= render 'oroshi/onboarding/checklist_dropdown' %>
             <li class="nav-item">
-                <div class="btn-group" role="group" aria-label="Basic">
+                <div class="btn-group fk-text-size" role="group" aria-label="Basic">
                     <%= button_to main_app.destroy_user_session_path,
                             id: "sign_out",
-                            class: "btn btn-outline-dark border-0 p-2",
+                            class: "btn fk-text-size-btn",
                             method: :delete,
                             form_class: 'd-inline',
                             form: { data: { tippy_content: t('layouts.application.navbar.logout'), turbo: false }, class: 'tippy' } do %>
@@ -62,7 +71,7 @@
                     <% end %>
                     <%= link_to icon("file-person"),
                           main_app.edit_user_registration_path,
-                          class: 'btn btn-outline-dark border-0 tippy p-2',
+                          class: 'btn fk-text-size-btn tippy',
                           data: {
                             tippy_content: "
                               #{t('layouts.application.navbar.email')}<strong>:<br><small>#{current_user.email}

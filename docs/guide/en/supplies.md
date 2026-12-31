@@ -30,9 +30,9 @@ Click **Supplies** in the navbar to open a month calendar (page title "Raw mater
 |---|---|
 | Light green background | At least one supply with a quantity above 0 that day |
 | Lines like "むき身原料 (大) 120kg" (supply type (variation) total + unit) | The day's total per supply variation, largest first. If they don't fit, click "Show N more" to see them all. |
-| Light gray background with a holiday name | Japanese national holiday |
+| Light pink background with a holiday name | Japanese national holiday |
 | Darker gray background | Closing day of the Tokyo Metropolitan Central Wholesale Market (fisheries). Not shown if the market's website could not be reached. |
-| Dark green bar "Supplier invoice … – … (organizations)" | A supplier invoice covers this period. Click it to open that invoice in the supply tool panel. |
+| Light indigo bar "Supplier invoice … – … (organizations)" | A supplier invoice covers this period. Click it to open that invoice in the supply tool panel. |
 
 A spinner covers the calendar while data is loading.
 

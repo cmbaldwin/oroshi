@@ -1,0 +1,23 @@
+en:
+  oroshi:
+    order_sheets:
+      learning:
+        title: "Learning from corrections"
+        hint: "Buyers and product variations you corrected on confirmed sheets become rules. A correction from one sheet is asked about here; the same correction on two sheets turns the rule on by itself. Both only happen when the rule causes no mistakes on past sheets. You can turn a rule off in the lists below at any time. Learning never changes orders."
+        hint_without_proposals: "Buyers and product variations you corrected on confirmed sheets become rules. The same correction on two sheets turns the rule on by itself, only when it causes no mistakes on past sheets. You can turn a rule off in the lists below at any time. Learning never changes orders."
+        question: "Is this how these should be read?"
+        accept: "Yes, use it"
+        refuse: "No"
+        waiting: "To answer: %{count}"
+        sources: "Learned from:"
+        switched_off: "Turned off by itself because rows read with it kept being corrected:"
+        comma: ", "
+        by_rule: "Learned rule: %{rule}"
+        misread_before: "This cell was corrected before."
+        weekly: "Rows corrected (latest confirmed sheets)"
+        columns:
+          week: "Week of"
+          sheets: "Sheets"
+          rows: "Rows read"
+          corrected: "Rows corrected"
+          rate: "Per 100 rows"

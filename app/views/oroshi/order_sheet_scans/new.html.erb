@@ -1,0 +1,20 @@
+<% title t('.title') %>
+<div class="fk-page">
+  <%= oroshi_page_header(t('.title'), subtitle: t('.subtitle')) do %>
+    <%= link_to t('.all'), oroshi.order_sheet_scans_path, class: 'btn btn-sm btn-outline-secondary' %>
+  <% end %>
+  <div class="fk-card">
+    <div class="fk-card-body">
+      <% if !Oroshi.configuration.order_sheet_scanning? %>
+        <div class="alert alert-warning mb-0" role="status"><%= icon('info-circle') %> <%= t('oroshi.order_sheets.index.scanning_unavailable') %></div>
+      <% elsif @layout.nil? %>
+        <div class="alert alert-warning mb-0" role="status">
+          <%= icon('info-circle') %> <%= order_sheet_error(:no_layout) %>
+          <%= link_to t('oroshi.order_sheets.index.layouts'), oroshi.order_sheet_layouts_path %>
+        </div>
+      <% else %>
+        <%= render 'upload' %>
+      <% end %>
+    </div>
+  </div>
+</div>

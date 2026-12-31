@@ -16,7 +16,7 @@ export default {
     d.poster();
     await d.highlight(list, { hold: 1700 });
 
-    const second = list.locator("a.list-group-item").nth(1);
+    const second = list.locator("a.fk-row-card").nth(1);
     await d.say({ ja: "卸先をクリックすると、右にその設定が開きます。", en: "Click a buyer to open its settings on the right." }, { target: second });
     await d.click(second);
     await page.locator("#buyer_name").waitFor();

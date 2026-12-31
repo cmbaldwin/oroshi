@@ -1,0 +1,7 @@
+ja:
+  oroshi:
+    orders:
+      index:
+        subtitle: 注文・供給・製造・出荷・収入を日付ごとに管理
+      search:
+        subtitle: 期間・卸先・カテゴリ・商品から注文を絞り込みます

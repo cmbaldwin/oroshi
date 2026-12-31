@@ -1,6 +1,6 @@
-<div class="card w-100" data-shipping-organization="<%= shipping_organization.id %>" data-oroshi--orders--shipping-target="shippingOrganizationCard">
-    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2 py-2">
-        <h5 class="card-title mb-0 me-auto text-nowrap">
+<div class="fk-card w-100" data-shipping-organization="<%= shipping_organization.id %>" data-oroshi--orders--shipping-target="shippingOrganizationCard">
+    <div class="fk-card-header d-flex flex-wrap justify-content-between align-items-center gap-2 py-2">
+        <h5 class="fk-card-title mb-0 me-auto text-nowrap">
             <%= shipping_organization.name %>
         </h5>
         <%= render layout: "oroshi/orders/dashboard/shared/document_exports",
@@ -22,7 +22,7 @@
                   } } %>
         <% end %>
     </div>
-    <div class="card-body overflow-auto">
+    <div class="fk-card-body overflow-auto">
 
         <div class="table-responsive">
             <table class="table table-striped-columns table-bordered">
@@ -38,7 +38,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <% shipping_organization.buyers.uniq.sort_by(&:associated_system_id).each do |buyer| %>
+                    <% shipping_organization.buyers.uniq.sort_by { |buyer| buyer.associated_system_id.to_s }.each do |buyer| %>
                     <%= render 'oroshi/orders/dashboard/shipping/shipping_organization_buyer',
                        buyer: buyer, shipping_organization: shipping_organization, orders: orders %>
                     <% end %>

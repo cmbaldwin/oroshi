@@ -1,0 +1,23 @@
+en:
+  oroshi:
+    payment_receipts:
+      index:
+        title: "Payment Receipts"
+        subtitle: "Create and search payment receipts for outstanding orders"
+    invoices:
+      index:
+        title: "Supplier Invoices"
+        subtitle: "Review and send the invoices you have created"
+        back_to_supplies: "Back to Supplies"
+        empty: "No invoices yet."
+      show:
+        title: "Supplier Invoice"
+        subtitle: "Review, email and download this invoice"
+        back_to_list: "Back to list"
+    supplies:
+      index:
+        subtitle: "Pick a date to enter supply quantities"
+    supply_dates:
+      show:
+        header:
+          subtitle: "Check the reception date, then choose a supplier and reception time to enter quantities"

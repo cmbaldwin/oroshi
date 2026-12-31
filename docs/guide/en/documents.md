@@ -21,6 +21,7 @@ A reference of every printable document (PDF) and CSV export in Oroshi: where to
 | 在庫表 / Inventory sheet | Orders › Production Table | **Inventory**, **CSV** | PDF, CSV | A4 portrait |
 | 単価記載表 / Price sheet | Orders › Unit Price Entry | **Prices**, **CSV** | PDF, CSV | A4 portrait |
 | 収入・計算書 / Revenue statement | Orders › Revenue & Calculation | **Revenue**, **CSV** | PDF, CSV | A4 landscape |
+| 注文票 / Order sheet | Order sheets | **Print order sheet**, **Print (PDF)** | PDF | A4, B4 or A3 (set in the layout) |
 | 支払明細書 / Settlement statement | Supplies › supplier invoices | Preview, create | PDF (optionally password-protected) | A4 portrait |
 | 供給・受入チェック表 / Supply receiving check sheet | Supplies › supply date | Check sheet | PDF | A4 portrait |
 

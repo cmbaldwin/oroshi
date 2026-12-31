@@ -1,0 +1,163 @@
+en:
+  activerecord:
+    errors:
+      models:
+        oroshi/order_sheet_scan_item:
+          attributes:
+            order_overrides:
+              price_invalid: "need a price of 0 or more."
+              expiration_invalid: "need a valid expiration date."
+  oroshi:
+    order_sheets:
+      review:
+        closed: "This sheet was already confirmed or can no longer be changed."
+        units: { receptacle: "boxes", item: "items" }
+        states: { blocker: "Needs fixing", check: "Needs a look", ok: "Checked", skip: "Left out" }
+        blockers:
+          date_missing: "Enter the shipping date."
+          no_rows: "No rows to turn into orders."
+          buyer_missing: "No buyer selected."
+          variation_missing: "No product variation selected."
+          quantity_missing: "No quantity entered."
+          quantity_invalid: "The quantity must be a whole number of 1 or more."
+          section_unknown: "No section selected."
+          choose_action: "Orders already exist for this day. Choose whether to add or leave out."
+          pick_receptacle: "Choose a receptacle."
+          per_box_unknown: "The number of items per box is unknown. Enter a pack size."
+          conflicting_rows: "Rows that become one order have different order settings."
+          pick_shipping_method: "Choose a shipping method."
+          pick_expiration: "Enter an expiration date."
+          expires_too_early: "The expiration date must be after the manufacture date."
+        warnings:
+          no_price: "No price is set (the order is created with 0)."
+          bundle_target_missing: "There is no order to bundle with, so this ships on its own."
+          overrides_ignored: "Only the quantities are updated. Order settings are not used."
+    order_sheet_scans:
+      index:
+        title: "Scanned sheets"
+        hub: "Order sheets"
+        tabs: { review: "To review", confirmed: "Confirmed", failed: "Failed", archived: "Archived" }
+        empty: "No sheets."
+        flagged: "%{count} to check"
+        newest_only: "Showing the newest %{count}."
+      new:
+        title: "Scan a sheet"
+        subtitle: "Choose a PDF or photo of a handwritten order sheet."
+        all: "All sheets"
+      upload:
+        files: "Files"
+        camera: "Take a photo"
+        submit: "Read"
+        limits: "One-page PDF, JPEG, PNG or WebP. Up to 14 MB per file and %{count} files at once. Each file becomes one sheet."
+        privacy: "Sheets are sent to Google's Gemini API to be read. They contain customer names, so use an API key with billing enabled."
+        js:
+          preparing: "Preparing pictures…"
+          sending: "Sending…"
+          ready: "Files selected: %{count}"
+          too_many: "Up to %{count} files at once."
+      create:
+        no_files: "Choose a file."
+        started:
+          one: "Started reading %{count} sheet."
+          other: "Started reading %{count} sheets."
+      show:
+        title: "Review sheet"
+        all: "All sheets"
+        archive: "Archive"
+        unarchive: "Restore from archive"
+        archived: "An archived sheet cannot be changed."
+        delete: "Delete"
+        delete_confirm: "Delete this sheet and its file? This cannot be undone."
+        delete_confirmed: "Delete this sheet and its file? The orders made from it stay. This cannot be undone."
+        reading: "Reading the sheet. The result appears here when it is done."
+        reload: "Reload"
+        failed_help: "Read it again, or enter the rows by hand."
+        date_sources: { manual: "Entered by hand", sheet: "Date on the sheet", filename: "Date in the file name" }
+        exclude: "Sections to leave out"
+        save: "Save"
+        read_again: "Read again"
+        read_again_confirm: "Reading again removes the current rows and all corrections. Continue?"
+        close: "Close"
+      viewer:
+        title: "Uploaded sheet"
+        open: "Open in a new tab"
+        zoom_in: "Zoom in"
+        zoom_out: "Zoom out"
+        fit: "Fit width"
+      grid:
+        title: "Rows on the sheet"
+        blockers: "To fix: %{count}"
+        checks: "To check: %{count}"
+        rows: "Rows: %{count}"
+        filter: "Needs a look"
+        next: "Next"
+        no_layout: "The grid cannot be shown without a layout."
+        excluded: "Left out"
+        not_placed: "Rows not on the grid"
+        not_placed_help: "These rows did not fit any cell of the sheet."
+        all_placed: "Every row is in a cell of the sheet."
+        add: "Add a row"
+      cell:
+        bundled: "Bundled"
+        write: "Write in %{cell}"
+      plan:
+        title: "Orders to create"
+        summary: "Create %{create} · update %{replace} · leave out %{skip} · %{boxes} boxes in total"
+        same_file: "There are other sheets with the same file."
+        confirmed_scans: "A sheet was already confirmed for this shipping date."
+        missing_orders: "Orders from the earlier sheet that are not on this one (they are not changed):"
+        confirm_question: "Confirm these orders? Create %{create}, update %{replace}, leave out %{skip}, %{boxes} boxes in total"
+        unchecked: "Rows not checked yet: %{count}"
+        stuck: "Orders that need fixing: %{count}"
+        confirm: "Confirm orders (%{count})"
+        columns: { buyer: "Buyer", variation: "Product variation", quantity: "Quantity", box: "Receptacle", method: "Shipping method", dates: "Dates", price: "Unit price", source: "Settings from", action: "Action" }
+        quantities: "Items %{items} · boxes %{boxes} · freight %{freight}"
+        before: "Before: items %{items} · boxes %{boxes} · freight %{freight}"
+        bundled_with: "Bundled with %{variation}"
+        arrives: "Arrives %{date}"
+        expires: "Expires %{date}"
+        sources: { template: "Template", last_order: "Last order", defaults: "Defaults", existing: "Existing order" }
+        actions: { create: "Create", replace: "Update the existing quantities", add: "Add a separate order", skip: "Leave out" }
+        choose: "Choose"
+        action_for: "Action for %{buyer} %{variation}"
+        existing: "Existing orders: %{count}"
+      orders:
+        title: "Orders confirmed from this sheet"
+        by: "%{time} %{user}"
+        none: "No orders were created or updated."
+        deleted: "(deleted order)"
+        open: "Open the orders of this day"
+      destroy:
+        deleted: "The sheet was deleted."
+      extract:
+        not_started: "Reading cannot be started now."
+      confirm:
+        confirmed: "The orders were confirmed."
+        plan_changed: "Orders or rows changed after this page was shown, so nothing was saved. Check the plan again."
+        already_confirmed: "This sheet was already confirmed."
+        not_ready: "This sheet cannot be confirmed yet. Check the items that need fixing."
+      archive:
+        archived: "The sheet was archived."
+    order_sheet_scan_items:
+      closed:
+        reload: "Reload"
+      form:
+        save: "Save"
+        add: "Add a row to this cell"
+        new_variation: "Create a product variation"
+        reload_lists: "Refresh the lists"
+        delete_confirm: "Delete this row?"
+      fields:
+        read_as: "Read as:"
+        choose: "Choose"
+        section: "Section"
+        bundled: "Bundled"
+        skip: "Leave out"
+        overrides_help: "Empty fields come from the template, then the last order, then the product settings."
+        automatic: "Automatic"
+        shipping_method: "Shipping method"
+        shipping_receptacle: "Receptacle"
+        expiration_date: "Expiration date"
+        sale_price_per_item: "Unit price"
+        revert: "Back to the reading"
+        delete: "Delete"

@@ -1,0 +1,115 @@
+<%# locals: (scan:, plan:) %>
+<% editable = order_sheet_editable?(scan) %>
+<%= turbo_frame_tag 'order_sheet_plan', data: { 'oroshi--order-sheets--review-target': 'plan' } do %>
+  <section class="fk-card" aria-label="<%= t('.title') %>">
+    <div class="fk-card-header">
+      <h2 class="h6 mb-0"><%= t('.title') %></h2>
+      <span class="fk-card-note"><%= t('.summary', **plan.summary) %></span>
+    </div>
+    <div class="fk-card-body">
+      <% if plan.same_file_scans.any? %>
+        <div class="alert alert-warning py-2" role="status">
+          <%= icon('files') %> <%= t('.same_file') %>
+          <% plan.same_file_scans.each do |other| %>
+            <%= link_to "##{other.id}", oroshi.order_sheet_scan_path(other), data: { turbo_frame: '_top' } %> <%= order_sheet_status_pill(other) %>
+          <% end %>
+        </div>
+      <% end %>
+      <% if plan.confirmed_scans.any? %>
+        <div class="alert alert-warning py-2" role="status">
+          <%= icon('calendar-check') %> <%= t('.confirmed_scans') %>
+          <% plan.confirmed_scans.each do |other| %>
+            <%= link_to "##{other.id}", oroshi.order_sheet_scan_path(other), data: { turbo_frame: '_top' } %>
+          <% end %>
+          <% if plan.missing_orders.any? %>
+            <div><%= t('.missing_orders') %></div>
+            <ul class="mb-0">
+              <% plan.missing_orders.each do |order| %><li><%= order.buyer.handle %> / <%= order.product_variation.handle %>（<%= order.item_quantity %>）</li><% end %>
+            </ul>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= form_with url: oroshi.confirm_order_sheet_scan_path(scan), data: { turbo_frame: '_top', turbo_confirm: [t('.confirm_question', **plan.summary), (t('.unchecked', count: plan.unchecked_count) if plan.unchecked_count.positive?)].compact.join("\n") } do %>
+        <%= hidden_field_tag :digest, plan.digest, id: nil %>
+        <% if plan.lines.any? %>
+          <div class="fk-table-wrap sheet-plan">
+            <table class="fk-table">
+              <thead>
+                <tr>
+                  <% %w[buyer variation quantity box method dates price source action].each do |column| %><th scope="col"><%= t(".columns.#{column}") %></th><% end %>
+                </tr>
+              </thead>
+              <tbody>
+                <% plan.lines.each do |line| %>
+                  <% order = line.target || line.order %>
+                  <tr class="<%= 'is-off' if line.skips? %>">
+                    <td><%= line.buyer&.handle || line.items.first.buyer_label.presence || '—' %></td>
+                    <td>
+                      <%= line.product_variation&.handle || line.items.first.variant_label.presence || '—' %>
+                      <% line.blockers.each do |code| %>
+                        <div class="sheet-problem is-blocker"><%= icon('exclamation-octagon-fill') %> <%= t("oroshi.order_sheets.review.blockers.#{code}") %></div>
+                      <% end %>
+                      <% line.warnings.each do |code| %>
+                        <div class="sheet-problem is-check"><%= icon('exclamation-triangle') %> <%= t("oroshi.order_sheets.review.warnings.#{code}") %></div>
+                      <% end %>
+                    </td>
+                    <td>
+                      <% if line.quantities.any? %>
+                        <%= t('.quantities', items: line.quantities['item_quantity'], boxes: line.quantities['receptacle_quantity'], freight: line.quantities['freight_quantity']) %>
+                        <% if line.replaces? %>
+                          <div class="small text-muted"><%= t('.before', items: line.before['item_quantity'], boxes: line.before['receptacle_quantity'], freight: line.before['freight_quantity']) %></div>
+                        <% end %>
+                      <% end %>
+                    </td>
+                    <td><%= order&.shipping_receptacle&.handle %></td>
+                    <td>
+                      <%= order&.shipping_method&.handle %>
+                      <% if line.bundled? && line.bundle_with %><div class="small text-muted"><%= t('.bundled_with', variation: line.bundle_with.product_variation.handle) %></div><% end %>
+                    </td>
+                    <td>
+                      <% if order&.shipping_date %>
+                        <%= t('.arrives', date: l(order.arrival_date, format: :short)) %>
+                        <% if order.expiration_date %><div class="small text-muted"><%= t('.expires', date: l(order.expiration_date, format: order.expiration_date.year == order.shipping_date.year ? :short : :default)) %></div><% end %>
+                      <% end %>
+                    </td>
+                    <td><%= yenify_with_decimal(order.sale_price_per_item) if order %></td>
+                    <td class="small"><%= line.replaces? ? t('.sources.existing') : (t(".sources.#{line.fill.source}") if line.fill) %></td>
+                    <td>
+                      <% if line.options.many? %>
+                        <% name = "choices[#{line.key}]" %>
+                        <%= select_tag name, options_for_select(line.options.map { |option| [t(".actions.#{option}"), option] }, line.action),
+                                       include_blank: (t('.choose') if line.action.nil?), id: nil, disabled: !editable,
+                                       class: 'form-select form-select-sm w-auto', aria: { label: t('.action_for', buyer: line.buyer.handle, variation: line.product_variation.handle) },
+                                       data: { action: 'oroshi--order-sheets--review#refreshPlan', choice: true } %>
+                        <div class="small text-muted"><%= t('.existing', count: line.existing.size) %></div>
+                      <% else %>
+                        <%= t(".actions.#{line.action}") %>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% end %>
+
+        <div class="sheet-confirm">
+          <span role="status">
+            <% plan.blockers.each do |code| %>
+              <span class="sheet-problem is-blocker"><%= icon('exclamation-octagon-fill') %> <%= t("oroshi.order_sheets.review.blockers.#{code}") %></span>
+            <% end %>
+            <% stuck = plan.lines.count { |line| line.blockers.any? } %>
+            <% if stuck.positive? %><span class="sheet-problem is-blocker"><%= icon('exclamation-octagon-fill') %> <%= t('.stuck', count: stuck) %></span><% end %>
+            <% if plan.unchecked_count.positive? %><span class="sheet-problem is-check"><%= icon('question-circle-fill') %> <%= t('.unchecked', count: plan.unchecked_count) %></span><% end %>
+          </span>
+          <% if editable %>
+            <button type="submit" class="btn btn-success" <%= 'disabled' if plan.blockers? %>>
+              <%= icon('check2-circle') %> <%= t('.confirm', count: plan.summary[:create] + plan.summary[:replace]) %>
+            </button>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

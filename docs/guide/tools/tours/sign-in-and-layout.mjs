@@ -18,8 +18,8 @@ export default {
     d.poster();
     await d.highlight(nav, { hold: 1400, mode: "ring" });
 
-    await d.say({ ja: "左側のメニューから、概況・原料設定・原料供給・注文・入金の各画面へ移動します。",
-                  en: "The menu on the left leads to the overview, settings, supplies, orders and payments." });
+    await d.say({ ja: "左側のメニューから、概況・原料設定・原料供給・注文・注文票・入金へ移動します。",
+                  en: "The menu on the left leads to the overview, settings, supplies, orders, order sheets and payments." });
     await d.highlight(menu, { hold: 1600 });
 
     await d.say({ ja: "右側のボタンで、ヘルプ・言語・アカウントを操作します。", en: "The buttons on the right handle help, language and your account." });

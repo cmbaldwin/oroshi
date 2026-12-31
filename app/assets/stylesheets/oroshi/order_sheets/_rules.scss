@@ -1,0 +1,40 @@
+// Rules and rule chat
+.order-sheets-rules-hint {
+  color: var(--fk-muted);
+  font-size: 0.85rem;
+}
+
+.order-sheets-rule,
+.order-sheets-proposal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  small { display: block; color: var(--fk-muted); overflow-wrap: anywhere; white-space: pre-line; }
+}
+
+.order-sheets-rule-actions {
+  display: flex;
+  gap: 0.5rem;
+  form { margin: 0; }
+}
+
+.order-sheets-message {
+  margin-bottom: 0.75rem;
+  &.is-user { padding-left: 2rem; }
+}
+
+.order-sheets-message-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.order-sheets-proposal {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--fk-muted);
+  border-radius: 0.5rem;
+  form { margin: 0; }
+}

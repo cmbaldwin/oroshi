@@ -10,7 +10,7 @@
                 end %>
 <% active_filter_count = [@order_category_ids, @buyer_category_ids, @buyer_ids, @shipping_method_ids].compact.sum(&:size) %>
 
-<div class="card mb-2 <%= 'border-primary bg-primary-subtle' if active_filter_count.positive? %>">
+<div class="fk-card mb-2 <%= 'border-primary bg-primary-subtle' if active_filter_count.positive? %>">
   <div class="p-1 d-flex flex-wrap align-items-center gap-2">
     <%= filter_orders_templates_button(view) %>
 

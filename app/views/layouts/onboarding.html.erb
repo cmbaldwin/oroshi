@@ -19,13 +19,14 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
+    <%= render 'layouts/shared/theme_head' %>
     <%= yield :head %>
 </head>
 
-<body class="onboarding-container">
+<body class="onboarding-container oroshi-ui">
     <div class="onboarding-header">
         <div class="onboarding-brand">
-            <%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 30 %>
+            <span class="fk-logo"><%= image_tag "oroshi.png", class: "oroshi-brand", alt: "OROSHI", height: 38 %></span>
         </div>
         <%= render 'layouts/onboarding/progress' if @progress %>
     </div>

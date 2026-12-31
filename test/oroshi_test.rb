@@ -7,6 +7,11 @@ class OroshiTest < ActiveSupport::TestCase
     assert_not_nil Oroshi::VERSION
   end
 
+  # test/dummy sets it in config/initializers, as the install generator does
+  test "a time zone set in an initializer is used" do
+    assert_equal "Asia/Tokyo", Time.zone_default.name
+  end
+
   test "can configure with block" do
     Oroshi.reset_configuration!
 

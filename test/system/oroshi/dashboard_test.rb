@@ -89,7 +89,7 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     links.each do |link|
       link.click
       # text under card-title is displayed, same as link text, should be visible
-      assert_selector ".card-title", text: link.text, visible: true
+      assert_selector ".card-title, .fk-oroshi-panel-title", text: link.text, visible: true
     end
   end
 
@@ -141,7 +141,7 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     links.each do |link|
       link.click
       # text under card-title is displayed, same as link text, should be visible
-      assert_selector ".card-title", text: link.text, visible: true, wait: 5
+      assert_selector ".card-title, .fk-oroshi-panel-title", text: link.text, visible: true, wait: 5
     end
   end
 
@@ -231,10 +231,10 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     assert_selector "h3", text: "\u4F9B\u7D66\u7D44\u7E54\u30FB\u4F9B\u7D66\u8005", visible: true, wait: 10
 
     # Wait for supplier organizations list to load
-    assert_selector "#supplier_organizations .list-group", wait: 10
+    assert_selector "#supplier_organizations .fk-list", wait: 10
 
     # Find the links
-    links = find("#supplier_organizations").all("a.list-group-item")
+    links = find("#supplier_organizations").all("a.fk-row-card")
     assert_includes links.first[:class], "active"
 
     # Click the second link
@@ -247,7 +247,7 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     assert_not_includes links.first[:class], "active"
 
     # Verify exactly one active link
-    assert find("#supplier_organizations").has_css?("a.list-group-item.active", count: 1, wait: 5)
+    assert find("#supplier_organizations").has_css?("a.fk-row-card.active", count: 1, wait: 5)
 
     # Check if the second link has the active class
     assert_includes links[1][:class], "active"
@@ -271,10 +271,10 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     assert_selector "h3", text: "\u4F9B\u7D66\u7D44\u7E54\u30FB\u4F9B\u7D66\u8005", visible: true, wait: 10
 
     # Wait for supplier organizations to load
-    assert_selector "#supplier_organizations .list-group", wait: 10
+    assert_selector "#supplier_organizations .fk-list", wait: 10
 
     # Find the links
-    links = find("#supplier_organizations", wait: 10).all("a.list-group-item")
+    links = find("#supplier_organizations", wait: 10).all("a.fk-row-card")
 
     # Check if the count of links matches active count
     assert_equal active_supplier_organization_count, links.count
@@ -286,7 +286,7 @@ class OroshiDashboardTest < ApplicationSystemTestCase
     sleep 0.5
 
     # Check if the count now matches total count
-    assert_equal supplier_organization_count, find("#supplier_organizations").all("a.list-group-item",
+    assert_equal supplier_organization_count, find("#supplier_organizations").all("a.fk-row-card",
                                                wait: 10).count
   end
 end

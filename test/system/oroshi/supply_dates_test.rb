@@ -86,10 +86,9 @@ class OroshiSupplyDateTest < ApplicationSystemTestCase
     # Wait for the dialog to open
     assert_selector "dialog[data-oroshi--supplies--dialog-target='dialog'][open]", wait: 10
 
-    # Click on the backdrop (outside the modal content)
-    # The dialog controller's backdropClose action handles this
-    dialog = find("dialog[data-oroshi--supplies--dialog-target='dialog']")
-    dialog.click(x: 10, y: 10) # Click near the edge (outside modal content)
+    # Click the corner of the window. (An element click with x/y counts from the
+    # element's centre, which is inside the modal.)
+    page.driver.browser.action.move_to_location(5, 5).click.perform
 
     # Verify the dialog is closed
     assert_no_selector "dialog[data-oroshi--supplies--dialog-target='dialog'][open]", wait: 10

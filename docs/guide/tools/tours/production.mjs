@@ -4,7 +4,7 @@ import { tokyoDate } from "../lib/dates.mjs";
 export default {
   slug: "production",
   start: () => `/orders/${tokyoDate(2)}`,
-  waitFor: "turbo-frame#orders_dashboard .card",
+  waitFor: "turbo-frame#orders_dashboard .fk-card",
   title: { ja: "製造表を使う", en: "Working with production sheets" },
   subtitle: { ja: "製造日・出荷日ごとの製造数、製造依頼、在庫を切り替えて確認します", en: "Switch between production by manufacture date, shipping date, requests and stock" },
 
@@ -21,13 +21,13 @@ export default {
 
     await d.say({ ja: "製造日表は、製造日ごと・商品変種ごとに必要な製造数を示します。",
                   en: "The manufacture-date view shows how many to make each day, per product variation." });
-    await d.highlight(page.locator("#manufacture_date_production table, #manufacture_date_production .card").first(), { hold: 1600 });
+    await d.highlight(page.locator("#manufacture_date_production table, #manufacture_date_production .fk-card").first(), { hold: 1600 });
 
     await d.say({ ja: "出荷日表に切り替えると、出荷日を基準に同じ製造数を確認できます。", en: "The shipping-date view shows the same quantities organized by shipping day." },
       { target: sub("shipping_date_production") });
     await d.click(sub("shipping_date_production"), { wait: false });
     await d.settle();
-    await page.locator("#shipping_date_production table, #shipping_date_production .card").first().waitFor({ timeout: 15000 });
+    await page.locator("#shipping_date_production table, #shipping_date_production .fk-card").first().waitFor({ timeout: 15000 });
     await d.pause(900);
 
     await d.say({ ja: "製造依頼では、不足分の製造を依頼として記録できます。", en: "Production requests let you record the shortfall as a request to make." },
@@ -41,7 +41,7 @@ export default {
       { target: sub("product_inventory") });
     await d.click(sub("product_inventory"), { wait: false });
     await d.settle();
-    await page.locator("#product_inventory table, #product_inventory .card").first().waitFor({ timeout: 15000 });
+    await page.locator("#product_inventory table, #product_inventory .fk-card").first().waitFor({ timeout: 15000 });
     await d.pause(1400);
   }
 };

@@ -35,7 +35,7 @@ class Oroshi::PaymentReceiptsControllerTest < ActionDispatch::IntegrationTest
     create(:oroshi_payment_receipt, buyer: @buyer, deposit_date: Time.zone.today - 10)
     get oroshi_payment_receipts_search_path
     assert_response :success
-    assert_select ".list-group-item[id^='oroshi_payment_receipt_']", count: 0
+    assert_select ".fk-row-card[id^='oroshi_payment_receipt_']", count: 0
   end
 
   # P4 / create

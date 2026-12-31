@@ -12,7 +12,7 @@ module Oroshi::DashboardHelper
   end
 
   def dashboard_tab_pane(path)
-    content_tag :div, class: "tab-pane card-body fade show active",
+    content_tag :div, class: "tab-pane fk-card-body fade show active",
                       id: "v-pills-dashboard-frame", role: "tabpanel",
                       aria: { labelledby: "v-pills-dashboard-frame-tab" }, tabindex: "0" do
       turbo_frame_tag "dashboard_frame", src: path do
@@ -49,14 +49,5 @@ module Oroshi::DashboardHelper
       parts.push(tag.i("#{material}の #{data[:text]}"), br, "（#{data[:work]}）", br)
     end
     safe_join(parts)
-  end
-
-  def information_tippy(translation_key_suffix)
-    content_tag :div, class: "tippy", data: {
-      controller: "tippy",
-      tippy_content: t("oroshi.dashboard.information_tippys.#{translation_key_suffix}")
-    } do
-      icon("info-circle")
-    end
   end
 end

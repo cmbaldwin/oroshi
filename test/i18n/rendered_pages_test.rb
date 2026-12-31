@@ -13,6 +13,7 @@ class I18nRenderedPagesTest < ActionDispatch::IntegrationTest
     @date = Time.zone.today
     @order = create(:oroshi_order, shipping_date: @date)
     @supply_date = create(:oroshi_supply_date, date: @date)
+    @scan = create(:oroshi_order_sheet_scan, :ready)
   end
 
   def pages
@@ -34,6 +35,7 @@ class I18nRenderedPagesTest < ActionDispatch::IntegrationTest
       "supply price actions" => supply_price_actions_oroshi_supply_dates_path(supply_dates: [ date ]),
       "supply invoice actions" => supply_invoice_actions_oroshi_supply_dates_path(supply_dates: [ date ]),
       "orders" => oroshi_orders_path(date: date),
+      "orders: new entry" => oroshi_new_order_entry_path(date: date),
       "orders: orders" => oroshi_orders_orders_path(date: date),
       "orders: templates" => oroshi_orders_templates_path(date: date),
       "orders: supply usage" => oroshi_orders_supply_usage_path(date: date),
@@ -42,7 +44,16 @@ class I18nRenderedPagesTest < ActionDispatch::IntegrationTest
       "orders: sales" => oroshi_orders_sales_path(date: date),
       "orders: revenue" => oroshi_orders_revenue_path(date: date),
       "invoices" => oroshi_invoices_path,
-      "payment receipts" => oroshi_payment_receipts_path
+      "payment receipts" => oroshi_payment_receipts_path,
+      "order sheets" => oroshi_order_sheets_path,
+      "order sheet layouts" => oroshi_order_sheet_layouts_path,
+      "order sheet layout" => oroshi_order_sheet_layout_path(@scan.layout),
+      "order sheet layout editor" => edit_oroshi_order_sheet_layout_path(@scan.layout),
+      "order sheet scans" => oroshi_order_sheet_scans_path,
+      "order sheet upload" => new_oroshi_order_sheet_scan_path,
+      "order sheet review" => oroshi_order_sheet_scan_path(@scan),
+      "order sheet rules" => oroshi_order_sheet_rules_path,
+      "order sheet rule form" => new_oroshi_order_sheet_rule_path
     }
   end
 

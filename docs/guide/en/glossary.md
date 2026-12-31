@@ -91,6 +91,9 @@ Each table has these columns:
 | Sale Price Per Item | 商品単価 | The selling price of one item | [Creating orders](creating-orders.md) |
 | Total Adjustment | 合計調整 | An amount that adjusts an order's costs | [Creating orders](creating-orders.md) |
 | Order Category | 注文カテゴリー（注文カテゴリ） | A color-coded category for orders | [Order categories](order-categories.md) |
+| Order sheets | 注文票 | Paper for handwritten orders, and reading it (navbar item) | [Order sheet layouts](order-sheet-layouts.md) |
+| Heading / Section | 見出し・区分 | A product group on an order sheet | [Order sheet layouts](order-sheet-layouts.md) |
+| Reading rules | 読み取りルール | What nicknames and marks mean | [Reading rules](order-sheet-rules.md) |
 | Order templates | 注文テンプレート | Reusable patterns for repeat orders | [Order templates](order-templates.md) |
 | Estimate / Confirmed / Shipped | 見積・確定・出荷済み | Order statuses | [Overview](quick-look.md) |
 | Product Inventory | 商品在庫 | Stock per product variation and manufacturing date | [Production](production.md) |

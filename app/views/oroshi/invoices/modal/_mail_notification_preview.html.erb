@@ -1,6 +1,6 @@
 <%= turbo_frame_tag "invoice_notification_mail_preview_#{@invoice.id}" do %>
-<div class="card w-100 my-3">
-    <div class="card-header">
+<div class="fk-card w-100 my-3">
+    <div class="fk-card-header">
         <nav>
             <div class="nav nav-tabs card-header-tabs" id="nav-tab" role="tablist">
                 <% @mails.each_with_index do |(supplier_organization, mail), i| %>
@@ -11,7 +11,7 @@
             </div>
         </nav>
     </div>
-    <div class="card-body">
+    <div class="fk-card-body">
         <h6 class="text-center border-bottom pb-2"><%= t('oroshi.invoices.modal.mail_preview_title') %></h6>
         <div class="tab-content" id="nav-tabContent">
             <% @mails.each_with_index do |(supplier_organization, mail_array), i| %>
@@ -34,7 +34,7 @@
             <% end %>
         </div>
     </div>
-    <div class="card-footer text-muted">
+    <div class="fk-card-footer text-muted">
         <%= t('oroshi.invoices.modal.browser_notice') %>
     </div>
 </div>

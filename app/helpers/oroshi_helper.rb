@@ -13,6 +13,19 @@ module OroshiHelper
     user.present? && (user.admin? || user.vip?)
   end
 
+  # Design-system page header card: title, optional subtitle, optional action slot.
+  def oroshi_page_header(title, subtitle: nil, &)
+    heading = content_tag(:div, class: "fk-oroshi-heading") do
+      concat(content_tag(:h1, title, class: "fk-title"))
+      concat(content_tag(:p, subtitle, class: "fk-subtitle")) if subtitle.present?
+    end
+    actions = block_given? ? capture(&) : nil
+    content_tag(:div, class: "fk-header-card") do
+      concat(heading)
+      concat(content_tag(:div, actions, class: "fk-oroshi-header-actions")) if actions.present?
+    end
+  end
+
   def required_field_label(field, object)
     @current_validators ||= object.class.validators
     @current_required_fields ||= required_fields(@current_validators)

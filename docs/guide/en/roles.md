@@ -37,6 +37,8 @@ Legend: ✅ full use · 👁 view only · 🔒 own data only · — not availabl
 | Entering supply quantities and prices | ✅ | ✅ | — | 🔒 | — |
 | Viewing [Orders](orders.md) and [Order search](order-search.md) | ✅ | ✅ | 👁 | — | — |
 | [Creating](creating-orders.md), editing and deleting orders; creating orders from [templates](order-templates.md) and deleting templates | ✅ | ✅ | — | — | — |
+| Viewing and printing [order sheets](order-sheet-layouts.md) | ✅ | ✅ | 👁 | — | — |
+| Editing order sheet layouts and rules; [scanning and confirming](order-sheet-scanning.md) sheets | ✅ | ✅ | — | — | — |
 | [Payments](payments.md) (navbar menu) | ✅ | ✅ | — | — | — |
 | [Editing your profile](getting-started.md), signing out | ✅ | ✅ | ✅ | ✅ | ✅ |
 

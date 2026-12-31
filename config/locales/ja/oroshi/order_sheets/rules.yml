@@ -1,0 +1,75 @@
+ja:
+  activerecord:
+    models:
+      oroshi/order_sheet_rule_message: "ルールチャット"
+  oroshi:
+    order_sheets:
+      rules:
+        categories:
+          extraction: "読み取りの指示"
+          buyer_alias: "卸先の別名"
+          product_mapping: "商品の対応"
+        hints:
+          extraction: "読み取りのときにAIへ渡す指示です。印や記号の意味などを書きます。"
+          buyer_alias: "手書きの呼び名がどの卸先を指すかを登録します。"
+          product_mapping: "印・入数・区分・卸先の条件から商品変種を決めます。条件は1つ以上必要です。"
+        fields:
+          section_key: "区分"
+          aliases: "別名"
+          aliases_note: "「、」か「,」で区切って入力します。"
+          buyer_id: "卸先"
+          variant: "印・表記"
+          pack_size: "入数"
+          product_variation_id: "商品変種"
+          any: "指定なし"
+          priority_note: "数字が小さいルールが優先されます。"
+        index:
+          title: "読み取りルール"
+          subtitle: "この会社の注文票の書き方を登録します。"
+          add: "追加"
+          empty: "ルールはまだありません。"
+          "on": "有効"
+          "off": "無効"
+          learned: "学習"
+          inactive_target: "対象が無効のため使われません"
+          turn_on: "有効にする"
+          turn_off: "無効にする"
+          delete_confirm: "このルールを削除しますか？"
+        new:
+          title: "ルールを追加"
+        edit:
+          title: "ルールを編集"
+        create:
+          saved: "ルールを保存しました。"
+        destroy:
+          destroyed: "ルールを削除しました。"
+        chat:
+          title: "チャットでルールを作る"
+          note: "AIは変更を提案するだけです。「適用」を押すまで何も保存されません。入力内容と卸先名・商品名はGoogleに送信されます。"
+          user: "あなた"
+          assistant: "アシスタント"
+          message: "メッセージ"
+          placeholder: "例：「A店」は卸先Aのことです。"
+          send: "送信"
+          sending: "送信中…"
+          clear: "履歴を消去"
+          clear_confirm: "チャット履歴をすべて消去しますか？"
+          unavailable: "この環境ではチャットを利用できません。ルールは手入力で追加できます。"
+          apply: "適用"
+          applied: "適用済み"
+          stale: "適用できません"
+          current: "現在"
+          no_reply: "回答がありませんでした。"
+          dropped: "（無効な提案を%{count}件除きました。）"
+          types:
+            create: "追加"
+            update: "変更"
+            toggle: "切替"
+          empty: "メッセージを入力してください。"
+          failed: "送信できませんでした。%{reason}"
+        apply:
+          applied: "ルールを適用しました。"
+          already_applied: "この提案は適用済みです。"
+          invalid: "この提案は適用できません。内容が変わった可能性があります。"
+        clear_chat:
+          cleared: "チャット履歴を消去しました。"

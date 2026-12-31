@@ -77,7 +77,7 @@ Creating the invoice locks the selected organizations' supplies for that period 
 - **Send now:** click **メールを今すぐ送信** and confirm インボイスのメールを送信しますか？ ("Send the invoice email?") with OK. It sends regardless of the schedule or whether it was already sent, so it also works as **再送** (resend).
 - **Recipients:** the organization's email address, with your company email (Company Email in company settings) in CC. If the organization has no email, it goes to your company email only.
 - **Subject:** "company name ー region/sea area 支払い明細書（start 〜 end）" (Japanese).
-- **Body:** a heading with the organization and period, a short greeting, a table of location, file and password (file names are download links), and your company details. The PDFs are attached as well.
+- **Body:** a heading with the organization and period, a short greeting, a table of file and password (file names are download links), and your company details. The PDFs are attached as well.
 - After sending, "…に送信済み" appears and the form can no longer be changed.
 
 > [!TIP]
@@ -132,8 +132,8 @@ Creating the invoice locks the selected organizations' supplies for that period 
 
 - **Some lines show 0 yen.** The price is missing. Set it in [Setting supply prices](supply-prices.md), then click **更新・送信予約** to rebuild the PDFs.
 - **The organization didn't get the email.** Check its Email in [Supplier organizations and suppliers](suppliers.md). Without one, mail goes only to your company email.
-- **The dark green bars on the calendar.** They mark periods that have an invoice. To open one, use **Supplier invoices**.
-- **The spinner doesn't go away.** PDFs are made in the background. Wait a moment and open the page again.
+- **The light indigo bars on the calendar.** They mark periods that have an invoice. To open one, use **Supplier invoices**.
+- **The spinner doesn't go away.** PDFs are made in the background. Wait a moment and open the page again. If it doesn't change, creation failed: click **更新・送信予約** to rebuild. Until the rebuild finishes, the previous files can be downloaded but are not mailed.
 - **Progress messages.** The message strip at the top of the screen only shows progress in installations that provide a message feature. In a standard installation, watch the spinners on the card.
 
 ## Related pages

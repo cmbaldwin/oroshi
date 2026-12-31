@@ -1,0 +1,5 @@
+<% if @reopened %>
+<turbo-stream action="refresh"></turbo-stream>
+<% else %>
+<%= turbo_stream.replace 'order_sheet_grid', partial: 'oroshi/order_sheet_scans/grid', locals: { scan: @scan, matrix: matrix } %>
+<% end %>

@@ -1,0 +1,163 @@
+ja:
+  activerecord:
+    errors:
+      models:
+        oroshi/order_sheet_scan_item:
+          attributes:
+            order_overrides:
+              price_invalid: "の単価は0以上の数字にしてください。"
+              expiration_invalid: "の賞味期限が正しい日付ではありません。"
+  oroshi:
+    order_sheets:
+      review:
+        closed: "このシートはすでに確定されたか、変更できない状態です。"
+        units: { receptacle: "箱", item: "個" }
+        states: { blocker: "要修正", check: "要確認", ok: "確認済み", skip: "除外" }
+        blockers:
+          date_missing: "出荷日を入力してください。"
+          no_rows: "注文にする行がありません。"
+          buyer_missing: "卸先が未選択です。"
+          variation_missing: "商品変種が未選択です。"
+          quantity_missing: "数量が未入力です。"
+          quantity_invalid: "数量は1以上の整数にしてください。"
+          section_unknown: "区分が未選択です。"
+          choose_action: "この日の注文がすでにあります。追加か除外を選んでください。"
+          pick_receptacle: "容器を選択してください。"
+          per_box_unknown: "1箱の入数が分かりません。入数を入力してください。"
+          conflicting_rows: "同じ注文になる行の個別設定が一致していません。"
+          pick_shipping_method: "配送方法を選択してください。"
+          pick_expiration: "賞味期限を入力してください。"
+          expires_too_early: "賞味期限は製造日より後にしてください。"
+        warnings:
+          no_price: "単価が未設定です（0円で作成します）。"
+          bundle_target_missing: "同梱先の注文がないため、単独で出荷します。"
+          overrides_ignored: "数量だけを更新します。個別設定は使いません。"
+    order_sheet_scans:
+      index:
+        title: "読み取りシート"
+        hub: "注文票"
+        tabs: { review: "確認待ち", confirmed: "確定済み", failed: "読み取り失敗", archived: "保管" }
+        empty: "シートはありません。"
+        flagged: "要確認 %{count}件"
+        newest_only: "新しい順に%{count}件を表示しています。"
+      new:
+        title: "シートを読み取る"
+        subtitle: "手書きした注文票のPDFか写真を選んでください。"
+        all: "シート一覧"
+      upload:
+        files: "ファイル"
+        camera: "撮影する"
+        submit: "読み取る"
+        limits: "1ページのPDF、JPEG、PNG、WebP。1ファイル14MBまで、一度に%{count}ファイルまで。1ファイルが1枚のシートになります。"
+        privacy: "シートは読み取りのためGoogleのGemini APIに送信されます。取引先名などが含まれるため、課金を有効にしたAPIキーを使ってください。"
+        js:
+          preparing: "画像を準備しています…"
+          sending: "送信しています…"
+          ready: "%{count}ファイル選択中"
+          too_many: "一度に%{count}ファイルまでです。"
+      create:
+        no_files: "ファイルを選んでください。"
+        started:
+          one: "%{count}枚の読み取りを開始しました。"
+          other: "%{count}枚の読み取りを開始しました。"
+      show:
+        title: "シートの確認"
+        all: "シート一覧"
+        archive: "保管する"
+        unarchive: "保管から戻す"
+        archived: "保管中のシートは変更できません。"
+        delete: "削除"
+        delete_confirm: "このシートとファイルを削除しますか？元に戻せません。"
+        delete_confirmed: "このシートとファイルを削除しますか？作成済みの注文は残ります。元に戻せません。"
+        reading: "読み取り中です。終わると自動で表示されます。"
+        reload: "再読み込み"
+        failed_help: "もう一度読み取るか、行を手入力してください。"
+        date_sources: { manual: "手入力", sheet: "シートの日付", filename: "ファイル名の日付" }
+        exclude: "注文にしない区分"
+        save: "保存"
+        read_again: "もう一度読み取る"
+        read_again_confirm: "もう一度読み取ると、現在の行と修正はすべて消えます。続けますか？"
+        close: "閉じる"
+      viewer:
+        title: "アップロードしたシート"
+        open: "別のタブで開く"
+        zoom_in: "拡大"
+        zoom_out: "縮小"
+        fit: "幅に合わせる"
+      grid:
+        title: "読み取った表"
+        blockers: "要修正 %{count}"
+        checks: "要確認 %{count}"
+        rows: "全%{count}行"
+        filter: "確認が必要な行"
+        next: "次へ"
+        no_layout: "レイアウトがないため、表を表示できません。"
+        excluded: "除外"
+        not_placed: "表にない行"
+        not_placed_help: "表のマスに当てはまらなかった行です。"
+        all_placed: "すべての行が表のマスに入っています。"
+        add: "行を追加"
+      cell:
+        bundled: "同梱"
+        write: "%{cell}に入力"
+      plan:
+        title: "作成する注文"
+        summary: "作成 %{create}件・更新 %{replace}件・除外 %{skip}件・合計 %{boxes}箱"
+        same_file: "同じファイルのシートが他にもあります。"
+        confirmed_scans: "この出荷日には確定済みのシートがあります。"
+        missing_orders: "前のシートで作成され、このシートにはない注文（変更しません）："
+        confirm_question: "注文を確定しますか？作成 %{create}件・更新 %{replace}件・除外 %{skip}件・合計 %{boxes}箱"
+        unchecked: "未確認の行が%{count}件あります。"
+        stuck: "修正が必要な注文が%{count}件あります。"
+        confirm: "%{count}件の注文を確定"
+        columns: { buyer: "卸先", variation: "商品変種", quantity: "数量", box: "容器", method: "配送方法", dates: "日付", price: "単価", source: "設定の元", action: "処理" }
+        quantities: "%{items}個・%{boxes}箱・貨物%{freight}"
+        before: "変更前：%{items}個・%{boxes}箱・貨物%{freight}"
+        bundled_with: "同梱先：%{variation}"
+        arrives: "着 %{date}"
+        expires: "期限 %{date}"
+        sources: { template: "テンプレート", last_order: "前回の注文", defaults: "初期設定", existing: "既存の注文" }
+        actions: { create: "作成", replace: "既存の数量を更新", add: "別の注文として追加", skip: "除外" }
+        choose: "選択してください"
+        action_for: "%{buyer} %{variation}の処理"
+        existing: "既存の注文 %{count}件"
+      orders:
+        title: "このシートで確定した注文"
+        by: "%{time} %{user}"
+        none: "作成・更新した注文はありません。"
+        deleted: "（削除された注文）"
+        open: "この日の注文を開く"
+      destroy:
+        deleted: "シートを削除しました。"
+      extract:
+        not_started: "今は読み取りを開始できません。"
+      confirm:
+        confirmed: "注文を確定しました。"
+        plan_changed: "表示した後に注文または行が変わったため、何も保存していません。内容をもう一度確認してください。"
+        already_confirmed: "このシートはすでに確定されています。"
+        not_ready: "まだ確定できません。要修正の項目を確認してください。"
+      archive:
+        archived: "シートを保管しました。"
+    order_sheet_scan_items:
+      closed:
+        reload: "再読み込み"
+      form:
+        save: "保存"
+        add: "このマスに行を追加"
+        new_variation: "商品変種を新規作成"
+        reload_lists: "一覧を更新"
+        delete_confirm: "この行を削除しますか？"
+      fields:
+        read_as: "読み取り："
+        choose: "選択してください"
+        section: "区分"
+        bundled: "同梱"
+        skip: "注文にしない"
+        overrides_help: "空欄の項目は、テンプレート・前回の注文・商品設定の順に決まります。"
+        automatic: "自動"
+        shipping_method: "配送方法"
+        shipping_receptacle: "容器"
+        expiration_date: "賞味期限"
+        sale_price_per_item: "単価"
+        revert: "読み取り結果に戻す"
+        delete: "削除"

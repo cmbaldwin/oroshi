@@ -1,0 +1,10 @@
+<%# Design-system font, and the saved navbar text size applied before first paint %>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<%= javascript_tag nonce: true do %>
+  (function () {
+    var s = parseFloat(localStorage.getItem("fk-font-scale"));
+    if (s) document.documentElement.style.setProperty("--fk-font-scale", s + "%");
+  })();
+<% end %>

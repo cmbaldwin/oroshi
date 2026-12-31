@@ -1,0 +1,105 @@
+<% date = @scan.shipping_date ? l(@scan.shipping_date, format: :long) : t('oroshi.order_sheets.index.no_date') %>
+<% title "#{t('.title')} #{date}" %>
+<% editable = order_sheet_editable?(@scan) %>
+<% waiting = @scan.pending? || @scan.processing? %>
+<%= turbo_stream_from @scan if waiting %>
+<div class="fk-page fk-page-wide sheet-review" data-controller="oroshi--order-sheets--review"
+     data-oroshi--order-sheets--review-plan-url-value="<%= oroshi.plan_order_sheet_scan_path(@scan) %>">
+  <%= oroshi_page_header(date, subtitle: (@scan.file.filename.to_s if @scan.file.attached?)) do %>
+    <%= order_sheet_status_pill(@scan) %>
+    <%= link_to t('.all'), oroshi.order_sheet_scans_path, class: 'btn btn-sm btn-outline-secondary' %>
+    <% if oroshi_can_write? %>
+      <% if @scan.archived? %>
+        <%= button_to t('.unarchive'), oroshi.unarchive_order_sheet_scan_path(@scan), class: 'btn btn-sm btn-outline-secondary' %>
+      <% else %>
+        <%= button_to t('.archive'), oroshi.archive_order_sheet_scan_path(@scan), class: 'btn btn-sm btn-outline-secondary' %>
+      <% end %>
+      <%= button_to t('.delete'), oroshi.order_sheet_scan_path(@scan), method: :delete, class: 'btn btn-sm btn-outline-danger',
+                    form: { data: { turbo_confirm: t(@scan.confirmed? ? '.delete_confirmed' : '.delete_confirm') } } %>
+    <% end %>
+  <% end %>
+
+  <% if @scan.archived? %>
+    <div class="alert alert-info" role="status"><%= icon('archive') %> <%= t('.archived') %></div>
+  <% end %>
+  <% if waiting %>
+    <div class="alert alert-info" role="status">
+      <%= icon('hourglass-split') %> <%= t('.reading') %>
+      <%= link_to t('.reload'), oroshi.order_sheet_scan_path(@scan) %>
+    </div>
+  <% elsif @scan.failed? %>
+    <div class="alert alert-danger" role="alert">
+      <strong><%= icon('exclamation-triangle') %> <%= order_sheet_error(@scan.error_code) %></strong>
+      <% if editable %><div><%= t('.failed_help') %></div><% end %>
+    </div>
+  <% end %>
+
+  <% if editable %>
+    <%= form_with model: @scan, url: oroshi.order_sheet_scan_path(@scan), scope: :order_sheet_scan, method: :patch,
+                  class: 'fk-card', data: { action: 'change->oroshi--order-sheets--review#submitForm' } do |form| %>
+      <div class="fk-card-body sheet-settings">
+        <div>
+          <%= form.label :shipping_date, class: 'form-label mb-0' %>
+          <%= form.date_field :shipping_date, class: "form-control form-control-sm #{'is-invalid' unless @scan.shipping_date}" %>
+          <small class="text-muted">
+            <%= @scan.shipping_date ? t(".date_sources.#{@scan.date_source || 'manual'}") : t('oroshi.order_sheets.review.blockers.date_missing') %>
+          </small>
+        </div>
+        <% if @matrix.sections.any? %>
+          <fieldset>
+            <legend class="form-label mb-0"><%= t('.exclude') %></legend>
+            <%= hidden_field_tag 'order_sheet_scan[excluded_sections][]', '', id: nil %>
+            <% @matrix.sections.each do |key, section| %>
+              <label class="form-check form-check-inline mb-0">
+                <%= check_box_tag 'order_sheet_scan[excluded_sections][]', key, key.in?(@scan.excluded_sections), id: nil, class: 'form-check-input' %>
+                <%= section['label'] %>
+              </label>
+            <% end %>
+          </fieldset>
+        <% end %>
+        <noscript><button type="submit" class="btn btn-sm btn-primary"><%= t('.save') %></button></noscript>
+      </div>
+    <% end %>
+  <% end %>
+
+  <div class="sheet-columns">
+    <%= render 'viewer' %>
+    <% unless waiting %>
+      <%# The filter is kept here because the grid inside is replaced after every change. %>
+      <div data-oroshi--order-sheets--review-target="filtered" data-filter="off">
+        <%= render 'grid', scan: @scan, matrix: @matrix %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @plan %>
+    <%= render 'plan', scan: @scan, plan: @plan %>
+  <% elsif @scan.confirmed? %>
+    <%= render 'orders' %>
+  <% end %>
+
+  <% if oroshi_can_write? && !@scan.archived? && @scan.rereadable? && Oroshi.configuration.order_sheet_scanning? %>
+    <%= form_with url: oroshi.extract_order_sheet_scan_path(@scan), class: 'fk-card',
+                  data: { turbo_confirm: (t('.read_again_confirm') if @scan.items.any?) } do %>
+      <div class="fk-card-body fk-upload">
+        <label class="form-label mb-0" for="layout_id"><%= Oroshi::OrderSheetLayout.model_name.human %></label>
+        <%= select_tag :layout_id, options_from_collection_for_select(@layouts, :id, ->(layout) { [layout.version, layout.name].compact_blank.join(' ') }, @scan.layout_id),
+                       class: 'form-select form-select-sm w-auto' %>
+        <button type="submit" class="btn btn-sm btn-outline-primary"><%= icon('arrow-repeat') %> <%= t('.read_again') %></button>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if editable %>
+    <dialog class="fk-dialog sheet-dialog" aria-labelledby="sheet_dialog_title" data-oroshi--order-sheets--review-target="dialog"
+            data-action="click->oroshi--order-sheets--review#backdrop close->oroshi--order-sheets--review#closed
+                         turbo:frame-render->oroshi--order-sheets--review#focusField turbo:submit-end->oroshi--order-sheets--review#saved
+                         change->oroshi--order-sheets--review#predict">
+      <header class="sheet-dialog-header">
+        <h2 class="h6 mb-0" id="sheet_dialog_title" data-oroshi--order-sheets--review-target="dialogTitle"></h2>
+        <button type="button" class="btn-close" aria-label="<%= t('.close') %>" data-action="oroshi--order-sheets--review#close"></button>
+      </header>
+      <%= turbo_frame_tag 'order_sheet_dialog' %>
+    </dialog>
+  <% end %>
+</div>

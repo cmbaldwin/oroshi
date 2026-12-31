@@ -10,6 +10,7 @@ Oroshi is a Rails engine gem for wholesale food distributors in Japan. It covers
 
 - **Supplies:** a calendar of supply dates, quantity entry per supplier and reception time, check sheets, supply prices and supplier payment statements (仕切り書) as PDF or email
 - **Orders:** an order dashboard per shipping date, templates for repeat orders, order search, and live updates over Turbo Streams
+- **Order sheets:** print a sheet for handwritten orders, scan a photo or PDF of it, check the result and create the orders (uses Google Gemini; can be switched off)
 - **Production and shipping:** supply needed versus stock, production tables by zone, production requests, shipping charts and per-buyer shipping slips (A4 or JIS B4 PDF, plus CSV)
 - **Money:** unit price entry, income after each buyer's commission, shipping, material and daily costs, and payment receipts matched to unpaid orders
 - **Roles:** admin, VIP, employee, supplier and user, enforced with Pundit
@@ -20,7 +21,7 @@ Oroshi is a Rails engine gem for wholesale food distributors in Japan. It covers
 
 <p align="center"><img src="docs/guide/assets/oroshi-guide/diagrams/workflow.en.svg" alt="Oroshi's daily cycle, from producers' supplies to buyers' payments and payment statements" width="860"></p>
 
-The guide has 29 pages in each language, covering every screen with step-by-step instructions, the exact formulas behind the figures, and the documents each screen produces.
+The guide has 32 pages in each language, covering every screen with step-by-step instructions, the exact formulas behind the figures, and the documents each screen produces.
 
 | Section | Pages |
 |---|---|
@@ -28,6 +29,7 @@ The guide has 29 pages in each language, covering every screen with step-by-step
 | Settings & master data | [Supply settings dashboard](docs/guide/en/settings-dashboard.md) · [Supplier organizations, suppliers and reception times](docs/guide/en/suppliers.md) · [Supply types and variations](docs/guide/en/supply-types.md) · [Buyers and buyer categories](docs/guide/en/buyers.md) · [Products, product variations and production zones](docs/guide/en/products.md) · [Shipping organizations, methods and receptacles](docs/guide/en/shipping-setup.md) · [Materials and packaging](docs/guide/en/materials.md) · [Order categories](docs/guide/en/order-categories.md) |
 | Supplies | [Recording supplies](docs/guide/en/supplies.md) · [Receiving check sheets](docs/guide/en/supply-check-sheets.md) · [Setting supply prices](docs/guide/en/supply-prices.md) · [Supplier invoices (payment statements)](docs/guide/en/supplier-invoices.md) |
 | Orders | [Orders (order dashboard)](docs/guide/en/orders.md) · [Creating and editing orders](docs/guide/en/creating-orders.md) · [Order templates](docs/guide/en/order-templates.md) · [Supply Quantity tab (raw supply needed and stock)](docs/guide/en/supply-usage.md) · [Production table, inventory and production requests](docs/guide/en/production.md) · [Shipping table and shipping documents](docs/guide/en/shipping.md) · [Unit price entry and revenue](docs/guide/en/sales-and-revenue.md) · [Order search](docs/guide/en/order-search.md) |
+| Order sheets | [Layouts and printing](docs/guide/en/order-sheet-layouts.md) · [Scanning and confirming](docs/guide/en/order-sheet-scanning.md) · [Reading rules](docs/guide/en/order-sheet-rules.md) |
 | Payments | [Payments](docs/guide/en/payments.md) |
 | Reference | [Documents and exports](docs/guide/en/documents.md) · [Glossary](docs/guide/en/glossary.md) · [FAQ](docs/guide/en/faq.md) |
 
@@ -40,7 +42,7 @@ The Japanese guide is in [docs/guide/ja](docs/guide/ja/index.md). The writing ru
 - **Jobs, cache, WebSockets:** Solid Queue, Solid Cache, Solid Cable
 - **Frontend:** Hotwire (Turbo + Stimulus), Bootstrap 5, Propshaft + importmap (no Node.js)
 - **Auth:** Devise + Pundit
-- **PDF:** Typst via the `typst` gem, with bundled Japanese fonts; password-protected invoices use the `qpdf` CLI
+- **PDF:** Typst via the `typst` gem, with bundled Japanese fonts; password-protected invoices use the `qpdf` CLI (`apt-get install qpdf` / `brew install qpdf`)
 - **Tests:** Minitest + FactoryBot + Capybara (1,000+ tests)
 
 ## Quick start
@@ -72,6 +74,47 @@ end
 ```
 
 Host apps must provide Devise routes (`devise_for :users`) and a root route, and set `config.solid_queue.connects_to = { database: { writing: :queue } }` in production.
+
+### Recurring jobs (required in the host app)
+
+Host apps do not load the engine's `config/recurring.yml`. Add both tasks to yours. `oroshi_mail_check_and_send` sends scheduled supplier invoices and must keep that name. `oroshi_mail_delivery_guard` alerts `config.mail_alert_to`, if set, when mail is late or stalled.
+
+```yaml
+# config/recurring.yml (under production)
+oroshi_mail_check_and_send:
+  class: Oroshi::MailerJob
+  schedule: "*/10 * * * * Asia/Tokyo"
+oroshi_mail_delivery_guard:
+  class: Oroshi::MailDeliveryGuardJob
+  schedule: "*/15 * * * * Asia/Tokyo"
+```
+
+Test delivery after a deploy with `bin/rails "oroshi:mail_canary[you@example.com]"`.
+
+### Order sheet scanning (Google Gemini)
+
+```ruby
+Oroshi.configure do |config|
+  # Falls back to the gemini.api_key credential, then ENV["GEMINI_API_KEY"]
+  config.gemini_api_key = ENV["GEMINI_API_KEY"]
+  # Switch off reading and chat (layouts, printing and rules keep working)
+  # config.order_sheet_scanning = false
+end
+```
+
+- **Use a billing-enabled API key.** Sheets contain customer names, and Google may use free-tier input to improve its products.
+- Needs Active Storage and a running background worker (Solid Queue). The hourly rate limit needs a shared cache such as Solid Cache.
+- Recommended: add `:gemini_api_key, :raw_extraction, :raw_handwriting` to `filter_parameters`.
+
+### Upgrading
+
+```bash
+bundle update oroshi
+bin/rails oroshi:install:migrations   # includes the order sheet tables
+bin/rails db:migrate
+```
+
+Then add the recurring jobs above and restart the worker.
 
 ## Development
 

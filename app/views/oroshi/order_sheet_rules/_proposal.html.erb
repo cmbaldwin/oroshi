@@ -1,0 +1,30 @@
+<%# One proposed change. Checked again here so the page shows whether it can still be applied. %>
+<% applied = action['applied_at'].present? %>
+<% rule = Oroshi::OrderSheets::RuleChat.rule_for(action) unless applied %>
+<div class="order-sheets-proposal">
+  <div>
+    <span class="fk-pill is-teal"><%= t("oroshi.order_sheets.rules.chat.types.#{action['type']}") %></span>
+    <% if rule %>
+      <strong><%= rule.title %></strong>
+      <small><%= t("oroshi.order_sheets.rules.categories.#{rule.category}") %></small>
+      <% if action['type'] == 'toggle' %>
+        <small><%= t(rule.active ? 'oroshi.order_sheets.rules.index.turn_on' : 'oroshi.order_sheets.rules.index.turn_off') %></small>
+      <% else %>
+        <small><%= order_sheet_rule_conditions(rule.metadata) %></small>
+        <% if rule.instruction.present? %><small><%= rule.instruction %></small><% end %>
+        <% if rule.persisted? %>
+          <small class="order-sheets-proposal-was"><%= t('oroshi.order_sheets.rules.chat.current') %>: <%= [ rule.title_was, order_sheet_rule_conditions(rule.metadata_was), rule.instruction_was ].compact_blank.join(' / ') %></small>
+        <% end %>
+      <% end %>
+    <% else %>
+      <strong><%= action.dig('attributes', 'title') || "##{action['rule_id']}" %></strong>
+    <% end %>
+  </div>
+  <% if applied %>
+    <span class="fk-pill is-success"><%= icon('check-circle') %> <%= t('oroshi.order_sheets.rules.chat.applied') %></span>
+  <% elsif !rule %>
+    <span class="fk-pill is-muted"><%= t('oroshi.order_sheets.rules.chat.stale') %></span>
+  <% elsif oroshi_can_write? %>
+    <%= button_to t('oroshi.order_sheets.rules.chat.apply'), oroshi.apply_order_sheet_rules_path, params: { message_id: message.id, index: index }, class: 'btn btn-sm btn-primary' %>
+  <% end %>
+</div>

@@ -11,8 +11,13 @@
 
     <%= render partial: 'oroshi/supplies/modal/init_supply_modal' %>
 
-    <div class="container">
-        <div id="supply_calendar" class="fullCalendar position-relative" data-oroshi--supplies--calendar-target="calendar"></div>
+    <div class="fk-page">
+      <%= oroshi_page_header(t('oroshi.supplies.index.page_title'), subtitle: t('.subtitle')) %>
+      <div class="fk-card">
+        <div class="fk-card-body">
+          <div id="supply_calendar" class="fullCalendar position-relative" data-oroshi--supplies--calendar-target="calendar"></div>
+        </div>
+      </div>
     </div>
 </div>
 <% end %>

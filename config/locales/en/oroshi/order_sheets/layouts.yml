@@ -1,0 +1,143 @@
+en:
+  oroshi:
+    documents:
+      order_sheet:
+        title: "Order sheet"
+        date_line: "Ship date:          /          (        )"
+        notes: "Notes"
+        draft: "DRAFT"
+    order_sheets:
+      layouts:
+        locked: "A layout that is in use or was used by a scan cannot be edited. Copy it to a new version."
+        status: { draft: "Draft", active: "In use", used: "Used by scans", archived: "Archived" }
+        papers: { a4: "A4", b4: "B4", a3: "A3" }
+        orientations: { landscape: "Landscape", portrait: "Portrait" }
+        fields: { name: "Name", rows: "Rows", pairs: "Columns", paper: "Paper", orientation: "Orientation" }
+        errors:
+          rows_range: "Use %{min} to %{max} rows."
+          pairs_range: "Use %{min} to %{max} columns."
+          paper: "Unknown paper or orientation."
+          no_fit: "%{rows} rows do not fit on this paper. Use fewer rows or a larger paper."
+          too_many_cells: "Too many cells (at most %{max})."
+          cell_type: "Unknown cell type."
+          out_of_bounds: "A cell lies outside the grid."
+          label_required: "Enter a name."
+          label_too_long: "Keep the name within %{max} characters."
+          markers: "At most %{max} marks of %{length} characters each."
+          span: "The heading is wider than the grid."
+          rows_until: "The last row of the section is not valid."
+          quantity_unit: "Unknown quantity unit."
+          overlap: "Overlaps the heading \"%{label}\"."
+          orphan: "There is no heading above this cell."
+          duplicate_row: "\"%{label}\" appears twice in this section."
+          duplicate_key: "Two sections share one identifier."
+          unknown_buyer: "Buyer not found."
+          inactive_buyer: "This buyer is no longer active."
+          unknown_product: "Product not found."
+          inactive_product: "This product is no longer active."
+          unknown_variation: "Product variation not found."
+          inactive_variation: "This product variation is no longer active."
+          variation_mismatch: "The variation does not belong to the product."
+        editor:
+          js:
+            rows: "%{count} rows"
+            pairs: "%{count} columns"
+            column: "Column %{number}"
+            position: "Row %{row}, column %{column}"
+            types: { empty: "Empty", blank: "Blank row", buyer: "Buyer", header: "Heading" }
+            new_section: "New section"
+            unsaved: "Unsaved changes"
+            saving: "Saving…"
+            saved: "Saved (sections: %{count})"
+            not_saved: "Not saved. Check the red cells."
+            save_failed: "Saving failed. Please try again."
+            leave: "You have unsaved changes. Leave this page?"
+            delete_header: "Delete the heading \"%{label}\"? The cells below it stay."
+            cannot_widen: "Row %{row}, column %{column} is not free, so the heading cannot be widened."
+            pick_row: "Select a buyer or blank cell inside a section."
+            section_full: "The last row of the section is filled. Give the section more rows first."
+            outside: "It cannot move outside the grid."
+            occupied: "Row %{row}, column %{column} is already taken."
+            not_empty: "The row or column to remove still has cells in it."
+    order_sheet_layouts:
+      index:
+        title: "Order sheet layouts"
+        subtitle: "The grid printed for handwritten orders"
+        hub: "Order sheets"
+        build_default: "Build from my data"
+        new_blank: "Blank draft"
+        empty: "No layouts yet. Try building one from your data."
+        no_archived: "No archived layouts."
+        show_archived: "Show archived layouts"
+        show_current: "Show current layouts"
+      show:
+        title: "Order sheet layout"
+        all: "All layouts"
+        print: "Print (PDF)"
+        edit: "Edit grid"
+        publish: "Publish"
+        publish_confirm: "Put this layout in use? It replaces the current one."
+        copy: "Copy to new version"
+        archive: "Archive"
+        unarchive: "Restore"
+        needs_update: "This layout needs an update"
+        size: "%{rows} rows × %{pairs} columns"
+        no_sections: "No headings yet."
+        delete_label: "Type the version (%{version}) to delete"
+        delete: "Delete"
+      new:
+        title: "Blank draft"
+        subtitle: "Choose the size and paper"
+        all: "All layouts"
+        create: "Create and edit"
+      edit:
+        title: "Edit layout"
+        done: "Back"
+        print_saved: "Print saved version"
+        save: "Save"
+        grid: "Order sheet grid"
+        help: "Select a cell and type to enter a buyer. Enter confirms and moves down, arrows move, Delete clears. Move a whole section by dragging its heading, with the move buttons, or with Alt and an arrow."
+        add_rows: "Add a row"
+        remove_rows: "Remove a row"
+        add_pairs: "Add a column"
+        remove_pairs: "Remove a column"
+        cell_type: "Cell type"
+        types: { empty: "Empty", blank: "Blank row", buyer: "Buyer", header: "Heading" }
+        buyer: "Buyer"
+        no_buyer: "(not registered)"
+        printed_name: "Printed name"
+        markers: "Marks (separated by spaces)"
+        section_name: "Section name"
+        product: "Product"
+        no_product: "(none)"
+        any_variation: "%{product} (variation chosen by marks)"
+        quantity_unit: "Quantity unit"
+        units: { receptacle: "Boxes are written", item: "Items are written" }
+        width: "Width (columns)"
+        height: "Rows below"
+        skip: "Leave out when reading"
+        move_section: "Move section"
+        move: { up: "Up", left: "Left", right: "Right", down: "Down" }
+        insert_row: "Insert row"
+        delete_row: "Delete row"
+      destroy:
+        in_use: "A layout in use or used by a scan cannot be deleted."
+        type_version: "Type the version (%{version}) to confirm."
+        deleted: "Deleted %{version}."
+      publish:
+        archived: "Restore this layout before publishing it."
+        no_sections: "A layout without any heading cannot be published."
+        published: "%{version} is now in use."
+        race: "Another change happened at the same time. Please try again."
+      copy:
+        copied: "Copied %{from} to %{to}."
+      archive:
+        active: "The layout in use cannot be archived."
+        archived: "Archived %{version}."
+      unarchive:
+        restored: "Restored %{version}."
+      build_default:
+        name: "Standard"
+        built: "Draft built. Check it, then publish it."
+        built_partly: "Draft built. Variations that did not fit: %{count}."
+        no_products: "There is no active product variation yet. Add products first."

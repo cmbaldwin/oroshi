@@ -1,18 +1,19 @@
-<div data-controller="oroshi--addresses">
+<div data-controller="oroshi--addresses" class="fk-address-list fk-field-full">
 <% addresses.each_with_index do |address, index| %>
-  <div class="card p-1 mb-1<%= ' d-none' unless address.active? %>">
+  <div class="fk-card fk-address-card mb-2<%= ' d-none' unless address.active? %>">
     <%= form.fields_for :addresses, address do |address_fields| %>
       <% card_title = "collapseAddresses#{form.object.class.to_s.gsub('::', '')}#{form.object&.id || 0}Address#{index}" %>
-      <div class="card-title m-0 d-flex justify-content-between align-items-center align-middle">
-        <button class="btn btn-sm btn-light px-4" type="button" data-bs-toggle="collapse" data-bs-target="#<%= card_title %>" aria-expanded="false" aria-controls="<%= card_title %>">
-          <%= t('oroshi.addresses.edit.address_number', number: index + 1) %>
+      <% show = address.default? || (addresses.select(&:default?).empty? && index == 0) %>
+      <div class="fk-card-header fk-address-header">
+        <button class="btn btn-sm btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#<%= card_title %>" aria-expanded="<%= show %>" aria-controls="<%= card_title %>">
+          <%= icon('geo-alt') %> <%= t('oroshi.addresses.edit.address_number', number: index + 1) %>
         </button>
-        <div class="d-flex justify-content-between align-items-center align-middle"
-             data-controller='tippy'
+        <div class="d-flex align-items-center"
+             data-controller="tippy"
              data-tippy-content="<%= I18n.t('oroshi.address.default_tip') %>">
-          <div class="form-check form-switch">
-            <%= address_fields.check_box :default, 
-              { class: 'form-check-input', 
+          <div class="form-check form-switch mb-0">
+            <%= address_fields.check_box :default,
+              { class: 'form-check-input',
                 checked: address.default? || (addresses.select(&:default?).empty? && index == 0),
                 data: {
                   action: 'change->oroshi--addresses#setDefault',
@@ -22,71 +23,69 @@
           </div>
         </div>
       </div>
-      <% show = address.default? || (addresses.select(&:default?).empty? && index == 0) %>
 
-      <div class="card mt-1 p-1 collapse mb-1<%= ' show' if show %>" id="<%= card_title %>">
-        <div class="d-flex flex-wrap place-items-center justify-content-around align-middle gap-2">
-
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+      <div class="fk-card-body collapse<%= ' show' if show %>" id="<%= card_title %>">
+        <div class="fk-form-grid">
+          <div class="fk-field">
             <%= address_fields.label :name, class: 'form-label small' %>
             <%= address_fields.text_field :name, class: 'form-control form-control-sm', value: address.name, placeholder: t('oroshi.addresses.edit.placeholders.name') %>
           </div>
 
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+          <div class="fk-field">
             <%= address_fields.label :company, class: 'form-label small' %>
             <%= address_fields.text_field :company, class: 'form-control form-control-sm', value: address.company, placeholder: t('oroshi.addresses.edit.placeholders.company') %>
           </div>
 
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+          <div class="fk-field">
             <%= address_fields.label :phone, class: 'form-label small' %>
             <%= address_fields.text_field :phone, class: 'form-control form-control-sm', value: address.phone, placeholder: t('oroshi.addresses.edit.placeholders.phone') %>
           </div>
 
-          <div class="country-subregion-select d-flex flex-fill place-items-center justify-content-around align-middle gap-2">
-            <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
-              <%= address_fields.label :country_id, class: 'form-label small' %>
-              <%= address_fields.select :country_id,
-                                        Oroshi::Address.country_options,
-                                        { selected: address.country_id || Oroshi::Address::DEFAULT_COUNTRY_ID,
-                                          prompt: t('oroshi.addresses.edit.country_prompt') },
-                                        class: 'form-select form-select-sm',
-                                        data: {
-                                          action: 'change->oroshi--dashboard#updateSubregions',
-                                          subregions_url: oroshi_dashboard_subregions_path
-                                        } %>
-            </div>
-            <div class="subregion-select d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
-              <%= address_fields.label :subregion_id, class: 'form-label small' %>
-              <%= address_fields.select :subregion_id,
-                                        Oroshi::Address.subregion_options(address.country_id || Oroshi::Address::DEFAULT_COUNTRY_ID),
-                                        { selected: address.subregion_id, prompt: t('oroshi.addresses.edit.subregion_prompt') },
-                                        class: 'form-select form-select-sm' %>
-            </div>
-          </div>
-
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+          <div class="fk-field">
             <%= address_fields.label :postal_code, class: 'form-label small' %>
             <%= address_fields.text_field :postal_code, class: 'form-control form-control-sm', value: address.postal_code, placeholder: t('oroshi.addresses.edit.placeholders.postal_code') %>
           </div>
 
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+          <div class="fk-field fk-field-span-2">
+            <div class="country-subregion-select">
+              <div class="fk-field">
+                <%= address_fields.label :country_id, class: 'form-label small' %>
+                <%= address_fields.select :country_id,
+                                          Oroshi::Address.country_options,
+                                          { selected: address.country_id || Oroshi::Address::DEFAULT_COUNTRY_ID,
+                                            prompt: t('oroshi.addresses.edit.country_prompt') },
+                                          class: 'form-select form-select-sm',
+                                          data: {
+                                            action: 'change->oroshi--dashboard#updateSubregions',
+                                            subregions_url: oroshi_dashboard_subregions_path
+                                          } %>
+              </div>
+              <div class="subregion-select fk-field">
+                <%= address_fields.label :subregion_id, class: 'form-label small' %>
+                <%= address_fields.select :subregion_id,
+                                          Oroshi::Address.subregion_options(address.country_id || Oroshi::Address::DEFAULT_COUNTRY_ID),
+                                          { selected: address.subregion_id, prompt: t('oroshi.addresses.edit.subregion_prompt') },
+                                          class: 'form-select form-select-sm' %>
+              </div>
+            </div>
+          </div>
+
+          <div class="fk-field">
             <%= address_fields.label :city, class: 'form-label small' %>
             <%= address_fields.text_field :city, class: 'form-control form-control-sm', value: address.city, placeholder: t('oroshi.addresses.edit.placeholders.city') %>
           </div>
 
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+          <div class="fk-field fk-field-span-2">
             <%= address_fields.label :address1, class: 'form-label small' %>
             <%= address_fields.text_field :address1, class: 'form-control form-control-sm', value: address.address1, placeholder: t('oroshi.addresses.edit.placeholders.address1') %>
           </div>
 
-          <div class="d-flex flex-fill flex-column place-items-center justify-content-around align-middle">
+          <div class="fk-field fk-field-span-2">
             <%= address_fields.label :address2, class: 'form-label small' %>
             <%= address_fields.text_field :address2, class: 'form-control form-control-sm', value: address.address2, placeholder: t('oroshi.addresses.edit.placeholders.address2') %>
           </div>
-
         </div>
       </div>
-
     <% end %>
   </div>
 <% end %>

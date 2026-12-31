@@ -73,6 +73,11 @@ module RouteSmokeWorld
     w[:payment_receipt_adjustment] = Oroshi::PaymentReceiptAdjustment.create!(
       payment_receipt: w[:payment_receipt], payment_receipt_adjustment_type: w[:payment_receipt_adjustment_type], amount: 10
     )
+    w[:order_sheet_layout] = create(:oroshi_order_sheet_layout, buyer: w[:buyer], product_variation: w[:product_variation])
+    w[:order_sheet_scan] = create(:oroshi_order_sheet_scan, :ready, layout: w[:order_sheet_layout])
+    w[:order_sheet_scan_item] = create(:oroshi_order_sheet_scan_item, scan: w[:order_sheet_scan], buyer: w[:buyer],
+                                                                      product_variation: w[:product_variation])
+    w[:order_sheet_rule] = create(:oroshi_order_sheet_rule)
   end
 
   def supplier_organization = world[:supplier_organization]
@@ -91,7 +96,9 @@ module RouteSmokeWorld
     "products" => :product, "product_variations" => :product_variation, "production_zones" => :production_zone,
     "orders" => :order, "product_inventories" => :product_inventory, "production_requests" => :production_request,
     "payment_receipt_adjustment_types" => :payment_receipt_adjustment_type,
-    "payment_receipt_adjustments" => :payment_receipt_adjustment, "payment_receipts" => :payment_receipt
+    "payment_receipt_adjustments" => :payment_receipt_adjustment, "payment_receipts" => :payment_receipt,
+    "order_sheet_layouts" => :order_sheet_layout, "order_sheet_scans" => :order_sheet_scan,
+    "order_sheet_scan_items" => :order_sheet_scan_item, "order_sheet_rules" => :order_sheet_rule
   }.freeze
 
   def param_for(route, part)

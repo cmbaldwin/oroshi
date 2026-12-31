@@ -1,0 +1,37 @@
+<% title t('.title') %>
+<div class="fk-page">
+  <%= oroshi_page_header(t('.title'), subtitle: t('.subtitle')) do %>
+    <%= link_to t('.hub'), oroshi.order_sheets_path, class: 'btn btn-sm btn-outline-secondary' %>
+    <% if oroshi_can_write? %>
+      <%= button_to t('.build_default'), oroshi.build_default_order_sheet_layouts_path, class: 'btn btn-sm btn-success' %>
+      <%= link_to t('.new_blank'), oroshi.new_order_sheet_layout_path, class: 'btn btn-sm btn-outline-success' %>
+    <% end %>
+  <% end %>
+
+  <div class="fk-card">
+    <div class="fk-card-body">
+      <% if @layouts.empty? %>
+        <div class="fk-empty"><%= @show_archived ? t('.no_archived') : t('.empty') %></div>
+      <% else %>
+        <div class="fk-list">
+          <% @layouts.each do |layout| %>
+            <%= link_to oroshi.order_sheet_layout_path(layout), class: 'fk-row-card layout-row' do %>
+              <span>
+                <strong><%= layout.version %></strong> <%= layout.name %>
+                <small><%= l(layout.updated_at, format: :short) %></small>
+              </span>
+              <%= render 'status', layout: layout, used: @used_ids.include?(layout.id) %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+      <p class="mt-3 mb-0">
+        <% if @show_archived %>
+          <%= link_to t('.show_current'), oroshi.order_sheet_layouts_path %>
+        <% else %>
+          <%= link_to t('.show_archived'), oroshi.order_sheet_layouts_path(archived: 1) %>
+        <% end %>
+      </p>
+    </div>
+  </div>
+</div>

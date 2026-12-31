@@ -1,6 +1,6 @@
 <%= turbo_frame_tag "product_variation_#{@product_variation.id}_costs" do %>
-  <div class="card d-flex flex-fill flex-column place-items-center justify-content-start align-middle mb-2">
-    <div class="card-header">
+  <div class="fk-card d-flex flex-fill flex-column place-items-center justify-content-start align-middle mb-2">
+    <div class="fk-card-header">
       <%= label_tag :production_cost_estimate, I18n.t('oroshi.product_variation.production_cost_estimate'), class: 'form-label small' %>
     
       <%= form_with url: cost_oroshi_product_variation_path(@product_variation), method: :get, class: 'input-group input-group-sm' do %>
@@ -21,7 +21,7 @@
       <% end %>
     </div>
 
-    <div class="card-body d-flex flex-fill flex-column place-items-center justify-content-center align-middle gap-2">
+    <div class="fk-card-body d-flex flex-fill flex-column place-items-center justify-content-center align-middle gap-2">
 
       <div class="input-group input-group-sm justify-content-center">
         <%= text_field_tag :cost, 
@@ -38,7 +38,7 @@
         <a class="btn btn-sm btn-primary" data-bs-toggle="collapse" href="#costExplanation" role="button" aria-expanded="false" aria-controls="costExplanation"><%= t('oroshi.product_variations.form.show_cost_details') %></a>
       </div>
 
-      <div class="d-flex flex-fill flex-wrap place-items-center justify-content-center align-middle gap-2">
+      <div class="fk-form-grid is-tight">
         <div class="collapse multi-collapse text-center small border rounded p-2" id="costExplanation">
           <%= print_product_variation_cost_estimate(@explanation) %>
         </div>

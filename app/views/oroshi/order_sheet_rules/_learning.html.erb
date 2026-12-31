@@ -1,10 +1,10 @@
-<%# Rules proposed from one sheet, and how much is being corrected. %>
+<%# Rules proposed from one sheet (unless the host switched that off), and how much is being corrected. %>
 <section class="fk-card" id="learning">
   <div class="fk-card-header">
     <h2 class="h6 mb-0"><%= t('oroshi.order_sheets.learning.title') %></h2>
   </div>
   <div class="fk-card-body">
-    <p class="order-sheets-rules-hint"><%= t('oroshi.order_sheets.learning.hint') %></p>
+    <p class="order-sheets-rules-hint"><%= t(Oroshi.configuration.order_sheet_rule_proposals ? 'oroshi.order_sheets.learning.hint' : 'oroshi.order_sheets.learning.hint_without_proposals') %></p>
 
     <% if @proposals.any? %>
       <h3 class="fk-section-title"><%= t('oroshi.order_sheets.learning.question') %></h3>

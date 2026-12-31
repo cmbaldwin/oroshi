@@ -182,6 +182,16 @@ class Oroshi::OrderSheetRulesControllerTest < ActionDispatch::IntegrationTest
     assert rule.reload.proposed?
   end
 
+  test "the learning hint mentions the one-sheet question only while proposals are on" do
+    { true => "hint", false => "hint_without_proposals" }.each do |on, key|
+      Oroshi.configuration.order_sheet_rule_proposals = on
+      %i[ja en].each do |locale|
+        get oroshi_order_sheet_rules_path(locale: locale)
+        assert_select "#learning .order-sheets-rules-hint", I18n.t("oroshi.order_sheets.learning.#{key}", locale: locale)
+      end
+    end
+  end
+
   test "a rule switched off by learning says why" do
     rule = proposal
     rule.update_columns(evidence: { "scan_ids" => [ 0 ], "switched_off_by" => rule.evidence["scan_ids"] })

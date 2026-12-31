@@ -50,7 +50,7 @@ Your message and your buyer and product names are sent to Google. Chat is not av
 
 When you correct a buyer or a product variation on a sheet and confirm it, the correction can become a rule.
 
-- **Corrected on one sheet** — a question appears under **Learning from corrections**. **Yes, use it** turns the rule on; **No** means it is not used.
+- **Corrected on one sheet** — a question appears under **Learning from corrections**. **Yes, use it** turns the rule on; **No** means it is not used. This question appears only if your system has it switched on.
 - **The same correction on two sheets** — the rule turns on by itself.
 
 Both happen only when the rule, tried on past confirmed sheets, spoils no row that was read correctly. If rows read with a learned rule are corrected twice afterwards, the rule turns itself off. You can turn it off by hand at any time.

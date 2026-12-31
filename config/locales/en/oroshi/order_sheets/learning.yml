@@ -4,6 +4,7 @@ en:
       learning:
         title: "Learning from corrections"
         hint: "Buyers and product variations you corrected on confirmed sheets become rules. A correction from one sheet is asked about here; the same correction on two sheets turns the rule on by itself. Both only happen when the rule causes no mistakes on past sheets. You can turn a rule off in the lists below at any time. Learning never changes orders."
+        hint_without_proposals: "Buyers and product variations you corrected on confirmed sheets become rules. The same correction on two sheets turns the rule on by itself, only when it causes no mistakes on past sheets. You can turn a rule off in the lists below at any time. Learning never changes orders."
         question: "Is this how these should be read?"
         accept: "Yes, use it"
         refuse: "No"

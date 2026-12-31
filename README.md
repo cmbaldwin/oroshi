@@ -177,6 +177,8 @@ Oroshi.configure do |config|
   config.gemini_api_key = ENV["GEMINI_API_KEY"]
   # 読み取りとチャットをオフにする（レイアウト・印刷・ルールは使えます）
   # config.order_sheet_scanning = false
+  # 1枚のシートの修正からはルールを提案しない（2枚で同じ修正があれば自動で有効になります）
+  # config.order_sheet_rule_proposals = false
 end
 ```
 

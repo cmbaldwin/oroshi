@@ -12,6 +12,7 @@ class Oroshi::OrderSheetRulesController < Oroshi::ApplicationController
 
   def index
     @proposals, rules = Oroshi::OrderSheetRule.visible.order(:priority, :id).partition(&:proposed?)
+    @proposals = [] unless Oroshi.configuration.order_sheet_rule_proposals
     @rules = rules.group_by(&:category)
     @weeks = Oroshi::OrderSheets::History.new.weekly
     @messages = Oroshi::OrderSheetRuleMessage.order(id: :desc).limit(MESSAGES_SHOWN).to_a.reverse

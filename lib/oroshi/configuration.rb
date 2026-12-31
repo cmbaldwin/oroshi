@@ -18,6 +18,10 @@ module Oroshi
     # False hides uploading (e.g. a public demo). Layouts, printing and rules still work.
     attr_accessor :order_sheet_scanning
 
+    # False stops proposing a rule from one corrected sheet and hides earlier proposals.
+    # A correction seen on two sheets still switches its rule on.
+    attr_accessor :order_sheet_rule_proposals
+
     def initialize
       @time_zone = "Asia/Tokyo"
       @locale = :ja
@@ -27,6 +31,7 @@ module Oroshi
       @gemini_model = "gemini-flash-latest"
       @gemini_fallback_model = "gemini-3.5-flash-lite"
       @order_sheet_scanning = true
+      @order_sheet_rule_proposals = true
     end
 
     # Never log or print this value.

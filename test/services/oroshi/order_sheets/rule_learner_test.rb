@@ -15,6 +15,8 @@ class Oroshi::OrderSheets::RuleLearnerTest < ActiveSupport::TestCase
     @large = create(:oroshi_product_variation, product: variation.product, handle: "商品A 大", default_per_box: 20)
   end
 
+  teardown { Oroshi.configuration.order_sheet_rule_proposals = true }
+
   # A confirmed sheet. rows: [ what was read, what the operator made of it (nil = deleted) ]
   def sheet(*rows, confirmed_at: Time.current)
     scan = create(:oroshi_order_sheet_scan, :confirmed, layout: @layout, shipping_date: date, confirmed_at: confirmed_at)
@@ -55,6 +57,25 @@ class Oroshi::OrderSheets::RuleLearnerTest < ActiveSupport::TestCase
     assert_equal [ rule ], Rule.in_effect.to_a
     assert_equal [ [ first.id, second.id ], false ], [ rule.reload.evidence["scan_ids"].sort, rule.proposed? ]
     assert rule.evidence["enabled_at"]
+  end
+
+  test "without proposals one sheet teaches nothing and a second one turns the rule on" do
+    Oroshi.configuration.order_sheet_rule_proposals = false
+    sheet(written_name)
+    learn
+    assert_equal 0, Rule.count
+    sheet(written_name)
+    learn
+    assert_equal 1, Rule.in_effect.count
+  end
+
+  test "a proposal made earlier still turns on after a second sheet" do
+    sheet(written_name)
+    learn
+    Oroshi.configuration.order_sheet_rule_proposals = false
+    sheet(written_name)
+    learn
+    assert_equal 1, Rule.in_effect.count
   end
 
   test "a corrected variation is learned by mark and pack size, never without either" do

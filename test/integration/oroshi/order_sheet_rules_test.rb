@@ -12,7 +12,10 @@ class Oroshi::OrderSheetRulesControllerTest < ActionDispatch::IntegrationTest
     sign_in @admin
   end
 
-  teardown { Oroshi.configuration.gemini_api_key = nil }
+  teardown do
+    Oroshi.configuration.gemini_api_key = nil
+    Oroshi.configuration.order_sheet_rule_proposals = true
+  end
 
   def message_with(action)
     Oroshi::OrderSheetRuleMessage.create!(role: "assistant", content: "提案", actions: [ action ])
@@ -164,6 +167,19 @@ class Oroshi::OrderSheetRulesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#learning form", 0
     post toggle_oroshi_order_sheet_rule_path(rule)
     assert_not rule.reload.active
+  end
+
+  test "with proposals off they are neither shown nor counted, and stay stored" do
+    rule = proposal
+    Oroshi.configuration.order_sheet_rule_proposals = false
+    get oroshi_order_sheet_rules_path
+    assert_response :success
+    assert_select "#learning .order-sheets-rule", 0
+    assert_select "#rules-buyer_alias .order-sheets-rule", 0
+    assert_select "#rule-#{rule.id}", 0
+    get oroshi_order_sheets_path
+    assert_select ".order-sheets-action .is-warn", 0
+    assert rule.reload.proposed?
   end
 
   test "a rule switched off by learning says why" do

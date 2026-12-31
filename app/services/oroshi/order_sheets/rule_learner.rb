@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 # Turns corrected buyers and variations into rules. One corrected sheet makes a proposal
-# for a person; the same correction on a second sheet switches the rule on. Either way the
-# rule must first repair a row of the latest confirmed sheets and break none. A learned
-# rule whose results keep being corrected is switched off. Only rules change here, never a
-# scan or an order.
+# for a person, unless the host switched proposals off; the same correction on a second
+# sheet switches the rule on. Either way the rule must first repair a row of the latest
+# confirmed sheets and break none. A learned rule whose results keep being corrected is
+# switched off. Only rules change here, never a scan or an order.
 class Oroshi::OrderSheets::RuleLearner
   SHEETS_NEEDED = 2
   STRIKES = 2
@@ -36,7 +36,7 @@ class Oroshi::OrderSheets::RuleLearner
       rule ||= build(key, condition, target_id, rows.first.read)
       sheets = scan_ids(rows)
       active = sheets.size >= SHEETS_NEEDED
-      next if rule.new_record? && !active && room.zero?
+      next if rule.new_record? && !active && (room.zero? || !Oroshi.configuration.order_sheet_rule_proposals)
       if rule.valid? && safe?(rule)
         room -= 1 if rule.new_record? && !active
         save(rule, active, sheets)

@@ -10,6 +10,10 @@ class Oroshi::ConfigurationTest < ActiveSupport::TestCase
 
   teardown { ENV["GEMINI_API_KEY"] = @env }
 
+  test "proposed order sheet rules are on by default" do
+    assert @config.order_sheet_rule_proposals
+  end
+
   test "gemini key: configuration, then stored credential, then ENV" do
     assert_nil @config.gemini_api_key
 

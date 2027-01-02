@@ -8,10 +8,11 @@ class Oroshi::Invoice < ApplicationRecord
 
   # Associations
   has_many :invoice_supply_dates, class_name: "Oroshi::Invoice::SupplyDate", dependent: :destroy
-  has_many :supply_dates, through: :invoice_supply_dates
+  # dependent: :destroy runs the join's callbacks, which unlock the supplies
+  has_many :supply_dates, through: :invoice_supply_dates, dependent: :destroy
   has_many :supplies, through: :supply_dates
   has_many :invoice_supplier_organizations, class_name: "Oroshi::Invoice::SupplierOrganization", dependent: :destroy
-  has_many :supplier_organizations, through: :invoice_supplier_organizations
+  has_many :supplier_organizations, through: :invoice_supplier_organizations, dependent: :destroy
 
   # Validations
   validates :start_date, :end_date, :invoice_layout, presence: true

@@ -1,3 +1,5 @@
+@use "sass:color";
+@use "sass:map";
 /* Oroshi Brand Color Palette - Analogous Harmony
  * Adobe Color: https://color.adobe.com/Oroshi-color-theme-448defe9-27e0-4e1c-94b2-9f54c1057172/
  * Colors: Greenish Cyan, Lynx Screen Blue, Frozen State, Synthetic Spearmint, Clear Blue, Poseidon Jr
@@ -38,7 +40,7 @@ $dark: $poseidon-jr; // Dark text/elements - deep blue-green
 $body-bg: $white;
 $body-color: $gunmetal;
 $link-color: $primary;
-$link-hover-color: darken($primary, 15%);
+$link-hover-color: color.adjust($primary, $lightness: -15%);
 
 /* Bootstrap Theme Color Map (optional, for adding custom colors)
  * Bootstrap automatically generates this map from the variables above
@@ -241,7 +243,7 @@ form {
 }
 
 .production_inventory_link:hover {
-  background-color: map-get($theme-colors, "secondary") !important;
+  background-color: map.get($theme-colors, "secondary") !important;
 }
 
 /* Required Oroshi Fields */

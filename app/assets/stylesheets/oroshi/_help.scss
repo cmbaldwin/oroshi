@@ -1,3 +1,4 @@
+@use "sass:color";
 // Help Center (/help): calm documentation layout and typography for the user guide.
 // Palette: gunmetal #2d3142, blackcoral #4f5d75, silver #bfc0c0, ochre #ef8354, cyan #4ecdc4, blue #6ba3d4.
 
@@ -190,7 +191,7 @@ $help-blue: #6ba3d4;
   border-radius: 50%;
   font-size: 0.7rem;
   background: rgba($help-cyan, 0.18);
-  color: darken($help-cyan, 25%);
+  color: color.adjust($help-cyan, $lightness: -25%);
 }
 
 // --- Main column -------------------------------------------------------------------------------
@@ -215,7 +216,7 @@ $help-blue: #6ba3d4;
   margin-bottom: 1.25rem;
 
   .btn-primary { color: #fff; background: $help-link; border-color: $help-link; }
-  .btn-primary:hover { background: darken($help-link, 8%); border-color: darken($help-link, 8%); }
+  .btn-primary:hover { background: color.adjust($help-link, $lightness: -8%); border-color: color.adjust($help-link, $lightness: -8%); }
 }
 
 .oroshi-help-fallback { font-size: 0.88rem; color: $help-muted; }
@@ -377,7 +378,7 @@ $help-blue: #6ba3d4;
     vertical-align: 0.1em;
   }
 
-  strong { color: darken($help-ink, 5%); }
+  strong { color: color.adjust($help-ink, $lightness: -5%); }
 
   ol, ul { padding-left: 1.6rem; }
   li { margin: 0.25rem 0; }
@@ -404,7 +405,7 @@ $help-blue: #6ba3d4;
         height: 1.65rem;
         border-radius: 50%;
         background: rgba($help-cyan, 0.16);
-        color: darken($help-cyan, 30%);
+        color: color.adjust($help-cyan, $lightness: -30%);
         font-size: 0.82rem;
         font-weight: 700;
         line-height: 1.65rem;
@@ -419,7 +420,7 @@ $help-blue: #6ba3d4;
     padding: 0.12em 0.4em;
     border-radius: 0.3rem;
     background: $help-soft;
-    color: darken($help-accent, 22%);
+    color: color.adjust($help-accent, $lightness: -22%);
     font-size: 0.88em;
   }
 

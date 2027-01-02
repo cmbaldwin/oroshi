@@ -8,7 +8,7 @@
 # allow arbitrary code execution. However, migrating to JSON serialization
 # is recommended (see CVE-2022-32224).
 
-ActiveRecord.yaml_column_permitted_classes = [
+ActiveRecord.yaml_column_permitted_classes |= [
   Symbol,
   Date,
   Time,

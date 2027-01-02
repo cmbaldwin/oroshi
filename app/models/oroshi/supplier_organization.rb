@@ -38,11 +38,11 @@ class Oroshi::SupplierOrganization < ApplicationRecord
   }
 
   def country
-    Carmen::Country.coded(country_id.to_s.rjust(3, "0"))
+    Oroshi::Address.find_country(country_id)
   end
 
   def subregion
-    country&.subregions&.coded(subregion_id.to_s.rjust(2, "0"))
+    Oroshi::Address.find_subregion(country, subregion_id)
   end
 
   def address

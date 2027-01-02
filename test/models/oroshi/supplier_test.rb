@@ -53,9 +53,18 @@ class Oroshi::SupplierTest < ActiveSupport::TestCase
     assert_equal "\u2464", @supplier.circled_number
   end
 
-  test "returns nil if the supplier_number is not between 1 and 20" do
-    @supplier.supplier_number = 21
-    assert_nil @supplier.circled_number
+  test "circles numbers up to 50" do
+    { 21 => "\u3251", 36 => "\u32B1", 50 => "\u32BF" }.each do |number, circled|
+      @supplier.supplier_number = number
+      assert_equal circled, @supplier.circled_number
+    end
+  end
+
+  test "returns nil if the supplier_number is not between 1 and 50" do
+    [ 0, 51 ].each do |number|
+      @supplier.supplier_number = number
+      assert_nil @supplier.circled_number
+    end
   end
 
   # Association Assignments

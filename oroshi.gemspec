@@ -28,7 +28,7 @@ Gem::Specification.new do |spec|
     end
   end
 
-  spec.required_ruby_version = ">= 3.4.0"
+  spec.required_ruby_version = ">= 3.3.0"
 
   # Rails
   spec.add_dependency "rails", "~> 8.1"
@@ -36,10 +36,10 @@ Gem::Specification.new do |spec|
   # Solid gems (for background jobs, cache, cable)
   spec.add_dependency "solid_queue", "~> 1.0"
   spec.add_dependency "solid_cache", "~> 1.0"
-  spec.add_dependency "solid_cable", "~> 3.0"
+  spec.add_dependency "solid_cable", ">= 3.0", "< 5"
 
   # Authentication & Authorization
-  spec.add_dependency "devise", "~> 4.9"
+  spec.add_dependency "devise", ">= 4.9", "< 6"
   spec.add_dependency "pundit", "~> 2.4"
 
   # Database
@@ -58,7 +58,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "ultimate_turbo_modal", "~> 2.2"
 
   # Search & Filtering
-  spec.add_dependency "ransack", "~> 4.2"
+  spec.add_dependency "ransack", ">= 4.2", "< 7"
   spec.add_dependency "order_query", "~> 0.5"
 
   # PDF Generation
@@ -77,10 +77,10 @@ Gem::Specification.new do |spec|
   spec.add_dependency "rails-i18n", "~> 8.0"
 
   # Email
-  spec.add_dependency "resend", "~> 0.9"
+  spec.add_dependency "resend", ">= 0.9", "< 2"
 
   # Other utilities
-  spec.add_dependency "ancestry", "~> 4.3"
+  spec.add_dependency "ancestry", ">= 4.3", "< 6"
   spec.add_dependency "httparty", "~> 0.22"
   spec.add_dependency "thruster", "~> 0.1"
 end

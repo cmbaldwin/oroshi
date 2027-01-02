@@ -24,6 +24,14 @@ class Oroshi::SupplyTypeVariation < ApplicationRecord
   validates :name, presence: true
   validates :default_container_count, presence: true
 
+  normalizes :units, with: ->(units) { units.strip.presence }
+
+  # Display order everywhere (entry grid, 受入チェック表, 仕切り): the
+  # 供給種類 position, then the 変種 position set in the settings screen.
+  def self.in_display_order(variations)
+    variations.uniq.sort_by { |v| [v.supply_type&.position.to_i, v.position.to_i, v.id] }
+  end
+
   def to_s
     "#{supply_type.name} (#{name})"
   end
@@ -32,7 +40,8 @@ class Oroshi::SupplyTypeVariation < ApplicationRecord
     "variation_#{id}"
   end
 
+  # Blank means the variation is counted like the rest of its supply type.
   def units
-    supply_type.units
+    super || supply_type&.units
   end
 end

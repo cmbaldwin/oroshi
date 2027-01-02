@@ -28,6 +28,12 @@ class Oroshi::SupplyDate < ApplicationRecord
                           joins(:supplies).where.not(oroshi_supplies: { quantity: 0 }).distinct
                         }
 
+  def sent_supplier_organization_ids
+    invoices.joins(:invoice_supplier_organizations)
+            .where('oroshi_invoices.sent_at IS NOT NULL OR oroshi_invoice_supplier_organizations.sent_at IS NOT NULL')
+            .distinct.pluck('oroshi_invoice_supplier_organizations.supplier_organization_id')
+  end
+
   def supply
     supplies.where("quantity > 0")
   end
@@ -48,7 +54,8 @@ class Oroshi::SupplyDate < ApplicationRecord
     clean_empty_supplies
     grouped_supply.each_value do |supply_subset|
       supply_subset.sort_by(&:quantity).reverse.each_with_index do |supply, index|
-        supply.update(entry_index: index)
+        # No callbacks: they delete a record whose number is taken when the form has no free box
+        supply.update_column(:entry_index, index)
       end
     end
     broadcast_refreshes

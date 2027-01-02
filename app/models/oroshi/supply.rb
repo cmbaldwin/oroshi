@@ -22,6 +22,7 @@ class Oroshi::Supply < ApplicationRecord
   validates :supply_type_variation_id, presence: true
   validates :supply_reception_time_id, presence: true
   validates :quantity, :price, presence: true, numericality: { greater_than_or_equal_to: 0 }
+  validate :not_on_sent_invoice, if: -> { new_record? || quantity_changed? || price_changed? }
 
   # Broadcasts
   after_create_commit lambda {
@@ -37,6 +38,21 @@ class Oroshi::Supply < ApplicationRecord
   scope :with_quantity, -> { where("quantity > 0") }
   scope :incomplete, -> { where("quantity > 0 AND price = 0") }
   scope :complete, -> { where("quantity > 0 AND price > 0") }
+  scope :of_organizations, lambda { |ids|
+    where(supplier_id: Oroshi::Supplier.where(supplier_organization_id: ids).select(:id))
+  }
+  # On an invoice: it covers the supply's day and its supplier's organization
+  scope :invoiced, lambda {
+    joins(:supplier, supply_date: { invoices: :invoice_supplier_organizations })
+      .where("oroshi_invoice_supplier_organizations.supplier_organization_id = oroshi_suppliers.supplier_organization_id")
+  }
+
+  def self.refresh_locks
+    ids = pluck(:id)
+    invoiced_ids = unscoped.invoiced.where(id: ids).distinct.pluck(:id)
+    unscoped.where(id: invoiced_ids).update_all(locked: true)
+    unscoped.where(id: ids - invoiced_ids).update_all(locked: false)
+  end
 
   # Authorization scope - returns supplies accessible by the given user based on role
   def self.accessible_by(user)
@@ -51,11 +67,22 @@ class Oroshi::Supply < ApplicationRecord
     end
   end
 
+  # The organization was sent its 仕切り書 for this day, so the numbers are final
+  def on_sent_invoice?
+    supply_date.sent_supplier_organization_ids.include?(supplier.supplier_organization_id)
+  end
+
   def incomplete?
     quantity.positive? && price.zero?
   end
 
   private
+
+  def not_on_sent_invoice
+    return unless supply_date && supplier && on_sent_invoice?
+
+    errors.add(:base, '送信済みの仕切り書があるため、変更できません。')
+  end
 
   def update_join_records
     @sibling_supplies = supply_date.supplies.includes(supply_type_variation: :supply_type)

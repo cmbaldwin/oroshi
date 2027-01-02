@@ -15,6 +15,12 @@ class Oroshi::PaymentReceiptsController < Oroshi::ApplicationController
     @payment_receipts = Oroshi::PaymentReceipt.all
   end
 
+  # GET /oroshi/payment_receipts/new
+  # Create is the 入金 dashboard single_entry tab.
+  def new
+    redirect_to oroshi_payment_receipts_single_entry_path
+  end
+
   # GET /oroshi/payment_receipts/quick_entry
   def quick_entry
     load_buyers_with_outstanding_payments

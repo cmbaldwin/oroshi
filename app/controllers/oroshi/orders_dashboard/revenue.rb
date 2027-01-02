@@ -30,7 +30,7 @@ module Oroshi
 
   def set_revenue_orders
     @orders = Oroshi::Order.non_template.where(shipping_date: @date)
-                           .includes(:order_categories, :buyer,
+                           .includes(:order_categories, :buyer, :shipping_method,
                                      product_variation: %i[supply_type_variations product])
   end
 

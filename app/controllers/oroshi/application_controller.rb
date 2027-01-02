@@ -37,6 +37,7 @@ class Oroshi::ApplicationController < ApplicationController
   MUTATING_GETS = { "invoices" => %w[send_mail_now], "production_requests" => %w[convert] }.freeze
   ONBOARDING_SELF_SERVICE = %w[skip resume dismiss_checklist].freeze
 
+  before_action :accept_prefixed_params
   before_action :enforce_role_access
   rescue_from Pundit::NotAuthorizedError, with: :deny_access
 
@@ -64,6 +65,15 @@ class Oroshi::ApplicationController < ApplicationController
   end
 
   private
+
+  # Forms post `oroshi_order[...]` instead of `order[...]` under hosts that turn
+  # off relative model naming. Make both spellings work everywhere.
+  def accept_prefixed_params
+    params.keys.grep(/\Aoroshi_/).each do |key|
+      short = key.delete_prefix("oroshi_")
+      params[short] = params[key] unless params.key?(short)
+    end
+  end
 
   def enforce_role_access
     user = current_user if respond_to?(:current_user)

@@ -52,7 +52,9 @@ class Oroshi::ProductsController < Oroshi::ApplicationController
   # PATCH/PUT /oroshi/products/update_positions
   def update_positions
     ActiveRecord::Base.transaction do
-      params[:new_positions].each do |position_info|
+      Oroshi::Positionable.lock!
+      # lock rows in id order so concurrent reorders can't deadlock
+      params[:new_positions].sort_by { |p| p["product_id"].to_i }.each do |position_info|
         product = Oroshi::Product.find(position_info["product_id"])
         product.update_columns(position: position_info["position"].to_i + 1)
       end

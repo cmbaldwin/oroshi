@@ -18,6 +18,9 @@ class Oroshi::Supplier < ApplicationRecord
                           join_table: "oroshi_supply_date_suppliers"
   has_many :supply_reception_times, through: :supplier_organization, class_name: "Oroshi::SupplyReceptionTime"
 
+  # ① to ㊿
+  CIRCLED = [*'①'..'⑳', *'㉑'..'㉟', *'㊱'..'㊿'].freeze
+
   # Validations
   validates :company_name, presence: true
   validates :supplier_number, presence: true
@@ -38,9 +41,6 @@ class Oroshi::Supplier < ApplicationRecord
   end
 
   def circled_number
-    int = supplier_number.to_i
-    return unless int.positive? && int < 20
-
-    (9312..9331).map { |i| i.chr(Encoding::UTF_8) }[int - 1]
+    CIRCLED[supplier_number.to_i - 1] if supplier_number.to_i.positive?
   end
 end

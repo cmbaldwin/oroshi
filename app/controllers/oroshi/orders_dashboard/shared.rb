@@ -47,8 +47,9 @@ module Oroshi
 
   def params_with_date
     modified_params = params.dup
+    # A copy, so that parsing the dates here can run again on the same request
+    endpoint = modified_params[:order] = modified_params[:order].deep_dup
     %i[shipping_date arrival_date manufacture_date expiration_date].each do |date_param|
-      endpoint = modified_params[:order]
       endpoint[date_param] = parse_japanese_date(endpoint[date_param])
     end
     modified_params[:order][:is_order_template] =

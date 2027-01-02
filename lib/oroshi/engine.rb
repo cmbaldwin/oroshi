@@ -57,14 +57,9 @@ module Oroshi
       Rails.autoloaders.main.ignore(root.join("lib/tasks"))
     end
 
-    # Configure i18n
-    initializer "oroshi.i18n" do |app|
-      config.i18n.load_path += Dir[root.join("config", "locales", "**", "*.yml")]
-    end
-
     # Configure importmap
     initializer "oroshi.importmap", before: "importmap" do |app|
-      if app.config.respond_to?(:importmap)
+      if app.config.respond_to?(:importmap) && Oroshi.configuration.host_importmap
         app.config.importmap.paths << root.join("config/importmap.rb") if root.join("config/importmap.rb").exist?
         app.config.importmap.cache_sweepers << root.join("app/javascript") if root.join("app/javascript").exist?
       end
@@ -89,11 +84,15 @@ module Oroshi
 
     # Share engine helpers with parent application
     # This ensures helpers like `icon` are available when rendering
-    # engine views from parent app controllers (e.g., Devise)
-    initializer "oroshi.helpers" do
-      ActiveSupport.on_load(:action_controller_base) do
-        helper Oroshi::ApplicationHelper
-        helper Oroshi::HelpHelper
+    # engine views from parent app controllers (e.g., Devise).
+    #
+    # A host with its own helpers of the same names turns this off with
+    # `config.global_helpers = false`. Runs in to_prepare because some host
+    # gems load ActionController::Base before autoloading is set up.
+    config.to_prepare do
+      if Oroshi.configuration.global_helpers
+        ActionController::Base.helper Oroshi::ApplicationHelper
+        ActionController::Base.helper Oroshi::HelpHelper
       end
     end
   end

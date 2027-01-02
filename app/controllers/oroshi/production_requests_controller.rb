@@ -45,7 +45,9 @@ class Oroshi::ProductionRequestsController < Oroshi::ApplicationController
   end
 
   # GET /oroshi/product_inventories/:id/edit
-  def edit; end
+  def edit
+    set_product_inventory_product_variation_with_production_request
+  end
 
   # PATCH/PUT /oroshi/product_inventories/:id
   def update
